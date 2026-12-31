@@ -128,13 +128,15 @@ diloom drift --staged --collect
 ```text
 1 drift(s) — the code no longer meets the spec. Fix the code.
 
-✅ main.declared.001  Routes reserved to members of `signed_in`     compliant
-❌ main.main.002      A shipped order cannot be cancelled           drift (violation)
+❌ main.main.002      A shipped order cannot be cancelled        drift (violation)
    The check on the shipped status is gone: a shipped order is now cancelled. (main.py:L18-L24)
-✅ main.main.003      An order of someone else is not found         compliant
+✅ main.declared.001  Routes reserved to members of `signed_in`  compliant
+✅ main.main.003      An order of someone else is not found      compliant
 ```
 
 Only the three requirements written on that function were read again, not the whole application.
+
+> **Shorter:** `diloom drift --staged` alone does it in one go, with the assistant of your terminal or an API key.
 
 ## What diloom wrote
 

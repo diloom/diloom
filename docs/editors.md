@@ -6,7 +6,9 @@ cursor, and what your change does before you commit. Its own page is [editors/vs
 ## VS Code, Cursor, Windsurf, VSCodium
 
 1. Install the command: `uv tool install "diloom[lsp]"`.
-2. Install the extension **diloom**, open a git repository, click the diloom icon.
+2. Install the extension **diloom**, open a git repository, click the diloom icon. It is on the Visual Studio
+   Marketplace; an editor that reads Open VSX instead (Cursor, Windsurf, VSCodium) does not find it yet: install the
+   `.vsix` built as below.
 3. **diloom: First steps**, in the command palette, goes with you to a first requirement read.
 
 To build it from this repository: `cd editors/vscode && npm install && npx tsc -p ./ && npx vsce package`, then

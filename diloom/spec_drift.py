@@ -25,7 +25,8 @@ Pipeline, for the diff between the merge base and HEAD:
    spec itself is never edited: a human accepts the change (`openspec
    archive <id>` merges it without a model) or fixes the code;
 6. the Markdown report is written, posted on the MR when a token is
-   available, and the exit code is 1 when a requirement drifted.
+   available, and the exit code is 1 when a requirement drifted. A terminal
+   shows it as text; redirected, the output is the Markdown.
 
 Usage:
   tools/spec_drift.py [--base REV] [--head REV] [--report FILE] [--post]
@@ -43,7 +44,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
+import textwrap
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -511,6 +514,56 @@ def write_amendments(repo, change_id, branch, modified, added, root, links=None)
 # Main
 # ---------------------------------------------------------------------------
 
+ICONS = {'compliant': '✅', 'drift': '❌', 'uncertain': '❔'}
+
+
+def verdict_text(r):
+    nature = ' (%s)' % r['nature'] if r['verdict'] == 'drift' and r['nature'] else ''
+    return r['verdict'] + (' (tests)' if r['by_tests'] else '') + nature
+
+
+def reason_text(r):
+    return ' '.join(r['justification'].split()) + (' (%s)' % ', '.join(r['lines']) if r['lines'] else '')
+
+
+def terminal_text(headline, results, sections, footer, width=100, color=False):
+    """The report for a terminal: what drifted first, with its reason, then what is unclear, then what holds."""
+    paint = (lambda c, t: '\033[%sm%s\033[0m' % (c, t)) if color else (lambda c, t: t)
+
+    def wrap(text, indent, hanging=None):
+        return textwrap.wrap(text, max(width, 40), initial_indent=indent, break_long_words=False, break_on_hyphens=False,
+                             subsequent_indent=indent if hanging is None else hanging)
+
+    lines = []
+    if headline:
+        code = '1;31' if any(r['verdict'] == 'drift' for r in results) else '1'
+        lines += [paint(code, line) for line in wrap(headline, '')] + ['']
+    ids = max([len(r['id']) for r in results], default=0)
+    titles = max([len(r['title']) for r in results], default=0)
+    verdicts = max([len(verdict_text(r)) for r in results], default=0)
+    aligned = 3 + ids + 2 + titles + 2 + verdicts <= width      # the icon takes two columns
+    order = ['drift', 'uncertain', 'compliant']
+    for r in sorted(results, key=lambda r: (order.index(r['verdict']), r['id'])):
+        verdict = paint({'drift': '1;31', 'uncertain': '1;33', 'compliant': '32'}[r['verdict']], verdict_text(r))
+        if aligned:
+            lines.append('%s %s  %s  %s' % (ICONS[r['verdict']], r['id'].ljust(ids), r['title'].ljust(titles), verdict))
+        else:
+            lines.append('%s %s  %s' % (ICONS[r['verdict']], r['id'], verdict))
+            lines += wrap(r['title'], '   ')
+        if r['verdict'] != 'compliant' and reason_text(r):
+            lines += wrap(reason_text(r), '   ')
+    if results:
+        lines.append('')
+    for title, items in sections:
+        lines.append(paint('1', title))
+        for item in items[:10]:
+            lines += wrap(item, '  ', '    ')
+        if len(items) > 10:
+            lines.append('  and %d more, in the report' % (len(items) - 10))
+        lines.append('')
+    return '\n'.join(lines + [paint('2', line) for text in footer for line in wrap(text, '')])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--repo', default='.', help='code root')
@@ -715,7 +768,6 @@ def main(argv=None):
                     and (links['code'].get(c.key) or links['tests'].get(c.key))]
 
     elapsed = time.time() - started
-    icon = {'compliant': '✅', 'drift': '❌', 'uncertain': '❔'}
     out = [MARKER, '## Spec drift check', '',
            'Base `%s` → `%s` · %d changed symbol(s) in specified modules, '
            '%d without behavioural effect · %d requirement(s) touched · '
@@ -723,20 +775,14 @@ def main(argv=None):
                base[:10], head[:10], len(changes), len(cosmetic),
                len(touched_reqs), len(decided), judge.calls, cache.hits, elapsed), '']
     if drifts:
-        out += ['**%d drift(s)** — the code no longer meets the spec. %s' % (
-            len(drifts), 'Fix the code, or accept the amendments proposed in `%s` '
-            '(`openspec archive`).' % proposal if proposal else 'Fix the code.'), '']
+        todo = 'Fix the code, or accept the amendments proposed in `%s` (`openspec archive`).' % proposal \
+            if proposal else 'Fix the code.'
+        out += ['**%d drift(s)** — the code no longer meets the spec. %s' % (len(drifts), todo), '']
     if req_results:
         out += ['| | Requirement | Verdict | Justification |', '|---|---|---|---|']
         for r in req_results:
-            just = r['justification'].replace('\n', ' ').replace('|', '\\|')
-            if r['lines']:
-                just += ' (%s)' % ', '.join(r['lines'])
-            nature = ' (%s)' % r['nature'] if r['verdict'] == 'drift' and \
-                r['nature'] else ''
-            out.append('| %s | `%s` %s | %s%s | %s |' % (
-                icon[r['verdict']], r['id'], r['title'],
-                r['verdict'] + (' (tests)' if r['by_tests'] else ''), nature, just))
+            out.append('| %s | `%s` %s | %s | %s |' % (
+                ICONS[r['verdict']], r['id'], r['title'], verdict_text(r), reason_text(r).replace('|', '\\|')))
         out.append('')
     if journeys_md:
         out += ['### User journeys affected (%d)' % len(journeys), '',
@@ -765,8 +811,8 @@ def main(argv=None):
                 for k in new_orphans]
         out.append('')
     if cosmetic:
-        out += ['<details><summary>%d changement(s) sans effet sur le '
-                'comportement (docstrings, commentaires, mise en forme)'
+        out += ['<details><summary>%d change(s) without effect on the '
+                'behaviour (docstrings, comments, formatting)'
                 '</summary>' % len(cosmetic), '']
         out += ['- `%s`' % c.key for c in cosmetic]
         out += ['', '</details>', '']
@@ -811,7 +857,32 @@ def main(argv=None):
     if args.collect:
         import delegate
         delegate.clear(sl.PROJECT, step)
-    print(report)
+    if sys.stdout.isatty():
+        unclear = [r for r in req_results if r['verdict'] == 'uncertain']
+        if drifts:
+            headline = '%d drift(s) — the code no longer meets the spec. %s' % (len(drifts), todo.replace('`', ''))
+        elif unclear:
+            headline = 'No drift found, %d requirement(s) to check by hand.' % len(unclear)
+        elif req_results:
+            headline = 'No drift: the code still does what the %d requirement(s) say.' % len(req_results)
+        else:
+            headline = 'No requirement is written on the code this change touches.'
+        sections = [
+            ('Journeys affected', [view.title(j) for j in sorted(journeys, key=view.title)] if journeys else []),
+            ('New behaviour without a requirement%s' % (', proposed in %s' % proposal if proposal else ''),
+             ['%s — %s' % (a['symbol'], a['justification']) for a in added]),
+            ('Changed code with no linked requirement', [c.key for c in rest]),
+            ('Removed code that carried a requirement or a linked test',
+             ['%s → %s' % (k, ', '.join(links['code'].get(k, []) + links['tests'].get(k, []))) for k in lost_anchors]),
+            ('Touched requirements without a linked test', untested),
+            ('New tests linked to no requirement', new_orphans)]
+        footer = [deferred or ('' if judge.enabled else 'No model configured: verdicts are "uncertain".'),
+                  '%d change(s) checked, %d model call(s), %.0f s. Full report: %s' % (
+                      len(behavioural), judge.calls, elapsed, args.report)]
+        print(terminal_text(headline, req_results, [s for s in sections if s[1]], [f for f in footer if f],
+                            min(shutil.get_terminal_size().columns, 120), 'NO_COLOR' not in os.environ))
+    else:
+        print(report)
     if args.post:
         try:
             print(forge.post_report(report, MARKER, repo))

@@ -18,6 +18,9 @@ Three places to ask it, from the closest to the widest:
 A **violation** means the code broke the rule: fix the code. An **evolution** means the rule changed on purpose:
 diloom proposes the new wording, and you accept it into the spec.
 
+A terminal shows the verdicts as text. The full report is Markdown, in `spec-drift-report.md`; it is also what the
+command prints when its output goes to a file or another command.
+
 ## While coding: git hooks
 
 `diloom hooks install [--strict] [--judge] [--no-push]` writes a pre-commit and a

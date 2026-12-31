@@ -37,12 +37,7 @@ The system SHALL refuse to cancel an order that has shipped.
 
 Weeks later, someone simplifies `cancel_order` and the check goes with it. Before the commit:
 
-```text
-1 drift(s) — the code no longer meets the spec. Fix the code.
-
-❌ main.main.002  A shipped order cannot be cancelled   drift (violation)
-   The check on the shipped status is gone: a shipped order is now cancelled. (main.py:L18-L24)
-```
+![diloom drift --staged: "A shipped order cannot be cancelled", drift (violation), because the shipped-status check was removed](https://raw.githubusercontent.com/diloom/diloom/main/assets/demo/demo.gif)
 
 If the rule was meant to change, diloom proposes the new wording instead, and you accept it.
 

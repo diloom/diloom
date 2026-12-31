@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-31
+
+- `diloom drift` prints its verdicts as text in a terminal, the drifts first with their reason, instead of a Markdown table. The report file, and the output sent to a file or another command, stay in Markdown
 - The "…" menu of each view of the VS Code extension opens the first steps, the documentation and a report of a problem, which carries the versions and nothing of the code. The message of a command not found leads to the troubleshooting page
 
 ## 0.1.0 - 2026-12-31

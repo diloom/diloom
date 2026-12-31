@@ -15,7 +15,7 @@ Module `vscode` · capability `cap.vscode.graph` · status draft
 | [Stable ordering](#vscodegraph003) `vscode.graph.003` | confirmed | up to date | 1 | passed |
 | [Module ordering](#vscodegraph004) `vscode.graph.004` | confirmed | up to date | 1 | passed |
 | [Resolve node locations against the code root](#vscodegraph005) `vscode.graph.005` | confirmed | up to date | 1 | passed |
-| [Requirement declared at a spec line](#vscodegraph006) `vscode.graph.006` | assumed | up to date | 0 | played |
+| [Requirement declared at a spec line](#vscodegraph006) `vscode.graph.006` | assumed | up to date | 0 | anchored |
 | [Requirements linked to a source file](#vscodegraph007) `vscode.graph.007` | assumed | up to date | 0 | played |
 | [Suspect detection](#vscodegraph008) `vscode.graph.008` | confirmed | up to date | 1 | passed |
 
@@ -178,7 +178,7 @@ Roles: System, Developer.
 
 The system SHALL return the requirement whose source location is exactly the given file and line, if any.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -268,4 +268,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.vscode.graph, vscode.graph.001, vscode.graph.002, vscode.graph.003, vscode.graph.004, vscode.graph.005, vscode.graph.006, vscode.graph.007, vscode.graph.008 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

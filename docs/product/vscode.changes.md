@@ -16,8 +16,8 @@ Module `vscode` · capability `cap.vscode.changes` · status draft
 | [Compared again when files change](#vscodechanges004) `vscode.changes.004` | confirmed | up to date | 1 | played |
 | [What cannot be compared is said](#vscodechanges005) `vscode.changes.005` | confirmed | up to date | 1 | passed |
 | [The version to compare with is chosen](#vscodechanges006) `vscode.changes.006` | confirmed | up to date | 1 | passed |
-| [What the work asks to look after](#vscodechanges007) `vscode.changes.007` | confirmed | up to date | 2 | played |
-| [The tests of my changes in one click](#vscodechanges008) `vscode.changes.008` | confirmed | up to date | 2 | played |
+| [What the work asks to look after](#vscodechanges007) `vscode.changes.007` | confirmed | up to date | 2 | passed |
+| [The tests of my changes in one click](#vscodechanges008) `vscode.changes.008` | confirmed | up to date | 2 | anchored |
 
 ## Shown without specs nor configuration
 <a id="vscodechanges001"></a>
@@ -193,7 +193,7 @@ Roles: Developer.
 
 The system SHALL show, after what the change does to routes and rules, the requirements to keep true, the functions with no test found and the ones with tests as `diloom diff --work` gives them, a requirement opening its sheet and unfolding on the functions changed, a function opening its code and unfolding on its tests, and SHALL give diloom the folder of the specs when the project keeps them apart from its code.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2026-12-31.
 
 Journeys: Look after what I am changing.
 
@@ -220,7 +220,7 @@ Roles: Developer.
 
 When the developer clicks the button of the view, shown when there are tests to run, the system SHALL run them in a terminal at the top of the repository, with the command of the `diloom.testCommand` setting when there is one, `{tests}` replaced by the tests and `{modules}` by the Odoo addons that hold them, else the one diloom found; when there is neither, it SHALL copy the tests and offer to set the command. It SHALL never run them by itself.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Look after what I am changing.
 
@@ -235,9 +235,9 @@ Roles: Developer.
 
 - code [`ChangesTree.toRun`](../../editors/vscode/src/changes.ts#L246-L249)
 - code [`testCommand`](../../editors/vscode/src/changes.ts#L266-L271)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 - test [`TheChangesView.test_the_tests_to_run`](../../tests/test_vscode_changes.py#L152-L163)
-- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L634-L646)
+- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L663-L675)
 
 </details>
 
@@ -245,4 +245,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

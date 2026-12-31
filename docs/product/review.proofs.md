@@ -311,4 +311,4 @@ Roles: Product owner, Developer.
 ---
 
 <!-- sources: cap.review.proofs, review.proofs.001, review.proofs.002, review.proofs.003, review.proofs.004, review.proofs.005, review.proofs.006, review.proofs.007, review.proofs.008, review.proofs.009, review.proofs.010, review.proofs.011 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

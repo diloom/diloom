@@ -261,4 +261,4 @@ Proof: its tests passed on 2026-12-31.
 ---
 
 <!-- sources: cap.review.summary, review.summary.001, review.summary.002, review.summary.003, review.summary.004, review.summary.005, review.summary.006, review.summary.007, review.summary.008, review.summary.009, review.summary.010 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

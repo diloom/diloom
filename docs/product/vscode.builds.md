@@ -24,7 +24,7 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 | [The line of a run on specs apart names both change requests](#vscodebuilds012) `vscode.builds.012` | confirmed | up to date | 1 | passed |
 | [A run held by its base says so on its line](#vscodebuilds013) `vscode.builds.013` | confirmed | up to date | 1 | passed |
 | [A held run merges its base from its line](#vscodebuilds014) `vscode.builds.014` | confirmed | up to date | 2 | passed |
-| [A switch turns the automatic mode on and off](#vscodebuilds015) `vscode.builds.015` | confirmed | up to date | 1 | passed |
+| [A switch turns the automatic mode on and off](#vscodebuilds015) `vscode.builds.015` | confirmed | up to date | 1 | anchored |
 
 ## The view lists the tickets waiting and the runs
 <a id="vscodebuilds001"></a>
@@ -387,7 +387,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL offer, in the toolbar of the Builds view, a switch that turns the automatic mode on or off for every window, showing the action that changes the current mode, and SHALL look for a ticket to build as soon as the mode is turned on.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -399,7 +399,7 @@ Roles: Developer.
 <details><summary>Code and tests (3)</summary>
 
 - code [`BuildsTree.setAuto`](../../editors/vscode/src/builds.ts#L396-L400)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 - test [`SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on`](../../tests/test_vscode_builds.py#L295-L307)
 
 </details>
@@ -408,4 +408,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

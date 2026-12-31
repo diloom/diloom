@@ -15,9 +15,9 @@ Module `vscode` · capability `cap.vscode.units` · status draft
 | [Refresh on model change clears the cache](#vscodeunits003) `vscode.units.003` | confirmed | up to date | 1 | passed |
 | [Units ordered extracted first, then by size](#vscodeunits004) `vscode.units.004` | confirmed | up to date | 1 | passed |
 | [Root level depends on the number of projects](#vscodeunits005) `vscode.units.005` | confirmed | up to date | 1 | passed |
-| [Units grouped by product with a "No product" group](#vscodeunits006) `vscode.units.006` | assumed | up to date | 0 | played |
-| [Product node shows unit counts and flags a missing vision](#vscodeunits007) `vscode.units.007` | assumed | up to date | 0 | played |
-| [Unit node shows extraction state and size](#vscodeunits008) `vscode.units.008` | confirmed | up to date | 1 | played |
+| [Units grouped by product with a "No product" group](#vscodeunits006) `vscode.units.006` | assumed | up to date | 0 | anchored |
+| [Product node shows unit counts and flags a missing vision](#vscodeunits007) `vscode.units.007` | assumed | up to date | 0 | anchored |
+| [Unit node shows extraction state and size](#vscodeunits008) `vscode.units.008` | confirmed | up to date | 1 | passed |
 | [Sizes shown in compact k / M notation](#vscodeunits009) `vscode.units.009` | confirmed | up to date | 1 | passed |
 | [A unit opens on its specs](#vscodeunits010) `vscode.units.010` | confirmed | up to date | 1 | passed |
 | [Nothing written yet, the view says what to do](#vscodeunits011) `vscode.units.011` | confirmed | up to date | 1 | passed |
@@ -156,7 +156,7 @@ Roles: Developer.
 
 The system SHALL when products are declared, show one node per product holding the units whose product is its id, then a "No product" node with units whose product is missing or unknown; when no product is declared, list units flat.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code, Organise units into products.
 
@@ -187,7 +187,7 @@ Roles: Developer, Product owner.
 
 The system SHALL label a product node with its title, "<n> unit(s)", "· <k> extracted" when some are extracted and "· vision to write" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the "No product" group is collapsed with a question icon and a tooltip asking to move its units to a product.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Organise units into products.
 
@@ -216,7 +216,7 @@ Roles: Product owner.
 
 The system SHALL label a unit with its name and either "<n> requirement(s)", plus "· <s> to review" when some are suspect (green pass icon, context unit-done), "to split, then extract" when it is too big for one pass (yellow warning, unit-split) or "to extract · ~<tokens> tokens" (outline circle, unit-todo); its tooltip gives files, lines, symbols and tests, the tokens an extraction from the editor takes (connectors.init.005), a split hint above 2,000 symbols and a warning that requirements will be "assumed" when the unit has no tests.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2026-12-31.
 
 Journeys: Find a requirement and go to its code.
 
@@ -322,4 +322,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.units, vscode.units.001, vscode.units.002, vscode.units.003, vscode.units.004, vscode.units.005, vscode.units.006, vscode.units.007, vscode.units.008, vscode.units.009, vscode.units.010, vscode.units.011 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

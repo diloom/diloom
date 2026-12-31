@@ -10,18 +10,18 @@ Module `vscode` · capability `cap.vscode.panel` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Single requirement panel beside the editor](#vscodepanel001) `vscode.panel.001` | assumed | up to date | 0 | played |
+| [Single requirement panel beside the editor](#vscodepanel001) `vscode.panel.001` | assumed | up to date | 0 | anchored |
 | [Navigation history with Back](#vscodepanel002) `vscode.panel.002` | confirmed | up to date | 1 | passed |
 | [Re-render on graph change and when entry is missing](#vscodepanel003) `vscode.panel.003` | confirmed | up to date | 1 | passed |
 | [Requirement sheet content](#vscodepanel004) `vscode.panel.004` | assumed | up to date | 0 | played |
-| [Linked code, tests, journeys and roles](#vscodepanel005) `vscode.panel.005` | assumed | up to date | 0 | played |
+| [Linked code, tests, journeys and roles](#vscodepanel005) `vscode.panel.005` | assumed | up to date | 0 | anchored |
 | [Sibling requirement tabs for an artifact context](#vscodepanel006) `vscode.panel.006` | confirmed | up to date | 1 | passed |
-| [Open linked locations in the editor](#vscodepanel007) `vscode.panel.007` | assumed | up to date | 0 | played |
-| [Copy requirement id](#vscodepanel008) `vscode.panel.008` | assumed | up to date | 0 | played |
-| [Ask the assistant about the requirement](#vscodepanel009) `vscode.panel.009` | assumed | up to date | 0 | played |
+| [Open linked locations in the editor](#vscodepanel007) `vscode.panel.007` | assumed | up to date | 0 | anchored |
+| [Copy requirement id](#vscodepanel008) `vscode.panel.008` | assumed | up to date | 0 | anchored |
+| [Ask the assistant about the requirement](#vscodepanel009) `vscode.panel.009` | assumed | up to date | 0 | anchored |
 | [Uncommitted changes notice and drift check](#vscodepanel010) `vscode.panel.010` | confirmed | up to date | 1 | passed |
 | [Safe webview HTML](#vscodepanel011) `vscode.panel.011` | confirmed | up to date | 1 | passed |
-| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 3 | played |
+| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 3 | passed |
 
 ## Single requirement panel beside the editor
 <a id="vscodepanel001"></a>
@@ -30,7 +30,7 @@ Module `vscode` · capability `cap.vscode.panel` · status draft
 
 The system SHALL open one webview panel titled with the requirement id beside the active editor without taking focus, reuse and reveal it for later requirements, and forget its history when the user closes it.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -171,7 +171,7 @@ Roles: Developer, Product owner.
 
 The system SHALL list the linked code and tests with symbol, kind, path:line, the count of other requirements sharing the artifact and a modified badge for changed files, warn "No test verifies this requirement." when there are no tests, and list the journeys (with role and step text) and roles that concern the requirement.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -237,7 +237,7 @@ Roles: Developer.
 
 The system SHALL open the spec source of the requirement (Open in spec) and any linked code, test, scenario, capability, journey or role at its file and line in the first editor column, rendering elements without a location as plain text.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -270,7 +270,7 @@ Roles: Developer.
 
 The system SHALL copy the requirement id to the clipboard when Copy id is clicked and show "Copied <id>" in the status bar for 2 seconds.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -295,7 +295,7 @@ Roles: Developer, Product owner.
 
 The system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Ask my coding assistant for a test of a requirement.
 
@@ -387,7 +387,7 @@ Roles: System.
 
 When the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2026-12-31.
 
 Journeys: Find a requirement and go to its code.
 
@@ -401,7 +401,7 @@ Journeys: Find a requirement and go to its code.
 - code [`revealAt`](../../editors/vscode/src/reveal.ts#L34-L55)
 - code [`stolen`](../../editors/vscode/src/reveal.ts#L61-L81)
 - code [`RequirementPanel.receive`](../../editors/vscode/src/panel.ts#L52-L82)
-- code [`openLocation`](../../editors/vscode/src/extension.ts#L329-L331)
+- code [`openLocation`](../../editors/vscode/src/extension.ts#L332-L334)
 - test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec`](../../tests/test_vscode_panel.py#L101-L112)
 - test [`WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`](../../tests/test_vscode_panel.py#L114-L119)
 - test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`](../../tests/test_vscode_panel.py#L121-L138)
@@ -412,4 +412,4 @@ Journeys: Find a requirement and go to its code.
 ---
 
 <!-- sources: cap.vscode.panel, vscode.panel.001, vscode.panel.002, vscode.panel.003, vscode.panel.004, vscode.panel.005, vscode.panel.006, vscode.panel.007, vscode.panel.008, vscode.panel.009, vscode.panel.010, vscode.panel.011, vscode.panel.012 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

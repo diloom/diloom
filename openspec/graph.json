@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "74c72c50f3c5",
+ "version": "2eac1a361601",
  "source_date": "2026-12-31",
  "nodes": [
   {
@@ -38,11 +38,11 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 0,
+    "anchored": 32,
     "stated": 0,
-    "tested": 0,
-    "passed": 251,
-    "played": 51
+    "tested": 1,
+    "passed": 246,
+    "played": 24
    }
   },
   {
@@ -10439,7 +10439,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "review.work.001#1",
@@ -10497,7 +10497,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "review.work.002#1",
@@ -10586,7 +10586,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "review.work.003#1",
@@ -10631,7 +10631,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "review.work.004#1",
@@ -10678,7 +10678,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "review.work.005#1",
@@ -11643,10 +11643,12 @@
     "tests": [
      "tests/test_vscode_builds.py::SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "vscode.builds.015#1",
@@ -12026,7 +12028,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played"
+   "proof_level": "passed"
   },
   {
    "id": "vscode.changes.007#1",
@@ -12069,10 +12071,12 @@
      "tests/test_vscode_changes.py::TheChangesView.test_the_tests_to_run",
      "tests/test_vscode_extension.py::TheTestsOfMyChanges.test_run_or_copied"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "played"
+   "proof_level": "anchored"
   },
   {
    "id": "vscode.changes.008#1",
@@ -12347,10 +12351,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_projects_are_found_again_and_watched"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -12418,10 +12424,12 @@
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_setup_that_fails_says_why",
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_setting_up_specs"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12508,10 +12516,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_linking_a_specs_folder"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12577,10 +12587,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_project_of_a_command"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -12646,10 +12658,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -12758,10 +12772,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_extracting_a_unit"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12863,7 +12879,7 @@
    "statement": "The system SHALL on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units (and report an error, assigning nothing, when no product file was written); on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and say where the units are now and offer to rebuild the site, since maps change only after a rebuild.",
    "text": "### Requirement: Create a product and move units to it\n`vscode.extension.009` · **assumed** · Products and journeys\n\nThe system SHALL on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units (and report an error, assigning nothing, when no product file was written); on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and say where the units are now and offer to rebuild the site, since maps change only after a rebuild.\n\n- Code: `editors/vscode/src/extension.ts::activate`\n- Roles: `role.product-owner`\n\n#### Scenario: move to existing\n- **GIVEN** two units are selected\n- **WHEN** the user picks product Reservation files\n- **THEN** `product assign product.reservation-files a b` runs and a message offers Build the Site\n\n#### Scenario: no product\n- **GIVEN** a unit is selected\n- **WHEN** the user picks No product\n- **THEN** `product assign --none <unit>` runs",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12929,10 +12945,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_product_map_opens_in_the_site"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12992,7 +13010,7 @@
    "statement": "The system SHALL on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` then the request sent to the assistant, or `--collect` then graph, saying when the journeys are there; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view.",
    "text": "### Requirement: Draft and create journeys\n`vscode.extension.011` · **assumed** · Products and journeys\n\nThe system SHALL on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` then the request sent to the assistant, or `--collect` then graph, saying when the journeys are there; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view.\n\n- Code: `editors/vscode/src/extension.ts::activate`\n- Roles: `role.product-owner`\n\n#### Scenario: no requirement\n- **GIVEN** the chosen product has 0 requirements\n- **WHEN** draft journeys runs\n- **THEN** a warning says to extract its units first\n\n#### Scenario: new journey\n- **GIVEN** product reservations and role role.agent are picked with title Review a reservation file\n- **WHEN** the user confirms\n- **THEN** `journeys new` runs and the written journey opens at line 1",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13052,7 +13070,7 @@
    "statement": "The system SHALL on `diloom.findRequirement`, say why when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped).",
    "text": "### Requirement: Find and open requirements\n`vscode.extension.012` · **assumed** · Requirement navigation\n\nThe system SHALL on `diloom.findRequirement`, say why when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped).\n\n- Code: `editors/vscode/src/extension.ts::openLocation`, `editors/vscode/src/extension.ts::activeFile`, `editors/vscode/src/extension.ts::activate`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: no graph\n- **GIVEN** no project has a graph\n- **WHEN** find requirement runs\n- **THEN** a message shows why no specs can be read\n\n#### Scenario: found\n- **GIVEN** graphs are loaded\n- **WHEN** the user picks a requirement\n- **THEN** the requirement panel shows it",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13118,10 +13136,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13208,10 +13228,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -13345,10 +13367,12 @@
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing",
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "vscode.extension.016#1",
@@ -13411,10 +13435,12 @@
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_end_of_an_extraction"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "vscode.extension.017#1",
@@ -13501,6 +13527,42 @@
     {
      "keyword": "THEN",
      "text": "the message ends with \"no right to write here.\""
+    }
+   ]
+  },
+  {
+   "id": "vscode.extension.019",
+   "type": "requirement",
+   "title": "Help a click away",
+   "source": "openspec/specs/vscode/extension/spec.md:399",
+   "capability": "cap.vscode.extension",
+   "module": "vscode",
+   "status": "confirmed",
+   "conformance": "up to date",
+   "feature": "Messages",
+   "statement": "The system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.",
+   "text": "### Requirement: Help a click away\n`vscode.extension.019` · **confirmed** · Messages\n\nThe system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.\n\n- Code: `editors/vscode/src/help.ts::openDocs`, `editors/vscode/src/help.ts::reportProblem`, `editors/vscode/src/extension.ts::commandMissing`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: a problem to report\n- **GIVEN** a project open in the editor\n- **WHEN** the user picks \"Report a problem…\" in the menu of a view\n- **THEN** a new issue opens with the versions filled in, and is sent only when the user submits it",
+   "basis": "inferred",
+   "proof_level": "tested"
+  },
+  {
+   "id": "vscode.extension.019#1",
+   "type": "scenario",
+   "title": "a problem to report",
+   "source": "openspec/specs/vscode/extension/spec.md:408",
+   "requirement": "vscode.extension.019",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a project open in the editor"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the user picks \"Report a problem…\" in the menu of a view"
+    },
+    {
+     "keyword": "THEN",
+     "text": "a new issue opens with the versions filled in, and is sent only when the user submits it"
     }
    ]
   },
@@ -13934,7 +13996,7 @@
    "statement": "The system SHALL return the requirement whose source location is exactly the given file and line, if any.",
    "text": "### Requirement: Requirement declared at a spec line\n`vscode.graph.006` · **assumed** · navigation\n\nThe system SHALL return the requirement whose source location is exactly the given file and line, if any.\n\n- Code: `editors/vscode/src/graph.ts::Graph.requirementAt`, `editors/vscode/src/graph.ts::Graph.location`\n- Roles: `role.developer`\n\n#### Scenario: match\n- **GIVEN** R1 is declared at spec.md:42\n- **WHEN** requirementAt spec.md 42 is asked\n- **THEN** R1 is returned\n\n#### Scenario: other line\n- **GIVEN** no requirement starts at line 43\n- **WHEN** requirementAt spec.md 43 is asked\n- **THEN** nothing is returned",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -14425,7 +14487,7 @@
    "statement": "The system SHALL list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last \"In no product\" node holding them; when the inventory has no product, show the message \"No product yet: create one in the Specs view.\".",
    "text": "### Requirement: Products listed with an \"In no product\" group for orphan journeys\n`vscode.journeys.005` · **assumed** · Product tree\n\nThe system SHALL list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last \"In no product\" node holding them; when the inventory has no product, show the message \"No product yet: create one in the Specs view.\".\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.productsOf`, `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: orphans\n- **GIVEN** a product with two journeys and one journey without product\n- **WHEN** the project expands\n- **THEN** the product node and an \"In no product\" node with one journey are shown\n\n#### Scenario: no product\n- **GIVEN** an inventory with no product\n- **WHEN** the project expands\n- **THEN** {'the message \"No product yet': 'create one in the Specs view.\" is shown'}",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -14485,7 +14547,7 @@
    "statement": "The system SHALL label a product node with its title and \"<n> journey(s) · <met>/<requirements> requirements met\", adding \"· <k> technical\" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled \"<n> journey(s)\" with a question icon and a tooltip asking to set `product:` in the front matter.",
    "text": "### Requirement: Product coverage label and warning color\n`vscode.journeys.006` · **assumed** · Product tree\n\nThe system SHALL label a product node with its title and \"<n> journey(s) · <met>/<requirements> requirements met\", adding \"· <k> technical\" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled \"<n> journey(s)\" with a question icon and a tooltip asking to set `product:` in the front matter.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: low coverage\n- **GIVEN** a product with 10 requirements of which 3 are met\n- **WHEN** the tree shows it\n- **THEN** the description reads \"... 3/10 requirements met\" and the icon is yellow\n\n#### Scenario: no requirement\n- **GIVEN** a product whose units are not extracted\n- **WHEN** the tree shows it\n- **THEN** the tooltip says to extract its units first",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -14545,7 +14607,7 @@
    "statement": "The system SHALL label a journey with its title and \"<role or 'no role'> · <n> step(s)\", appending \"· draft\" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.",
    "text": "### Requirement: Journey node shows role, step count and draft state and opens the file\n`vscode.journeys.007` · **assumed** · Journey and step nodes\n\nThe system SHALL label a journey with its title and \"<role or 'no role'> · <n> step(s)\", appending \"· draft\" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: draft journey\n- **GIVEN** a draft journey of role customer with 3 steps\n- **WHEN** the tree shows it\n- **THEN** the description reads \"customer · 3 steps · draft\"\n\n#### Scenario: open\n- **GIVEN** a journey node\n- **WHEN** the user clicks it\n- **THEN** the journey file opens at line 1",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -14700,7 +14762,7 @@
    "statement": "The system SHALL open one webview panel titled with the requirement id beside the active editor without taking focus, reuse and reveal it for later requirements, and forget its history when the user closes it.",
    "text": "### Requirement: Single requirement panel beside the editor\n`vscode.panel.001` · **assumed** · Panel lifecycle\n\nThe system SHALL open one webview panel titled with the requirement id beside the active editor without taking focus, reuse and reveal it for later requirements, and forget its history when the user closes it.\n\n- Code: `editors/vscode/src/panel.ts::RequirementPanel.constructor`, `editors/vscode/src/panel.ts::RequirementPanel.show`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: first opening\n- **GIVEN** no requirement panel is open\n- **WHEN** the user shows requirement R1\n- **THEN** a panel opens beside the editor without focus and is titled R1\n\n#### Scenario: reuse\n- **GIVEN** the panel shows R1\n- **WHEN** the user shows R2\n- **THEN** the same panel is revealed and now shows R2\n\n#### Scenario: close\n- **GIVEN** the panel has a history\n- **WHEN** the user closes the panel\n- **THEN** the history is emptied",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15043,7 +15105,7 @@
    "statement": "The system SHALL list the linked code and tests with symbol, kind, path:line, the count of other requirements sharing the artifact and a modified badge for changed files, warn \"No test verifies this requirement.\" when there are no tests, and list the journeys (with role and step text) and roles that concern the requirement.",
    "text": "### Requirement: Linked code, tests, journeys and roles\n`vscode.panel.005` · **assumed** · Traceability\n\nThe system SHALL list the linked code and tests with symbol, kind, path:line, the count of other requirements sharing the artifact and a modified badge for changed files, warn \"No test verifies this requirement.\" when there are no tests, and list the journeys (with role and step text) and roles that concern the requirement.\n\n- Code: `editors/vscode/src/panel.ts::sheet`, `editors/vscode/src/panel.ts::artifacts`, `editors/vscode/src/panel.ts::link`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: no test\n- **GIVEN** a requirement has no verifying test\n- **WHEN** the sheet is shown\n- **THEN** the warning No test verifies this requirement. is displayed\n\n#### Scenario: shared artifact\n- **GIVEN** a function implements three requirements\n- **WHEN** the sheet lists it\n- **THEN** it shows +2 other req\n\n#### Scenario: journey step\n- **GIVEN** a journey encounters the requirement at step 2\n- **WHEN** the sheet is shown\n- **THEN** the journey is listed with step 2 text and its role",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15193,7 +15255,7 @@
    "statement": "The system SHALL open the spec source of the requirement (Open in spec) and any linked code, test, scenario, capability, journey or role at its file and line in the first editor column, rendering elements without a location as plain text.",
    "text": "### Requirement: Open linked locations in the editor\n`vscode.panel.007` · **assumed** · Navigation\n\nThe system SHALL open the spec source of the requirement (Open in spec) and any linked code, test, scenario, capability, journey or role at its file and line in the first editor column, rendering elements without a location as plain text.\n\n- Code: `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/panel.ts::sheet`, `editors/vscode/src/panel.ts::artifacts`, `editors/vscode/src/panel.ts::link`, `editors/vscode/src/panel.ts::openAttrs`\n- Roles: `role.developer`\n\n#### Scenario: open code\n- **GIVEN** the sheet lists a function at src/a.ts:12\n- **WHEN** the user clicks it\n- **THEN** src/a.ts opens at line 12 in column one\n\n#### Scenario: no location\n- **GIVEN** a role node has no source\n- **WHEN** the sheet is shown\n- **THEN** its name is plain text without link",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15253,7 +15315,7 @@
    "statement": "The system SHALL copy the requirement id to the clipboard when Copy id is clicked and show \"Copied <id>\" in the status bar for 2 seconds.",
    "text": "### Requirement: Copy requirement id\n`vscode.panel.008` · **assumed** · Panel actions\n\nThe system SHALL copy the requirement id to the clipboard when Copy id is clicked and show \"Copied <id>\" in the status bar for 2 seconds.\n\n- Code: `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/panel.ts::sheet`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: copy\n- **GIVEN** the panel shows R1\n- **WHEN** the user clicks Copy id\n- **THEN** R1 is in the clipboard and the status bar says Copied R1",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15292,7 +15354,7 @@
    "statement": "The system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.",
    "text": "### Requirement: Ask the assistant about the requirement\n`vscode.panel.009` · **assumed** · Panel actions\n\nThe system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.\n\n- Code: `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/panel.ts::RequirementPanel.ask`, `editors/vscode/src/panel.ts::sheet`\n- Roles: `role.developer`\n\n#### Scenario: ask\n- **GIVEN** the panel shows R1 and an action applies\n- **WHEN** the user clicks that action\n- **THEN** a prompt about R1 is sent to the coding assistant\n\n#### Scenario: missing requirement\n- **GIVEN** the requirement is no longer in the graph\n- **WHEN** an ask message arrives\n- **THEN** nothing is sent",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15502,7 +15564,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -16086,7 +16148,7 @@
    "statement": "The system SHALL start every requirement request with its id, title and status (unknown when missing), its spec file and line relative to the code root, its statement (\"(none)\" when missing), then its contradiction lines, suspect lines, scenarios as \"keyword text\" steps, linked code with path, lines, symbol and kind, and linked tests, saying \"No code is linked to it yet.\" or \"No test verifies it yet.\" when there are none.",
    "text": "### Requirement: Request carries the requirement context\n`vscode.prompts.001` · **assumed** · Request context\n\nThe system SHALL start every requirement request with its id, title and status (unknown when missing), its spec file and line relative to the code root, its statement (\"(none)\" when missing), then its contradiction lines, suspect lines, scenarios as \"keyword text\" steps, linked code with path, lines, symbol and kind, and linked tests, saying \"No code is linked to it yet.\" or \"No test verifies it yet.\" when there are none.\n\n- Code: `editors/vscode/src/prompts.ts::buildPrompt`\n- Roles: `role.developer`, `role.system`\n\n#### Scenario: requirement without links\n- **GIVEN** a requirement has no linked code nor test\n- **WHEN** a request is built\n- **THEN** it says no code is linked yet and no test verifies it yet\n\n#### Scenario: requirement with suspects\n- **GIVEN** a requirement has two suspect lines\n- **WHEN** a request is built\n- **THEN** a \"Suspect\" section lists both lines",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    },
@@ -16195,7 +16257,7 @@
    "statement": "The system SHALL ask, for the test action, to write and run a test following the scenarios and the existing test conventions, to stop and report instead of changing the code when the requirement is not met, then to update the spec, rebuild the graph and add the test to the requirement's links.",
    "text": "### Requirement: Test action asks for a test without changing the code\n`vscode.prompts.003` · **assumed** · Action prompts\n\nThe system SHALL ask, for the test action, to write and run a test following the scenarios and the existing test conventions, to stop and report instead of changing the code when the requirement is not met, then to update the spec, rebuild the graph and add the test to the requirement's links.\n\n- Code: `editors/vscode/src/prompts.ts::buildPrompt`\n- Roles: `role.developer`\n\n#### Scenario: test request\n- **GIVEN** a requirement has scenarios\n- **WHEN** the test action is chosen\n- **THEN** the request asks for a test following them and forbids changing the code",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -16428,7 +16490,7 @@
    "statement": "The system SHALL always copy the request to the clipboard, then when the diloom.assistant setting is \"claude-code\" (the default) and the anthropic.claude-code extension is installed open it in Claude Code and show \"diloom: request sent to Claude Code (also in the clipboard)\" for 4 seconds, and otherwise, or when opening Claude Code fails, show \"diloom: the request is copied: paste it into your coding assistant.\".",
    "text": "### Requirement: Requests go to Claude Code or the clipboard\n`vscode.prompts.008` · **assumed** · Request delivery\n\nThe system SHALL always copy the request to the clipboard, then when the diloom.assistant setting is \"claude-code\" (the default) and the anthropic.claude-code extension is installed open it in Claude Code and show \"diloom: request sent to Claude Code (also in the clipboard)\" for 4 seconds, and otherwise, or when opening Claude Code fails, show \"diloom: the request is copied: paste it into your coding assistant.\".\n\n- Code: `editors/vscode/src/prompts.ts::sendToAssistant`\n- Roles: `role.developer`\n\n#### Scenario: Claude Code installed\n- **GIVEN** the assistant setting is claude-code and the extension is installed\n- **WHEN** a request is sent\n- **THEN** it opens in Claude Code and is also in the clipboard\n\n#### Scenario: other assistant\n- **GIVEN** the assistant setting names another assistant\n- **WHEN** a request is sent\n- **THEN** it is copied and the user is told to paste it\n\n#### Scenario: opening fails\n- **GIVEN** Claude Code is installed but its open command throws\n- **WHEN** a request is sent\n- **THEN** the user is told the request was copied",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -16795,7 +16857,7 @@
    "statement": "The system SHALL when products are declared, show one node per product holding the units whose product is its id, then a \"No product\" node with units whose product is missing or unknown; when no product is declared, list units flat.",
    "text": "### Requirement: Units grouped by product with a \"No product\" group\n`vscode.units.006` · **assumed** · Tree structure\n\nThe system SHALL when products are declared, show one node per product holding the units whose product is its id, then a \"No product\" node with units whose product is missing or unknown; when no product is declared, list units flat.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.getChildren`, `editors/vscode/src/units.ts::UnitsTree.unitsOf`, `editors/vscode/src/units.ts::UnitsTree.flat`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: unknown product\n- **GIVEN** a unit referencing an undeclared product\n- **WHEN** the tree is shown\n- **THEN** the unit appears under \"No product\"\n\n#### Scenario: no products\n- **GIVEN** a config without products\n- **WHEN** the tree is shown\n- **THEN** units are listed flat",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -16855,7 +16917,7 @@
    "statement": "The system SHALL label a product node with its title, \"<n> unit(s)\", \"· <k> extracted\" when some are extracted and \"· vision to write\" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the \"No product\" group is collapsed with a question icon and a tooltip asking to move its units to a product.",
    "text": "### Requirement: Product node shows unit counts and flags a missing vision\n`vscode.units.007` · **assumed** · Node display\n\nThe system SHALL label a product node with its title, \"<n> unit(s)\", \"· <k> extracted\" when some are extracted and \"· vision to write\" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the \"No product\" group is collapsed with a question icon and a tooltip asking to move its units to a product.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: no vision\n- **GIVEN** a product without vision having 3 units of which 1 extracted\n- **WHEN** the tree shows it\n- **THEN** the description reads \"3 units · 1 extracted · vision to write\" with a yellow icon\n\n#### Scenario: open product\n- **GIVEN** a product node\n- **WHEN** the user clicks it\n- **THEN** the product page opens at line 1",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -16924,7 +16986,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -17167,7 +17229,7 @@
    "statement": "The system SHALL load every spec project when the project list is set, reload either one given project or all of them on request, and notify every view to refresh after each load.",
    "text": "### Requirement: Projects are loaded and reloaded on demand\n`vscode.views.001` · **assumed** · Project loading\n\nThe system SHALL load every spec project when the project list is set, reload either one given project or all of them on request, and notify every view to refresh after each load.\n\n- Code: `editors/vscode/src/views.ts::Model.setProjects`, `editors/vscode/src/views.ts::Model.reload`, `editors/vscode/src/views.ts::Model.loaded`\n- Roles: `role.system`\n\n#### Scenario: reload one project\n- **GIVEN** two projects are loaded\n- **WHEN** a reload is requested for one project\n- **THEN** only that project's graph is reloaded and all views refresh\n\n#### Scenario: only loaded projects are shown\n- **GIVEN** one project has no graph\n- **WHEN** the views build their roots\n- **THEN** only projects with a graph are listed",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    },
@@ -17838,10 +17900,12 @@
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_views_and_their_buttons"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "vscode.views.011#1",
@@ -24955,8 +25019,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    338,
-    994
+    341,
+    999
    ]
   },
   {
@@ -24970,8 +25034,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    333,
-    336
+    336,
+    339
    ]
   },
   {
@@ -24985,8 +25049,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    292,
-    326
+    295,
+    329
    ]
   },
   {
@@ -25000,8 +25064,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    62,
-    69
+    63,
+    70
    ]
   },
   {
@@ -25015,8 +25079,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    71,
-    73
+    72,
+    74
    ]
   },
   {
@@ -25030,8 +25094,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    83,
-    85
+    84,
+    86
    ]
   },
   {
@@ -25045,8 +25109,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    92,
-    106
+    93,
+    109
    ]
   },
   {
@@ -25060,8 +25124,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    996,
-    998
+    1001,
+    1003
    ]
   },
   {
@@ -25075,8 +25139,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    37,
-    55
+    38,
+    56
    ]
   },
   {
@@ -25090,8 +25154,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    242,
-    254
+    245,
+    257
    ]
   },
   {
@@ -25105,8 +25169,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    257,
-    262
+    260,
+    265
    ]
   },
   {
@@ -25120,8 +25184,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    87,
-    89
+    88,
+    90
    ]
   },
   {
@@ -25135,8 +25199,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    223,
-    225
+    226,
+    228
    ]
   },
   {
@@ -25150,8 +25214,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    329,
-    331
+    332,
+    334
    ]
   },
   {
@@ -25165,8 +25229,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    213,
-    221
+    216,
+    224
    ]
   },
   {
@@ -25180,8 +25244,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    228,
-    239
+    231,
+    242
    ]
   },
   {
@@ -25195,8 +25259,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    77,
-    81
+    78,
+    82
    ]
   },
   {
@@ -25210,8 +25274,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    172,
-    191
+    175,
+    194
    ]
   },
   {
@@ -25225,8 +25289,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    200,
-    209
+    203,
+    212
    ]
   },
   {
@@ -25240,8 +25304,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    113,
-    125
+    116,
+    128
    ]
   },
   {
@@ -25255,8 +25319,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    265,
-    270
+    268,
+    273
    ]
   },
   {
@@ -25270,8 +25334,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    274,
-    284
+    277,
+    287
    ]
   },
   {
@@ -25285,8 +25349,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    127,
-    154
+    130,
+    157
    ]
   },
   {
@@ -25300,8 +25364,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    162,
-    167
+    165,
+    170
    ]
   },
   {
@@ -25315,8 +25379,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    156,
-    160
+    159,
+    163
    ]
   },
   {
@@ -25330,8 +25394,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    194,
-    197
+    197,
+    200
    ]
   },
   {
@@ -25482,6 +25546,36 @@
    "lines": [
     157,
     160
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/help.ts::openDocs",
+   "type": "artifact",
+   "title": "openDocs",
+   "source": "editors/vscode/src/help.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/help.ts",
+   "symbol": "openDocs",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/help.ts::reportProblem",
+   "type": "artifact",
+   "title": "reportProblem",
+   "source": "editors/vscode/src/help.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/help.ts",
+   "symbol": "reportProblem",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    21,
+    27
    ]
   },
   {
@@ -32890,8 +32984,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    542,
-    565
+    571,
+    594
    ]
   },
   {
@@ -32905,8 +32999,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    335,
-    345
+    336,
+    346
    ]
   },
   {
@@ -32920,8 +33014,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    427,
-    467
+    456,
+    496
    ]
   },
   {
@@ -32935,8 +33029,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    476,
-    519
+    505,
+    548
    ]
   },
   {
@@ -32950,8 +33044,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    385,
-    406
+    414,
+    435
    ]
   },
   {
@@ -32965,8 +33059,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    155,
-    192
+    156,
+    193
    ]
   },
   {
@@ -32980,8 +33074,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    194,
-    246
+    195,
+    247
    ]
   },
   {
@@ -32995,8 +33089,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    267,
-    309
+    268,
+    310
    ]
   },
   {
@@ -33010,8 +33104,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    567,
-    616
+    596,
+    645
    ]
   },
   {
@@ -33025,8 +33119,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    347,
-    364
+    348,
+    365
    ]
   },
   {
@@ -33040,8 +33134,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    131,
-    153
+    132,
+    154
    ]
   },
   {
@@ -33055,8 +33149,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    521,
-    540
+    550,
+    569
    ]
   },
   {
@@ -33070,8 +33164,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    366,
-    383
+    367,
+    384
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help",
+   "type": "artifact",
+   "title": "TheActivationOfTheExtension.test_the_help",
+   "source": "tests/test_vscode_extension.py",
+   "kind": "test",
+   "path": "tests/test_vscode_extension.py",
+   "symbol": "TheActivationOfTheExtension.test_the_help",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    386,
+    412
    ]
   },
   {
@@ -33085,8 +33194,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    408,
-    425
+    437,
+    454
    ]
   },
   {
@@ -33100,8 +33209,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    311,
-    333
+    312,
+    334
    ]
   },
   {
@@ -33115,8 +33224,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    634,
-    646
+    663,
+    675
    ]
   },
   {
@@ -33923,7 +34032,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.extension.012"
+   ]
   },
   {
    "id": "journey.describe-my-code",
@@ -34001,7 +34113,11 @@
    "played_on": "other code",
    "played_changed": [
     "connectors.init.001",
-    "connectors.init.002"
+    "connectors.init.002",
+    "vscode.extension.004",
+    "vscode.extension.008",
+    "vscode.extension.007",
+    "vscode.extension.017"
    ]
   },
   {
@@ -34089,7 +34205,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.extension.012"
+   ]
   },
   {
    "id": "journey.let-the-agent-build-a-ticket",
@@ -34244,7 +34363,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.changes.008"
+   ]
   },
   {
    "id": "journey.organise-products",
@@ -34296,7 +34418,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.extension.009"
+   ]
   },
   {
    "id": "journey.read-what-a-file-implements",
@@ -34469,7 +34594,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.extension.011"
+   ]
   }
  ],
  "edges": [
@@ -44569,6 +44697,46 @@
    "type": "verifies"
   },
   {
+   "from": "cap.vscode.extension",
+   "to": "vscode.extension.019",
+   "type": "contains"
+  },
+  {
+   "from": "vscode.extension.019",
+   "to": "role.developer",
+   "type": "concerns"
+  },
+  {
+   "from": "vscode.extension.019",
+   "to": "role.product-owner",
+   "type": "concerns"
+  },
+  {
+   "from": "vscode.extension.019",
+   "to": "vscode.extension.019#1",
+   "type": "has_scenario"
+  },
+  {
+   "from": "artifact:editors/vscode/src/help.ts::openDocs",
+   "to": "vscode.extension.019",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/help.ts::reportProblem",
+   "to": "vscode.extension.019",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/extension.ts::commandMissing",
+   "to": "vscode.extension.019",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help",
+   "to": "vscode.extension.019",
+   "type": "verifies"
+  },
+  {
    "from": "product.diloom",
    "to": "cap.vscode.graph",
    "type": "has_capability"
@@ -51468,6 +51636,13 @@
     "suspect": false,
     "contradiction": false
    },
+   "vscode.extension.019": {
+    "title": "Help a click away",
+    "status": "confirmed",
+    "spec": "openspec/specs/vscode/extension/spec.md",
+    "suspect": false,
+    "contradiction": false
+   },
    "vscode.graph.001": {
     "title": "Index graph nodes by type",
     "status": "confirmed",
@@ -53595,7 +53770,8 @@
     "vscode.extension.007"
    ],
    "editors/vscode/src/extension.ts::commandMissing": [
-    "vscode.extension.016"
+    "vscode.extension.016",
+    "vscode.extension.019"
    ],
    "editors/vscode/src/extension.ts::deactivate": [
     "vscode.extension.002"
@@ -53692,6 +53868,12 @@
    "editors/vscode/src/graph.ts::push": [
     "vscode.graph.001",
     "vscode.graph.002"
+   ],
+   "editors/vscode/src/help.ts::openDocs": [
+    "vscode.extension.019"
+   ],
+   "editors/vscode/src/help.ts::reportProblem": [
+    "vscode.extension.019"
    ],
    "editors/vscode/src/journeys.ts::JourneysTree.constructor": [
     "vscode.journeys.003"
@@ -55324,6 +55506,9 @@
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete": [
     "vscode.extension.016"
+   ],
+   "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help": [
+    "vscode.extension.019"
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_project_of_a_command": [
     "vscode.extension.006"

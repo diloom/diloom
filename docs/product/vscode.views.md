@@ -10,7 +10,7 @@ Module `vscode` · capability `cap.vscode.views` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Projects are loaded and reloaded on demand](#vscodeviews001) `vscode.views.001` | assumed | up to date | 0 | played |
+| [Projects are loaded and reloaded on demand](#vscodeviews001) `vscode.views.001` | assumed | up to date | 0 | anchored |
 | [A file belongs to the deepest owning project](#vscodeviews002) `vscode.views.002` | confirmed | up to date | 1 | passed |
 | [Workspace error is shown only when no project is usable](#vscodeviews003) `vscode.views.003` | confirmed | up to date | 1 | passed |
 | [Capabilities, requirements, code and tests below a module](#vscodeviews004) `vscode.views.004` | confirmed | up to date | 1 | passed |
@@ -20,7 +20,7 @@ Module `vscode` · capability `cap.vscode.views` · status draft
 | [Items show counts, status icons and tooltips](#vscodeviews008) `vscode.views.008` | confirmed | up to date | 1 | passed |
 | [Clicking an item opens its location or requirement](#vscodeviews009) `vscode.views.009` | assumed | up to date | 0 | played |
 | [Status bar summarises the active file](#vscodeviews010) `vscode.views.010` | confirmed | up to date | 1 | played |
-| [A side bar that shows what is of use](#vscodeviews011) `vscode.views.011` | confirmed | up to date | 1 | passed |
+| [A side bar that shows what is of use](#vscodeviews011) `vscode.views.011` | confirmed | up to date | 1 | anchored |
 
 ## Projects are loaded and reloaded on demand
 <a id="vscodeviews001"></a>
@@ -29,7 +29,7 @@ Module `vscode` · capability `cap.vscode.views` · status draft
 
 The system SHALL load every spec project when the project list is set, reload either one given project or all of them on request, and notify every view to refresh after each load.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Find a requirement and go to its code.
 
@@ -325,7 +325,7 @@ Roles: Developer.
 
 The system SHALL show Changes first and in every workspace, Specs with how to set them up when there are none, and This file, To review, Journeys and Builds only once the workspace has specs, folded so that Changes has the room; SHALL give each view at most three buttons, its other actions in its menu; and SHALL offer in the command palette only the commands that can run.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -336,7 +336,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 - test [`TheViewsOfTheExtension.test_the_views_and_their_buttons`](../../tests/test_vscode_views.py#L152-L176)
 
 </details>
@@ -345,4 +345,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.views, vscode.views.001, vscode.views.002, vscode.views.003, vscode.views.004, vscode.views.005, vscode.views.006, vscode.views.007, vscode.views.008, vscode.views.009, vscode.views.010, vscode.views.011 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

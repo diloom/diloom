@@ -11,6 +11,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { LanguageClient, LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node';
 import { GNode, isSuspect } from './graph';
+import { openDocs, reportProblem } from './help';
 import { RequirementPanel } from './panel';
 import { configPath, discoverProjects, hasSpecs, linkSpecRoot, Project } from './projects';
 import { BuildItem, BuildsTree } from './builds';
@@ -92,11 +93,13 @@ function glob(dir: string, rest: string): string {
 async function commandMissing(): Promise<boolean> {
   const install = 'How to Install';
   const choose = 'Choose the File…';
+  const help = 'Troubleshooting';
   const set = (vscode.workspace.getConfiguration('diloom').get<string>('path') || 'diloom').trim();
   const choice = await warn((set === 'diloom' ? 'the command that reads your code is not installed. '
     : `the command that reads your code is not at ${set}, where the setting diloom.path says. `) +
-    `Install it with \`${INSTALL}\`: it is then found by itself.`, install, choose);
+    `Install it with \`${INSTALL}\`: it is then found by itself.`, install, choose, help);
   if (choice === install) { await vscode.commands.executeCommand('diloom.firstSteps'); }
+  if (choice === help) { await openDocs('troubleshooting/#diloom-command-not-found'); }
   if (choice !== choose) { return false; }
   const picked = await vscode.window.showOpenDialog({ canSelectFiles: true, canSelectFolders: false, canSelectMany: false,
     openLabel: 'Use This File', title: 'The diloom command' });
@@ -896,6 +899,8 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('diloom.setup', () => setUpProject()),
     vscode.commands.registerCommand('diloom.firstSteps', () =>
       vscode.commands.executeCommand('workbench.action.openWalkthrough', `${context.extension.id}#first-steps`, false)),
+    vscode.commands.registerCommand('diloom.openDocs', () => openDocs()),
+    vscode.commands.registerCommand('diloom.reportProblem', () => reportProblem(context.extension.packageJSON.version, cli())),
     vscode.commands.registerCommand('diloom.linkSpecs', () => linkProject()),
     vscode.commands.registerCommand('diloom.extractUnit', (item?: SpecItem) => extractUnit(item)),
     vscode.commands.registerCommand('diloom.refreshUnits', () => units.refresh()),

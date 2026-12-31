@@ -2,7 +2,7 @@
   "name": "diloom",
   "displayName": "diloom",
   "description": "See what a change does to your product before you commit it: the routes that lost a guard, the rules that moved, the responses that differ. For FastAPI, Flask, Django, Laravel, Next.js and Odoo. No configuration, no model. And functional specs kept in step with the code, when you want them.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "diloom",
   "license": "MIT",
   "homepage": "https://diloom.dev",
@@ -135,6 +135,16 @@
       {
         "command": "diloom.firstSteps",
         "title": "First steps",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.openDocs",
+        "title": "Documentation",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.reportProblem",
+        "title": "Report a problem…",
         "category": "diloom"
       },
       {
@@ -473,6 +483,21 @@
           "command": "diloom.builds.showLog",
           "when": "view == diloom.builds",
           "group": "log"
+        },
+        {
+          "command": "diloom.firstSteps",
+          "when": "view =~ /^diloom\\./",
+          "group": "z_help@1"
+        },
+        {
+          "command": "diloom.openDocs",
+          "when": "view =~ /^diloom\\./",
+          "group": "z_help@2"
+        },
+        {
+          "command": "diloom.reportProblem",
+          "when": "view =~ /^diloom\\./",
+          "group": "z_help@3"
         }
       ],
       "commandPalette": [

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The "…" menu of each view of the VS Code extension opens the first steps, the documentation and a report of a problem, which carries the versions and nothing of the code. The message of a command not found leads to the troubleshooting page
+
 ## 0.1.0 - 2026-12-31
 
 - `diloom link` shows the code and the tests each requirement of OpenSpec could be linked to: what the archived change wrote, then what is closest to its words. The coding assistant chooses among them (`diloom link --delegate`, then `--collect`), or a model does (`--run`); nothing counts as confirmed before `diloom link --accept`. `diloom init` tells the assistant to do it after each `openspec archive`, through the guidance OpenSpec reads in its configuration

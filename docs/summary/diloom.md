@@ -2,7 +2,7 @@
 
 ## In no domain
 
-26 capabilities · 310 requirements, 261 confirmed, 0 suspects remaining.
+26 capabilities · 311 requirements, 262 confirmed, 0 suspects remaining.
 
 - [A change read in behaviours, not in lines](../product/review.behaviour.md) — 19 requirements, 19 confirmed <!-- cap.review.behaviour -->
 - [A product read at a glance, domain by domain](../product/review.summary.md) — 10 requirements, 10 confirmed <!-- cap.review.summary -->
@@ -28,11 +28,11 @@
 - [Tickets of builds on the team's tracker](../product/connectors.tickets.md) — 12 requirements, 9 confirmed <!-- cap.connectors.tickets -->
 - [Tools plugged in by role, none required](../product/connectors.roles.md) — 8 requirements, 8 confirmed <!-- cap.connectors.roles -->
 - [Traceability graph reading and indexing](../product/vscode.graph.md) — 8 requirements, 6 confirmed <!-- cap.vscode.graph -->
-- [VS Code extension commands](../product/vscode.extension.md) — 18 requirements, 15 confirmed <!-- cap.vscode.extension -->
+- [VS Code extension commands](../product/vscode.extension.md) — 19 requirements, 16 confirmed <!-- cap.vscode.extension -->
 - [What the work in progress asks to look after](../product/review.work.md) — 9 requirements, 9 confirmed <!-- cap.review.work -->
 
 
 ---
 
 <!-- sources: product.diloom, cap.review.behaviour, cap.review.summary, cap.connectors.setup, cap.agent.local, cap.vscode.builds, cap.vscode.changes, cap.profiles.django, cap.vscode.journeys, cap.review.proofs, cap.profiles.python, cap.vscode.prompts, cap.vscode.panel, cap.vscode.projects, cap.vscode.views, cap.connectors.links, cap.connectors.docs, cap.connectors.agents, cap.connectors.init, cap.vscode.units, cap.connectors.imports, cap.review.suspects, cap.connectors.tickets, cap.connectors.roles, cap.vscode.graph, cap.vscode.extension, cap.review.work -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -28,7 +28,8 @@ configure, no account, and no model: the same change always gives the same answe
 2. Open a git repository and click the diloom icon.
 
 **diloom: First steps**, in the command palette, goes with you from there to a first
-requirement read.
+requirement read. The **…** menu of each view opens it too, with the documentation and
+a report of a problem.
 
 Click a line to open its code; the button at its right shows the file before and
 after. The view compares your files, saved or written by an assistant, with the

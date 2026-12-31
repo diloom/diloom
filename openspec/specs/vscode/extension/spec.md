@@ -395,3 +395,17 @@ The system SHALL show every notification through one module, each starting with 
 - **GIVEN** a command that fails on a traceback ending with "PermissionError: no right to write here."
 - **WHEN** the failure is told
 - **THEN** the message ends with "no right to write here."
+
+### Requirement: Help a click away
+`vscode.extension.019` · **confirmed** · Messages
+
+The system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.
+
+- Code: `editors/vscode/src/help.ts::openDocs`, `editors/vscode/src/help.ts::reportProblem`, `editors/vscode/src/extension.ts::commandMissing`
+- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help`
+- Roles: `role.developer`, `role.product-owner`
+
+#### Scenario: a problem to report
+- **GIVEN** a project open in the editor
+- **WHEN** the user picks "Report a problem…" in the menu of a view
+- **THEN** a new issue opens with the versions filled in, and is sent only when the user submits it

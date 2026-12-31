@@ -12,22 +12,23 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 |---|---|---|---:|---|
 | [Resolve the diloom command](#vscodeextension001) `vscode.extension.001` | confirmed | up to date | 1 | passed |
 | [Start one language server per spec project](#vscodeextension002) `vscode.extension.002` | confirmed | up to date | 2 | passed |
-| [Refresh projects and react to file changes](#vscodeextension003) `vscode.extension.003` | confirmed | up to date | 1 | passed |
-| [Set up specs for the open code folder](#vscodeextension004) `vscode.extension.004` | confirmed | up to date | 2 | passed |
-| [Link an existing specs folder](#vscodeextension005) `vscode.extension.005` | confirmed | up to date | 1 | passed |
-| [Pick the project of a command](#vscodeextension006) `vscode.extension.006` | confirmed | up to date | 1 | passed |
-| [Run CLI commands in a terminal or quietly](#vscodeextension007) `vscode.extension.007` | confirmed | up to date | 1 | passed |
-| [Extract a unit or propose to split it](#vscodeextension008) `vscode.extension.008` | confirmed | up to date | 1 | passed |
-| [Create a product and move units to it](#vscodeextension009) `vscode.extension.009` | assumed | up to date | 0 | played |
-| [Open a product map in the site](#vscodeextension010) `vscode.extension.010` | confirmed | up to date | 1 | passed |
-| [Draft and create journeys](#vscodeextension011) `vscode.extension.011` | assumed | up to date | 0 | played |
-| [Find and open requirements](#vscodeextension012) `vscode.extension.012` | assumed | up to date | 0 | played |
-| [Check drift of staged changes](#vscodeextension013) `vscode.extension.013` | confirmed | up to date | 1 | passed |
-| [Badge staged changes touching requirements](#vscodeextension014) `vscode.extension.014` | confirmed | up to date | 1 | passed |
+| [Refresh projects and react to file changes](#vscodeextension003) `vscode.extension.003` | confirmed | up to date | 1 | anchored |
+| [Set up specs for the open code folder](#vscodeextension004) `vscode.extension.004` | confirmed | up to date | 2 | anchored |
+| [Link an existing specs folder](#vscodeextension005) `vscode.extension.005` | confirmed | up to date | 1 | anchored |
+| [Pick the project of a command](#vscodeextension006) `vscode.extension.006` | confirmed | up to date | 1 | anchored |
+| [Run CLI commands in a terminal or quietly](#vscodeextension007) `vscode.extension.007` | confirmed | up to date | 1 | anchored |
+| [Extract a unit or propose to split it](#vscodeextension008) `vscode.extension.008` | confirmed | up to date | 1 | anchored |
+| [Create a product and move units to it](#vscodeextension009) `vscode.extension.009` | assumed | up to date | 0 | anchored |
+| [Open a product map in the site](#vscodeextension010) `vscode.extension.010` | confirmed | up to date | 1 | anchored |
+| [Draft and create journeys](#vscodeextension011) `vscode.extension.011` | assumed | up to date | 0 | anchored |
+| [Find and open requirements](#vscodeextension012) `vscode.extension.012` | assumed | up to date | 0 | anchored |
+| [Check drift of staged changes](#vscodeextension013) `vscode.extension.013` | confirmed | up to date | 1 | anchored |
+| [Badge staged changes touching requirements](#vscodeextension014) `vscode.extension.014` | confirmed | up to date | 1 | anchored |
 | [Say what a folder holds before writing anything](#vscodeextension015) `vscode.extension.015` | confirmed | up to date | 1 | passed |
-| [First steps, from the command to a requirement read](#vscodeextension016) `vscode.extension.016` | confirmed | up to date | 2 | passed |
-| [The end of an extraction is told, with what to do next](#vscodeextension017) `vscode.extension.017` | confirmed | up to date | 1 | passed |
+| [First steps, from the command to a requirement read](#vscodeextension016) `vscode.extension.016` | confirmed | up to date | 2 | anchored |
+| [The end of an extraction is told, with what to do next](#vscodeextension017) `vscode.extension.017` | confirmed | up to date | 1 | anchored |
 | [Messages in one voice](#vscodeextension018) `vscode.extension.018` | confirmed | up to date | 2 | passed |
+| [Help a click away](#vscodeextension019) `vscode.extension.019` | confirmed | up to date | 1 | tested |
 
 ## Resolve the diloom command
 <a id="vscodeextension001"></a>
@@ -57,11 +58,11 @@ Roles: Developer, System.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`findCommand`](../../editors/vscode/src/extension.ts#L37-L55)
-- code [`cli`](../../editors/vscode/src/extension.ts#L62-L69)
-- code [`cliArgs`](../../editors/vscode/src/extension.ts#L71-L73)
-- code [`commandLine`](../../editors/vscode/src/extension.ts#L83-L85)
-- test [`TheActivationOfTheExtension.test_the_command_is_resolved`](../../tests/test_vscode_extension.py#L131-L153)
+- code [`findCommand`](../../editors/vscode/src/extension.ts#L38-L56)
+- code [`cli`](../../editors/vscode/src/extension.ts#L63-L70)
+- code [`cliArgs`](../../editors/vscode/src/extension.ts#L72-L74)
+- code [`commandLine`](../../editors/vscode/src/extension.ts#L84-L86)
+- test [`TheActivationOfTheExtension.test_the_command_is_resolved`](../../tests/test_vscode_extension.py#L132-L154)
 
 </details>
 
@@ -98,14 +99,14 @@ Roles: System.
 
 <details><summary>Code and tests (9)</summary>
 
-- code [`glob`](../../editors/vscode/src/extension.ts#L87-L89)
-- code [`startClient`](../../editors/vscode/src/extension.ts#L127-L154)
-- code [`serverReady`](../../editors/vscode/src/extension.ts#L113-L125)
+- code [`glob`](../../editors/vscode/src/extension.ts#L88-L90)
+- code [`startClient`](../../editors/vscode/src/extension.ts#L130-L157)
+- code [`serverReady`](../../editors/vscode/src/extension.ts#L116-L128)
 - code [`main`](../../diloom/lsp.py#L402-L423)
-- code [`stopClient`](../../editors/vscode/src/extension.ts#L156-L160)
-- code [`stopAll`](../../editors/vscode/src/extension.ts#L162-L167)
-- code [`deactivate`](../../editors/vscode/src/extension.ts#L996-L998)
-- test [`TheActivationOfTheExtension.test_one_language_server_per_project`](../../tests/test_vscode_extension.py#L155-L192)
+- code [`stopClient`](../../editors/vscode/src/extension.ts#L159-L163)
+- code [`stopAll`](../../editors/vscode/src/extension.ts#L165-L170)
+- code [`deactivate`](../../editors/vscode/src/extension.ts#L1001-L1003)
+- test [`TheActivationOfTheExtension.test_one_language_server_per_project`](../../tests/test_vscode_extension.py#L156-L193)
 - test [`TestLsp.test_whether_it_can_start`](../../tests/test_lsp.py#L49-L60)
 
 </details>
@@ -117,7 +118,7 @@ Roles: System.
 
 The system SHALL on activation, workspace folder change, change of diloom.specRoot/diloom.path/diloom.projects, or the refresh/restart commands, rediscover the projects, set the contexts that tell whether there are projects (diloom.hasProject) and whether the command is found (diloom.hasCommand), watch each graph file (reload the model after 500 ms and restart the server on change or creation) and the config, product and journey files (refresh the Specs and Journeys views).
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: System.
 
@@ -133,8 +134,8 @@ Roles: System.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_projects_are_found_again_and_watched`](../../tests/test_vscode_extension.py#L194-L246)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_projects_are_found_again_and_watched`](../../tests/test_vscode_extension.py#L195-L247)
 
 </details>
 
@@ -145,7 +146,7 @@ Roles: System.
 
 The system SHALL on `diloom.setup`, ask for the code folder (offering to open one if none is), look at it (vscode.extension.015), then ask where the specs are kept, with the code or in a separate folder (default ../_specs/<name>, ~ expanded, refused when it is a file or inside the code); when that folder already holds specs, ask before using them as they are, and once more when they describe another folder; otherwise run `diloom init --ci none` with a 5-minute timeout, logged in the diloom output, and when it fails say why in one line, with the details a click away and no folder left behind; then link a separate folder to the code, show the Specs view and name the unit to start with, the smallest that has at least ten symbols, offering to extract it or to change the units.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -172,10 +173,10 @@ Roles: Developer, Product owner.
 - code [`place`](../../editors/vscode/src/setup.ts#L69-L90)
 - code [`firstUnit`](../../editors/vscode/src/setup.ts#L31-L34)
 - code [`sameCode`](../../editors/vscode/src/setup.ts#L60-L66)
-- code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L228-L239)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_setting_up_specs`](../../tests/test_vscode_extension.py#L267-L309)
-- test [`TheActivationOfTheExtension.test_a_setup_that_fails_says_why`](../../tests/test_vscode_extension.py#L335-L345)
+- code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L231-L242)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_setting_up_specs`](../../tests/test_vscode_extension.py#L268-L310)
+- test [`TheActivationOfTheExtension.test_a_setup_that_fails_says_why`](../../tests/test_vscode_extension.py#L336-L346)
 
 </details>
 
@@ -186,7 +187,7 @@ Roles: Developer, Product owner.
 
 The system SHALL on `diloom.linkSpecs`, let the user choose a folder (accepting the openspec/ folder itself as its parent), refuse it when it holds no specs, saying what to look for and offering to choose another, ask a modal confirmation when its declared code_root differs from the code folder, then link it, re-run setup and confirm.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer, Product owner.
 
@@ -202,10 +203,10 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L228-L239)
+- code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L231-L242)
 - code [`sameCode`](../../editors/vscode/src/setup.ts#L60-L66)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_linking_a_specs_folder`](../../tests/test_vscode_extension.py#L385-L406)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_linking_a_specs_folder`](../../tests/test_vscode_extension.py#L414-L435)
 
 </details>
 
@@ -216,7 +217,7 @@ Roles: Developer, Product owner.
 
 The system SHALL use the project given by the caller, else the project owning the active file, else the only project, else ask the user to pick a spec project.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -232,9 +233,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`activeFile`](../../editors/vscode/src/extension.ts#L333-L336)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_the_project_of_a_command`](../../tests/test_vscode_extension.py#L408-L425)
+- code [`activeFile`](../../editors/vscode/src/extension.ts#L336-L339)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_the_project_of_a_command`](../../tests/test_vscode_extension.py#L437-L454)
 
 </details>
 
@@ -245,7 +246,7 @@ Roles: Developer.
 
 The system SHALL run visible commands as a task named after the title and project, in the code root, through /bin/sh -c (cmd.exe /d /s /c on Windows), whose terminal stays open with what was printed once the command is over, each argument quoted so that the shell reads nothing in it (paths, unit, product or journey ids), chaining a follow-up command with &&, and say when it stopped on an error; run quiet commands with a 2-minute timeout and report the last line of the error output, else the first line printed, as the reason; next, precommit, rebuild (graph) and build site (graph then render --site public --no-llm) run in a terminal, and a site just built is offered to be opened.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -273,14 +274,14 @@ Roles: Developer, System.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`quoteArg`](../../editors/vscode/src/extension.ts#L77-L81)
-- code [`commandLine`](../../editors/vscode/src/extension.ts#L83-L85)
-- code [`runInTerminal`](../../editors/vscode/src/extension.ts#L172-L191)
-- code [`stopped`](../../editors/vscode/src/extension.ts#L194-L197)
-- code [`runQuiet`](../../editors/vscode/src/extension.ts#L200-L209)
+- code [`quoteArg`](../../editors/vscode/src/extension.ts#L78-L82)
+- code [`commandLine`](../../editors/vscode/src/extension.ts#L84-L86)
+- code [`runInTerminal`](../../editors/vscode/src/extension.ts#L175-L194)
+- code [`stopped`](../../editors/vscode/src/extension.ts#L197-L200)
+- code [`runQuiet`](../../editors/vscode/src/extension.ts#L203-L212)
 - code [`reason`](../../editors/vscode/src/say.ts#L35-L41)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly`](../../tests/test_vscode_extension.py#L427-L467)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly`](../../tests/test_vscode_extension.py#L456-L496)
 
 </details>
 
@@ -291,7 +292,7 @@ Roles: Developer, System.
 
 The system SHALL on `diloom.extractUnit`, take the clicked unit or let the user pick among units without requirements and not too big (showing lines and estimated tokens), say so when none is left; for a unit too big for one pass, open openspec/config.yaml and ask to split it there (laravel/nextjs profiles) or offer `diloom split <unit> --write`, then to check the parts; otherwise show a modal with files, lines, token estimate and the warning that code is sent to the provider of the model, then either run `bundle --run` with SPEC_LLM_PROVIDER=claude-code, offered only when Claude Code is installed, or run `bundle --delegate` and, once the requests are written, hand the assistant the request to answer them.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -319,9 +320,9 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`kilo`](../../editors/vscode/src/extension.ts#L223-L225)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_extracting_a_unit`](../../tests/test_vscode_extension.py#L476-L519)
+- code [`kilo`](../../editors/vscode/src/extension.ts#L226-L228)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_extracting_a_unit`](../../tests/test_vscode_extension.py#L505-L548)
 
 </details>
 
@@ -332,7 +333,7 @@ Roles: Developer, Product owner.
 
 The system SHALL on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units (and report an error, assigning nothing, when no product file was written); on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and say where the units are now and offer to rebuild the site, since maps change only after a rebuild.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Organise units into products.
 
@@ -350,7 +351,7 @@ Roles: Product owner.
 
 <details><summary>Code and tests (1)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 
 </details>
 
@@ -361,7 +362,7 @@ Roles: Product owner.
 
 The system SHALL open public/index.html of the spec root at fragment /graph?product=<id> through a temporary redirect page, and fall back to the open-site command when the site is missing; on `diloom.openSite`, open the site or offer to build it (no model call, also rewrites docs/).
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Product owner.
 
@@ -377,9 +378,9 @@ Roles: Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`openSiteAt`](../../editors/vscode/src/extension.ts#L213-L221)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_a_product_map_opens_in_the_site`](../../tests/test_vscode_extension.py#L542-L565)
+- code [`openSiteAt`](../../editors/vscode/src/extension.ts#L216-L224)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_a_product_map_opens_in_the_site`](../../tests/test_vscode_extension.py#L571-L594)
 
 </details>
 
@@ -390,7 +391,7 @@ Roles: Product owner.
 
 The system SHALL on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` then the request sent to the assistant, or `--collect` then graph, saying when the journeys are there; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Start a user journey.
 
@@ -408,7 +409,7 @@ Roles: Product owner.
 
 <details><summary>Code and tests (1)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 
 </details>
 
@@ -419,7 +420,7 @@ Roles: Product owner.
 
 The system SHALL on `diloom.findRequirement`, say why when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped).
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Ask my coding assistant for a test of a requirement, Find a requirement and go to its code.
 
@@ -437,9 +438,9 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`openLocation`](../../editors/vscode/src/extension.ts#L329-L331)
-- code [`activeFile`](../../editors/vscode/src/extension.ts#L333-L336)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
+- code [`openLocation`](../../editors/vscode/src/extension.ts#L332-L334)
+- code [`activeFile`](../../editors/vscode/src/extension.ts#L336-L339)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
 
 </details>
 
@@ -450,7 +451,7 @@ Roles: Developer, Product owner.
 
 The system SHALL on `diloom.driftStaged`, warn when nothing is staged, else run `drift --staged --delegate` with a report in .diloom/drift-staged-report.md, show the report, say no requirement is touched and record the staged diff fingerprint as checked when nothing is pending, otherwise send a drift prompt to the assistant with the collect command, record the fingerprint as checked only once the verdicts are collected, which writes the report again, and then say so with a button that opens it; an error says that the staged changes were not checked, and why.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -471,12 +472,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`gitChanged`](../../editors/vscode/src/extension.ts#L242-L254)
-- code [`gitStaged`](../../editors/vscode/src/extension.ts#L257-L262)
-- code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L265-L270)
-- code [`checkDrift`](../../editors/vscode/src/extension.ts#L292-L326)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L567-L616)
+- code [`gitChanged`](../../editors/vscode/src/extension.ts#L245-L257)
+- code [`gitStaged`](../../editors/vscode/src/extension.ts#L260-L265)
+- code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L268-L273)
+- code [`checkDrift`](../../editors/vscode/src/extension.ts#L295-L329)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L596-L645)
 
 </details>
 
@@ -487,7 +488,7 @@ Roles: Developer.
 
 The system SHALL 700 ms after a model change, window focus, save or git repository change, count the requirements linked to the staged files of every project whose staged diff fingerprint differs from the last checked one, and show that count as a badge on the Current file view with a tooltip inviting a drift check, or saying that the assistant is judging them (no badge when zero).
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer, System.
 
@@ -503,12 +504,12 @@ Roles: Developer, System.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`gitChanged`](../../editors/vscode/src/extension.ts#L242-L254)
-- code [`gitStaged`](../../editors/vscode/src/extension.ts#L257-L262)
-- code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L265-L270)
-- code [`stagedRequirements`](../../editors/vscode/src/extension.ts#L274-L284)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L567-L616)
+- code [`gitChanged`](../../editors/vscode/src/extension.ts#L245-L257)
+- code [`gitStaged`](../../editors/vscode/src/extension.ts#L260-L265)
+- code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L268-L273)
+- code [`stagedRequirements`](../../editors/vscode/src/extension.ts#L277-L287)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L596-L645)
 
 </details>
 
@@ -540,7 +541,7 @@ Roles: Developer, Product owner.
 - code [`look`](../../editors/vscode/src/setup.ts#L18-L28)
 - code [`application`](../../editors/vscode/src/setup.ts#L37-L57)
 - code [`setUpSpecs`](../../editors/vscode/src/setup.ts#L100-L134)
-- test [`TheActivationOfTheExtension.test_what_is_found_before_anything_is_written`](../../tests/test_vscode_extension.py#L311-L333)
+- test [`TheActivationOfTheExtension.test_what_is_found_before_anything_is_written`](../../tests/test_vscode_extension.py#L312-L334)
 
 </details>
 
@@ -551,7 +552,7 @@ Roles: Developer, Product owner.
 
 The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, give the install command, open the guide or let the user choose the file of the command, and find by itself a command installed while the editor is open.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -567,10 +568,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`commandMissing`](../../editors/vscode/src/extension.ts#L92-L106)
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_the_command_is_missing`](../../tests/test_vscode_extension.py#L347-L364)
-- test [`TheActivationOfTheExtension.test_the_first_steps_are_complete`](../../tests/test_vscode_extension.py#L366-L383)
+- code [`commandMissing`](../../editors/vscode/src/extension.ts#L93-L109)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_the_command_is_missing`](../../tests/test_vscode_extension.py#L348-L365)
+- test [`TheActivationOfTheExtension.test_the_first_steps_are_complete`](../../tests/test_vscode_extension.py#L367-L384)
 
 </details>
 
@@ -581,7 +582,7 @@ Roles: Developer.
 
 The system SHALL, when an extraction run from the editor is over, rebuild the graph and say how many requirements were written and how many have something to check, offering to read them, the first to check first; say that it stopped before its end and offer to run it again; say that nothing was written; or, when the graph refuses what was written, say the first reason and offer to see the errors or to hand them to the assistant.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -599,8 +600,8 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L338-L994)
-- test [`TheActivationOfTheExtension.test_the_end_of_an_extraction`](../../tests/test_vscode_extension.py#L521-L540)
+- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- test [`TheActivationOfTheExtension.test_the_end_of_an_extraction`](../../tests/test_vscode_extension.py#L550-L569)
 
 </details>
 
@@ -633,8 +634,33 @@ Roles: Developer.
 
 </details>
 
+## Help a click away
+<a id="vscodeextension019"></a>
+
+`vscode.extension.019` · confirmed · up to date · Messages
+
+The system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.
+
+Proof: tests linked, no run recorded on this code.
+
+Roles: Developer, Product owner.
+
+**Scenario — a problem to report**
+- *GIVEN* a project open in the editor
+- *WHEN* the user picks "Report a problem…" in the menu of a view
+- *THEN* a new issue opens with the versions filled in, and is sent only when the user submits it
+
+<details><summary>Code and tests (4)</summary>
+
+- code [`openDocs`](../../editors/vscode/src/help.ts#L9-L11)
+- code [`reportProblem`](../../editors/vscode/src/help.ts#L21-L27)
+- code [`commandMissing`](../../editors/vscode/src/extension.ts#L93-L109)
+- test [`TheActivationOfTheExtension.test_the_help`](../../tests/test_vscode_extension.py#L386-L412)
+
+</details>
+
 
 ---
 
-<!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018 -->
-_Generated from the specification graph (version 74c72c50f3c5, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019 -->
+_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

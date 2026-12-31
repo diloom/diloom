@@ -11,6 +11,7 @@ import stat
 import subprocess
 import tempfile
 import unittest
+import urllib.parse
 
 import vscode_ts
 
@@ -40,7 +41,7 @@ esac
 ACTIVATE = '''
 const vscode = await import('vscode');
 const fs = await import('fs');
-const context = { subscriptions: [], extension: { id: 'diloom.diloom' }, workspaceState: { m: new Map(), get(k) { return this.m.get(k); },
+const context = { subscriptions: [], extension: { id: 'diloom.diloom', packageJSON: { version: '0.1.1' } }, workspaceState: { m: new Map(), get(k) { return this.m.get(k); },
   update(k, v) { this.m.set(k, v); return Promise.resolve(); } } };
 await ext.activate(context);
 const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));
@@ -381,6 +382,34 @@ done(seen);
                 kind, name = event.split(':')
                 if kind == 'onContext':
                     self.assertIn("'%s'" % name, source)
+
+    def test_the_help(self):
+        """vscode.extension.019"""
+        body = ("await vscode.commands.executeCommand('diloom.openDocs'); "
+                "await vscode.commands.executeCommand('diloom.reportProblem'); done(L.opened);")
+        with open(self.diloom, 'w', encoding='utf-8') as fh:
+            fh.write('#!/bin/sh\necho "diloom 0.1.0"\n')
+        docs, issue = self.activate(body)
+        self.assertEqual(docs, 'https://diloom.dev/docs/')
+        page, _, query = issue.partition('?')
+        self.assertEqual(page, 'https://github.com/diloom/diloom/issues/new')
+        report = urllib.parse.parse_qs(query)['body'][0]
+        for line in ('- extension: 0.1.1', '- diloom command: 0.1.0', '- editor: Cursor 1.99.0'):
+            self.assertIn(line, report)
+        self.assertNotIn(self.root, report, 'nothing of the project')
+        self.assertFalse(set('#&') & set(report))
+        self.assertIn('- diloom command: not found', urllib.parse.unquote(
+            self.activate(body, {'config': {'diloom.path': '/nowhere/diloom'}})[1]))
+        lost = self.activate(self.SET_UP, {'folders': [self.dir('empty')], 'config': {'diloom.path': '/nowhere/diloom'},
+                                           'answers': ['Troubleshooting']})
+        self.assertEqual(lost['opened'], ['https://diloom.dev/docs/troubleshooting/#diloom-command-not-found'])
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+        with open(os.path.join(root, 'docs', 'troubleshooting.md'), encoding='utf-8') as fh:
+            self.assertIn('### `diloom: command not found`\n', fh.read(), 'the heading the link leads to')
+        with open(os.path.join(root, 'editors', 'vscode', 'package.json'), encoding='utf-8') as fh:
+            menu = json.load(fh)['contributes']['menus']['view/title']
+        self.assertEqual([m['command'] for m in menu if m['when'] == r'view =~ /^diloom\./'],
+                         ['diloom.firstSteps', 'diloom.openDocs', 'diloom.reportProblem'])
 
     def test_linking_a_specs_folder(self):
         """vscode.extension.005"""

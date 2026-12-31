@@ -205,7 +205,9 @@ export const commands = {
   },
 };
 export const extensions = { getExtension: id => ((state().extensions ?? []).includes(id) ? { id } : undefined) };
+export const version = '1.99.0';
 export const env = {
+  appName: 'Cursor',
   clipboard: { writeText: async t => { log().clipboard.push(t); } },
   openExternal: async u => { log().opened.push(u.toString()); return true; },
 };

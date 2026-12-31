@@ -3,3 +3,4 @@ tsconfig.json
 **/*.map
 .gitignore
 e2e/**
+images/**

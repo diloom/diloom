@@ -2,7 +2,7 @@
   "name": "diloom",
   "displayName": "diloom",
   "description": "See what a change does to your product before you commit it: the routes that lost a guard, the rules that moved, the responses that differ. For FastAPI, Flask, Django, Laravel, Next.js and Odoo. No configuration, no model. And functional specs kept in step with the code, when you want them.",
-  "version": "0.11.0",
+  "version": "0.1.0",
   "publisher": "diloom",
   "license": "MIT",
   "homepage": "https://diloom.dev",
@@ -14,6 +14,20 @@
   "bugs": {
     "url": "https://github.com/diloom/diloom/issues"
   },
+  "qna": "https://github.com/diloom/diloom/issues",
+  "keywords": [
+    "code review",
+    "authorization",
+    "routes",
+    "security",
+    "specifications",
+    "openspec",
+    "fastapi",
+    "django",
+    "laravel",
+    "nextjs",
+    "odoo"
+  ],
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#0A0A0A",
@@ -769,7 +783,8 @@
   },
   "scripts": {
     "compile": "tsc -p ./",
-    "package": "vsce package --allow-missing-repository",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
     "e2e": "node e2e/run.js"
   },
   "dependencies": {
@@ -778,21 +793,9 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.1",
     "playwright-core": "^1.65.2",
     "typescript": "^5.4.0"
-  },
-  "keywords": [
-    "code review",
-    "authorization",
-    "routes",
-    "security",
-    "specifications",
-    "openspec",
-    "fastapi",
-    "django",
-    "laravel",
-    "nextjs",
-    "odoo"
-  ]
+  }
 }

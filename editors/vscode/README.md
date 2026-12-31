@@ -3,6 +3,8 @@
 You, or your coding assistant, just changed forty files. Which routes can anyone
 call now? The **Changes** view says it before you commit:
 
+![The Changes view: a route that refunds an order lost its guard, with the code before and after](https://raw.githubusercontent.com/diloom/diloom/main/editors/vscode/images/changes.png)
+
 - the routes that **lost every guard**, are guarded differently, or are now guarded;
 - the routes that are new, gone or moved;
 - the rules your code declares (validation, constraints, access rights) that were
@@ -46,7 +48,11 @@ functions that implement them and the tests that verify them. In the **Specs**
 view, **Set Up Specs** looks at the folder, asks which application to describe when it
 holds several, then creates them with the code or in a separate folder (code you do
 not own: nothing is written in the repository). It names a small unit to start with:
-extract it, and read what was written. From then on:
+extract it, and read what was written.
+
+![A requirement beside the code that applies it: its scenario, its code, its tests](https://raw.githubusercontent.com/diloom/diloom/main/editors/vscode/images/requirement.png)
+
+From then on:
 
 - **Specs** lists the units of the code, by product: **Extract** writes the
   requirements of one, and a unit opens on its requirements, their code and tests;
@@ -87,3 +93,6 @@ it is off by default. Builds also talks to the tracker and code host you connect
 
 The units are listed in `openspec/config.yaml`. Works in VS Code, Cursor, Windsurf
 and VSCodium. MIT license.
+
+[Documentation](https://diloom.dev/docs/editors/) · [Source](https://github.com/diloom/diloom) ·
+[Report a problem](https://github.com/diloom/diloom/issues)

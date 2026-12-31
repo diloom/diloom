@@ -1,0 +1,37 @@
+# Spec drift check (diloom). Include this job in .gitlab-ci.yml, or copy it.
+# Advisory to start with (allow_failure); make it blocking once calibrated.
+# Masked CI/CD variables: SPEC_LLM_API_KEY (model, OpenAI-compatible; optional),
+# SPEC_LLM_MODEL (optional), SPEC_DRIFT_GITLAB_TOKEN (project token, scope api).
+spec-drift:
+  stage: test
+  image: python:3.12-slim
+  needs: []
+  # Test results as evidence (no model call for what they settle): depend on
+  # the test jobs and point at their artifacts, JUnit XML or the Odoo log, e.g.
+  #   needs: [{job: tests, artifacts: true}]
+  #   variables: SPEC_DRIFT_TESTS: "reports/*.xml"     (several joined by ':')
+  allow_failure: true
+  variables:
+    GIT_DEPTH: 0
+    DILOOM_PIP: "diloom[laravel]"   # or a git URL / internal index
+  rules:
+    - if: $CI_COMMIT_BRANCH
+  cache:
+    key: spec-drift-$CI_COMMIT_REF_SLUG
+    paths: [.spec-drift-cache/]
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git
+    - pip install -q "$DILOOM_PIP"
+  script:
+    - git fetch --no-tags origin "+refs/heads/$CI_DEFAULT_BRANCH:refs/remotes/origin/$CI_DEFAULT_BRANCH"
+    - export SPEC_DRIFT_TARGET="origin/$CI_DEFAULT_BRANCH"
+    - diloom check || echo "invalid specs"
+    - diloom graph --check --quiet || echo "openspec/graph.json is stale (diloom graph)"
+    - diloom render --check --no-llm || echo "docs/ is stale (diloom render)"
+    - diloom render --no-llm --site public > /dev/null || true
+    - diloom drift --post --require-mr --cache .spec-drift-cache/verdicts.json --report spec-drift-report.md --json spec-drift.json
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    expose_as: Specs site
+    paths: [public/index.html, spec-drift-report.md, spec-drift.json, openspec/changes/]

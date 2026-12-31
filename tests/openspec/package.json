@@ -1,0 +1,6 @@
+{
+  "name": "diloom-tests-openspec",
+  "private": true,
+  "description": "The OpenSpec command the tests of diloom play a change with (tests/test_links.py)",
+  "devDependencies": { "@fission-ai/openspec": "2.5.0" }
+}

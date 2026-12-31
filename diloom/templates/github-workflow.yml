@@ -1,0 +1,48 @@
+# Spec drift check (diloom). Advisory: continue-on-error.
+# Repository secret SPEC_LLM_API_KEY (optional); the workflow token comments on the PR.
+name: spec-drift
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  spec-drift:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "diloom[laravel]"
+      - name: Specs, graph and views up to date
+        run: |
+          diloom check || echo "::warning::invalid specs"
+          diloom graph --check --quiet || echo "::warning::openspec/graph.json is stale"
+          diloom render --check --no-llm || echo "::warning::docs/ is stale"
+          diloom render --no-llm --site public > /dev/null || true
+      - uses: actions/cache@v4
+        with:
+          path: .spec-drift-cache
+          key: spec-drift-${{ github.head_ref }}-${{ github.run_id }}
+          restore-keys: spec-drift-${{ github.head_ref }}-
+      - name: Spec drift check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SPEC_LLM_API_KEY: ${{ secrets.SPEC_LLM_API_KEY }}
+          # Test results of this run (JUnit XML, or the Odoo log): what they settle
+          # costs no model call. Download the test job's artifact first.
+          # SPEC_DRIFT_TESTS: reports/*.xml
+        run: diloom drift --post --require-mr --cache .spec-drift-cache/verdicts.json --report spec-drift-report.md --json spec-drift.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spec-drift
+          path: |
+            public/index.html
+            spec-drift-report.md
+            spec-drift.json
+            openspec/changes/

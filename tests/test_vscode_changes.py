@@ -1,0 +1,230 @@
+"""The Changes view of the VS Code extension (editors/vscode/src/changes.ts): what it runs, lists,
+opens and says when there is nothing to compare, run under node with a fake of VS Code
+(tests/vscode_ts.py); `diloom diff` is played by a shell script counting its runs."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+
+import vscode_ts
+
+
+def entry(label, **more):
+    return dict({'label': label, 'detail': '', 'was': '', 'file': 'app/orders.py', 'line': 10, 'gone': False,
+                 'routes': []}, **more)
+
+
+ROUTES = [{'label': 'GET /a%d' % i, 'file': 'app/a.py', 'line': i + 1} for i in range(6)]
+SECTIONS = [
+    {'kind': 'opened', 'title': 'Lost every guard', 'tone': 'alert', 'count': 7, 'entries': [
+        entry('DELETE /orders/{id}', detail='get_admin_user → no guard'),
+        dict(entry('6 routes', detail='get_user → no guard'), routes=ROUTES)]},
+    {'kind': 'rules-widened', 'title': 'Access widened', 'tone': 'alert', 'count': 1, 'entries': [
+        entry('let everyone read orders', was='let managers read orders', line=1)]},
+    {'kind': 'removed', 'title': 'Routes gone', 'tone': '', 'count': 1, 'entries': [entry('GET /old', gone=True)]}]
+
+SETUP = '''
+const vscode = await import('vscode');
+const said = [];
+let base;
+const calls = [];
+const runner = args => { calls.push(args); return %(runner)s; };
+const tree = new changes.ChangesTree(runner, () => base, s => said.push(s));
+const show = async item => { const t = tree.getTreeItem(item); return {label: t.label, description: t.description ?? null,
+  icon: t.iconPath?.id, color: t.iconPath?.color?.id ?? null, state: t.collapsibleState, tooltip: t.tooltip ?? null,
+  command: t.command ? [t.command.command, ...(t.command.arguments ?? []).map(a => a?.fsPath ? a.toString() : a)] : null,
+  context: t.contextValue ?? null}; };
+const tick = ms => new Promise(r => setTimeout(r, ms));
+'''
+
+
+@unittest.skipUnless(vscode_ts.READY, 'node or the TypeScript of the extension is missing')
+class TheChangesView(unittest.TestCase):
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = os.path.realpath(self.tmp.name)
+        self.shop = os.path.join(self.root, 'shop')
+        os.makedirs(self.shop)
+        self.counter = os.path.join(self.root, 'runs')
+        self.data = os.path.join(self.root, 'diff.json')
+        self.write(SECTIONS)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, sections, **more):
+        with open(self.data, 'w', encoding='utf-8') as fh:
+            json.dump(dict({'base': 'abc123', 'top': self.shop, 'headline': '2 files changed: 7 routes lost every guard.',
+                            'note': 'a question, not a verdict', 'sections': sections}, **more), fh)
+
+    def shell(self, script):
+        return '({command: "/bin/sh", args: ["-c", %s]})' % json.dumps(script)
+
+    def runs(self):
+        with open(self.counter, encoding='utf-8') as fh:
+            return len(fh.read().split())
+
+    def play(self, body, folders=None, runner=None, answers=()):
+        runner = runner or self.shell('echo x >> %s; sleep 0.1; cat %s' % (self.counter, self.data))
+        return vscode_ts.run(SETUP % {'runner': runner} + body, imports=[('changes', 'changes')],
+                             state={'folders': [self.shop] if folders is None else folders, 'answers': list(answers)})
+
+    def test_no_configuration_nor_specs(self):
+        """vscode.changes.001: only the folder is given; the version to compare with when one is chosen."""
+        calls, said = self.play('''
+await tree.getChildren(); base = 'main'; tree.refresh(); await tree.getChildren(); out([calls, said]);''')
+        self.assertEqual(calls, [['diff', '--json', '--work', '--repo', self.shop],
+                                 ['diff', 'main', '--json', '--work', '--repo', self.shop]])
+        self.assertEqual([s['description'] for s in said], ['on this branch', 'since main'])
+
+    def test_what_matters_is_open_and_first(self):
+        """vscode.changes.002"""
+        sections, entries, said = self.play('''
+const top = await tree.getChildren();
+out([await Promise.all(top.map(show)), await Promise.all((await tree.getChildren(top[0])).map(show)), said]);''')
+        self.assertEqual([(s['label'], s['description'], s['color'], s['state']) for s in sections],
+                         [('Lost every guard', '7', 'charts.red', 2), ('Access widened', '1', 'charts.red', 2),
+                          ('Routes gone', '1', None, 1)])
+        self.assertEqual(sections[0]['tooltip'], 'a question, not a verdict')
+        self.assertEqual((entries[0]['label'], entries[0]['description']), ('DELETE /orders/{id}', 'get_admin_user → no guard'))
+        self.assertEqual((entries[1]['label'], entries[1]['state']), ('6 routes', 1))
+        self.assertEqual(said[-1]['message'], '2 files changed: 7 routes lost every guard.')
+        self.assertEqual(said[-1]['badge'], {'value': 8, 'tooltip': '8 changes let more people in: see Changes'})
+        self.write(SECTIONS[2:])
+        self.assertNotIn('badge', self.play('await tree.getChildren(); out(said);')[-1], 'nothing opened: no badge')
+
+    def test_a_line_opens_its_code(self):
+        """vscode.changes.003"""
+        got = self.play('''
+const top = await tree.getChildren();
+const [one, many] = await tree.getChildren(top[0]);
+const routes = await tree.getChildren(many);
+const [gone] = await tree.getChildren(top[2]);
+await tree.diff(one); await tree.diff(top[0]);
+const diffs = vscodeLog.commands.filter(c => c[0] === 'vscode.diff').map(c => [c[1].toString(), c[2].fsPath, c[3]]);
+out({ items: await Promise.all([one, many, routes[2], gone].map(show)), diffs });''')
+        one, many, route, gone = got['items']
+        self.assertEqual(one['command'], ['diloom.openLocation', os.path.join(self.shop, 'app/orders.py'), 10])
+        self.assertIsNone(many['command'], 'several routes: opened to be read')
+        self.assertEqual((route['label'], route['command'][2]), ('GET /a2', 3))
+        self.assertEqual((gone['command'][0], gone['context']), ('vscode.open', 'change-gone'))
+        self.assertTrue(gone['command'][1].startswith('diloom-base:///app/orders.py?'), 'the file as it was')
+        self.assertIn('sha=abc123', gone['command'][1])
+        self.assertEqual(len(got['diffs']), 1)
+        self.assertEqual(got['diffs'][0][1:], [os.path.join(self.shop, 'app/orders.py'), 'orders.py (before ↔ now)'])
+
+    WORK = [
+        {'kind': 'work-requirements', 'title': 'Requirements to keep true', 'tone': 'warn', 'count': 1, 'note': 'still true?', 'entries': [
+            entry('Tax is doubled', detail='tax, old', file='../specs/openspec/specs/shop/spec.md', requirement='shop.price.001',
+                  spec='/specs', routes=[{'label': 'tax', 'file': 'price.py', 'line': 4, 'gone': False},
+                                         {'label': 'old', 'file': 'price.py', 'line': 9, 'gone': True}])]},
+        {'kind': 'work-untested', 'title': 'No test found', 'tone': 'warn', 'count': 1, 'note': 'a question', 'entries': [entry('alone')]},
+        {'kind': 'work-tested', 'title': 'Functions with tests', 'tone': '', 'count': 1, 'entries': [
+            entry('tax', detail='2 tests', routes=[{'label': 'test_a', 'file': 'tests/test_a.py', 'line': 3},
+                                                   {'label': 'test_b', 'file': 'tests/test_a.py', 'line': 8}])]}]
+
+    def test_the_work_in_progress(self):
+        """vscode.changes.007: the requirement opens its sheet, the function its code, both unfold"""
+        self.write(self.WORK)
+        got = self.play('''
+const top = await tree.getChildren();
+const [req] = await tree.getChildren(top[0]);
+const [fn] = await tree.getChildren(top[2]);
+out({ top: await Promise.all(top.map(show)), req: await show(req), touched: await Promise.all((await tree.getChildren(req)).map(show)),
+  fn: await show(fn), tests: await Promise.all((await tree.getChildren(fn)).map(show)) });''')
+        self.assertEqual([(s['label'], s['icon'], s['state'], s['tooltip']) for s in got['top']], [
+            ('Requirements to keep true', 'checklist', 2, 'still true?'), ('No test found', 'question', 2, 'a question'),
+            ('Functions with tests', 'pass', 1, None)])
+        self.assertEqual(got['req']['command'], ['diloom.showRequirement', '/specs', 'shop.price.001'])
+        self.assertEqual([t['command'][0] for t in got['touched']], ['diloom.openLocation', 'vscode.open'], 'the function gone as it was')
+        self.assertEqual(got['fn']['command'], ['diloom.openLocation', os.path.join(self.shop, 'app/orders.py'), 10])
+        self.assertEqual([t['command'][1:] for t in got['tests']], [[os.path.join(self.shop, 'tests/test_a.py'), n] for n in (3, 8)])
+
+    def test_specs_kept_apart(self):
+        """vscode.changes.007: the folder of the specs is given when it is not the one of the code"""
+        calls = self.play('''
+const apart = new changes.ChangesTree(runner, () => undefined, () => undefined, f => f === %s ? '/specs' : undefined);
+await apart.getChildren(); out(calls);''' % json.dumps(self.shop))
+        self.assertEqual(calls, [['diff', '--json', '--work', '--repo', self.shop, '--spec-root', '/specs']])
+
+    def test_the_tests_to_run(self):
+        """vscode.changes.008: the command diloom found, else the one of the settings"""
+        self.write(self.WORK, run={'tests': '/shop:T.test_a', 'command': ''})
+        got = self.play('''
+const before = tree.toRun(); await tree.getChildren(); const [run] = tree.toRun();
+out({ before, run, none: changes.testCommand(run, ''), set: changes.testCommand(run, 'odoo-bin --test-tags {tests} --stop'),
+  odoo: changes.testCommand({ tests: '/shop:T.a,/shop:T.b,/site:U.c', command: '' }, 'odoo-bin -u {modules} --test-tags {tests}'),
+  added: changes.testCommand(run, 'tools/test.sh'), found: changes.testCommand({ tests: 'a', command: 'pytest a' }, ' ') });''')
+        self.assertEqual(got, {'before': [], 'run': {'top': self.shop, 'tests': '/shop:T.test_a', 'command': ''}, 'none': '',
+                               'set': 'odoo-bin --test-tags /shop:T.test_a --stop', 'added': 'tools/test.sh /shop:T.test_a',
+                               'odoo': 'odoo-bin -u shop,site --test-tags /shop:T.a,/shop:T.b,/site:U.c',
+                               'found': 'pytest a'})
+
+    def test_a_folder_opened_through_a_link(self):
+        """vscode.changes.003: the file opens in the workspace, not by the path git resolved."""
+        link = os.path.join(self.root, 'link')
+        os.symlink(self.shop, link)
+        inner = os.path.join(self.shop, 'back')
+        os.makedirs(inner)
+        got = self.play('out([changes.onDisk(%s, %s, "a.py"), changes.onDisk(%s, %s, "back/a.py"), changes.onDisk(%s, %s, "a.py")]);'
+                        % tuple(map(json.dumps, (link, self.shop, inner, self.shop, inner, self.shop))))
+        self.assertEqual(got, [os.path.join(link, 'a.py'), os.path.join(inner, 'a.py'), os.path.join(self.shop, 'a.py')])
+
+    def test_compared_again_when_files_change(self):
+        """vscode.changes.004: once the changes settle, one process at a time, whoever wrote the files."""
+        fired = self.play('''
+let fired = 0; tree.onDidChangeTreeData(() => { fired += 1; });
+await Promise.all([tree.getChildren(), tree.getChildren()]);
+tree.touched('/x/node_modules/a.js'); await tick(1200);
+const ignored = fired;
+tree.touched('/x/a.py'); tree.touched('/x/b.py'); await tick(1200);
+out([ignored, fired]);''')
+        self.assertEqual(fired, [0, 1])
+        self.assertEqual(self.runs(), 1, 'a hidden view is told, and reads only when it is asked')
+        os.remove(self.counter)
+        self.play('const first = tree.getChildren(); tree.refresh(); await first; out(1);')
+        self.assertEqual(self.runs(), 2, 'refreshed during a comparison: made again after it')
+
+    def test_what_cannot_be_compared_is_said(self):
+        """vscode.changes.005"""
+        def first(**kw):
+            return self.play('out(await show((await tree.getChildren())[0]));', **kw)
+        fail = lambda text: self.shell('echo "%s" >&2; exit 2' % text)                            # noqa: E731
+        missing = first(runner='undefined')
+        self.assertEqual((missing['label'], missing['command']),
+                         ('diloom is not installed: see how', ['diloom.firstSteps']))
+        self.assertEqual(first(runner=fail('diloom diff: fatal: not a git repository'))['label'],
+                         'This folder is not in a git repository')
+        self.assertEqual(first(runner=fail('diloom diff: fatal: Needed a single revision'))['command'], ['diloom.changes.base'])
+        other = first(runner=fail('boom'))
+        self.assertEqual((other['label'], other['tooltip']), ('The comparison failed', 'boom'))
+        self.write(None)
+        self.assertEqual(first()['label'], 'The diloom command is too old for this view')
+        self.assertEqual(self.play('out(await tree.getChildren());', folders=[]), [])
+
+    def test_several_folders(self):
+        """vscode.changes.002: one node per folder, saying its headline."""
+        got = self.play('const top = await tree.getChildren(); out([await show(top[0]), top.length, said.at(-1)]);',
+                        folders=[self.shop, self.root])
+        self.assertEqual((got[0]['label'], got[0]['description'], got[1]),
+                         ('shop', '2 files changed: 7 routes lost every guard.', 2))
+        self.assertNotIn('message', got[2])
+
+    def test_the_version_to_compare_with(self):
+        """vscode.changes.006"""
+        git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=self.shop,   # noqa: E731
+                                        check=True, capture_output=True)
+        git('init', '-q', '-b', 'main')
+        git('commit', '-q', '--allow-empty', '-m', 'start')
+        pick = 'out([await changes.pickBase(vscode.workspace.workspaceFolders[0].uri.fsPath) ?? null, vscodeLog.dialogs[0][2]]);'
+        start, offered = self.play(pick, answers=['start of this branch'])
+        self.assertEqual((start, offered[2]), ('', 'main'))
+        self.assertEqual(self.play(pick, answers=['last commit'])[0], 'HEAD')
+        self.assertEqual(self.play(pick, answers=['Another version', ' v1.2 '])[0], 'v1.2')
+        self.assertIsNone(self.play(pick)[0], 'dismissed: nothing changes')
+
+
+if __name__ == '__main__':
+    unittest.main()

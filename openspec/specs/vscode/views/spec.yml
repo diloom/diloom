@@ -1,0 +1,113 @@
+# diloom-emitted: 549a99642661aa45
+# diloom-request: 87e175ba6a324eee
+title: Spec tree views and status bar
+description: Three VS Code tree views ("This file", "Suspects", "Specs") and a status bar item that show the requirements of the loaded spec projects and open them.
+purpose: >-
+  Lets a developer browse the requirement graph of every spec project in the workspace from the editor.
+  The "Specs" view lists modules, capabilities, requirements and their linked code and tests; the "Suspects"
+  view keeps only requirements with a suspect; the "This file" view and the status bar show the requirements
+  linked to the active code file. Clicking an item opens its spec or code location.
+scope_in:
+  - loading and reloading spec projects
+  - choosing the project that owns a file
+  - Specs, Suspects and This file tree contents
+  - item labels, icons, counts and tooltips
+  - opening a location or a requirement from an item
+  - status bar summary of the active file
+scope_out:
+  - building the graph (diloom CLI)
+  - the requirement panel and its actions
+  - sending requests to the coding assistant
+requirements:
+  - name: Projects are loaded and reloaded on demand
+    feature: project loading
+    status: assumed
+    shall: load every spec project when the project list is set, reload either one given project or all of them on request, and notify every view to refresh after each load
+    code: [1, 2, 5]
+    roles: [role.system]
+    scenarios:
+      - [reload one project, two projects are loaded, a reload is requested for one project, only that project's graph is reloaded and all views refresh]
+      - [only loaded projects are shown, one project has no graph, the views build their roots, only projects with a graph are listed]
+  - name: A file belongs to the deepest owning project
+    feature: project ownership
+    status: assumed
+    shall: attribute a file to the project that owns it, preferring among several owners the one whose code root (or spec root when the file is not under the code root) is the longest path, and attribute no project when no file is given
+    code: [3]
+    roles: [role.system]
+    scenarios:
+      - [nested projects, a file is under the code roots of an outer and an inner project, the owning project is looked up, the inner project is chosen]
+      - [no file, no editor is active, the owning project is looked up, no project is returned]
+  - name: Workspace error is shown only when no project is usable
+    feature: error reporting
+    status: assumed
+    shall: report "No openspec/ folder in this workspace. Set diloom.specRoot, or run `diloom init`." when there is no project, report the joined errors of all projects when every project failed, and report no error when at least one project loaded
+    code: [4]
+    roles: [role.developer]
+    scenarios:
+      - [no project, the workspace has no openspec folder, the views are shown, the message asks to set diloom.specRoot or run diloom init]
+      - [partial failure, one of two projects fails to load, the views are shown, no workspace error is reported]
+  - name: Specs view lists modules, capabilities, requirements, code and tests
+    feature: Specs view
+    status: assumed
+    shall: show, under each project (or directly at the top when a single project is loaded), its modules in declared order, then each module's capabilities, each capability's requirements, and under each requirement a "Code" and a "Tests" group listing the linked artifacts, omitting empty groups
+    code: [6]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [single project, one project is loaded, the Specs view opens, its modules are the top-level items without a project node]
+      - [several projects, two projects are loaded, the Specs view opens, one node per project is shown with its requirement counts]
+      - [requirement without tests, a requirement has linked code but no test, it is expanded, only a Code group is shown]
+  - name: Suspects view lists only requirements with a suspect
+    feature: Suspects view
+    status: assumed
+    shall: list under each project only the modules holding at least one suspect requirement and under each module those suspect requirements, labelling projects and modules with "<n> suspect(s)"
+    code: [7, 8, 9]
+    roles: [role.developer]
+    scenarios:
+      - [module without suspect, a module has no suspect requirement, the Suspects view opens, the module is not listed]
+      - [suspect count, a module holds two suspect requirements, the Suspects view opens, the module description reads "2 suspects"]
+  - name: This file view lists the requirements linked to the active file
+    feature: This file view
+    status: assumed
+    shall: track the active editor file, list the artifacts of that file linked to at least one requirement with their line, and under each artifact the requirements it implements or tests
+    code: [10, 11]
+    roles: [role.developer]
+    scenarios:
+      - [linked file, the active file has a function linked to two requirements, the This file view opens, the function is listed with its line and the two requirements below it]
+      - [same file again, the active file is set to the file already shown, the view is updated, no refresh happens]
+  - name: This file view explains why it is empty
+    feature: This file view
+    status: assumed
+    shall: show the workspace error if any, otherwise "Open a code file." when no file is active, "This file is outside the code of every spec project." when no project owns it, the project's load error when its graph is missing, or "No requirement of <project> is linked to this file." when nothing is linked
+    code: [12]
+    roles: [role.developer]
+    scenarios:
+      - [file outside projects, the active file belongs to no project, the view is shown, the message says the file is outside the code of every spec project]
+      - [unlinked file, the active file is owned by project P but nothing links to it, the view is shown, the message reads "No requirement of P is linked to this file."]
+  - name: Items show counts, status icons and tooltips
+    feature: item presentation
+    status: assumed
+    shall: label modules and capabilities with "<n> req" plus "· <s> suspect(s)" when any, mark a requirement red when contradictory, yellow when suspect, green when confirmed and with an empty circle otherwise, and give it a tooltip with title, id, status, conformance, code and test counts, statement, contradiction and suspect lines with "<" and ">" escaped
+    code: [16, 17, 18, 19]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [contradictory and suspect, a requirement is contradictory and has a suspect, its item is rendered, the red error icon is shown]
+      - [module counts, a module holds 5 requirements of which 1 is suspect, the module is rendered, its description reads "5 req · 1 suspect"]
+  - name: Clicking an item opens its location or requirement
+    feature: navigation
+    status: assumed
+    shall: open the spec or code location of a capability or artifact item when clicked (no command when the location is unknown), and run diloom.showRequirement with the spec root, the requirement id and the artifact context when a requirement item is clicked
+    code: [6, 11]
+    roles: [role.developer]
+    scenarios:
+      - [open artifact, an artifact item with a known source is shown, the user clicks it, the file opens at the artifact's line]
+      - [open requirement, a requirement item is shown under an artifact in This file, the user clicks it, the requirement is shown with that artifact as context]
+  - name: Status bar summarises the active file
+    feature: status bar
+    status: assumed
+    shall: show "$(warning) diloom" with the workspace error as tooltip when there is one, hide when no file is active or its project has no graph, show "$(checklist) no spec" when no requirement is linked, and otherwise "$(checklist) <n> req" followed by "$(warning) <s>" when some are suspect, focusing the This file view when clicked
+    code: [13, 14, 15]
+    roles: [role.developer]
+    scenarios:
+      - [linked with suspects, the active file is linked to 3 requirements of which 1 is suspect, the status bar updates, it reads "3 req" with a warning count of 1]
+      - [no spec, the active file is owned but linked to nothing, the status bar updates, it reads "no spec"]
+      - [click, the status bar item is shown, the user clicks it, the This file view gets focus]

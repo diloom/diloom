@@ -1,0 +1,6 @@
+- id: role.customer
+  title: Customer
+  description: Signed-in person who orders items.
+- id: role.admin
+  title: Administrator
+  description: Manages the shop and may cancel any order.

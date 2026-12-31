@@ -1,0 +1,44 @@
+# Framework pack: Odoo. Every public model method is reachable over RPC by any
+# user with access to the model, so it is an entry point guarded by ACLs only.
+id: odoo
+language: python
+entries:
+  kinds: [route, cron, onchange, constraint]
+  public_model_methods: true
+  # Private methods triggered from outside: mail gateway, crons, queue jobs, webhooks.
+  named_methods: '^(?:message_new|message_update|_message_route_\w*|_routing_\w*|_message_post_after_hook|_cron_\w+|_job_\w+|_process_webhook\w*|_handle_\w*webhook\w*)$'
+calls:
+  self: 'self\.(\w+)\(|super\(\)\.(\w+)\('
+  static: '\b([A-Z]\w+)\.(\w+)\('
+  instance: '\b(?!self\b)[a-z_]\w*\.(\w+)\('
+  generic: [write, create, unlink, search, browse, read, filtered, mapped, sorted, ensure_one, exists, sudo,
+            with_context, with_user, with_company, get, update, append, items, keys, values, format, strip,
+            split, join, lower, upper, search_count, read_group, copy, message_post, env, ref]
+guards:
+  server: ['check_access', 'has_group\(', 'user_has_groups\(', '_check_\w+\(', 'raise AccessError',
+           'check_access_rights\(', 'check_access_rule\(', '_document_check_access\(']
+  escalation: ['\.sudo\(', 'with_user\(\s*SUPERUSER', 'SUPERUSER_ID']
+routes:
+  public_unless: "auth['\"]?\\s*[:=]\\s*['\"]user"
+  public_if: "auth['\"]?\\s*[:=]\\s*['\"](?:public|none)"
+  guarded_if: 'groups'
+inputs:
+  parameters: true
+  identifier: '(^|_)(id|ids|token|access_token|key|path|file|model|res_model|res_id|field)$'
+  request: ['request\.params', '\bkw\[', '\bkwargs\[', '\bpost\[', 'request\.httprequest', 'request\.get_json_data\(']
+effects:
+  write: ['\.write\(', '\.create\(', '\.unlink\(', 'cr\.execute\(']
+  send: ['message_post\(', 'send_mail\(', "'mail\\.mail'", '_notify\(']
+  file: ['ir\.attachment', 'base64\.', 'open\(']
+  external: ['requests\.', 'urllib', 'httpx', 'xmlrpc']
+  job: ['with_delay\(', '_trigger\(', 'ir\.cron']
+semgrep: odoo.semgrep.yml
+# Odoo writes no JUnit report: test outcomes are read from the server log of
+# the test run (`--test-tags`, log level info). Logger = test module.
+test_log:
+  module_prefix: odoo.addons.
+  start: '(?P<module>odoo\.addons\.[\w.]+): Starting (?P<test>\w+\.\w+) \.\.\.'
+  skip: '(?P<module>odoo\.addons\.[\w.]+): skipped (?P<test>\w+\.\w+)'
+  fail: '(?P<module>odoo\.addons\.[\w.]+): (?:FAIL|ERROR): (?:Subtest )?(?P<test>\w+\.\w+)'
+  # a whole class fails before its tests start: every test of it failed
+  class_fail: 'ERROR: (?:setUpClass|tearDownClass) \((?P<module>odoo\.addons\.[\w.]+)\.(?P<cls>\w+)\)'

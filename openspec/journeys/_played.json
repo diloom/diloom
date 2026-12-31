@@ -1,0 +1,233 @@
+{
+ "journey.ask-the-assistant": {
+  "journey": "journey.ask-the-assistant",
+  "script": "editors/vscode/e2e/journeys/ask-the-assistant.js",
+  "result": "passed",
+  "step": 3,
+  "error": "",
+  "date": "2026-12-30T22:10:05Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/ask-the-assistant/01-copied.png",
+   "editors/vscode/e2e/out/ask-the-assistant/02-end.png"
+  ],
+  "code": {
+   "vscode.extension.012": "5ed339afd18e",
+   "vscode.panel.004": "78626063c0d2",
+   "vscode.panel.009": "1358d52185c7",
+   "vscode.prompts.001": "a5056181feff",
+   "vscode.prompts.003": "a5056181feff",
+   "vscode.prompts.008": "60dd04d96951"
+  }
+ },
+ "journey.describe-my-code": {
+  "journey": "journey.describe-my-code",
+  "script": "editors/vscode/e2e/journeys/describe-my-code.js",
+  "result": "passed",
+  "step": 4,
+  "error": "",
+  "date": "2026-12-30T22:10:51Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/describe-my-code/01-applications.png",
+   "editors/vscode/e2e/out/describe-my-code/02-place.png",
+   "editors/vscode/e2e/out/describe-my-code/03-ready.png",
+   "editors/vscode/e2e/out/describe-my-code/04-extract.png",
+   "editors/vscode/e2e/out/describe-my-code/05-running.png",
+   "editors/vscode/e2e/out/describe-my-code/06-written.png",
+   "editors/vscode/e2e/out/describe-my-code/07-read.png",
+   "editors/vscode/e2e/out/describe-my-code/08-end.png"
+  ],
+  "code": {
+   "vscode.extension.015": "bbaf29265a16",
+   "connectors.init.001": "5be0d768450f",
+   "connectors.init.002": "e072f31dfeac",
+   "vscode.extension.004": "26c58b150b5e",
+   "vscode.units.011": "f732b77bfd1c",
+   "vscode.views.010": "a28f839fcc81",
+   "vscode.extension.008": "609c622bac79",
+   "vscode.extension.007": "92feca14d952",
+   "vscode.extension.017": "df9d6fe18cea",
+   "vscode.panel.004": "78626063c0d2"
+  }
+ },
+ "journey.find-a-requirement": {
+  "journey": "journey.find-a-requirement",
+  "script": "editors/vscode/e2e/journeys/find-a-requirement.js",
+  "result": "passed",
+  "step": 6,
+  "error": "",
+  "date": "2026-12-30T22:10:14Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/find-a-requirement/01-side-bar.png",
+   "editors/vscode/e2e/out/find-a-requirement/02-sheet.png",
+   "editors/vscode/e2e/out/find-a-requirement/03-code.png",
+   "editors/vscode/e2e/out/find-a-requirement/04-spec.png",
+   "editors/vscode/e2e/out/find-a-requirement/05-end.png"
+  ],
+  "code": {
+   "vscode.views.001": "fadc1552eb18",
+   "vscode.units.006": "fd58fb25ef88",
+   "vscode.units.008": "0cd7e1e7bd54",
+   "vscode.journeys.005": "989be2f9f2d1",
+   "vscode.extension.012": "5ed339afd18e",
+   "vscode.panel.001": "eda358a43b30",
+   "vscode.panel.004": "78626063c0d2",
+   "vscode.panel.005": "42fa72aa8e97",
+   "vscode.panel.007": "8ada1eb35655",
+   "vscode.graph.006": "113fbedd81eb",
+   "vscode.panel.012": "21f3543510d2",
+   "vscode.panel.008": "48ae563605f2"
+  }
+ },
+ "journey.let-the-agent-build-a-ticket": {
+  "journey": "journey.let-the-agent-build-a-ticket",
+  "script": "editors/vscode/e2e/journeys/let-the-agent-build-a-ticket.js",
+  "result": "passed",
+  "step": 5,
+  "error": "",
+  "date": "2026-12-30T22:10:10Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/01-waiting.png",
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/02-ready.png",
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/03-diff.png",
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/04-submitted.png",
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/05-question.png",
+   "editors/vscode/e2e/out/let-the-agent-build-a-ticket/06-end.png"
+  ],
+  "code": {
+   "vscode.builds.001": "5eb746c5b789",
+   "agent.local.001": "9003c3312ca1",
+   "vscode.builds.002": "305ec21eb24f",
+   "agent.local.002": "b086a849960e",
+   "agent.local.003": "c09cecf1f659",
+   "agent.local.004": "627a5846c967",
+   "vscode.builds.003": "cab7e54a3074",
+   "agent.local.005": "b457feb72016",
+   "agent.local.011": "85a385c0c8df",
+   "vscode.builds.004": "b340f03573e8",
+   "agent.local.009": "d7abc6d8278d",
+   "agent.local.006": "141a1677f935",
+   "agent.local.010": "f09b947a46a8"
+  }
+ },
+ "journey.look-after-what-i-change": {
+  "journey": "journey.look-after-what-i-change",
+  "script": "editors/vscode/e2e/journeys/look-after-what-i-change.js",
+  "result": "passed",
+  "step": 4,
+  "error": "",
+  "date": "2026-12-30T22:10:24Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/look-after-what-i-change/01-work.png",
+   "editors/vscode/e2e/out/look-after-what-i-change/02-requirement.png",
+   "editors/vscode/e2e/out/look-after-what-i-change/03-tests.png",
+   "editors/vscode/e2e/out/look-after-what-i-change/04-run.png",
+   "editors/vscode/e2e/out/look-after-what-i-change/05-end.png"
+  ],
+  "code": {
+   "vscode.changes.007": "64f893fd5623",
+   "review.work.001": "13ec081c205d",
+   "review.work.003": "b27a0e96f0a7",
+   "review.work.004": "3ec9e9bcb99e",
+   "review.work.002": "0d118c318471",
+   "vscode.changes.008": "82af336ccf3d",
+   "review.work.005": "3a1ea98b1b2d"
+  }
+ },
+ "journey.organise-products": {
+  "journey": "journey.organise-products",
+  "script": "editors/vscode/e2e/journeys/organise-products.js",
+  "result": "passed",
+  "step": 3,
+  "error": "",
+  "date": "2026-12-30T22:10:38Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/organise-products/01-product.png",
+   "editors/vscode/e2e/out/organise-products/02-moved.png",
+   "editors/vscode/e2e/out/organise-products/03-end.png"
+  ],
+  "code": {
+   "vscode.extension.009": "df9d6fe18cea",
+   "vscode.units.006": "fd58fb25ef88",
+   "vscode.units.007": "1547434309a0"
+  }
+ },
+ "journey.read-what-a-file-implements": {
+  "journey": "journey.read-what-a-file-implements",
+  "script": "editors/vscode/e2e/journeys/read-what-a-file-implements.js",
+  "result": "passed",
+  "step": 3,
+  "error": "",
+  "date": "2026-12-30T22:10:26Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/read-what-a-file-implements/01-this-file.png",
+   "editors/vscode/e2e/out/read-what-a-file-implements/02-sheet.png",
+   "editors/vscode/e2e/out/read-what-a-file-implements/03-end.png"
+  ],
+  "code": {
+   "vscode.views.010": "a28f839fcc81",
+   "vscode.projects.007": "73db1802a680",
+   "vscode.views.006": "a786e1ee8940",
+   "vscode.graph.007": "06ccaca88c14",
+   "vscode.views.009": "4d07ebe39279",
+   "vscode.panel.004": "78626063c0d2"
+  }
+ },
+ "journey.see-what-my-change-does": {
+  "journey": "journey.see-what-my-change-does",
+  "script": "editors/vscode/e2e/journeys/see-what-my-change-does.js",
+  "result": "passed",
+  "step": 4,
+  "error": "",
+  "date": "2026-12-30T22:10:36Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/see-what-my-change-does/01-nothing.png",
+   "editors/vscode/e2e/out/see-what-my-change-does/02-changes.png",
+   "editors/vscode/e2e/out/see-what-my-change-does/03-code.png",
+   "editors/vscode/e2e/out/see-what-my-change-does/04-diff.png",
+   "editors/vscode/e2e/out/see-what-my-change-does/05-end.png"
+  ],
+  "code": {
+   "vscode.changes.001": "7a7a64d2e1bc",
+   "vscode.changes.002": "fe7e7457f755",
+   "vscode.changes.004": "ea51be9466c4",
+   "review.behaviour.013": "2c3c02f289fe",
+   "vscode.changes.003": "b399a1df7564"
+  }
+ },
+ "journey.start-a-journey": {
+  "journey": "journey.start-a-journey",
+  "script": "editors/vscode/e2e/journeys/start-a-journey.js",
+  "result": "passed",
+  "step": 3,
+  "error": "",
+  "date": "2026-12-30T22:10:45Z",
+  "extension": "0.11.0",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/start-a-journey/01-journey.png",
+   "editors/vscode/e2e/out/start-a-journey/02-end.png"
+  ],
+  "code": {
+   "vscode.extension.011": "df9d6fe18cea",
+   "vscode.journeys.005": "989be2f9f2d1",
+   "vscode.journeys.006": "c1714a170a6e",
+   "vscode.journeys.007": "c1714a170a6e"
+  }
+ }
+}

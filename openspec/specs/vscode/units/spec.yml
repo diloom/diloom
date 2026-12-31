@@ -1,0 +1,120 @@
+# diloom-emitted: 7ac5920f7f438909
+# diloom-request: 182648c5e62803fb
+title: Units tree view
+description: A VS Code tree view listing each spec project's units, grouped by product, with extraction state and size estimates from `diloom estimate --json`.
+purpose: >-
+  Shows developers which units of a codebase are already extracted into requirements, which are still to do
+  and which are too big for one pass, with their size in lines and estimated agent tokens. Units are grouped by
+  the products declared in the spec project, and products without a vision are flagged. Data comes from the
+  diloom CLI and is cached per spec root.
+scope_in:
+  - Running `diloom estimate --json` per project, de-duplicating concurrent runs, and caching the result
+  - Ordering of units
+  - Grouping of units by product with a "No product" group
+  - Product, unit, project and message labels, icons, context values and tooltips
+  - Compact number formatting (k / M)
+scope_out:
+  - Running the extraction itself
+  - Creating products or editing config.yaml
+  - Project discovery (projects module)
+requirements:
+  - name: Estimate loaded once per spec root and shared by concurrent callers
+    feature: estimate loading
+    status: assumed
+    shall: >-
+      run `diloom estimate --json` in the project's code root (16 MiB buffer, 180 s timeout) when a project's
+      units are first needed, reuse the in-flight run for concurrent requests on the same spec root, cache units,
+      products and product problems per spec root, and expose them to commands via ensure/units/products (empty lists while the cache holds an error).
+    code: [4, 5, 6, 7]
+    roles: [role.system]
+    suspect:
+      - "editors/vscode/src/units.ts:61 refresh clears the cache but not the in-flight run map: a run started before the refresh is reused afterwards and writes its pre-refresh result into the fresh cache."
+    scenarios:
+      - [concurrent, the view and a command ask for the same project's units at once, both wait, a single diloom estimate run is started and both get its result]
+  - name: CLI failures shown as a message node
+    feature: error reporting
+    status: assumed
+    shall: >-
+      cache and show one info message instead of units when the diloom command cannot be resolved
+      ("diloom command not found: install it, or set diloom.path.") or when the estimate fails or returns invalid JSON
+      ("diloom estimate failed: <last stderr line or error>"); show "No unit in openspec/config.yaml" (tooltip "Add units, then refresh.") when no unit is declared.
+    code: [7, 9, 11]
+    roles: [role.developer]
+    scenarios:
+      - [no CLI, diloom is not installed, the Units view opens, an info node says the diloom command was not found]
+      - [no unit, a config without units, the Units view opens, the message "No unit in openspec/config.yaml" is shown]
+  - name: Refresh on model change clears the cache
+    feature: refresh
+    status: assumed
+    shall: clear the estimate cache and redraw the tree whenever the project model changes or refresh is called.
+    code: [2, 3]
+    roles: [role.system]
+    scenarios:
+      - [model change, estimates are cached, the project model fires a change, the cache is emptied and the tree is redrawn]
+  - name: Units ordered extracted first, then by size
+    feature: ordering
+    status: assumed
+    shall: list units with at least one requirement before units without, and within each group by decreasing number of symbols.
+    code: [7]
+    roles: [role.developer]
+    scenarios:
+      - [ordering, an extracted unit with 10 symbols and an unextracted one with 500, the list is shown, the extracted unit comes first]
+  - name: Root level depends on the number of projects
+    feature: tree hierarchy
+    status: assumed
+    shall: >-
+      show the single project's units (or product groups) directly at the root when exactly one project is open,
+      otherwise one expanded project node per project, labelled with the project name and its spec root as description.
+    code: [8, 11]
+    roles: [role.developer]
+    scenarios:
+      - [several projects, two spec projects, the Units view opens, two project nodes show name and spec root]
+  - name: Units grouped by product with a "No product" group
+    feature: product grouping
+    status: assumed
+    shall: >-
+      when products are declared, show one node per product holding the units whose product is its id, then a
+      "No product" node with units whose product is missing or unknown; when no product is declared, list units flat.
+    code: [8, 9, 10]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [unknown product, a unit referencing an undeclared product, the tree is shown, the unit appears under "No product"]
+      - [no products, a config without products, the tree is shown, units are listed flat]
+  - name: Product node shows unit counts and flags a missing vision
+    feature: product display
+    status: assumed
+    shall: >-
+      label a product node with its title, "<n> unit(s)", "· <k> extracted" when some are extracted and
+      "· vision to write" when it has no vision (yellow package icon), expanded by default, opening the product page on click;
+      the "No product" group is collapsed with a question icon and a tooltip asking to move its units to a product.
+    code: [11]
+    roles: [role.product-owner]
+    suspect:
+      - "editors/vscode/src/units.ts:150 plural uses `> 1`, so a product with no unit reads \"0 unit\" (the journeys view uses `=== 1`)."
+    scenarios:
+      - [no vision, a product without vision having 3 units of which 1 extracted, the tree shows it, the description reads "3 units · 1 extracted · vision to write" with a yellow icon]
+      - [open product, a product node, the user clicks it, the product page opens at line 1]
+  - name: Unit node shows extraction state and size
+    feature: unit display
+    status: assumed
+    shall: >-
+      label a unit with its name and either "<n> requirement(s)" (green pass icon, context unit-done),
+      "too big for one pass" when it must be split (yellow warning, unit-split) or "not extracted" (outline circle, unit-todo),
+      followed by "<lines> lines · ~<tokens> tokens"; its tooltip gives files, lines, symbols and tests, the extraction cost,
+      a split hint above 2,000 symbols and a warning that requirements will be "assumed" when the unit has no tests.
+    code: [11]
+    roles: [role.developer]
+    scenarios:
+      - [extracted unit, a unit with 5 requirements, the tree shows it, the description starts "5 requirements" with a green icon]
+      - [untested unit, a unit without tests, the tooltip is shown, it warns requirements will be assumed rather than confirmed]
+  - name: Sizes shown in compact k / M notation
+    feature: number formatting
+    status: assumed
+    shall: format counts of at least one million as "<x.y>M", of at least one thousand as rounded "<n>k", and smaller counts as is.
+    code: [1]
+    roles: [role.developer]
+    suspect:
+      - "editors/vscode/src/units.ts:47 values from 999,500 to 999,999 round to \"1000k\" instead of switching to \"1.0M\"."
+    scenarios:
+      - [thousands, 12_400 lines, the size is shown, it reads "12k"]
+      - [millions, 2_350_000 tokens, the size is shown, it reads "2.4M"]

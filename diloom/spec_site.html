@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specifications</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='%230A0A0A'/> <path d='M 40 14 C 30 14 35 33 24 36 C 35 39 30 58 40 58' fill='none' stroke='%23FF5A1F' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/> <path d='M 88 14 C 98 14 93 33 104 36 C 93 39 98 58 88 58' fill='none' stroke='%23FF5A1F' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/> <g stroke='%23A1A1AA' stroke-width='6' stroke-linecap='round'><line x1='64' y1='36' x2='40' y2='93'/><line x1='64' y1='36' x2='89' y2='93'/><line x1='40' y1='93' x2='89' y2='93'/></g> <circle cx='64' cy='36' r='10' fill='%23A1A1AA'/><circle cx='40' cy='93' r='10' fill='%23A1A1AA'/> <circle cx='89' cy='93' r='25' fill='%23FF5A1F'/> <path d='M77.2 93 l8.3 9.7 l16.7 -18.1' fill='none' stroke='%230A0A0A' stroke-width='9.0' stroke-linecap='round' stroke-linejoin='round'/> </svg>">
+<!-- Template of the navigable spec site. tools/render_views.py --site fills
+     the data block below from openspec/graph.json and openspec/narrative.json.
+     Self-contained on purpose: no network, opens from disk, GitLab or GitHub
+     Pages, or a CI artifact. -->
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70;
+  --line: #e4e4e7; --accent: #2f5bd3; --accent-soft: #e8eefc;
+  --ok: #1f7a4d; --ok-soft: #e3f3ea; --warn: #a15c00; --warn-soft: #fbf0dc;
+  --bad: #b42318; --bad-soft: #fbe5e3; --neutral-soft: #f0f0f2;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1c1c1f; --ink: #ececf0; --muted: #a0a0a8;
+    --line: #2e2e33; --accent: #8aa8ff; --accent-soft: #232b45;
+    --ok: #6fd3a0; --ok-soft: #17332a; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8a80; --bad-soft: #3d1c1a; --neutral-soft: #26262a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       background: var(--bg); color: var(--ink); display: grid;
+       grid-template-columns: 272px 1fr; grid-template-rows: auto 1fr; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px;
+         padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+         position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header .meta { color: var(--muted); font-size: 12.5px; }
+header input { margin-left: auto; width: min(380px, 40vw); padding: 7px 11px; border-radius: 8px;
+               border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+nav { border-right: 1px solid var(--line); padding: 14px 10px 40px; overflow-y: auto;
+      background: var(--panel); }
+nav h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+         margin: 18px 10px 6px; font-weight: 600; }
+nav a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink);
+        text-decoration: none; font-size: 14px; }
+nav a:hover { background: var(--neutral-soft); }
+nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 550; }
+nav a small { color: var(--muted); float: right; font-variant-numeric: tabular-nums; }
+main { overflow-y: auto; padding: 28px 40px 80px; }
+main > .page { max-width: 920px; }
+h2.title { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 17px; margin: 28px 0 10px; }
+p.lead { color: var(--muted); margin-top: 0; font-size: 16px; }
+a { color: var(--accent); }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.crumbs a { color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; margin: 12px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.grid .card { margin: 0; }
+.card h4 { margin: 0 0 4px; font-size: 15px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+         background: var(--neutral-soft); color: var(--muted); white-space: nowrap; }
+.badge.confirmed, .badge.up-to-date { background: var(--ok-soft); color: var(--ok); }
+.badge.assumed { background: var(--neutral-soft); color: var(--muted); }
+.badge.proposed { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.badge.contradictory, .badge.obsolete { background: var(--bad-soft); color: var(--bad); }
+.badge.suspect, .badge.amendment-pending { background: var(--warn-soft); color: var(--warn); }
+code, .mono { font-family: var(--mono); font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 550; font-size: 12.5px; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--neutral-soft); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.badge-link { display: inline-flex; text-decoration: none; }
+.badge-link:hover .badge { filter: brightness(0.94); }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.scenario { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; margin: 12px 0; }
+.scenario b.kw { font-family: var(--mono); font-size: 12px; color: var(--muted); display: inline-block; width: 52px; }
+.withheld { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.suspect-box { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.contradiction-box { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.steps { padding-left: 22px; }
+.steps > li { margin: 10px 0; }
+.steps .rule { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.steps .rule a { color: var(--muted); }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; font-size: 14px; margin: 14px 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.footer { color: var(--muted); font-size: 12.5px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 12px; }
+svg text { font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .node rect { fill: var(--panel); stroke: var(--line); rx: 7; }
+svg .node { cursor: pointer; }
+svg .node:hover rect, svg .node.hl rect { stroke: var(--accent); stroke-width: 2; }
+svg .edge { fill: none; stroke: var(--line); stroke-width: 1.4; }
+svg .edge.hl { stroke: var(--accent); stroke-width: 2; }
+svg .edge.direct { stroke-dasharray: 4 3; }
+svg .node.apart rect { stroke-dasharray: 4 3; }
+svg .col-title { fill: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.empty { color: var(--muted); font-style: italic; }
+@media (max-width: 760px) { body { grid-template-columns: 1fr; } nav { display: none; } main { padding: 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="product-title">Specifications</h1>
+  <span class="meta" id="meta"></span>
+  <input id="search" type="search" placeholder="Search requirements, journeys, code…" autocomplete="off">
+</header>
+<nav id="nav"></nav>
+<main><!--__WITHHELD__--><div class="page" id="page"></div></main>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const G = DATA.graph;
+const N = Object.fromEntries(G.nodes.map(n => [n.id, n]));
+const OUT = {}, IN = {};
+for (const e of G.edges) {
+  (OUT[e.from] = OUT[e.from] || []).push(e);
+  (IN[e.to] = IN[e.to] || []).push(e);
+}
+const byType = t => G.nodes.filter(n => n.type === t);
+const out = (id, t) => (OUT[id] || []).filter(e => e.type === t).map(e => e.to);
+const inc = (id, t) => (IN[id] || []).filter(e => e.type === t).map(e => e.from);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().replace(/\s+/g, "-");
+const badge = (s, cls) => s ? `<span class="badge ${slug(cls || s)}">${esc(s)}</span>` : "";
+const link = (id, label) => `<a href="#/${N[id] ? N[id].type : "node"}/${encodeURIComponent(id)}">${esc(label ?? (N[id] ? N[id].title : id))}</a>`;
+const PRODUCTS = byType("product");
+const capsOf = pid => out(pid, "has_capability").map(c => N[c]);
+const productOf = capId => (inc(capId, "has_capability")[0] || null);
+function scopeOf(pid) {
+  const caps = capsOf(pid);
+  const capIds = new Set(caps.map(c => c.id));
+  const journeys = [...new Set(caps.flatMap(c => inc(c.id, "uses")))].map(j => N[j]);
+  const roleIds = new Set(journeys.flatMap(j => out(j.id, "performed_by")));
+  caps.forEach(c => out(c.id, "contains").forEach(r => out(r, "concerns").forEach(x => roleIds.add(x))));
+  const reqs = caps.flatMap(c => out(c.id, "contains"));
+  return {caps, capIds, journeys, roles: byType("role").filter(r => roleIds.has(r.id)), reqs};
+}
+
+// Inline Markdown subset used by the specs: `code`, **bold**.
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+
+function testsOf(rid) {
+  const direct = inc(rid, "verifies");
+  const viaSc = out(rid, "has_scenario").flatMap(s => inc(s, "verifies"));
+  return [...new Set(direct.concat(viaSc))];
+}
+function codeUrl(a) {
+  const r = DATA.repo;
+  if (!r.web_url || !a.path) return null;
+  let anchor = "";
+  if (a.lines) {
+    const [s, e] = a.lines;
+    anchor = s === e ? `#L${s}` : (r.forge === "github" ? `#L${s}-L${e}` : `#L${s}-${e}`);
+  }
+  return r.forge === "github" ? `${r.web_url}/blob/${r.ref}/${a.path}${anchor}`
+                              : `${r.web_url}/-/blob/${r.ref}/${a.path}${anchor}`;
+}
+
+// ---------------------------------------------------------------- nav
+function renderNav(active) {
+  const a = (href, label, extra) => `<a href="${href}" class="${active === href || (href !== "#/" && active.startsWith(href + "?")) ? "active" : ""}">${label}${extra ? ` <small>${extra}</small>` : ""}</a>`;
+  let h = a("#/", "Overview") + a("#/graph", "Map") +
+          a("#/requirements", "All requirements", byType("requirement").length) + `<h2>User guides</h2>`;
+  for (const r of byType("role")) {
+    const n = inc(r.id, "performed_by").length;
+    if (n) h += a(`#/role/${encodeURIComponent(r.id)}`, esc(r.title), n);
+  }
+  for (const p of PRODUCTS) {
+    h += `<h2>${esc(p.title)}</h2>` + a(`#/product/${encodeURIComponent(p.id)}`, "Product overview") +
+         a(`#/summary/${encodeURIComponent(p.id)}`, "Summary");
+    const caps = capsOf(p.id).sort((x, y) => (x.module + x.title).localeCompare(y.module + y.title));
+    let module = null;
+    for (const c of caps) {
+      if (c.module !== module) { module = c.module; h += `<div style="font-size:11.5px;color:var(--muted);margin:8px 10px 2px" class="mono">${esc(module)}</div>`; }
+      h += a(`#/capability/${encodeURIComponent(c.id)}`, esc(c.title), out(c.id, "contains").length);
+    }
+  }
+  document.getElementById("nav").innerHTML = h;
+}
+
+// ---------------------------------------------------------------- pages
+function statusBadges(reqIds, query) {
+  const reqs = reqIds.map(id => N[id]);
+  const n = st => reqs.filter(r => r.status === st).length;
+  const suspects = reqs.filter(r => (r.suspect || []).length || r.suspect_withheld).length;
+  // Every count opens the requirement list with the matching filter.
+  const link = (filter, label, cls) =>
+    `<a class="badge-link" href="#/requirements?${filter}${query || ""}">${badge(label, cls)}</a>`;
+  return `<div class="filters">
+      ${link("", reqs.length + " requirements", "x")} ${link("status=confirmed", n("confirmed") + " confirmed", "confirmed")}
+      ${link("status=assumed", n("assumed") + " assumed", "assumed")}
+      ${link("status=contradictory", n("contradictory") + " contradictory", "contradictory")}
+      ${n("proposed") ? link("status=proposed", n("proposed") + " proposed", "proposed") : ""}
+      ${link("suspect=1", suspects + " suspect", "suspect")}</div>`;
+}
+
+function pageOverview() {
+  const cards = PRODUCTS.map(p => {
+    const s = scopeOf(p.id);
+    const first = (p.vision || "").replace(/\s+/g, " ").split(". ")[0];
+    return `<div class="card"><a style="text-decoration:none;color:inherit" href="#/product/${encodeURIComponent(p.id)}">
+      <h4>${esc(p.title)}</h4><p>${esc(first)}.</p>
+      <p style="margin-top:8px">${s.caps.length} capabilities · ${s.reqs.length} requirements · ${s.journeys.length} journeys</p></a>
+      <p style="margin-top:8px"><a href="#/summary/${encodeURIComponent(p.id)}">Summary →</a></p></div>`;
+  }).join("");
+  return `<h2 class="title">Products</h2>
+    <p class="lead">Specifications reverse-engineered from the code, kept in step with it by the drift check.</p>
+    ${statusBadges(byType("requirement").map(r => r.id))}
+    <div class="grid">${cards}</div>`;
+}
+
+function pageProduct(id) {
+  const p = N[id];
+  const s = scopeOf(id);
+  const paras = ((DATA.overview || {})[id] || []).map(x => `<p>${md(x.text)}</p>`).join("") ||
+                `<p>${md(p.vision || "")}</p>`;
+  const card = (n, href, text) => `<a class="card" style="text-decoration:none;color:inherit" href="${href}">
+      <h4>${esc(n.title)}</h4><p>${esc(text || "")}</p></a>`;
+  return `<div class="crumbs"><a href="#/">Overview</a> › Product</div>
+    <h2 class="title">${esc(p.title)}</h2>${paras}
+    ${statusBadges(s.reqs, "&product=" + encodeURIComponent(id))}
+    ${(p.objectives || []).length ? `<h3>Objectives</h3><ul>${p.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
+    <h3>Who it is for</h3><div class="grid">${s.roles.map(r => card(r, `#/role/${encodeURIComponent(r.id)}`, r.description)).join("") || '<p class="empty">No role yet.</p>'}</div>
+    <h3>Journeys</h3><div class="grid">${s.journeys.map(j => card(j, `#/journey/${encodeURIComponent(j.id)}`, j.goal)).join("") || '<p class="empty">No journey written yet.</p>'}</div>
+    <h3>What the product does</h3><div class="grid">${s.caps.map(c => card(c, `#/capability/${encodeURIComponent(c.id)}`, c.description)).join("")}</div>
+    <p style="margin-top:18px"><a href="#/summary/${encodeURIComponent(id)}">Summary, domain by domain →</a> ·
+      <a href="#/graph?product=${encodeURIComponent(id)}">Map of this product →</a></p>`;
+}
+
+// The summary of a product: its domains in order, then the rest (review.summary.007).
+function pageSummary(id) {
+  const p = N[id];
+  const s = (DATA.summaries || {})[id] || {domains: [], none: [], technical: []};
+  // each count in the singular for one, in the plural otherwise (review.summary.008)
+  const n = (k, one, many) => `${k} ${k === 1 ? one : many || one + "s"}`;
+  const ncaps = k => n(k, "capability", "capabilities");
+  const counts = k => `${n(k.requirements, "requirement")}, ${k.confirmed} confirmed, ${n(k.suspects, "suspect")} remaining`;
+  const caps = ids => `<ul>${ids.map(c => `<li>${link(c)}</li>`).join("")}</ul>`;
+  let h = `<div class="crumbs"><a href="#/">Overview</a> › ${link(id)} › Summary</div>
+    <h2 class="title">${esc(p.title)} — summary</h2>`;
+  for (const d of s.domains) {
+    h += `<h3>${esc(d.title)}</h3>${d.description ? `<p>${esc(d.description)}</p>` : ""}
+      <p>${ncaps(d.capabilities.length)} · ${counts(d.counts)}.</p>${caps(d.capabilities)}`;
+  }
+  if (s.none.length) h += `<h3>In no domain</h3><p>${ncaps(s.none.length)} · ${counts(s.none_counts)}.</p>${caps(s.none)}`;
+  if (s.technical.length) h += `<p><b>Technical ${s.technical.length === 1 ? "capability" : "capabilities"}: ${s.technical.length}</b> — ${s.technical.map(c => link(c)).join(", ")}.</p>`;
+  return h;
+}
+
+function pageRole(id) {
+  const role = N[id];
+  const journeys = inc(id, "performed_by").map(j => N[j]).sort((a, b) => a.title.localeCompare(b.title));
+  let h = `<div class="crumbs"><a href="#/">Overview</a> › User guide</div>
+    <h2 class="title">${esc(role.title)}</h2><p class="lead">${esc(role.description || "")}</p>
+    ${role.access ? `<p><b>Access needed:</b> ${esc(role.access)}</p>` : ""}`;
+  if (!journeys.length) h += `<p class="empty">No journey is described for this role.</p>`;
+  for (const j of journeys) h += journeyBlock(j, true);
+  return h;
+}
+
+function journeyBlock(j, compact) {
+  let h = `<div class="card"><h4>${compact ? link(j.id) : esc(j.title)}</h4><p>${esc(j.goal || "")}</p><ol class="steps">`;
+  (j.steps || []).forEach(step => {
+    h += `<li>${md(step.text)}`;
+    const seen = new Set();
+    for (const rid of step.requirements || []) {
+      const text = DATA.rules[rid];
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      h += `<p class="rule">${esc(text)} <a href="#/requirement/${encodeURIComponent(rid)}" title="${esc(rid)}">→</a></p>`;
+    }
+    h += `</li>`;
+  });
+  return h + `</ol></div>`;
+}
+
+// The last time the journey was played in the real application (played_by: + _played.json).
+function playedBlock(j) {
+  if (!j.played_by) return "";
+  const r = j.played;
+  if (!r) return `<div class="suspect-box"><b>Never played.</b> Run <code>${esc(j.played_by)}</code>.</div>`;
+  const when = esc((r.date || "").replace("T", " ").replace("Z", " UTC"));
+  const versions = [r.extension && "extension " + r.extension, r.vscode && "VS Code " + r.vscode].filter(Boolean).join(", ");
+  return r.result === "passed"
+    ? `<p>${badge("played", "confirmed")} every step passed on ${when}${versions ? ` (${esc(versions)})` : ""} · <code>${esc(j.played_by)}</code></p>`
+    : `<div class="contradiction-box"><b>Failed when played</b> at step ${esc(String(r.step))} on ${when}: ${esc(r.error || "")}</div>`;
+}
+
+function pageJourney(id) {
+  const j = N[id];
+  const role = out(id, "performed_by")[0];
+  return `<div class="crumbs"><a href="#/">Overview</a> › ${role ? link(role) : ""} › Journey</div>
+    <h2 class="title">${esc(j.title)}</h2>${playedBlock(j)}${journeyBlock(j, false)}
+    <h3>Capabilities involved</h3><p>${out(id, "uses").map(c => link(c)).join(" · ")}</p>`;
+}
+
+// The triage of a suspect, and the ticket that tracks it as a link (review.suspects.006).
+function suspectMark(t) {
+  if (!t || !t.verdict) return "";
+  const ticket = t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.ticket ? "#" + t.ticket : "ticket")}</a>`
+                       : t.ticket ? esc("#" + t.ticket) : "";
+  return ` <em>(${esc([t.verdict, t.severity].filter(Boolean).join(", "))}${ticket ? " · " + ticket : ""})</em>`;
+}
+
+function reqTable(ids) {
+  if (!ids.length) return `<p class="empty">No requirement matches.</p>`;
+  return `<table><thead><tr><th>Requirement</th><th>Status</th><th>Conformance</th><th class="num">Tests</th></tr></thead><tbody>` +
+    ids.map(rid => {
+      const r = N[rid];
+      return `<tr class="row" onclick="location.hash='#/requirement/${encodeURIComponent(rid)}'">
+        <td>${esc(r.title)}<br><span class="mono" style="color:var(--muted)">${esc(rid)}</span>
+            ${(r.suspect || []).length || r.suspect_withheld ? badge("suspect") : ""}</td>
+        <td>${badge(r.status)}</td><td>${badge(r.conformance)}</td>
+        <td class="num">${testsOf(rid).length}</td></tr>`;
+    }).join("") + `</tbody></table>`;
+}
+
+function pageCapability(id) {
+  const c = N[id];
+  const scope = c.scope || {};
+  const reqs = out(id, "contains");
+  const journeys = [...new Set(inc(id, "uses"))];
+  const pid = productOf(id);
+  return `<div class="crumbs"><a href="#/">Overview</a> › ${pid ? link(pid) : ""} › <span class="mono">${esc(c.module)}</span></div>
+    <h2 class="title">${esc(c.title)}</h2><p class="lead">${esc(c.description || "")}</p>
+    <dl class="kv">
+      <dt>Capability</dt><dd class="mono">${esc(id)}</dd>
+      ${scope.in ? `<dt>In scope</dt><dd>${scope.in.map(esc).join("; ")}</dd>` : ""}
+      ${scope.out && scope.out.length ? `<dt>Out of scope</dt><dd>${scope.out.map(esc).join("; ")}</dd>` : ""}
+      <dt>Journeys</dt><dd>${journeys.map(j => link(j)).join(" · ") || "—"}</dd>
+    </dl>
+    <h3>Requirements</h3>${reqTable(reqs)}`;
+}
+
+function pageRequirement(id) {
+  const r = N[id];
+  const cap = N[r.capability];
+  const scen = out(id, "has_scenario").map(s => N[s]);
+  const code = inc(id, "implements").map(a => N[a]);
+  const tests = testsOf(id).map(a => N[a]);
+  const journeys = [...new Set(inc(id, "encounters"))];
+  const roles = out(id, "concerns");
+  const art = a => {
+    const url = codeUrl(a);
+    const label = `<code>${esc(a.symbol)}</code> <span style="color:var(--muted)">${esc(a.path)}</span>`;
+    return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label}
+            ${a.resolved ? "" : badge("not found", "obsolete")}</li>`;
+  };
+  return `<div class="crumbs"><a href="#/">Overview</a> › ${link(cap.id)}</div>
+    <h2 class="title">${esc(r.title)}</h2>
+    <div class="filters"><span class="mono">${esc(id)}</span> ${badge(r.status)} ${badge(r.conformance)}
+      ${r.feature ? badge(r.feature, "x") : ""}</div>
+    <p style="font-size:16px">${md(r.statement_filled || r.statement)}</p>
+    ${Object.keys(r.statement_by_product || {}).length > 1 ? `<ul>${Object.entries(r.statement_by_product).map(([p, s]) =>
+        `<li>${link(p)}: ${md(s)}</li>`).join("")}</ul>` : ""}
+    ${Object.entries(r.not_applicable || {}).map(([p, why]) =>
+        `<div class="suspect-box"><b>Not applicable in</b> ${link(p)}: ${md(why)}</div>`).join("")}
+    ${(r.contradiction || []).map(s => `<div class="contradiction-box"><b>Contradiction.</b> ${md(s)}</div>`).join("")}
+    ${(r.suspect || []).map((s, i) => `<div class="suspect-box"><b>Suspect behaviour.</b> ${md(s)}${suspectMark((r.suspect_triage || [])[i])}</div>`).join("")}
+    ${r.suspect_withheld ? `<p class="withheld">${r.suspect_withheld} suspect${r.suspect_withheld > 1 ? "s" : ""} left out of this publication.</p>` : ""}
+    ${DATA.rules[id] ? `<p><b>In plain words:</b> ${esc(DATA.rules[id])}</p>` : ""}
+    <dl class="kv">
+      <dt>Journeys</dt><dd>${journeys.map(j => link(j)).join(" · ") || "—"}</dd>
+      <dt>Roles</dt><dd>${roles.map(x => link(x)).join(" · ") || "—"}</dd>
+    </dl>
+    <h3>Scenarios</h3>
+    ${scen.map(s => `<div class="scenario"><b>${esc(s.title)}</b>${(s.steps || []).map(st =>
+        `<div><b class="kw">${esc(st.keyword)}</b> ${md(st.text)}</div>`).join("")}
+        ${inc(s.id, "verifies").length ? `<div style="color:var(--muted);font-size:13px">verified by ${inc(s.id, "verifies").map(t => `<code>${esc(N[t].symbol)}</code>`).join(", ")}</div>` : ""}</div>`).join("")}
+    <h3>Code <span class="badge">${code.length}</span></h3><ul>${code.map(art).join("")}</ul>
+    <h3>Tests <span class="badge">${tests.length}</span></h3>
+    ${tests.length ? `<ul>${tests.map(art).join("")}</ul>` : `<p class="empty">No test verifies this requirement.</p>`}`;
+}
+
+function pageRequirements(params) {
+  const f = {status: params.get("status") || "", suspect: params.get("suspect") === "1",
+             untested: params.get("untested") === "1", role: params.get("role") || "",
+             product: params.get("product") || ""};
+  let ids = byType("requirement").map(r => r.id);
+  if (f.product) { const caps = new Set(capsOf(f.product).map(c => c.id)); ids = ids.filter(id => caps.has(N[id].capability)); }
+  if (f.status) ids = ids.filter(id => N[id].status === f.status);
+  if (f.suspect) ids = ids.filter(id => (N[id].suspect || []).length || N[id].suspect_withheld);
+  if (f.untested) ids = ids.filter(id => !testsOf(id).length);
+  if (f.role) ids = ids.filter(id => out(id, "concerns").includes(f.role));
+  const q = (k, v) => { const p = new URLSearchParams(params); v ? p.set(k, v) : p.delete(k); return "#/requirements?" + p; };
+  const chip = (label, on, href) => `<a class="chip ${on ? "on" : ""}" href="${href}">${esc(label)}</a>`;
+  return `<h2 class="title">All requirements</h2>
+    <div class="filters">
+      ${["confirmed", "assumed", "contradictory", "proposed"].map(s => chip(s, f.status === s, q("status", f.status === s ? "" : s))).join("")}
+      ${chip("suspect", f.suspect, q("suspect", f.suspect ? "" : "1"))}
+      ${chip("untested", f.untested, q("untested", f.untested ? "" : "1"))}
+    </div>
+    <div class="filters">${PRODUCTS.map(p => chip(p.title, f.product === p.id, q("product", f.product === p.id ? "" : p.id))).join("")}</div>
+    <div class="filters">${byType("role").map(r => chip(r.title, f.role === r.id, q("role", f.role === r.id ? "" : r.id))).join("")}</div>
+    <p style="color:var(--muted)">${ids.length} requirement(s)</p>${reqTable(ids)}`;
+}
+
+function pageSearch(term) {
+  const t = term.toLowerCase();
+  const hit = n => [n.id, n.title, n.statement, n.goal, n.description, n.symbol, n.path,
+                    ...(n.suspect || []), ...(n.contradiction || []), ...((n.steps || []).map(s => s.text))]
+                    .some(v => v && String(v).toLowerCase().includes(t));
+  const groups = {journey: "Journeys", requirement: "Requirements", capability: "Capabilities", artifact: "Code and tests", role: "Roles"};
+  let h = `<h2 class="title">Search: “${esc(term)}”</h2>`;
+  for (const [type, label] of Object.entries(groups)) {
+    const found = byType(type).filter(hit).slice(0, 60);
+    if (!found.length) continue;
+    h += `<h3>${label} <span class="badge">${found.length}</span></h3><ul>`;
+    for (const n of found) {
+      if (type === "artifact") {
+        const reqs = out(n.id, "implements").concat(out(n.id, "verifies")).map(x => x.split("#")[0]);
+        h += `<li><code>${esc(n.symbol)}</code> <span style="color:var(--muted)">${esc(n.path)}</span> → ${[...new Set(reqs)].map(x => link(x)).join(", ")}</li>`;
+      } else h += `<li>${link(n.id)}</li>`;
+    }
+    h += `</ul>`;
+  }
+  return h;
+}
+
+// The map of a product (review.summary.009), drawn as an SVG from the map the
+// build inlined (DATA.maps, review.summary.010): roles → journeys → the
+// requirements they meet → capabilities, and the requirements no journey meets apart.
+function pageGraph(params) {
+  const pid = params.get("product") || (PRODUCTS[0] && PRODUCTS[0].id);
+  const m = (DATA.maps || {})[pid] || {columns: [], roles: [], journeys: [], requirements: [], capabilities: [], apart: [], links: []};
+  const roles = m.roles, journeys = m.journeys, reqs = m.requirements, caps = m.capabilities, apart = m.apart;
+  const W = 1080, colX = [20, 220, 480, 810], colW = [180, 240, 310, 250], rowH = 30, top = 50;
+  const pos = {};
+  // top-aligned: with many capabilities, centring pushed roles off-screen
+  const place = (list, col, from) => list.forEach((n, i) => pos[n.id] = {x: colX[col], y: from + i * rowH, w: colW[col]});
+  place(roles, 0, top); place(journeys, 1, top); place(reqs, 2, top); place(caps, 3, top);
+  // apart: under the requirements the journeys meet, after a gap and a title, with no link
+  const apartTitle = top + reqs.length * rowH + (reqs.length ? 30 : 0);
+  place(apart, 2, apartTitle + 16);
+  const H = Math.max(roles.length, journeys.length, caps.length, reqs.length + (apart.length ? apart.length + 2 : 0)) * rowH + 70;
+  const path = (a, b) => {
+    const p = pos[a], q = pos[b];
+    const x1 = p.x + p.w, y1 = p.y + 11, x2 = q.x, y2 = q.y + 11, mx = (x1 + x2) / 2;
+    return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Map of roles, journeys, requirements and capabilities">`;
+  m.columns.forEach((c, i) => svg += `<text class="col-title" x="${colX[i]}" y="24">${esc(c.title)}</text>`);
+  if (apart.length) svg += `<text class="col-title" x="${colX[2]}" y="${apartTitle + 6}">Met by no journey</text>`;
+  m.links.filter(k => pos[k.from] && pos[k.to]).forEach(k =>
+    svg += `<path class="edge${k.dashed ? " direct" : ""}" data-a="${esc(k.from)}" data-b="${esc(k.to)}" d="${path(k.from, k.to)}"/>`);
+  for (const n of roles.concat(journeys, reqs, caps, apart)) {
+    const p = pos[n.id], type = (N[n.id] || {}).type || "requirement";
+    const label = type === "requirement" ? n.id + "  " + n.title : n.title, max = Math.floor(p.w / 6.6);
+    svg += `<g class="node${type === "requirement" && !reqs.includes(n) ? " apart" : ""}" data-id="${esc(n.id)}" onclick="location.hash='#/${type}/${encodeURIComponent(n.id)}'">
+      <title>${esc(n.id + " — " + n.title)}</title>
+      <rect x="${p.x}" y="${p.y}" width="${p.w}" height="22"/>
+      <text x="${p.x + 9}" y="${p.y + 15}">${esc(label.length > max ? label.slice(0, max - 2) + "…" : label)}</text></g>`;
+  }
+  svg += `</svg>`;
+  setTimeout(() => {
+    document.querySelectorAll("svg .node").forEach(g => {
+      const id = g.dataset.id;
+      g.addEventListener("mouseenter", () => {
+        const linked = new Set([id]);
+        document.querySelectorAll("svg .edge").forEach(e => {
+          const on = e.dataset.a === id || e.dataset.b === id;
+          e.classList.toggle("hl", on);
+          if (on) { linked.add(e.dataset.a); linked.add(e.dataset.b); }
+        });
+        document.querySelectorAll("svg .node").forEach(x => x.classList.toggle("hl", linked.has(x.dataset.id)));
+      });
+    });
+  });
+  const tabs = PRODUCTS.map(p => `<a class="chip ${p.id === pid ? "on" : ""}" href="#/graph?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a>`).join("");
+  return `<h2 class="title">Map</h2><p class="lead">Who does what, the requirements each journey meets in the order of its steps, and the capabilities holding them. Apart: the requirements no journey meets. Dashed: a role concerned by a capability's requirements that no journey links yet. Hover to follow the links, click to open.</p>
+    <div class="filters">${tabs}</div>
+    <div class="card" style="overflow-x:auto">${svg}</div>`;
+}
+
+// ---------------------------------------------------------------- router
+function route() {
+  const hash = location.hash || "#/";
+  const [path, query] = hash.split("?");
+  const params = new URLSearchParams(query || "");
+  const parts = path.replace(/^#\//, "").split("/").map(decodeURIComponent);
+  let html;
+  if (!parts[0]) html = pageOverview();
+  else if (parts[0] === "graph") html = pageGraph(params);
+  else if (parts[0] === "requirements") html = pageRequirements(params);
+  else if (parts[0] === "search") html = pageSearch(params.get("q") || "");
+  else if (N[parts[1]]) html = ({role: pageRole, capability: pageCapability, requirement: pageRequirement,
+                                 journey: pageJourney, scenario: id => pageRequirement(N[id].requirement),
+                                 product: pageProduct, summary: pageSummary}[parts[0]] || pageOverview)(parts[1]);
+  else html = `<p class="empty">Nothing at ${esc(hash)}.</p>`;
+  document.getElementById("page").innerHTML = html + `<div class="footer">Generated from the specification graph
+    (version ${esc(G.version)}, sources of ${esc(G.source_date)}${DATA.repo.ref ? ", commit " + esc(DATA.repo.ref.slice(0, 10)) : ""}).
+    Edit the files under <code>openspec/</code>, never this page.</div>`;
+  renderNav(path === "#/" || path === "#" ? "#/" : path);
+  document.querySelector("main").scrollTop = 0;
+}
+document.getElementById("product-title").textContent = "Specifications";
+document.title = PRODUCTS.map(p => p.title).join(" · ") + " — specifications";
+document.getElementById("meta").textContent =
+  `${PRODUCTS.length} products · ${byType("requirement").length} requirements · ${byType("journey").length} journeys · graph ${G.version}`;
+let timer;
+document.getElementById("search").addEventListener("input", e => {
+  clearTimeout(timer);
+  const v = e.target.value.trim();
+  timer = setTimeout(() => { location.hash = v ? "#/search?q=" + encodeURIComponent(v) : "#/"; }, 200);
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

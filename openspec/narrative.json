@@ -1,0 +1,380 @@
+{
+ "overview:product.diloom": {
+  "input": "f0cdc5ba0821be24",
+  "output": {
+   "paragraphs": [
+    {
+     "text": "diloom keeps the functional specifications of an existing code base under version control, next to the code they describe. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.",
+     "sources": [
+      "product.diloom",
+      "role.developer",
+      "role.product-owner"
+     ]
+    },
+    {
+     "text": "diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
+     "sources": [
+      "cap.connectors.init",
+      "cap.connectors.links",
+      "cap.vscode.panel",
+      "cap.vscode.changes",
+      "cap.review.behaviour",
+      "cap.review.work"
+     ]
+    },
+    {
+     "text": "A product owner groups units into products and writes user journeys, without reading the code. Each product is summarised by business domain on one page, and the steps of a journey cite the requirements they meet.",
+     "sources": [
+      "role.product-owner",
+      "journey.organise-products",
+      "cap.review.summary",
+      "journey.start-a-journey"
+     ]
+    },
+    {
+     "text": "A team may connect a tracker, a code host or a documentation tool, or none at all, and diloom works either way. A build requested on the tracker can be carried out by the developer's own coding assistant, and the developer reviews the result before submitting it or discarding it.",
+     "sources": [
+      "cap.connectors.roles",
+      "cap.connectors.tickets",
+      "cap.agent.local",
+      "cap.vscode.builds"
+     ]
+    }
+   ]
+  }
+ },
+ "rules:cap.agent.local": {
+  "input": "a82ea0f002f19778",
+  "output": {
+   "rules": [
+    {
+     "id": "agent.local.001",
+     "text": "You see the open tickets marked for diloom that nobody has taken yet, with their key, title, kind of work and requirements."
+    },
+    {
+     "id": "agent.local.002",
+     "text": "When you start a run on a ticket, the ticket is assigned to you and a comment on it says that your agent is building it."
+    },
+    {
+     "id": "agent.local.003",
+     "text": "Each run works in its own separate copy of the project, on a branch named after the ticket and started from the project's base branch, so your own working copy stays as it was."
+    },
+    {
+     "id": "agent.local.004",
+     "text": "The run uses your own coding assistant without asking you anything, and the assistant may read, edit, commit, run diloom and the project's test commands, but may never push."
+    },
+    {
+     "id": "agent.local.005",
+     "text": "When the assistant finishes with commits, the run is marked ready for review with its commits, the files changed and the assistant's summary, and nothing is pushed."
+    },
+    {
+     "id": "agent.local.006",
+     "text": "When the assistant ends with a question instead of commits, the question is posted on the ticket and the run waits for an answer."
+    },
+    {
+     "id": "agent.local.009",
+     "text": "When you submit a run that is ready for review, its branch is pushed and a change request is opened that closes the ticket, or that names the ticket's key when the tracker is another tool."
+    },
+    {
+     "id": "agent.local.010",
+     "text": "When you discard a run, its separate copy and branch are removed and the ticket is given back, unassigned, with a comment saying so."
+    },
+    {
+     "id": "agent.local.011",
+     "text": null
+    }
+   ]
+  }
+ },
+ "rules:cap.connectors.init": {
+  "input": "0cb9e97a65a30b2a",
+  "output": {
+   "rules": [
+    {
+     "id": "connectors.init.001",
+     "text": "You can ask what would be proposed for a folder, the kind of code recognised and the parts to describe, without anything being written."
+    },
+    {
+     "id": "connectors.init.002",
+     "text": "When a folder holds several applications rather than one, each is listed with its kind, its parts and how to set it up, and nothing is written."
+    }
+   ]
+  }
+ },
+ "rules:cap.review.behaviour": {
+  "input": "0237092be21bdb40",
+  "output": {
+   "rules": [
+    {
+     "id": "review.behaviour.013",
+     "text": null
+    }
+   ]
+  }
+ },
+ "rules:cap.review.work": {
+  "input": "bb55795ff81a30a9",
+  "output": {
+   "rules": [
+    {
+     "id": "review.work.001",
+     "text": "When a developer asks for the work in progress, the system lists the functions that were added, changed or removed since the starting point, including new files not yet tracked, and leaves out functions where only comments, formatting or position changed."
+    },
+    {
+     "id": "review.work.002",
+     "text": "The system lists the tests that exercise each changed function, including those that call it, reach it through its web address, or are linked to its requirements, along with the tests that were themselves changed; when none is found, it lists the tests of the functions that call it and says through which ones, and when there are many, it shows the most direct ones first, with tests from the same add-on first in Odoo."
+    },
+    {
+     "id": "review.work.003",
+     "text": "The system lists separately the new or changed functions that no test was found for, noting that a test may still reach them another way."
+    },
+    {
+     "id": "review.work.004",
+     "text": "When the project has written requirements, the system lists those attached to changed or removed functions, each with its identifier, the line where it is written, and the functions concerned, and says nothing about them otherwise."
+    },
+    {
+     "id": "review.work.005",
+     "text": "The system gives the command that runs the listed tests with the project's testing tool, splitting it by file when there are more than sixty tests, and when it cannot determine the command, as in Odoo, it lists the tests by the names the tool uses instead."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.builds": {
+  "input": "f81558cedd3d3c4d",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.builds.001",
+     "text": "For each project, the view shows the tickets waiting for a build and the agent's runs with their state, updated whenever a run changes."
+    },
+    {
+     "id": "vscode.builds.002",
+     "text": "When you ask the agent to build a ticket, the run starts in the background, its progress shows in the status bar and its output in a separate output pane, and you are told when and how it ends."
+    },
+    {
+     "id": "vscode.builds.003",
+     "text": "When you review a run, you see the assistant's summary and can open each changed file as a comparison with the starting point of the run."
+    },
+    {
+     "id": "vscode.builds.004",
+     "text": "From the view you can submit a run that is ready for review and then open its change request, or discard a run after confirming."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.changes": {
+  "input": "b47a0504ec32522f",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.changes.001",
+     "text": "The view works in every folder of the workspace without any setup, compares against the start of the branch or the version you chose, and its title says which one."
+    },
+    {
+     "id": "vscode.changes.002",
+     "text": "The changes are listed in a fixed order, with the sections that matter opened and highlighted and the others folded away, the routes that one change touches grouped on a single line that expands, a headline above them with one entry per folder when the workspace has several, and the diloom icon counts the routes that lost all their guards and the access rights that were widened."
+    },
+    {
+     "id": "vscode.changes.003",
+     "text": "Clicking a line opens its file at that line, or shows the file as it was when the route or rule no longer exists, and you can open the file as it was before and after the change."
+    },
+    {
+     "id": "vscode.changes.004",
+     "text": "The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own."
+    },
+    {
+     "id": "vscode.changes.007",
+     "text": "After the effects on routes and rules, the view lists the requirements to keep true, the functions with no test found, and the functions with tests; opening a requirement shows its sheet with the changed functions beneath it, opening a function shows its code with its tests beneath it, and if the project keeps its specs apart from its code, you can tell diloom which folder holds them."
+    },
+    {
+     "id": "vscode.changes.008",
+     "text": "Clicking the view's test button, which appears when there are tests to run, runs them in a terminal at the top of the repository using your test command setting if you have set one, filling in the tests and the Odoo add-ons that hold them, or otherwise the command diloom finds; if there is no command at all, the tests are copied to your clipboard and you are offered the chance to set one, and the tests never run on their own."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.extension": {
+  "input": "eddf4e6cb775517f",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.extension.004",
+     "text": "Setting up specs asks where to keep them, with the code or in a separate folder, uses specs already there only once you agree, says why when it fails, and ends by naming a small unit to start with."
+    },
+    {
+     "id": "vscode.extension.007",
+     "text": "Longer work runs in a terminal that stays open with what it printed, and you are told when it stopped on an error; once the site is built you are offered to open it."
+    },
+    {
+     "id": "vscode.extension.008",
+     "text": "To extract a unit you pick one without requirements, see its size, its expected cost and the warning that its code is sent to the provider of the model, then run it on Claude Code or hand it to your assistant; a unit too big for one pass is to be split first."
+    },
+    {
+     "id": "vscode.extension.009",
+     "text": "You can create a product by giving it a title, and move selected units to an existing product, a new one or none; you are told where they are now and offered to rebuild the site, because the maps change only then."
+    },
+    {
+     "id": "vscode.extension.011",
+     "text": "You can have the journeys of a product drafted, which is refused with a warning when it has no requirement, and are told when they are there, or start a new journey by choosing a product, a role and a task title."
+    },
+    {
+     "id": "vscode.extension.012",
+     "text": "You can search every requirement by title or statement, each marked as contradictory, suspect or confirmed, and open the one you pick in the requirement panel."
+    },
+    {
+     "id": "vscode.extension.015",
+     "text": "Before anything is written, you see what the folder holds: you choose the application to describe when there are several, and are told when there is no code that can be described."
+    },
+    {
+     "id": "vscode.extension.017",
+     "text": "When an extraction ends, you are told how many requirements were written and how many have something to check, and can read them at once; you are also told when it stopped early, wrote nothing or needs corrections."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.graph": {
+  "input": "6bb2514523d15f09",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.graph.006",
+     "text": null
+    },
+    {
+     "id": "vscode.graph.007",
+     "text": null
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.journeys": {
+  "input": "9ed4f37979c8b8f9",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.journeys.005",
+     "text": "The view lists each product with its journeys, then an \"In no product\" group for journeys without a product, or says \"No product yet: create one in the Specs view.\" when there is no product."
+    },
+    {
+     "id": "vscode.journeys.006",
+     "text": "Each product shows its number of journeys and how many of its requirements are met, turns yellow when fewer than half are met, and explains in its tooltip that technical requirements are left out."
+    },
+    {
+     "id": "vscode.journeys.007",
+     "text": "Each journey shows its title, its role and number of steps, and whether it is a draft, and clicking it opens the journey file."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.panel": {
+  "input": "2834ca53b7dd0514",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.panel.001",
+     "text": "A requirement opens in a single panel beside the editor, titled with its id, which is reused for the next requirements and forgets its history when you close it."
+    },
+    {
+     "id": "vscode.panel.004",
+     "text": "The requirement sheet shows where the requirement belongs, its title, its status badges, its statement, its version per product when there are several, its validations, its contradictions and suspicions, and its scenarios with their steps."
+    },
+    {
+     "id": "vscode.panel.005",
+     "text": "The sheet lists the linked code and tests, flags changed files, warns \"No test verifies this requirement.\" when there are no tests, and lists the journeys and roles that concern the requirement."
+    },
+    {
+     "id": "vscode.panel.007",
+     "text": "From the sheet you can open the requirement's spec and any linked code, test, scenario, capability, journey or role at its line in the editor; elements without a location are shown as plain text."
+    },
+    {
+     "id": "vscode.panel.008",
+     "text": "Clicking Copy id copies the requirement id and shows \"Copied\" with the id in the status bar for 2 seconds."
+    },
+    {
+     "id": "vscode.panel.009",
+     "text": "The sheet offers the assistant actions that apply to the requirement, and clicking one sends a ready-made request about it to your coding assistant."
+    },
+    {
+     "id": "vscode.panel.012",
+     "text": "When you open a file from the requirement sheet, the cursor lands on the opened line in that file so that you can type there at once."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.projects": {
+  "input": "4443d1ba764f14e6",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.projects.007",
+     "text": null
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.prompts": {
+  "input": "77a5861ecbe14c75",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.prompts.001",
+     "text": "Every request about a requirement starts with its id, title, status, where it is written, its statement, its contradictions and suspicions, its scenarios and its linked code and tests, saying so when no code or no test is linked yet."
+    },
+    {
+     "id": "vscode.prompts.003",
+     "text": "The test request asks the assistant to write and run a test that follows the scenarios and the project's test habits, to stop and report rather than change the code when the requirement is not met, and then to update the spec and link the test."
+    },
+    {
+     "id": "vscode.prompts.008",
+     "text": "The request is always copied to the clipboard and, by default, opened in Claude Code when it is installed; otherwise you are told to paste it into your coding assistant."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.units": {
+  "input": "48cade922ca8d700",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.units.006",
+     "text": "When products exist, units are grouped under their product, with a \"No product\" group for the rest; otherwise units are listed without grouping."
+    },
+    {
+     "id": "vscode.units.007",
+     "text": "Each product shows its title, its number of units and how many are extracted, flags in yellow a vision still to write, and opens the product page when clicked, while the \"No product\" group asks you to move its units to a product."
+    },
+    {
+     "id": "vscode.units.008",
+     "text": "Each unit shows its number of requirements and how many are to review, or that it is still to extract, with the expected cost, or to split first when it is too big for one pass; its tooltip gives its size and warns that requirements will be assumed when it has no tests."
+    },
+    {
+     "id": "vscode.units.011",
+     "text": "As long as no requirement is written, a sentence above the list says that extracting a unit writes its requirements and that you then check them."
+    }
+   ]
+  }
+ },
+ "rules:cap.vscode.views": {
+  "input": "e5d08c574a475eb8",
+  "output": {
+   "rules": [
+    {
+     "id": "vscode.views.001",
+     "text": null
+    },
+    {
+     "id": "vscode.views.006",
+     "text": "The This file view lists the parts of the file you are editing that are linked to requirements, with their line, and under each the requirements it implements or tests."
+    },
+    {
+     "id": "vscode.views.009",
+     "text": "Clicking an item opens its place in the spec or the code, or opens the requirement in the panel."
+    },
+    {
+     "id": "vscode.views.010",
+     "text": "The status bar shows how many requirements the current file is linked to and how many are suspect, and clicking it opens the This file view; it stays empty when there are no specs, none is written yet or none is linked, and shows a warning when no project could be read."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,69 @@
+# Framework pack: a Django back end (Django REST framework included) with a
+# React / Next.js or Vue front end in the same repository.
+# Routes are not read from decorators: diloom/django_profile.py flattens the URL
+# configuration and the REST routers (each standard and extra action of a view
+# set), and gives each route its guards (the permission classes of its view,
+# those its action overrides, the project defaults, login_required-like
+# decorators and mixins) and `public` when none applies. Front-end functions are
+# linked to the routes their URL strings name, relative ones included
+# (`documents/${id}/accesses/` under the client's /api/v1.0/), so a screen's
+# action, the client call and the view are one call chain.
+id: django
+language: ts                     # component and JSX handling of the front end
+entries:
+  kinds: [route, ui_action, page, server_action, middleware]
+  # Management commands, signal receivers, Celery tasks.
+  named_methods: '^(?:handle|\w+_task|receive_\w+|on_\w+)$'
+calls:
+  self: 'self\.(\w+)\(|this\.(\w+)\('
+  static: '\b([A-Za-z_]\w*)\.(\w+)\('
+  instance: '(?<![\w.])(\w+)\('
+  generic: [print, len, str, int, float, bool, dict, list, set, tuple, sorted, open, isinstance, getattr,
+            setattr, hasattr, range, enumerate, zip, map, filter, min, max, sum, any, all, format, join,
+            get, items, keys, values, append, extend, update, pop, strip, split, replace, startswith,
+            endswith, lower, upper, first, exists, count, save, delete, create, get_object,
+            get_queryset, get_serializer, is_valid, super, Response, _, gettext, gettext_lazy,
+            useState, useEffect, useMemo, useCallback, useRef, useQuery, useMutation, useQueryClient,
+            ref, reactive, computed, watch, onMounted, nextTick, fetch, then, catch, json, String, Number,
+            Boolean, Array, Object, JSON, parseInt, console, Promise, Error, encodeURIComponent, push,
+            setTimeout, emit, t, mutate, invalidateQueries]
+# No `guards.server`: a guard is never a string found in the code read. A route's guards
+# come from the routes table (its permission classes, decorators, mixins and the project
+# defaults); a management command or a Celery task is no route, so has none; a front-end
+# action is as guarded as the routes it calls.
+guards: {}
+routes:
+  public_if: '"public": true'                    # no permission, decorator, mixin nor default applies
+  guarded_if: '"public": false'
+http_links:
+  prefixes: ['']
+  relative: true                                 # `documents/${id}/` the client puts under its prefix
+  strip: '^/(?:api/)?(?:v\d+(?:\.\d+)*/)?'       # the versioned API prefix, on both sides
+  verb_helpers: {get: GET, post: POST, put: PUT, patch: PATCH, delete: DELETE, del: DELETE}
+inputs:
+  parameters: true
+  identifier: '(^|_)(id|ids|pk|key|uuid|slug|path|file|files|token|url|redirect|next|role)$|Ids?$|Id$'
+  request: ['request\.(?:data|query_params|GET|POST|FILES|body|COOKIES|headers|META)', 'self\.kwargs',
+            'useParams\(', 'useSearchParams\(', 'useRouter\(', 'route\.params', 'route\.query']
+effects:
+  write: ['\.objects\.(?:create|update|bulk_create|bulk_update|get_or_create|update_or_create)\(',
+          '\.save\(', '\.delete\(', 'serializer\.save\(', 'perform_(?:create|update|destroy)\(',
+          'method:\s*[''"](?:POST|PUT|PATCH|DELETE)', '\b(?:post|put|patch|delete)\(\s*[`''"]']
+  send: ['send_mail\(', 'send_mass_mail\(', 'EmailMessage', 'EmailMultiAlternatives', 'mail_admins\(']
+  file: ['default_storage\.', 'FileResponse', 'StreamingHttpResponse', '\.write_bytes\(', '\.write_text\(',
+         'FormData\(', 'shutil\.', 'os\.(?:remove|unlink|rename|replace)\(']
+  external: ['requests\.', 'httpx\.', 'urllib\.request', 'subprocess\.', 'boto3\.']
+  job: ['\.delay\(', '\.apply_async\(', 'shared_task', 'celery', 'transaction\.on_commit\(']
+# Rules the code declares, read by `diloom declared` (no model): route access from the
+# routes table, unique and check constraints, choices and validators of models and serializers.
+declared: {}
+# Extraction requests: one per API resource (a router registration, else the last
+# segment of the path), holding its routes, the other methods of its views, its
+# serializers, permission classes and models, and the front-end code calling it.
+# A front end: one per feature folder (src/features/docs/doc-share), its screens,
+# hooks and client calls together.
+bundle:
+  by_resource: true
+  by_feature: true
+  leftovers_by_file: true
+  entries_by_signature: true

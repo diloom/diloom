@@ -1,0 +1,126 @@
+# diloom-emitted: f9baf7049d109833
+# diloom-request: 6292158740281ca7
+title: Requirement sheet panel
+description: A webview panel beside the editor that shows one requirement of the graph as a sheet, with navigation, links to code and tests, and assistant actions.
+purpose: >-
+  Lets a developer or product owner read a requirement in full (statement, status, scenarios,
+  linked code, tests, journeys and roles) without leaving VS Code. The panel keeps a navigation
+  history, opens linked files at the right line, and offers buttons that hand the requirement
+  to the coding assistant or check staged changes for drift.
+scope_in:
+  - single reusable webview panel for requirements
+  - navigation history with Back
+  - requirement sheet rendering (badges, statement, per-product variants, scenarios, code, tests, journeys, roles)
+  - sibling requirement tabs for a code artifact
+  - uncommitted-change notice and drift check
+  - messages from the webview (open, req, back, copy, ask, drift)
+  - HTML escaping and content security policy
+scope_out:
+  - building or loading the graph
+  - prompt wording sent to the assistant
+  - opening files (delegated to the diloom.openLocation command)
+  - drift judgement itself (delegated to diloom.driftStaged)
+requirements:
+  - name: Single requirement panel beside the editor
+    feature: panel lifecycle
+    status: assumed
+    shall: open one webview panel titled with the requirement id beside the active editor without taking focus, reuse and reveal it for later requirements, and forget its history when the user closes it
+    code: [1, 2]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [first opening, no requirement panel is open, the user shows requirement R1, a panel opens beside the editor without focus and is titled R1]
+      - [reuse, the panel shows R1, the user shows R2, the same panel is revealed and now shows R2]
+      - [close, the panel has a history, the user closes the panel, the history is emptied]
+  - name: Navigation history with Back
+    feature: navigation
+    status: assumed
+    shall: record each distinct requirement shown (with its spec root and artifact context) in a history capped at 50 entries, show a Back button when there is more than one entry, and return to the previous entry on Back
+    code: [2, 3, 7]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [same entry not duplicated, the panel shows R1 in context A, R1 is shown again in context A, the history is unchanged]
+      - [back, the user went from R1 to R2, the user clicks Back, the panel shows R1 again]
+      - [cap, the history holds 50 entries, a new requirement is shown, the oldest entry is dropped]
+  - name: Re-render on graph change and when entry is missing
+    feature: rendering
+    status: assumed
+    shall: re-render the sheet whenever the model changes, keep only the latest of concurrent renders, and show the project or model error ("No graph loaded." by default) when no graph is loaded, or a notice when the requirement is no longer in the graph
+    code: [1, 4, 6]
+    roles: [role.system, role.developer]
+    scenarios:
+      - [graph rebuilt, the panel shows R1, the graph is reloaded, the sheet is rendered again from the new graph]
+      - [requirement removed, the panel shows R1, R1 disappears from the graph, the panel says R1 is not in the graph any more]
+      - [no graph, the project graph failed to load, the panel renders, the project error message is shown]
+  - name: Requirement sheet content
+    feature: sheet
+    status: assumed
+    shall: show the module and capability breadcrumb, the title, badges for status, conformance, feature and suspect, the filled statement (else the raw statement), per-product statements when there are several, not-applicable notices, per-product validation badges, contradiction and suspect lists, and scenarios with their steps
+    code: [7, 11, 13]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [filled statement, a requirement has statement_filled and statement, the sheet is shown, statement_filled is displayed]
+      - [contradiction, a requirement has contradictions, the sheet is shown, a red Contradiction section lists them]
+      - [not applicable, a requirement is not applicable in product P, the sheet is shown, a warning names P and the reason]
+  - name: Linked code, tests, journeys and roles
+    feature: traceability
+    status: assumed
+    shall: list the linked code and tests with symbol, kind, path:line, the count of other requirements sharing the artifact and a modified badge for changed files, warn "No test verifies this requirement." when there are no tests, and list the journeys (with role and step text) and roles that concern the requirement
+    code: [7, 8, 9]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [no test, a requirement has no verifying test, the sheet is shown, the warning No test verifies this requirement. is displayed]
+      - [shared artifact, a function implements three requirements, the sheet lists it, it shows +2 other req]
+      - [journey step, a journey encounters the requirement at step 2, the sheet is shown, the journey is listed with step 2 text and its role]
+  - name: Sibling requirement tabs for an artifact context
+    feature: navigation
+    status: assumed
+    shall: when the requirement is opened from a code artifact implementing several requirements, show "<symbol> implements N requirements" with one tab per requirement coloured by status (red contradictory, yellow suspect, green confirmed, grey otherwise), and keep that context when switching to a sibling but drop it for a requirement outside the artifact
+    code: [3, 7, 11]
+    roles: [role.developer]
+    scenarios:
+      - [tabs shown, a function implements R1 and R2, R1 is opened from that function, tabs R1 and R2 are shown with R1 active]
+      - [leave context, the panel shows R1 in context A, the user follows a link to R9 not linked to A, R9 is shown without tabs]
+  - name: Open linked locations in the editor
+    feature: navigation
+    status: assumed
+    shall: open the spec source of the requirement (Open in spec) and any linked code, test, scenario, capability, journey or role at its file and line in the first editor column, rendering elements without a location as plain text
+    code: [3, 7, 8, 9, 10]
+    roles: [role.developer]
+    scenarios:
+      - [open code, the sheet lists a function at src/a.ts:12, the user clicks it, src/a.ts opens at line 12 in column one]
+      - [no location, a role node has no source, the sheet is shown, its name is plain text without link]
+  - name: Copy requirement id
+    feature: actions
+    status: assumed
+    shall: copy the requirement id to the clipboard when Copy id is clicked and show "Copied <id>" in the status bar for 2 seconds
+    code: [3, 7]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [copy, the panel shows R1, the user clicks Copy id, R1 is in the clipboard and the status bar says Copied R1]
+  - name: Ask the assistant about the requirement
+    feature: assistant actions
+    status: assumed
+    shall: show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing
+    code: [3, 5, 7]
+    roles: [role.developer]
+    scenarios:
+      - [ask, the panel shows R1 and an action applies, the user clicks that action, a prompt about R1 is sent to the coding assistant]
+      - [missing requirement, the requirement is no longer in the graph, an ask message arrives, nothing is sent]
+  - name: Uncommitted changes notice and drift check
+    feature: drift
+    status: assumed
+    shall: when linked code or test files have uncommitted changes, show how many and which, mark them modified, and offer a "Check drift of staged changes" button that runs diloom.driftStaged for the current project; treat a failure to read changes as no change
+    code: [3, 6, 7, 8]
+    roles: [role.developer]
+    scenarios:
+      - [changed file, src/a.ts is linked to R1 and modified, the sheet is shown, a notice says 1 linked file has uncommitted changes with a drift button]
+      - [drift, the notice is shown, the user clicks Check drift of staged changes, diloom.driftStaged runs for the project]
+  - name: Safe webview HTML
+    feature: security
+    status: assumed
+    shall: HTML-escape every graph value (&, <, >, ") before inserting it, allow only backtick code and **bold** markup, and serve the page under a CSP that forbids everything but the webview styles and the single nonce-tagged script that relays clicks as messages
+    code: [12, 13, 14]
+    roles: [role.system]
+    scenarios:
+      - [markup in statement, a statement contains <script>, the sheet is shown, the text is displayed escaped and not executed]
+      - [inline code, a statement contains `x`, the sheet is shown, x is rendered as code]

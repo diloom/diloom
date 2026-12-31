@@ -1,0 +1,96 @@
+# diloom-emitted: 9491dbd38be334e0
+# diloom-request: bdceb2f0cd49b4d6
+title: Traceability graph reading and indexing
+description: Loads openspec/graph.json and indexes its nodes and edges so the extension can navigate between requirements, code, tests, scenarios, journeys and roles.
+purpose: >-
+  Turns the graph produced by diloom into in-memory indexes used by every view of the extension.
+  It resolves graph paths against the code root, finds the requirement declared at a spec line,
+  lists the requirements linked to a source file, orders modules and flags suspect requirements.
+scope_in:
+  - parsing graph.json
+  - indexes by type and by edge type
+  - sorting of capabilities, requirements, suspects and artifacts
+  - module ordering
+  - resolution of node locations
+  - requirements linked to a file or a spec line
+  - suspect detection
+scope_out:
+  - building graph.json (done by the diloom CLI)
+  - error reporting when the file is unreadable (handled by the project loader)
+  - rendering
+requirements:
+  - name: Index graph nodes by type
+    feature: graph loading
+    status: assumed
+    shall: read graph.json and index every node by id, collecting products, capabilities by module ("(none)" when absent), artifacts with a path by path, requirements, and suspect requirements
+    code: [1, 8]
+    roles: [role.system]
+    scenarios:
+      - [capability without module, a capability has no module, the graph is loaded, it is listed under module (none)]
+      - [suspect requirement, a requirement has a non-empty suspect list, the graph is loaded, it is in the suspects list]
+  - name: Index traceability edges
+    feature: graph loading
+    status: assumed
+    shall: ignore edges whose ends are unknown and index contains (capability to requirements), implements (requirement to code), verifies (requirement to tests), both implements and verifies (artifact to requirements), has_scenario, concerns (requirement to roles), performed_by (journey to role) and encounters (requirement to journeys with step), without duplicate entries in the lists
+    code: [1, 8]
+    roles: [role.system]
+    scenarios:
+      - [dangling edge, an edge points to a missing node, the graph is loaded, the edge is ignored]
+      - [implements, function F implements R1, the graph is loaded, F is in the code of R1 and R1 in the requirements of F]
+      - [encounters, journey J encounters R1 at step 3, the graph is loaded, R1 lists J with step 3]
+  - name: Stable ordering
+    feature: graph loading
+    status: assumed
+    shall: sort capabilities per module, requirements per capability, all requirements and suspects by id in natural numeric order, and artifacts of a file by their first line
+    code: [1]
+    roles: [role.system]
+    scenarios:
+      - [numeric order, requirements R2 and R10 exist, the graph is loaded, R2 comes before R10]
+      - [artifacts by line, a file has functions at lines 40 and 5, the graph is loaded, the function at line 5 comes first]
+  - name: Module ordering
+    feature: modules
+    status: assumed
+    shall: list modules in the order declared by the products, then the other modules alphabetically, without duplicates and keeping only modules that have capabilities
+    code: [3]
+    roles: [role.product-owner, role.system]
+    scenarios:
+      - [declared first, products declare modules b then a and module c exists, modules are listed, the order is b, a, c]
+      - [empty declared module, a product declares module x without capabilities, modules are listed, x is omitted]
+  - name: Resolve node locations against the code root
+    feature: navigation
+    status: assumed
+    shall: locate an artifact at its path resolved against the code root and its first line (1 by default), locate other nodes from their source "path[:line]" resolved against the code root (line 1 by default), and give no location to nodes without source
+    code: [4]
+    roles: [role.system, role.developer]
+    scenarios:
+      - [artifact, an artifact has path src/a.ts and lines 12-20, its location is asked, it is <root>/src/a.ts line 12]
+      - [source with line, a requirement has source openspec/specs/x/spec.md:42, its location is asked, it is that file line 42]
+      - [no source, a role has no source, its location is asked, there is none]
+  - name: Requirement declared at a spec line
+    feature: navigation
+    status: assumed
+    shall: return the requirement whose source location is exactly the given file and line, if any
+    code: [2, 4]
+    roles: [role.developer]
+    scenarios:
+      - [match, R1 is declared at spec.md:42, requirementAt spec.md 42 is asked, R1 is returned]
+      - [other line, no requirement starts at line 43, requirementAt spec.md 43 is asked, nothing is returned]
+  - name: Requirements linked to a source file
+    feature: traceability
+    status: assumed
+    shall: convert a file to its code-root relative path with forward slashes, return its artifacts that implement or verify at least one requirement, and the distinct requirements they are linked to
+    code: [5, 6]
+    roles: [role.developer]
+    scenarios:
+      - [linked file, src/a.ts holds F implementing R1 and T verifying R1, requirementsOfFile is asked, R1 is returned once]
+      - [unlinked artifact, a function of the file has no requirement, linkedArtifacts is asked, it is not returned]
+  - name: Suspect detection
+    feature: suspects
+    status: assumed
+    shall: treat a node as suspect when its suspect field is a non-empty list or, if not a list, a truthy value
+    code: [7]
+    roles: [role.system]
+    scenarios:
+      - [list, suspect is a list of one issue, isSuspect is asked, it is true]
+      - [empty list, suspect is an empty list, isSuspect is asked, it is false]
+      - [flag, suspect is true, isSuspect is asked, it is true]

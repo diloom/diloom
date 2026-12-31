@@ -1,0 +1,83 @@
+rules:
+- id: raw-sql-concat
+  languages: [php]
+  severity: ERROR
+  message: raw SQL built by string concatenation
+  pattern-either:
+    - pattern: $Q->whereRaw("..." . $X . "...", ...)
+    - pattern: $Q->whereRaw("..." . $X, ...)
+    - pattern: $Q->selectRaw("..." . $X . "...", ...)
+    - pattern: $Q->orderByRaw("..." . $X . "...", ...)
+    - pattern: DB::raw("..." . $X . "...")
+    - pattern: DB::select("..." . $X . "...", ...)
+    - pattern: DB::statement("..." . $X . "...", ...)
+- id: request-to-file-path
+  languages: [php]
+  severity: ERROR
+  message: file path or file response built from request input
+  mode: taint
+  pattern-sources:
+    - pattern: $R->query(...)
+    - pattern: $R->input(...)
+    - pattern: $R->get(...)
+    - pattern: request(...)
+  pattern-sinks:
+    - pattern: Storage::disk(...)->path(...)
+    - pattern: Storage::disk(...)->get(...)
+    - pattern: Storage::disk(...)->delete(...)
+    - pattern: response()->file(...)
+    - pattern: response()->download(...)
+    - pattern: file_get_contents(...)
+- id: shell-command
+  languages: [php]
+  severity: WARNING
+  message: shell or console command built at run time
+  pattern-either:
+    - pattern: system("..." . $X . "...")
+    - pattern: exec("..." . $X . "...", ...)
+    - pattern: shell_exec(...)
+    - pattern: passthru(...)
+    - pattern: proc_open(...)
+    - pattern: Artisan::call($X, ...)
+- id: client-extension-kept
+  languages: [php]
+  severity: ERROR
+  message: uploaded file stored under its client extension or name
+  pattern-either:
+    - pattern: $F->getClientOriginalExtension()
+    - pattern: $F->getClientOriginalName()
+- id: weak-random-token
+  languages: [php]
+  severity: WARNING
+  message: non-cryptographic random value
+  pattern-either:
+    - pattern: rand(...)
+    - pattern: mt_rand(...)
+    - pattern: str_shuffle(...)
+    - pattern: uniqid(...)
+- id: loose-secret-compare
+  languages: [php]
+  severity: ERROR
+  message: secret compared with loose equality
+  pattern-either:
+    - pattern: $A == env(...)
+    - pattern: env(...) == $A
+    - pattern: $A->password == $B
+    - pattern: $A == $B->password
+- id: env-outside-config
+  languages: [php]
+  severity: WARNING
+  message: env() read outside config/ (null once the config is cached)
+  pattern: env(...)
+  paths:
+    exclude: [config/]
+- id: mass-assignment-open
+  languages: [php]
+  severity: WARNING
+  message: model accepts every attribute
+  pattern: protected $guarded = [];
+- id: html-built-in-php
+  languages: [php]
+  severity: WARNING
+  message: HTML built by concatenating values
+  pattern-regex: '[''"]\s*<(?:b|strong|a|p|br|li|ul|span|div|td|tr)\b[^''"]*[''"]\s*\.\s*\$'

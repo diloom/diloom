@@ -1,0 +1,42 @@
+# GitHub Action: what a pull request does, in behaviours, as one comment kept up to date.
+#
+#   on: pull_request
+#   permissions: {contents: read, pull-requests: write}
+#   jobs:
+#     behaviour:
+#       runs-on: ubuntu-latest
+#       steps:
+#         - uses: actions/checkout@v4
+#           with: {fetch-depth: 0}
+#         - uses: diloom/diloom@v0
+name: diloom diff
+description: What a pull request does to the product (routes, who may call them, declared rules), without a model
+branding: {icon: git-pull-request, color: green}
+inputs:
+  comment:
+    description: Post the comparison on the pull request
+    default: 'true'
+  fail-on-opened:
+    description: Fail when a route lost every guard
+    default: 'false'
+  token:
+    description: Token posting the comment
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        COMMENT: ${{ inputs.comment }}
+        FAIL: ${{ inputs.fail-on-opened }}
+        BASE: ${{ github.event.pull_request.base.sha }}
+        HEAD: ${{ github.event.pull_request.head.sha }}
+      run: |
+        options=(--markdown --output "$RUNNER_TEMP/diloom-diff.md")
+        if [ "$COMMENT" = true ]; then options+=(--comment); fi
+        if [ "$FAIL" = true ]; then options+=(--fail-on-opened); fi
+        status=0
+        pipx run --spec "$GITHUB_ACTION_PATH" diloom diff "$BASE...$HEAD" "${options[@]}" || status=$?
+        if [ -f "$RUNNER_TEMP/diloom-diff.md" ]; then cat "$RUNNER_TEMP/diloom-diff.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit "$status"

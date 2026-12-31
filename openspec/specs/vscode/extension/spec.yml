@@ -1,0 +1,161 @@
+# diloom-emitted: b6c6c53a05cc8d15
+# diloom-request: c72c08869147d197
+title: "VS Code extension commands"
+description: "The diloom VS Code extension discovers spec projects, starts one language server per project and exposes commands to set up, link, extract, check drift, manage products and journeys, and build the site."
+purpose: "Brings the diloom CLI into the editor so a developer or product owner can create and maintain the specs of a code base without leaving VS Code. It resolves the diloom command, runs it quietly or in a visible terminal against the right code and spec roots, and reacts to graph and config changes. It also tracks staged git changes that touch requirements and invites a drift check before committing."
+scope_in:
+  - resolution of the diloom command and its arguments
+  - language server lifecycle per spec project
+  - set up and link of a specs folder to a code folder
+  - unit extraction and split proposals
+  - products (create, assign units, open map)
+  - journeys (draft, new)
+  - drift check of staged changes and its badge
+  - requirement search and opening
+  - graph rebuild, site build and opening
+scope_out:
+  - the diloom CLI itself (extraction, graph, drift computation)
+  - tree views, requirement panel and status bar rendering
+  - project discovery and config parsing
+  - prompt construction for the assistant
+requirements:
+  - name: Resolve the diloom command
+    feature: "CLI resolution"
+    status: assumed
+    shall: "resolve the command from the diloom.path setting (default `diloom`), taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call."
+    code: [1, 2, 3, 4]
+    roles: [role.developer, role.system]
+    suspect:
+      - "editors/vscode/src/extension.ts:47 diloom.path is split on whitespace, so a full path containing a space (e.g. under Program Files or a folder with a space) is cut and never found."
+    scenarios:
+      - [bare name in PATH, "diloom.path is empty and diloom is in ~/.local/bin", a command runs, "~/.local/bin/diloom is used with --repo and --spec-root appended"]
+      - [command with prefix, "diloom.path is `uvx diloom`", a command runs, "uvx is executed with diloom as first argument"]
+      - [explicit path missing, "diloom.path is /opt/x/diloom and the file does not exist", the command is resolved, it is reported as not found]
+  - name: Start one language server per spec project
+    feature: "language server"
+    status: assumed
+    shall: "start, for each discovered project, a language client running `diloom lsp` in the code root on the code files of supported languages, the spec.md files and the journey files; warn once per session when the command is missing, warn when the server fails to start, and stop all clients on deactivation or re-setup."
+    code: [5, 6, 7, 8, 23]
+    roles: [role.system]
+    scenarios:
+      - [command missing, the diloom command is not found, projects are set up, "a single warning suggests `uv tool install \"diloom[lsp]\"` or setting diloom.path, and no client starts"]
+      - [server fails, the lsp process exits at start, the client starts, "a warning names the project and suggests installing diloom[lsp]"]
+      - [deactivate, clients are running, the extension is deactivated, all clients are stopped and errors are ignored]
+  - name: Refresh projects and react to file changes
+    feature: "project setup"
+    status: assumed
+    shall: "on activation, workspace folder change, change of diloom.specRoot/diloom.path/diloom.projects, or the refresh/restart commands, rediscover the projects, set the diloom.hasProject context, watch each graph file (reload the model after 500 ms and restart the server on change or creation) and the config, product and journey files (refresh the Units and Journeys views)."
+    code: [22]
+    roles: [role.system]
+    scenarios:
+      - [graph rebuilt, graph.json of a project changes, the watcher fires, "after 500 ms the model reloads and that project's server restarts"]
+      - [setting changed, the user changes diloom.path, the configuration changes, projects are rediscovered and servers restarted]
+  - name: Set up specs for the open code folder
+    feature: "set up"
+    status: assumed
+    shall: "on `diloom.setup`, ask for the code folder (warning if none is open), refuse with an install hint if diloom is missing, offer to keep specs in a separate folder (default ../_specs/<name>, ~ expanded) or in the repository, ask confirmation if the target already holds specs, otherwise create it and run `diloom init --ci none` with a 5-minute timeout logging to the diloom output, link a separate folder to the code, re-run setup and offer to review the units in the config."
+    code: [12, 14, 22]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [separate folder, "code folder `shop` is open and has no specs", the user picks the separate folder and accepts ../_specs/shop, "the folder is created, diloom init runs, the folder is linked and the user is invited to pick a unit"]
+      - [init fails, diloom init exits with an error, set up runs, "the output is shown and an error says `diloom init failed: see the diloom output.`"]
+      - [existing specs, the chosen folder already holds specs, the user does not click Use it, nothing is done]
+  - name: Link an existing specs folder
+    feature: "link specs"
+    status: assumed
+    shall: "on `diloom.linkSpecs`, let the user choose a folder (accepting the openspec/ folder itself as its parent), reject it with an error if it holds no openspec/config.yaml or graph.json, ask a modal confirmation when its declared code_root differs from the code folder, then link it, re-run setup and confirm."
+    code: [14, 22]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [no specs, the chosen folder has no config or graph, link runs, an error says it holds no openspec/config.yaml or graph.json]
+      - [other code root, config.yaml declares another code_root, the user picks the folder, a modal warning asks to Link anyway before linking]
+  - name: Pick the project of a command
+    feature: "project selection"
+    status: assumed
+    shall: "use the project given by the caller, else the project owning the active file, else the only project, else ask the user to pick a spec project."
+    code: [21, 22]
+    roles: [role.developer]
+    scenarios:
+      - [active file, two projects and the active file belongs to the second, diloom.next is run, the second project is used without asking]
+      - [ambiguous, two projects and no active file of either, a project command runs, a quick pick of spec projects is shown]
+  - name: Run CLI commands in a terminal or quietly
+    feature: "command execution"
+    status: assumed
+    shall: "run visible commands in a new terminal named after the title and project, in the code root, through /bin/sh -c (cmd.exe /d /s /c on Windows), chaining a follow-up command with &&; run quiet commands with a 2-minute timeout and report the last line of the error output as the error message; next, precommit, rebuild (graph) and build site (graph then render --site public --no-llm) run in a terminal."
+    code: [4, 9, 10, 22]
+    roles: [role.developer, role.system]
+    suspect:
+      - "editors/vscode/src/extension.ts:57 arguments are only wrapped in double quotes when they contain whitespace, then run by /bin/sh -c (line 115); a code or spec root, unit or product id containing $, `, \", ; or & is interpreted by the shell (command injection / broken command)."
+    scenarios:
+      - [build site, a project is selected, diloom.buildSite runs, "a terminal runs `diloom graph ... && diloom render --site public --no-llm ...`"]
+      - [quiet failure, the CLI exits with an error, a quiet command runs, the promise rejects with the last line of stderr]
+  - name: Extract a unit or propose to split it
+    feature: "extract unit"
+    status: assumed
+    shall: "on `diloom.extractUnit`, take the clicked unit or let the user pick among units without requirements and not too big (showing lines and estimated tokens), say so when none is left; for a unit too big for one pass, ask to split it in openspec/config.yaml (opening it for laravel/nextjs profiles, else offering `diloom split <unit> --write`); otherwise show a modal with files, lines, token estimate and the warning that code is sent to the model provider, then either run `bundle --run` then `graph` with SPEC_LLM_PROVIDER=claude-code, or run `bundle --delegate` and copy an assistant prompt to the clipboard."
+    code: [13, 22]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [extract now, a unit of 12 files is picked, the user chooses Extract with Claude Code, "a terminal runs bundle <unit> --run then graph with SPEC_LLM_PROVIDER=claude-code"]
+      - [delegate, a unit is picked, the user chooses Prepare requests for my assistant, "bundle --delegate runs and the prompt to answer `diloom next` and collect is copied to the clipboard"]
+      - [too big Odoo unit, the unit is flagged split and the profile is not laravel or nextjs, the user clicks Split it, "`diloom split <unit> --write` runs in a terminal"]
+      - [nothing left, every unit has requirements, the command is run without item, "an information message says no unit is left to extract"]
+  - name: Create a product and move units to it
+    feature: "products"
+    status: assumed
+    shall: "on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units; on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and offer to rebuild the site since maps change only after a rebuild."
+    code: [22]
+    roles: [role.product-owner]
+    suspect:
+      - "editors/vscode/src/extension.ts:468 when the CLI output has no `written <path>` line, askNewProduct still returns the truthy id `product.` so moveToProduct assigns the units to a non-existent product."
+    scenarios:
+      - [move to existing, two units are selected, the user picks product Reservation files, "`product assign product.reservation-files a b` runs and a message offers Build site"]
+      - [no product, a unit is selected, the user picks No product, "`product assign --none <unit>` runs"]
+  - name: Open a product map in the site
+    feature: "products"
+    status: assumed
+    shall: "open public/index.html of the spec root at fragment /graph?product=<id> through a temporary redirect page, and fall back to the open-site command when the site is missing; on `diloom.openSite`, open the site or offer to build it (no model call, also rewrites docs/)."
+    code: [11, 22]
+    roles: [role.product-owner]
+    scenarios:
+      - [site present, public/index.html exists, the user opens a product map, the browser opens the site on the product graph]
+      - [no site, public/index.html is missing, diloom.openSite runs, "a message proposes Build site, which runs diloom.buildSite"]
+  - name: Draft and create journeys
+    feature: "journeys"
+    status: assumed
+    shall: "on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` with a hint to ask the assistant, or `--collect` then graph; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view."
+    code: [22]
+    roles: [role.product-owner]
+    scenarios:
+      - [no requirement, the chosen product has 0 requirements, draft journeys runs, a warning says to extract its units first]
+      - [new journey, "product reservations and role role.agent are picked with title Review a reservation file", the user confirms, "`journeys new` runs and the written journey opens at line 1"]
+  - name: Find and open requirements
+    feature: "requirement navigation"
+    status: assumed
+    shall: "on `diloom.findRequirement`, warn when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped)."
+    code: [20, 21, 22]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [no graph, no project has a graph, find requirement runs, "a warning shows the model error or `diloom: no graph loaded.`"]
+      - [found, graphs are loaded, the user picks a requirement, the requirement panel shows it]
+  - name: Check drift of staged changes
+    feature: "drift"
+    status: assumed
+    shall: "on `diloom.driftStaged`, warn when nothing is staged, else run `drift --staged --delegate` with a report in .diloom/drift-staged-report.md, record the staged diff fingerprint as checked, show the report and say no requirement is touched when nothing is pending, otherwise send a drift prompt to the assistant with the collect command; errors are shown as `diloom drift: <message>`."
+    code: [15, 16, 17, 19, 22]
+    roles: [role.developer]
+    suspect:
+      - "editors/vscode/src/extension.ts:233 the fingerprint is marked checked as soon as requests are delegated, before the assistant answers and the verdicts are collected, so the badge is cleared while the drift check is still unresolved."
+    scenarios:
+      - [nothing staged, no file is staged, drift check runs, "a warning asks to stage the changes (git add) first"]
+      - [no impact, staged changes touch no requirement behaviour, drift check runs, the report opens in markdown preview with an information message]
+      - [pending, the CLI writes requests, drift check runs, the drift prompt is sent to the assistant]
+  - name: Badge staged changes touching requirements
+    feature: "drift"
+    status: assumed
+    shall: "700 ms after a model change, window focus, save or git repository change, count the requirements linked to the staged files of every project whose staged diff fingerprint differs from the last checked one, and show that count as a badge on the Current file view with a tooltip inviting a drift check (no badge when zero)."
+    code: [15, 16, 17, 18, 22]
+    roles: [role.developer, role.system]
+    scenarios:
+      - [unchecked change, a staged file is linked to 3 requirements and was never checked, the badge refreshes, the badge shows 3]
+      - [already checked, the staged diff fingerprint equals the checked one, the badge refreshes, no badge is shown]

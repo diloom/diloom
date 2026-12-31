@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diloom"
+version = "0.1.0"
+description = "Versioned functional specifications reverse-engineered from code, kept in step with it in CI"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# tree-sitter: `uvx diloom diff` reads PHP and TypeScript without an extra to choose
+dependencies = ["pyyaml>=6", "tree-sitter>=0.23", "tree-sitter-php>=0.23", "tree-sitter-typescript>=0.23"]
+
+[project.optional-dependencies]
+laravel = ["tree-sitter>=0.23", "tree-sitter-php>=0.23"]
+nextjs = ["tree-sitter>=0.23", "tree-sitter-typescript>=0.23"]
+fastapi = ["tree-sitter>=0.23", "tree-sitter-typescript>=0.23"]   # the front end (.vue, .js, .ts)
+django = ["tree-sitter>=0.23", "tree-sitter-typescript>=0.23"]    # the front end (.vue, .js, .ts)
+lsp = ["pygls>=2"]
+# the functions of Go, Java, Ruby... for `diloom diff --work` (diloom/languages.py). One version: the interface
+# of the pack changes between versions, and this one is the last for Python 3.10
+languages = ["tree-sitter>=0.25", "tree-sitter-language-pack==1.23.1"]
+
+[project.scripts]
+diloom = "diloom.cli:main"
+
+[project.urls]
+Homepage = "https://diloom.dev"
+Repository = "https://github.com/diloom/diloom"
+Issues = "https://github.com/diloom/diloom/issues"
+Changelog = "https://github.com/diloom/diloom/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["diloom"]
+
+[tool.setuptools.package-data]
+diloom = ["spec_site.html", "assistants.yml", "templates/*", "templates/skills/*/*", "packs/*"]

@@ -1,0 +1,23 @@
+# Roles: the people who use diloom, and the machine runs.
+- id: role.developer
+  title: Developer
+  description: >-
+    Writes and changes the code of a project and keeps its specs in step:
+    extracts the specs of a unit, reads which requirements a file implements,
+    fixes a spec the checks refuse, and checks the drift of a change before
+    committing. Works in the editor (VS Code extension) and the command line.
+  access: "a clone of the repository, diloom installed"
+  grants: []
+- id: role.product-owner
+  title: Product owner
+  description: >-
+    Owns what the product does: organises units into products, writes the
+    user journeys, reads the spec site and validates requirements product by
+    product. Does not need to read the code.
+  access: "the specs repository (or the application), the spec site"
+  grants: []
+- id: role.system
+  title: System
+  description: Command line, CI pipelines, git hooks and the language server running on their own (no journey).
+  access: "server"
+  journeys: false

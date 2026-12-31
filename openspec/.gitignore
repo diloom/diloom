@@ -1,0 +1,8 @@
+# Generated, regenerable
+specs/*/_facts.json
+specs/*/_prompt.md
+specs/*/_entries.*
+specs/*/_skeleton.md
+specs/*/_bundle/
+specs/**/spec.draft.md
+specs/*/_nodes_candidates.md

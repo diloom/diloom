@@ -1,0 +1,35 @@
+# Framework pack: Next.js (app and pages routers), TypeScript or JavaScript.
+id: nextjs
+language: ts
+entries:
+  kinds: [route, page, server_action, middleware, ui_action]
+calls:
+  self: 'this\.(\w+)\('
+  static: '\b([A-Z]\w+)\.(\w+)\('
+  instance: '(?<![\w.])(\w+)\('
+  # A handler calling mutate() runs the mutationFn declared in its component.
+  indirect: {owner_pattern: 'mutationFn:\s*(\w+)|queryFn:\s*(\w+)', trigger: '\bmutate(?:Async)?\(|\brefetch\('}
+  generic: [fetch, useState, useEffect, useMemo, useCallback, useRef, useQuery, useMutation, useRouter,
+            setTimeout, map, filter, reduce, push, then, catch, json, String, Number, Boolean, Array,
+            Object, JSON, parseInt, console, require, import, Promise, Error, encodeURIComponent,
+            redirect, notFound, NextResponse, Response]
+guards:
+  server: ['getServerSession\(', '\bauth\(\)', 'currentUser\(', 'getSession\(', 'requireUser\(',
+           'redirect\([^)]*(?:login|signin|sign-in)', 'verify\w*Token\(', 'jwtVerify\(', 'clerk',
+           'unauthorized|Unauthorized|status:\s*401|status:\s*403']
+routes:
+  public_unless: 'NEVER-MATCHES'          # a page or handler is public unless a guard is found
+  guarded_if: 'NEVER-MATCHES'
+inputs:
+  parameters: true
+  identifier: '(^|_)(id|ids|key|token|path|file|url|redirect|next|callback)$|Id$|Ids$|Url$'
+  request: ['req\.(?:body|query|cookies)', 'request\.(?:json|formData|text)\(', 'searchParams',
+            '\bparams\.', 'formData\.get\(', 'useParams\(', 'useSearchParams\(']
+effects:
+  write: ['\.(?:insert|update|delete|create|upsert|createMany|deleteMany|updateMany)\(', 'prisma\.',
+          '\bdb\.', 'method:\s*[''"](?:POST|PUT|PATCH|DELETE)', '\b\w*(?:[Cc]lient|axios|api)\.(?:post|put|patch|delete)\(']
+  send: ['sendMail\(', 'resend\.', 'nodemailer', 'sendEmail\(']
+  file: ['\bfs\.', 'writeFile', 'createWriteStream', 'FormData\(']
+  external: ['fetch\(', 'axios', 'useMutation\(', 'useQuery\(']
+  job: ['queue\.', '\.enqueue\(', 'inngest', 'trigger\.dev']
+semgrep: nextjs.semgrep.yml

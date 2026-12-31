@@ -1,0 +1,64 @@
+# Framework pack: a Python web back end (FastAPI; Flask and Starlette routes are
+# read the same way) with a Vue or plain JS/TS front end in the same repository.
+# Routes come from decorators (`@app.get("/x")`), including those nested in an
+# application factory; their dependencies (`Depends(require("admin"))`, directly
+# or through an `Annotated` alias) are the route's guards. Front-end functions
+# are linked to the routes their URL strings name (`http_links`), so a screen's
+# action, the client call and the handler are one call chain.
+id: fastapi
+language: ts                     # component and JSX handling of the front end
+entries:
+  kinds: [route, ui_action, page, server_action, middleware]
+  # Command-line entry points (argparse handlers), queue workers, schedulers.
+  named_methods: '^(?:cmd_\w+|main|handle_\w+|run_\w+_job|\w+_task)$'
+calls:
+  self: 'self\.(\w+)\(|this\.(\w+)\('
+  static: '\b([A-Za-z_]\w*)\.(\w+)\('
+  instance: '(?<![\w.])(\w+)\('
+  generic: [print, len, str, int, float, bool, dict, list, set, tuple, sorted, open, isinstance, getattr,
+            setattr, hasattr, range, enumerate, zip, map, filter, min, max, sum, any, all, format, join,
+            get, items, keys, values, append, extend, update, pop, strip, split, replace, startswith,
+            endswith, lower, upper, execute, fetchone, fetchall, commit, close,
+            ref, reactive, computed, watch, onMounted, nextTick, fetch, then, catch, json, String, Number,
+            Boolean, Array, Object, JSON, parseInt, console, Promise, Error, encodeURIComponent, push,
+            setTimeout, emit, defineProps, defineEmits]
+guards:
+  server: ['Depends\(', 'Security\(', 'HTTPException\(\s*(?:status_code\s*=\s*)?40[13]', 'abort\(\s*40[13]',
+           'login_required', 'permission_required', '\.can\(', 'require\w*\(', 'current_user']
+  template: {kind: component, per_action: guarded_actions,
+             permission: '(?i)can\w*|role|admin|droit|right|permission|corrig|licen|session\.user|user\.'}
+routes:
+  public_unless: '"guards": \["'                 # a route without any dependency is public
+  guarded_if: '"guards": \[[^\]]*(?:require|role|permission|admin|scope|Security|can_)'
+http_links:
+  prefixes: ['', '/api']                         # what the client adds before the paths it names
+  verb_helpers: {get: GET, post: POST, put: PUT, patch: PATCH, del: DELETE, delete: DELETE,
+                 upload: POST, remove: DELETE}
+inputs:
+  parameters: true
+  identifier: '(^|_)(id|ids|key|uuid|path|folder|file|files|token|url|redirect|next|login|role)$|Ids?$|Id$'
+  request: ['request\.(?:query_params|path_params|json|form|body|cookies|headers)', 'UploadFile',
+            'Form\(', 'File\(', 'Body\(', 'Query\(', 'useRoute\(', 'route\.params', 'route\.query']
+effects:
+  write: ['\.execute\(\s*["''](?:INSERT|UPDATE|DELETE|REPLACE)', '\.executemany\(', '\.commit\(\)',
+          'session\.(?:add|delete|merge)\(', '\.(?:save|delete|update|create)\(',
+          'method:\s*[''"](?:POST|PUT|PATCH|DELETE)', '\b(?:post|put|patch|del)\(\s*[`''"]/']
+  send: ['smtplib', 'send_mail\(', 'sendmail\(', 'EmailMessage']
+  file: ['\bopen\([^)]*["''][wa]b?["'']', 'shutil\.', 'os\.(?:remove|unlink|rename|replace)\(', '\.write_bytes\(',
+         '\.write_text\(', 'FileResponse', 'StreamingResponse', 'FormData\(']
+  external: ['requests\.', 'httpx\.', 'urllib\.request', 'subprocess\.', 'aiohttp']
+  job: ['BackgroundTasks', 'add_task\(', 'threading\.Thread', 'ThreadPoolExecutor', 'celery', '\.delay\(']
+# Rules the code declares, read by `diloom declared` (no model).
+declared:
+  # the role a dependency asks for: require("admin") -> admin; any other dependency counts by name
+  guard_dependency: 'require\w*\(\s*["'']([\w.-]+)["'']'
+  # dependencies that only ask for a signed-in user (not a role)
+  auth_dependency: '^(?:current_user|get_current_user|current_active_user|login_required|authenticated)\b'
+# Extraction requests: a module holding more entry points than this is cut in parts
+# (routes by URI segment, /admin/x kept apart per x; commands by name), and modules
+# without entry points are one request each.
+bundle:
+  split_over: 12
+  broad_segments: [admin]
+  leftovers_by_file: true
+  entries_by_signature: true

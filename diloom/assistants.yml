@@ -1,0 +1,46 @@
+# Coding assistants diloom installs its skills for.
+#
+# Skills are written once to the shared folder `.agents/skills/` (Agent Skills
+# format: one folder per skill holding SKILL.md). A tool that does not read that
+# folder gets a link from its own skills folder (`link_dir`). Layout and the list
+# of tools reading `.agents/skills/` follow OpenSpec 2.x's published table
+# (openspec.dev/docs/supported-tools); `verified` says whether diloom itself
+# was run with the tool.
+shared_dir: .agents/skills
+tools:
+  - id: agents
+    name: Other / universal (.agents/skills)
+    detect: [.agents]
+    invoke: "{skill}"
+    verified: false
+  - id: claude
+    name: Claude Code
+    detect: [.claude, CLAUDE.md]
+    link_dir: .claude/skills
+    invoke: "/{skill}"
+    verified: true
+  - id: codex
+    name: Codex
+    detect: [.codex, AGENTS.md]
+    invoke: "${skill}"
+    verified: false
+  - id: cursor
+    name: Cursor
+    detect: [.cursor, .cursorrules]
+    invoke: "/{skill}"
+    verified: false
+  - id: github-copilot
+    name: GitHub Copilot
+    detect: [.github/copilot-instructions.md, .github/prompts]
+    invoke: "/{skill}"
+    verified: false
+  - id: gemini
+    name: Gemini CLI
+    detect: [.gemini, GEMINI.md]
+    invoke: "/{skill}"
+    verified: false
+  - id: opencode
+    name: OpenCode
+    detect: [.opencode, opencode.json]
+    invoke: "/{skill}"
+    verified: false

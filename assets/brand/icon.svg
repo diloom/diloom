@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>diloom</title>
+  <rect width="128" height="128" rx="28" fill="#0A0A0A"/>
+  <path d="M 40 14 C 30 14 35 33 24 36 C 35 39 30 58 40 58" fill="none" stroke="#FF5A1F" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 14 C 98 14 93 33 104 36 C 93 39 98 58 88 58" fill="none" stroke="#FF5A1F" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#A1A1AA" stroke-width="6" stroke-linecap="round"><line x1="64" y1="36" x2="40" y2="93"/><line x1="64" y1="36" x2="89" y2="93"/><line x1="40" y1="93" x2="89" y2="93"/></g>
+  <circle cx="64" cy="36" r="10" fill="#A1A1AA"/><circle cx="40" cy="93" r="10" fill="#A1A1AA"/>
+  <circle cx="89" cy="93" r="25" fill="#FF5A1F"/>
+  <path d="M77.2 93 l8.3 9.7 l16.7 -18.1" fill="none" stroke="#0A0A0A" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

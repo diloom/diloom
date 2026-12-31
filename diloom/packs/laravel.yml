@@ -1,0 +1,48 @@
+# Framework pack: what an entry point, a guard, a client input, an effect and a
+# sink look like in a Laravel + Livewire code base. Patterns are Python regexes
+# applied to method bodies (entry point plus the methods it calls), except
+# `semgrep`, a Semgrep rule file run on the unit's files.
+id: laravel
+language: php
+entries:
+  kinds: [route, action, livewire_action, livewire_hook, command, job, listener, middleware]
+  lifecycle_methods: [render, mount, boot]     # of Livewire components
+  component_kinds: [livewire_action, livewire_prop]
+calls:
+  self: '\$this->(\w+)\(|(?:self|static|parent)::(\w+)\('
+  static: '\b([A-Z]\w+)::(\w+)\('
+  new: '(?:new\s+([A-Z]\w+)\([^)]*\)\)?|app\(\s*([A-Z]\w+)::class\s*\)|([A-Z]\w+)::make\([^)]*\))\s*->\s*(\w+)\('
+  invoke: '(?:new\s+([A-Z]\w+)\([^)]*\)\)\s*\(|app\(\s*([A-Z]\w+)::class\s*\)\s*\()'
+  instance: '\$(?!this\b)\w+->(\w+)\('
+  generic: [save, update, delete, create, get, first, find, findOrFail, where, toArray, count, load, fill,
+            push, refresh, fresh, exists, all, pluck, map, each, filter, sync, attach, detach, notify,
+            send, handle, __invoke, render, mount, format, path, url, value, query, with, orderBy]
+guards:
+  server: ['authorize\(', '->can\(', '->cannot\(', 'Gate::', 'abort_(?:if|unless)\(', '\bverifier\w*\(',
+           'hasPermissionTo\(', 'hasRole\(', 'hasAnyRole\(', '\bpolicy\(', 'AccesDonnees\w*::']
+  class_hooks: [mount, boot]
+  template: {kind: template, permissions: can, actions: wire_actions}
+routes:
+  public_unless: '\bauth\b'           # route info without this is public
+  guarded_if: 'can:|role:|permission:'
+  handler: '([A-Z]\w+)::class\s*,\s*[''"](\w+)'
+inputs:
+  parameters: true
+  property_kind: livewire_prop
+  safe_property_attributes: ['#[Locked]']
+  identifier: '(^|_)(id|ids|key|uuid|path|folder|file|files|statut|status|type|class|signature|table|disk)$|Ids?$|Id$'
+  request: ['\$request->(?:query|input|get|all|post|file)\(', '\brequest\(\)', '\$_(?:GET|POST|REQUEST|FILES)']
+effects:
+  write: ['->(?:delete|forceDelete|update|save|sync|attach|detach|increment|decrement)\(',
+          '::(?:create|destroy|insert|updateOrCreate|firstOrCreate)\(', 'DB::(?:table|statement|update|delete|insert)\(']
+  send: ['Mail::', '->notify\(', 'Notification::', 'SendSms', 'Yousign']
+  file: ['Storage::', 'response\(\)->(?:file|download|streamDownload)\(', '->store(?:As)?\(']
+  external: ['Http::', 'Guzzle', 'curl_', 'file_get_contents\(\s*[''"]https?:']
+  job: ['dispatch\(', '::dispatch\(', 'Artisan::call\(']
+semgrep: laravel.semgrep.yml
+# Rules the code declares, read by `diloom declared` (no model).
+declared:
+  guard_middleware: '^(?:can|role|permission|ability|role_or_permission):(.+)$'
+  auth_middleware: '^(?:auth|verified|signed)\b'
+  migrations: '^database/migrations/'
+  schedule_files: [routes/console.php, app/Console/Kernel.php]

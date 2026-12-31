@@ -1,0 +1,97 @@
+# diloom-emitted: 068e185a8fe79683
+# diloom-request: 1772acfbacf558e8
+title: Spec project discovery and linking
+description: Finds the spec projects (openspec folders) of the VS Code workspace, pairs each with its code root, and loads its graph.
+purpose: >-
+  A diloom spec project lives in an `openspec` folder that may sit inside the code repository or in a separate
+  repository linked to it. This module decides which spec projects the workspace shows, from an explicit setting,
+  from per-user links between code and spec folders, from workspace folders, or by searching the workspace; it
+  resolves each project's code root from `code_root:` in its config and loads its graph.json with a readable error.
+scope_in:
+  - The diloom.specRoot and diloom.projects settings
+  - Linking a code folder to a spec folder
+  - Discovery of openspec folders and code_root resolution
+  - Loading graph.json per project and file ownership
+scope_out:
+  - Building graph.json (diloom graph)
+  - The tree views that display projects
+requirements:
+  - name: Explicit spec root setting wins
+    feature: discovery
+    status: assumed
+    shall: >-
+      when the diloom.specRoot setting is set and a workspace folder is open, use exactly one project whose spec root is
+      that setting resolved against the first workspace folder, with its code_root from config or else the first folder.
+    code: [10]
+    roles: [role.developer, role.system]
+    scenarios:
+      - [setting, diloom.specRoot set to ../specs, the extension discovers projects, one project rooted at ../specs from the first folder is used]
+  - name: Linked spec folders from the diloom.projects setting
+    feature: linking
+    status: assumed
+    shall: >-
+      read diloom.projects as a map from code folder to spec folder (with ~ expanded and paths made absolute) and, for each
+      workspace folder linked to a spec folder containing openspec/config.yaml, config.yml or graph.json, create a project for it,
+      listed first; linking a folder writes the pair into the user-level (global) diloom.projects setting.
+    code: [6, 7, 9, 10, 11]
+    roles: [role.developer]
+    scenarios:
+      - [linked, a workspace folder linked to ~/specs/app holding openspec/config.yaml, projects are discovered, a project with spec root ~/specs/app is listed first]
+      - [broken link, a link to a folder without openspec files, projects are discovered, the folder is treated as unlinked]
+      - [link, the user links /code/app to /specs/app, the link is saved, the global diloom.projects setting holds the pair]
+  - name: Workspace folders with an openspec folder, else a workspace search
+    feature: discovery
+    status: assumed
+    shall: >-
+      treat each unlinked workspace folder that contains an openspec folder as a spec root; when neither those nor links
+      give any project, search the workspace for openspec/config.yaml, config.yml or graph.json (at most 100, skipping
+      node_modules, vendor, .git and .venv) and use their grandparent folders; return linked projects first, then the other
+      spec roots de-duplicated and sorted.
+    code: [9, 10]
+    roles: [role.system]
+    suspect:
+      - "editors/vscode/src/projects.ts:76 a workspace folder is taken as a spec root as soon as an openspec directory exists, without the hasSpecs check applied to links, so an empty openspec folder blocks the workspace search."
+    scenarios:
+      - [nested spec, a single workspace folder with specs in sub/openspec/config.yaml, projects are discovered, the search finds sub as spec root]
+      - [ordering, a linked project and two unlinked spec folders, projects are discovered, the linked one comes first then the others alphabetically]
+  - name: Code root read from code_root in the config
+    feature: code root
+    status: assumed
+    shall: >-
+      read the `code_root:` line of openspec/config.yaml (or config.yml when only that exists), strip quotes and trailing
+      comments, expand a leading ~, and resolve it against the spec root; fall back to the linked or workspace folder, or the
+      spec root itself, when absent or unreadable.
+    code: [8, 12]
+    roles: [role.system]
+    suspect:
+      - "editors/vscode/src/projects.ts:95 the ~ expansion only accepts '/' after ~, unlike expandHome (projects.ts:87) which also accepts '\\', so `~\\code` is not expanded on Windows."
+    scenarios:
+      - [relative code root, a config with code_root ../app, the project is built, its code root is the sibling app folder]
+      - [no code root, a config without code_root, the project is built, its code root is the spec root]
+  - name: Project name and graph file
+    feature: project identity
+    status: assumed
+    shall: name a project after the base name of its code root and locate its graph at <spec root>/openspec/graph.json.
+    code: [1, 2, 3]
+    roles: [role.developer]
+    scenarios:
+      - [name, a project with code root /work/shop, it is displayed, its name is "shop"]
+  - name: Graph loading with a readable error
+    feature: graph loading
+    status: assumed
+    shall: >-
+      load the project's graph from graph.json against its code root, clearing any previous error; when it cannot be read,
+      drop the graph and keep the error "<name>: no readable graph.json at <path> (<first error line>). Build it with `diloom graph`."
+    code: [4]
+    roles: [role.developer]
+    scenarios:
+      - [missing graph, a project without graph.json, its graph is loaded, the error tells to build it with diloom graph]
+  - name: A project owns files under its code or spec root
+    feature: file ownership
+    status: assumed
+    shall: consider a file to belong to a project when it lies strictly inside its code root or its spec root (the roots themselves and paths outside are excluded).
+    code: [5, 13]
+    roles: [role.system]
+    scenarios:
+      - [inside, a file /work/shop/src/a.ts and code root /work/shop, ownership is checked, the project owns it]
+      - [outside, a file /work/other/a.ts, ownership is checked, the project does not own it]

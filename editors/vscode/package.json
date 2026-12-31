@@ -1,0 +1,798 @@
+{
+  "name": "diloom",
+  "displayName": "diloom",
+  "description": "See what a change does to your product before you commit it: the routes that lost a guard, the rules that moved, the responses that differ. For FastAPI, Flask, Django, Laravel, Next.js and Odoo. No configuration, no model. And functional specs kept in step with the code, when you want them.",
+  "version": "0.11.0",
+  "publisher": "diloom",
+  "license": "MIT",
+  "homepage": "https://diloom.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diloom/diloom.git",
+    "directory": "editors/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/diloom/diloom/issues"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0A0A0A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "diloom.changes.refresh",
+        "category": "diloom",
+        "title": "Compare again",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "diloom.changes.base",
+        "category": "diloom",
+        "title": "Compare with…",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "diloom.changes.runTests",
+        "title": "Run the tests of my changes",
+        "category": "diloom",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "diloom.changes.diff",
+        "category": "diloom",
+        "title": "Show before and after",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "diloom.next",
+        "title": "Show the requests waiting for my assistant",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.driftStaged",
+        "title": "Check staged changes against the specs",
+        "icon": "$(checklist)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.precommit",
+        "title": "Run the pre-commit checks",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.openSite",
+        "title": "Open the spec site",
+        "icon": "$(link-external)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.buildSite",
+        "title": "Build the spec site",
+        "icon": "$(globe)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.rebuild",
+        "title": "Rebuild the graph",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.restart",
+        "title": "Restart the language server",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.refreshViews",
+        "title": "Reload the specs",
+        "icon": "$(refresh)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.findRequirement",
+        "title": "Find a requirement",
+        "icon": "$(search)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.showRequirement",
+        "title": "Show requirement",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.openSpec",
+        "title": "Open in spec",
+        "icon": "$(go-to-file)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.firstSteps",
+        "title": "First steps",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.setup",
+        "title": "Set up specs for this project",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.linkSpecs",
+        "title": "Use an existing specs folder…",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.extractUnit",
+        "title": "Extract the specs of a unit",
+        "icon": "$(sparkle)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.refreshUnits",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.newProduct",
+        "title": "New product…",
+        "icon": "$(add)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.moveToProduct",
+        "title": "Move to product…",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.openProductMap",
+        "title": "Open the map of this product",
+        "icon": "$(type-hierarchy)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.draftJourneys",
+        "title": "Draft the missing journeys of a product",
+        "icon": "$(sparkle)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.newJourney",
+        "title": "New journey…",
+        "icon": "$(add)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.refreshJourneys",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.builds.refresh",
+        "title": "Refresh",
+        "category": "diloom",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "diloom.builds.build",
+        "title": "Build with the agent",
+        "category": "diloom",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "diloom.builds.review",
+        "title": "Review the agent's work",
+        "category": "diloom",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "diloom.builds.submit",
+        "title": "Submit: push and open the change request",
+        "category": "diloom",
+        "icon": "$(git-pull-request-create)"
+      },
+      {
+        "command": "diloom.builds.discard",
+        "title": "Discard the run and give the ticket back",
+        "category": "diloom",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "diloom.builds.mergeBase",
+        "title": "Merge the base",
+        "category": "diloom",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "diloom.builds.openTicket",
+        "title": "Open the ticket",
+        "category": "diloom",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "diloom.builds.openChange",
+        "title": "Open the change request",
+        "category": "diloom",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "diloom.builds.showLog",
+        "title": "Show the agent's output",
+        "category": "diloom",
+        "icon": "$(output)"
+      },
+      {
+        "command": "diloom.builds.autoOn",
+        "title": "Turn the automatic mode on: the agent takes the tickets waiting",
+        "category": "diloom",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "diloom.builds.autoOff",
+        "title": "Turn the automatic mode off: tickets wait for you",
+        "category": "diloom",
+        "icon": "$(debug-pause)"
+      }
+    ],
+    "configuration": {
+      "title": "diloom",
+      "properties": {
+        "diloom.path": {
+          "type": "string",
+          "default": "diloom",
+          "description": "Command that runs diloom (on PATH, an absolute path, or e.g. `uvx --from diloom[lsp] diloom`)."
+        },
+        "diloom.testCommand": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The command that runs the tests of what you changed, `{tests}` standing for them, when diloom does not find it by itself. For Odoo, on a database of tests: `odoo-bin -d my_test_db -u {modules} --test-tags {tests} --stop-after-init` (`{modules}`: the addons of those tests)."
+        },
+        "diloom.specRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Folder holding openspec/, relative to the first workspace folder. Leave empty to find every openspec/ of the workspace (one language server per project; the code root is `code_root` of openspec/config.yml)."
+        },
+        "diloom.assistant": {
+          "type": "string",
+          "enum": [
+            "claude-code",
+            "clipboard"
+          ],
+          "default": "claude-code",
+          "enumDescriptions": [
+            "Open a Claude Code session with the request (it is also copied)",
+            "Copy the request, to paste into any assistant"
+          ],
+          "description": "Where the requirement sheet sends its requests (fix a suspect, write a test, confirm, explain)."
+        },
+        "diloom.projects": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Specs folders kept outside a code folder: `{ \"<code folder>\": \"<specs folder>\" }`. Filled by **diloom: Use an existing specs folder…** and **Set up diloom** (separate folder), so nothing is written in the code repository."
+        },
+        "diloom.agent.command": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The assistant that builds a ticket, run in its worktree with the request on stdin. Empty: Claude Code in print mode with your own session (`claude -p`), allowed to edit, commit, run diloom and the test commands of `agent.allow` in `openspec/config.yaml`, never to push."
+        },
+        "diloom.agent.minutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "Time limit of a run: past it the assistant is stopped and the run failed."
+        },
+        "diloom.agent.auto": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatic mode: when no run is going on, the agent takes the oldest ticket waiting."
+        },
+        "diloom.agent.interval": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Minutes between two checks of the automatic mode."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "diloom",
+          "title": "diloom",
+          "icon": "resources/diloom.svg"
+        }
+      ]
+    },
+    "views": {
+      "diloom": [
+        {
+          "id": "diloom.changes",
+          "name": "Changes",
+          "initialSize": 4,
+          "contextualTitle": "diloom"
+        },
+        {
+          "id": "diloom.currentFile",
+          "name": "This file",
+          "when": "diloom.hasProject",
+          "initialSize": 2,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "diloom.suspects",
+          "name": "To review",
+          "when": "diloom.hasProject && diloom.hasSuspects",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "diloom.units",
+          "name": "Specs",
+          "initialSize": 3
+        },
+        {
+          "id": "diloom.journeys",
+          "name": "Journeys",
+          "when": "diloom.hasProject",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "diloom.builds",
+          "name": "Builds",
+          "when": "diloom.hasProject",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "diloom.changes",
+        "when": "workspaceFolderCount == 0",
+        "contents": "Open the folder of a git repository to see what your changes do to its routes, guards and rules.\n[Open Folder](command:vscode.openFolder)"
+      },
+      {
+        "view": "diloom.units",
+        "when": "!diloom.hasProject",
+        "contents": "Write down what this code does, as requirements linked to its functions and tests.\n[Set Up Specs](command:diloom.setup)\nAlready written elsewhere? [Use an existing folder](command:diloom.linkSpecs). New to diloom? [First steps](command:diloom.firstSteps)."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "diloom.changes.runTests",
+          "when": "view == diloom.changes && diloom.hasTestsToRun",
+          "group": "navigation@0"
+        },
+        {
+          "command": "diloom.changes.base",
+          "when": "view == diloom.changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.changes.refresh",
+          "when": "view == diloom.changes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "diloom.driftStaged",
+          "when": "view == diloom.changes && diloom.hasProject",
+          "group": "specs"
+        },
+        {
+          "command": "diloom.findRequirement",
+          "when": "view == diloom.currentFile",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.findRequirement",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.refreshUnits",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "navigation@2"
+        },
+        {
+          "command": "diloom.newProduct",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "1_products"
+        },
+        {
+          "command": "diloom.openSite",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "2_site@1"
+        },
+        {
+          "command": "diloom.buildSite",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "2_site@2"
+        },
+        {
+          "command": "diloom.refreshViews",
+          "when": "view == diloom.units && diloom.hasProject",
+          "group": "3_reload"
+        },
+        {
+          "command": "diloom.newJourney",
+          "when": "view == diloom.journeys",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.refreshJourneys",
+          "when": "view == diloom.journeys",
+          "group": "navigation@2"
+        },
+        {
+          "command": "diloom.builds.autoOn",
+          "when": "view == diloom.builds && !config.diloom.agent.auto",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.builds.autoOff",
+          "when": "view == diloom.builds && config.diloom.agent.auto",
+          "group": "navigation@1"
+        },
+        {
+          "command": "diloom.builds.refresh",
+          "when": "view == diloom.builds",
+          "group": "navigation@2"
+        },
+        {
+          "command": "diloom.builds.showLog",
+          "when": "view == diloom.builds",
+          "group": "log"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "diloom.showRequirement",
+          "when": "false"
+        },
+        {
+          "command": "diloom.openSpec",
+          "when": "false"
+        },
+        {
+          "command": "diloom.refreshUnits",
+          "when": "false"
+        },
+        {
+          "command": "diloom.newProduct",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.moveToProduct",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.openProductMap",
+          "when": "false"
+        },
+        {
+          "command": "diloom.draftJourneys",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.newJourney",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.refreshJourneys",
+          "when": "false"
+        },
+        {
+          "command": "diloom.driftStaged",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.builds.build",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.review",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.submit",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.discard",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.mergeBase",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.openTicket",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.openChange",
+          "when": "false"
+        },
+        {
+          "command": "diloom.changes.diff",
+          "when": "false"
+        },
+        {
+          "command": "diloom.refreshViews",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.findRequirement",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.next",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.precommit",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.openSite",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.buildSite",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.rebuild",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.restart",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.extractUnit",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.builds.refresh",
+          "when": "false"
+        },
+        {
+          "command": "diloom.builds.showLog",
+          "when": "diloom.hasProject"
+        },
+        {
+          "command": "diloom.builds.autoOn",
+          "when": "diloom.hasProject && !config.diloom.agent.auto"
+        },
+        {
+          "command": "diloom.builds.autoOff",
+          "when": "diloom.hasProject && config.diloom.agent.auto"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "diloom.changes.diff",
+          "when": "view == diloom.changes && viewItem == change",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.openSpec",
+          "when": "view =~ /^diloom\\./ && viewItem == requirement",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.extractUnit",
+          "when": "view == diloom.units && viewItem =~ /^unit-(todo|split)$/",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.moveToProduct",
+          "when": "view == diloom.units && viewItem =~ /^unit-/",
+          "group": "products@1"
+        },
+        {
+          "command": "diloom.openProductMap",
+          "when": "view == diloom.units && viewItem == product",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.newProduct",
+          "when": "view == diloom.units && viewItem == no-product",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.draftJourneys",
+          "when": "view == diloom.journeys && viewItem == journey-product",
+          "group": "inline@1"
+        },
+        {
+          "command": "diloom.newJourney",
+          "when": "view == diloom.journeys && viewItem == journey-product",
+          "group": "inline@2"
+        },
+        {
+          "command": "diloom.builds.build",
+          "when": "view == diloom.builds && viewItem == build-ticket",
+          "group": "inline"
+        },
+        {
+          "command": "diloom.builds.openTicket",
+          "when": "view == diloom.builds && viewItem =~ /^build-/",
+          "group": "navigation"
+        },
+        {
+          "command": "diloom.builds.review",
+          "when": "view == diloom.builds && viewItem =~ /^build-run-(ready|ready\\.held|question|failed)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "diloom.builds.review",
+          "when": "view == diloom.builds && viewItem == build-run-submitted",
+          "group": "navigation"
+        },
+        {
+          "command": "diloom.builds.openChange",
+          "when": "view == diloom.builds && viewItem == build-run-submitted",
+          "group": "inline@1"
+        },
+        {
+          "command": "diloom.builds.submit",
+          "when": "view == diloom.builds && viewItem =~ /^build-run-ready(\\.held)?$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "diloom.builds.mergeBase",
+          "when": "view == diloom.builds && viewItem == build-run-ready.held",
+          "group": "inline@0"
+        },
+        {
+          "command": "diloom.builds.discard",
+          "when": "view == diloom.builds && viewItem =~ /^build-run-(ready|ready\\.held|question|failed|submitted)$/",
+          "group": "inline@3"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "diloom.driftStaged",
+          "when": "scmProvider == git && diloom.hasProject",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "diloom.findRequirement",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "diloom.hasProject"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "diloom",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The diloom command line, as the extension runs it."
+          }
+        }
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "first-steps",
+        "title": "First steps with diloom",
+        "description": "See what a change does, then write down what your code does.",
+        "steps": [
+          {
+            "id": "command",
+            "title": "Install the diloom command",
+            "description": "The extension shows what this command reads. Run in a terminal:\nuv tool install \"diloom[lsp]\"\n[Open a Terminal](command:workbench.action.terminal.new)\nInstalled elsewhere? [Tell where it is](command:workbench.action.openSettings?%5B%22diloom.path%22%5D).",
+            "media": {
+              "markdown": "resources/first-steps/command.md"
+            },
+            "completionEvents": [
+              "onContext:diloom.hasCommand"
+            ]
+          },
+          {
+            "id": "changes",
+            "title": "See what your changes do",
+            "description": "In a git repository, the Changes view tells which routes, guards and rules your work in progress moves. Nothing to set up.\n[Show Changes](command:diloom.changes.focus)",
+            "media": {
+              "markdown": "resources/first-steps/changes.md"
+            },
+            "completionEvents": [
+              "onView:diloom.changes"
+            ]
+          },
+          {
+            "id": "setup",
+            "title": "Set up the specs of your code",
+            "description": "diloom looks at the code, then asks where to keep the specs: with the code, or apart. Nothing leaves your computer.\n[Set Up Specs](command:diloom.setup)\nAlready written elsewhere? [Use an existing folder](command:diloom.linkSpecs).",
+            "media": {
+              "markdown": "resources/first-steps/setup.md"
+            },
+            "completionEvents": [
+              "onContext:diloom.hasProject"
+            ]
+          },
+          {
+            "id": "extract",
+            "title": "Write the requirements of a first unit",
+            "description": "Start small. A model reads the code of one unit and writes what it does, each requirement linked to its code and tests.\n[Choose a Unit](command:diloom.extractUnit)",
+            "media": {
+              "markdown": "resources/first-steps/extract.md"
+            },
+            "completionEvents": [
+              "onContext:diloom.hasRequirements"
+            ],
+            "when": "diloom.hasProject"
+          },
+          {
+            "id": "read",
+            "title": "Read them, and correct what is wrong",
+            "description": "The model says what the code does. You know what it should do.\n[Find a Requirement](command:diloom.findRequirement)",
+            "media": {
+              "markdown": "resources/first-steps/read.md"
+            },
+            "completionEvents": [
+              "onCommand:diloom.showRequirement",
+              "onCommand:diloom.findRequirement"
+            ],
+            "when": "diloom.hasRequirements"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "vsce package --allow-missing-repository",
+    "e2e": "node e2e/run.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.4.0"
+  },
+  "keywords": [
+    "code review",
+    "authorization",
+    "routes",
+    "security",
+    "specifications",
+    "openspec",
+    "fastapi",
+    "django",
+    "laravel",
+    "nextjs",
+    "odoo"
+  ]
+}

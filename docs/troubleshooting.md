@@ -1,0 +1,69 @@
+# Troubleshooting and questions
+
+Start with `diloom doctor`: it changes nothing and says, for each problem, the command that fixes it.
+
+## Something does not work
+
+### `diloom: command not found`
+
+The folder of the tools is not on your PATH: run `uv tool update-shell` (or `pipx ensurepath`), then open a new
+terminal. In VS Code, the setting `diloom.path` takes the full path.
+
+### `diloom init` says there is nothing to describe
+
+It looks for one application in the folder you are in. In a repository holding several, it lists each one with the
+command that sets it up. See [what is recognised](frameworks.md).
+
+### `diloom next` says nothing is waiting
+
+Either every unit is up to date, or the name of the unit is not one of `openspec/config.yaml`: compare with
+`diloom estimate`. To ask again for a unit already extracted: `diloom bundle <unit> --delegate --force`.
+
+### `diloom graph` reports errors
+
+An error is a link that does not resolve: an anchor to code that moved, a journey citing an id that is gone. Each line
+names the file. `diloom check <unit>` gives the same for one unit. Warnings do not stop anything.
+
+### The graph or the pages are said to be stale
+
+`diloom graph && diloom render`, then commit what they wrote.
+
+### The language server does not start
+
+`diloom lsp --check` says why. Most often the extra is missing: `uv tool install --force "diloom[lsp]"`.
+
+## Questions
+
+### Is my code sent anywhere?
+
+Not by the commands that use no model, which is most of them. Extracting a unit, judging a drift and writing the
+plain-language pages send the code or the specs concerned to the model **you** chose. It may be one you host.
+[The details](assistants.md).
+
+### Do I have to describe the whole application?
+
+No. Start with one unit people often break or ask about. The checks only look at what has requirements.
+
+### How far can I trust what is extracted?
+
+As a good draft. Read each requirement once; link a test to the ones that matter.
+[Set up a project with your team](team-setup.md) has a review sheet and a score for it.
+
+### Must the specs live in the same repository?
+
+No: `--spec-root` puts them elsewhere, for code you may not touch. The local agent does not support that yet.
+
+### Is `diloom diff` a security audit?
+
+No. It reads what the framework declares, not what a handler checks itself, and a quiet answer proves nothing.
+[What it reads](diff.md).
+
+### How is it different from OpenSpec?
+
+OpenSpec agrees on the change you are about to make; diloom checks that the product still does what is written.
+[Both together](openspec.md).
+
+## Where to go next
+
+- [Command line](cli.md)
+- [All the pages](README.md)

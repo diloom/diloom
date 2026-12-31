@@ -1,0 +1,22 @@
+# Spec drift check (diloom) for Bitbucket Pipelines. Advisory: never fails the build.
+# Copy the `spec-drift` step into the pull-requests section of bitbucket-pipelines.yml.
+# Repository variables: SPEC_DRIFT_BITBUCKET_TOKEN (an access token allowed to
+# comment on pull requests), SPEC_LLM_API_KEY (optional).
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: spec-drift
+          image: python:3.12
+          clone:
+            depth: full
+          script:
+            - pip install -q "diloom[laravel]"
+            - diloom check || echo "invalid specs"
+            - diloom graph --check --quiet || echo "openspec/graph.json is stale"
+            - diloom render --no-llm --site public > /dev/null || true
+            - diloom drift --post --require-mr --report spec-drift-report.md --json spec-drift.json || true
+          artifacts:
+            - public/index.html
+            - spec-drift-report.md
+            - spec-drift.json

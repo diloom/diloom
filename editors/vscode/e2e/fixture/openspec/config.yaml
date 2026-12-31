@@ -1,0 +1,6 @@
+# e2e fixture of the diloom VS Code extension: a tiny project, copied fresh for each run.
+profile: fastapi
+language: English
+tests: [tests/]
+units:
+  shop: [shop, tests]

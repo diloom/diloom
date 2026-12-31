@@ -1,0 +1,56 @@
+rules:
+- id: sql-formatted
+  languages: [python]
+  severity: ERROR
+  message: SQL query built with string formatting
+  pattern-either:
+    - pattern: $CR.execute("..." % $X, ...)
+    - pattern: $CR.execute("...".format(...), ...)
+    - pattern: $CR.execute(f"...", ...)
+    - pattern: $CR.execute("..." + $X, ...)
+- id: sudo-in-public-route
+  languages: [python]
+  severity: WARNING
+  message: sudo() reached from an HTTP route
+  patterns:
+    - pattern-inside: |
+        @http.route(...)
+        def $F(...):
+          ...
+    - pattern: $X.sudo(...)
+- id: unescaped-markup
+  languages: [python]
+  severity: WARNING
+  message: string marked safe for HTML output
+  pattern-either:
+    - pattern: Markup($X % ...)
+    - pattern: Markup(f"...")
+    - pattern: Markup($A + $B)
+- id: eval-like
+  languages: [python]
+  severity: ERROR
+  message: evaluation of a runtime string
+  pattern-either:
+    - pattern: eval(...)
+    - pattern: safe_eval($X, ...)
+    - pattern: exec(...)
+- id: weak-random-token
+  languages: [python]
+  severity: WARNING
+  message: non-cryptographic random value
+  pattern-either:
+    - pattern: random.random(...)
+    - pattern: random.randint(...)
+    - pattern: random.choice(...)
+- id: request-to-file-path
+  languages: [python]
+  severity: ERROR
+  message: file path built from request input
+  mode: taint
+  pattern-sources:
+    - pattern: request.params
+    - pattern: kw[...]
+    - pattern: kw.get(...)
+  pattern-sinks:
+    - pattern: open(...)
+    - pattern: os.path.join(...)

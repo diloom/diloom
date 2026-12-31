@@ -1,0 +1,116 @@
+# diloom-emitted: 2e49e64e74e975cb
+# diloom-request: a39d2b38c57761b2
+title: Journeys tree view
+description: A VS Code tree view listing each spec project's products, their user journeys and the numbered steps of each journey, from `diloom journeys list --json`.
+purpose: >-
+  Gives developers and product owners a browsable inventory of the user journeys of a spec project,
+  grouped by product, with coverage figures (requirements met by a journey) and per-step requirement
+  citations. Clicking a journey or a step opens the journey file at the right line. The inventory is
+  computed by the diloom CLI and cached per spec root until the next refresh.
+scope_in:
+  - Running `diloom journeys list --json` per project and caching its inventory
+  - Project / product / journey / step hierarchy
+  - Product coverage labels, colors and tooltips
+  - Journey and step labels, tooltips and open-at-line commands
+  - Error and empty-state messages
+scope_out:
+  - Writing or editing journeys
+  - Computing coverage (done by the diloom CLI)
+  - Project discovery (projects module)
+requirements:
+  - name: Inventory loaded from the diloom CLI and cached per spec root
+    feature: inventory loading
+    status: assumed
+    shall: >-
+      load a project's journey inventory by running `diloom journeys list --json` in the project's code root
+      (32 MiB buffer, 120 s timeout) the first time it is needed, cache the parsed result per spec root,
+      and expose it to other commands via ensure/inventory (inventory returns nothing while the cache holds an error).
+    code: [3, 4, 5]
+    roles: [role.system]
+    suspect:
+      - "editors/vscode/src/journeys.ts:55 load has no in-flight guard (unlike UnitsTree.load): concurrent ensure() and getChildren() calls before the cache is filled spawn several identical diloom processes."
+    scenarios:
+      - [first load, a project whose inventory is not cached, the view or a command asks for its journeys, diloom journeys list --json runs once and its JSON is cached under the spec root]
+      - [cached, the inventory is already cached, the view is expanded again, no CLI run happens and the cached inventory is used]
+  - name: CLI failures shown as a message node
+    feature: error reporting
+    status: assumed
+    shall: >-
+      cache and show a single info message instead of the tree when the diloom command cannot be resolved
+      ("diloom command not found: install it, or set diloom.path.") or when the run fails or prints invalid JSON
+      ("diloom journeys failed: <last stderr line or error>").
+    code: [5, 7, 8]
+    roles: [role.developer]
+    scenarios:
+      - [no CLI, diloom is not installed and diloom.path is unset, the Journeys view opens, one info node says the diloom command was not found]
+      - [CLI error, diloom exits with an error, the Journeys view opens, one info node shows "diloom journeys failed" with the last stderr line]
+  - name: Refresh on model change clears the cache
+    feature: refresh
+    status: assumed
+    shall: clear the whole inventory cache and redraw the tree whenever the project model changes or refresh is called, so the next expansion re-runs the CLI.
+    code: [1, 2]
+    roles: [role.system]
+    scenarios:
+      - [model change, inventories are cached, the project model fires a change, the cache is emptied and the view re-queries diloom on next display]
+  - name: Root level depends on the number of projects
+    feature: tree hierarchy
+    status: assumed
+    shall: >-
+      show the products of the single project directly at the root when exactly one project is open, otherwise
+      one expanded project node (folder-library icon, project name) per project; products expand to journeys and
+      journeys to their steps numbered from 1.
+    code: [6, 8]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [single project, one spec project in the workspace, the view opens, its products are listed at the root]
+      - [several projects, two spec projects, the view opens, two project nodes are listed and each expands to its products]
+  - name: Products listed with an "In no product" group for orphan journeys
+    feature: product grouping
+    status: assumed
+    shall: >-
+      list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last
+      "In no product" node holding them; when the inventory has no product, show the message
+      "No product yet: create one in the Units view."
+    code: [7, 8]
+    roles: [role.product-owner]
+    suspect:
+      - "editors/vscode/src/journeys.ts:93 the no-product check runs before orphans are added: when the inventory has no product but has orphan journeys, those journeys are hidden behind the 'No product yet' message."
+    scenarios:
+      - [orphans, a product with two journeys and one journey without product, the project expands, the product node and an "In no product" node with one journey are shown]
+      - [no product, an inventory with no product, the project expands, the message "No product yet: create one in the Units view." is shown]
+  - name: Product coverage label and warning color
+    feature: product coverage
+    status: assumed
+    shall: >-
+      label a product node with its title and "<n> journey(s) · <met>/<requirements> requirements met", adding
+      "· <k> technical" when technical requirements exist; color its package icon yellow when it has requirements
+      and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that
+      technical requirements are left out and that units must be extracted first when it has no requirement.
+      The orphan group is labelled "<n> journey(s)" with a question icon and a tooltip asking to set `product:` in the front matter.
+    code: [8]
+    roles: [role.product-owner]
+    scenarios:
+      - [low coverage, a product with 10 requirements of which 3 are met, the tree shows it, the description reads "... 3/10 requirements met" and the icon is yellow]
+      - [no requirement, a product whose units are not extracted, the tree shows it, the tooltip says to extract its units first]
+  - name: Journey node shows role, step count and draft state and opens the file
+    feature: journey display
+    status: assumed
+    shall: >-
+      label a journey with its title and "<role or 'no role'> · <n> step(s)", appending "· draft" for draft journeys,
+      show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.
+    code: [8]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [draft journey, a draft journey of role customer with 3 steps, the tree shows it, the description reads "customer · 3 steps · draft"]
+      - [open, a journey node, the user clicks it, the journey file opens at line 1]
+  - name: Step node shows its requirement citations and opens at its line
+    feature: step display
+    status: assumed
+    shall: >-
+      label each step "<n>. <text>" with "<r> requirement(s)" or "cites none" as description, list the cited
+      requirement ids in the tooltip (or "This step cites no requirement."), and open the journey file at the step's line when clicked.
+    code: [6, 8]
+    roles: [role.developer, role.product-owner]
+    scenarios:
+      - [citing step, a second step citing two requirements, the tree shows it, the label is "2. <text>" and the description "2 requirements"]
+      - [no citation, a step citing nothing, the tree shows it, the description is "cites none"]

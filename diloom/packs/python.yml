@@ -1,0 +1,42 @@
+# Framework pack: a Python project built on no framework the other profiles know
+# (scripts, data pipelines, command-line tools). Its code anchors are its functions,
+# classes and methods; its entry points are where an operator starts it: the main
+# block of a module (`if __name__ == "__main__":`, the symbol `<path>::__main__`)
+# and the functions its console scripts name (pyproject.toml, setup.cfg, setup.py),
+# read by diloom/python_profile.py. No route, so no guard and no front-end link.
+id: python
+language: py
+entries:
+  kinds: [main, console_script]
+calls:
+  self: 'self\.(\w+)\('
+  static: '\b([A-Za-z_]\w*)\.(\w+)\('
+  instance: '(?<![\w.])(\w+)\('
+  generic: [print, len, str, int, float, bool, dict, list, set, tuple, sorted, open, isinstance, getattr,
+            setattr, hasattr, range, enumerate, zip, map, filter, min, max, sum, any, all, format, join,
+            get, items, keys, values, append, extend, update, pop, strip, split, replace, startswith,
+            endswith, lower, upper, execute, fetchone, fetchall, commit, close, super, exit,
+            parse_args, add_argument, ArgumentParser]
+guards: {}
+routes: {}
+inputs:
+  parameters: true
+  identifier: '(^|_)(id|ids|key|uuid|path|folder|file|files|bucket|table|url|date|since|until)$'
+  request: ['sys\.argv', 'argparse', 'click\.', 'typer\.', 'os\.environ', 'input\(']
+effects:
+  write: ['\.execute\(\s*["''](?:INSERT|UPDATE|DELETE|REPLACE)', '\.executemany\(', '\.commit\(\)',
+          'session\.(?:add|delete|merge)\(', '\.to_(?:sql|parquet|csv|json|excel)\(', 'put_object\(',
+          'upload_file\(']
+  send: ['smtplib', 'send_mail\(', 'sendmail\(', 'EmailMessage']
+  file: ['\bopen\([^)]*["''][wa]b?["'']', 'shutil\.', 'os\.(?:remove|unlink|rename|replace)\(', '\.write_bytes\(',
+         '\.write_text\(']
+  external: ['requests\.', 'httpx\.', 'urllib\.request', 'subprocess\.', 'aiohttp', 'boto3\.']
+  job: ['threading\.Thread', 'ThreadPoolExecutor', 'ProcessPoolExecutor', 'multiprocessing', 'celery',
+        'schedule\.', '\.delay\(']
+declared: {}
+# Extraction requests: a module holding more entry points than this is cut in parts,
+# and modules without entry points are one request each.
+bundle:
+  split_over: 12
+  leftovers_by_file: true
+  entries_by_signature: true

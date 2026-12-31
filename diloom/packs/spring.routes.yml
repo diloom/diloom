@@ -1,0 +1,32 @@
+# What Spring calls a route and what says who may call it, for diloom/behaviour_spring.py.
+# The names are data: another annotation of the same kind is one more line here.
+# The list of guards started from the rules of route-detect (BSD-3-Clause, mschwager).
+query: |
+  [(class_declaration) (interface_declaration) (record_declaration) (enum_declaration) (annotation_type_declaration)] @type
+  (method_declaration) @method
+  [(field_declaration) (constant_declaration)] @constant
+  (method_invocation) @call
+controllers: [RestController, Controller, RepositoryRestController, BasePathAwareController]
+clients: [FeignClient, HttpExchange]        # their mappings say what is called, not what is served
+mappings: {RequestMapping: ANY, GetMapping: GET, PostMapping: POST, PutMapping: PUT, DeleteMapping: DELETE, PatchMapping: PATCH}
+guards: [PreAuthorize, PostAuthorize, PreFilter, Secured, RolesAllowed, DenyAll, RequiresPermissions, RequiresRoles,
+         RequiresAuthentication, RequiresUser, SaCheckLogin, SaCheckRole, SaCheckPermission]
+open: [PermitAll, RequiresGuest, AnonymousAccess, SaIgnore]
+open_said: ['permitAll', 'permitAll()', 'isAnonymous()', 'true']     # @PreAuthorize("permitAll()")
+silent: [Override, Deprecated, SuppressWarnings, ResponseBody, ResponseStatus, Operation, ApiOperation, ApiOperationSupport,
+         ApiResponse, ApiResponses, ApiImplicitParam, ApiImplicitParams, ApiIgnore, Api, Tag, Tags, Parameter, Parameters, Schema,
+         SecurityRequirement, SecurityRequirements, Hidden,
+         Transactional, Validated, Valid, CrossOrigin, Cacheable, CacheEvict, CachePut, Async, Timed, Counted, Slf4j, Log4j2, RequiredArgsConstructor,
+         AllArgsConstructor, NoArgsConstructor, Autowired, ExceptionHandler, ModelAttribute, InitBinder, SneakyThrows,
+         NonNull, Nullable, Profile, Order, Lazy, Data, Getter, Setter, ConditionalOnProperty, Component, Import, Primary]
+# HttpSecurity, ServerHttpSecurity: the rules of a chain, the first that takes the path answers
+chain: [HttpSecurity, ServerHttpSecurity]
+chain_scope: [securityMatcher, securityMatchers, requestMatchers, antMatcher, mvcMatcher]
+authorize: [authorizeHttpRequests, authorizeRequests, authorizeExchange]      # what is given the rules to write
+rules: [requestMatchers, antMatchers, mvcMatchers, pathMatchers, anyRequest, anyExchange]
+rules_open: [permitAll, anonymous]
+rules_guard: [authenticated, fullyAuthenticated, rememberMe, hasRole, hasAnyRole, hasAuthority, hasAnyAuthority, hasAllRoles,
+              hasAllAuthorities, hasIpAddress, denyAll, access]
+# interceptors whose name says nothing of who calls, and yet they check it; those that only read the annotations
+interceptors: [SaRouteInterceptor]
+interceptors_silent: [SaAnnotationInterceptor, LocaleChangeInterceptor]

@@ -1,0 +1,131 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/home.css';
+
+const github = 'https://github.com/diloom/diloom';
+const title = 'diloom: what your product does, written down from its code';
+const description = 'diloom writes the rules of your code base as short requirements, each linked to its code and its tests, and tells you which ones a change breaks.';
+const steps = [
+  { title: 'Look at the code you have', text: 'diloom recognises the framework and proposes how to cut the code into units. It changes none of it.',
+    code: '$ diloom init\n$ diloom estimate\nunit    files  lines  symbols\nmain        2     35        4\n\nStart with a small one' },
+  { title: 'Let your assistant draft', text: 'It writes the requests; the coding assistant you already use answers them. An answer that cites code that does not exist is refused.',
+    code: '$ diloom bundle main --delegate\n1 request(s) written\n\n$ diloom bundle main --collect\n3 requirements, 0 errors' },
+  { title: 'Correct what it wrote', text: 'A model wrote the draft, and you are the one who knows. Each rule says how sure it is, and points out what looks like a bug.',
+    code: 'main.main.001 · assumed\nThe system SHALL list the orders\nof the customer who asks.\n\nSuspect: anyone can act as anyone' },
+  { title: 'Check every change', text: 'Before a commit or on a merge request, only the rules written on the code you touched are read again.',
+    code: '$ diloom drift --staged --delegate\n$ diloom drift --staged --collect\n1 drift(s) — the code no longer\nmeets the spec. Fix the code.' },
+];
+const frameworks = ['FastAPI', 'Flask', 'Django', 'Laravel', 'Next.js', 'Odoo', 'plain Python'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://diloom.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://diloom.dev/icon-512.png" />
+    <meta name="theme-color" content="#ff5a1f" />
+  </head>
+  <body>
+    <div class="top">
+      <header class="wrap">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36" />diloom</a>
+        <nav aria-label="Main"><a href="/docs/">Documentation</a><a href={github}>GitHub</a></nav>
+      </header>
+
+      <main class="wrap hero" id="top">
+        <div class="pitch">
+          <h1>What your product does, written down from its code</h1>
+          <p>Your code base has hundreds of rules nobody wrote down. diloom writes them as short requirements, links each one to its code and its tests, and tells you which ones a change breaks.</p>
+          <p class="actions"><a class="button" href="/docs/getting-started/">Get started</a><code>uv tool install "diloom[lsp]"</code></p>
+        </div>
+
+        <section class="demo" id="demo" data-check="on" aria-label="Example: a rule and the code that applies it">
+          <div class="pane source">
+            <h2>main.py</h2>
+            <pre><code><span>def cancel_order(order_id: int):</span>
+<span>    order = ORDERS[order_id]</span>
+<span class="guard">    if order["status"] == "shipped":</span>
+<span class="guard">        raise ValueError("Already shipped")</span>
+<span>    order["status"] = "cancelled"</span>
+<span>    return order</span></code></pre>
+            <button type="button" id="toggle">Remove the check</button>
+          </div>
+          <div class="thread" aria-hidden="true"></div>
+          <div class="pane rule">
+            <h2>A shipped order cannot be cancelled</h2>
+            <p>The system <b>shall</b> refuse to cancel an order that has shipped.</p>
+            <dl><div><dt>Code</dt><dd>main.py::cancel_order</dd></div><div><dt>Rule</dt><dd>main.main.002</dd></div></dl>
+            <div class="verdict" role="status">
+              <p class="ok"><b>Compliant.</b> The code still does what the rule says.</p>
+              <p class="ko"><b>Drift.</b> The check on the shipped status is gone: a shipped order is now cancelled.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section class="steps" id="how">
+      <div class="wrap">
+        <h2>From code without specs to a rule that is watched</h2>
+        <ol>
+          {steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div><pre tabindex="0"><code>{s.code}</code></pre></li>)}
+        </ol>
+        <p><a href="/docs/getting-started/">Follow the whole road on a small shop</a></p>
+      </div>
+    </section>
+
+    <section class="facts">
+      <div class="wrap">
+        <h2>It fits in the repository you already have</h2>
+        <div class="columns">
+          <div><h3>Plain files</h3><p>Requirements are Markdown in the <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> format, next to the code and reviewed like it. Already on OpenSpec? <a href="/docs/openspec/">Keep your specs as they are</a>.</p></div>
+          <div><h3>Your assistant, your account</h3><p>The steps that need a model go through the assistant you already use, or an API you choose. Everything else runs offline. <a href="/docs/assistants/">See what leaves your machine</a>.</p></div>
+          <div><h3>Where you work</h3><p>In the terminal, in <a href="/docs/editors/">VS Code and other editors</a>, at each commit, and <a href="/docs/checking-changes/">on each merge request</a>.</p></div>
+        </div>
+        <p class="frameworks"><span>Reads</span> {frameworks.map((f) => <b>{f}</b>)} <a href="/docs/frameworks/">what is read, and what is not</a></p>
+      </div>
+    </section>
+
+    <section class="diff">
+      <div class="wrap">
+        <div>
+          <h2>No specs yet? See what a change does</h2>
+          <p><code>diloom diff</code> says which routes appeared or went, who may call them, and which declared rules moved. Nothing to set up, and no model.</p>
+          <p>It is experimental: in the last blind measure, 26 alerts out of 41 were right (63%). Take it as questions for the reviewer. <a href="/docs/diff/">How it was measured</a></p>
+        </div>
+        <pre tabindex="0"><code><i>$ uvx diloom diff main</i>
+206 files changed:
+1 route lost every guard, 6 rules changed.
+
+<b>Lost every guard</b>
+GET  …/projects/&#123;project_id&#125;/anchor/
+     IsAuthenticated → no guard
+     …/space/views/project.py:57</code></pre>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div><h2>Try it on a small unit first</h2><p>diloom is young: commands may still change, and it is most useful to hear where it fails on your code. <a href={`${github}/issues`}>Open an issue</a></p></div>
+        <nav aria-label="Footer"><a href="/docs/getting-started/">Getting started</a><a href="/docs/concepts/">Concepts</a><a href="/docs/cli/">Command line</a><a href="/docs/overview/diloom/">diloom, described by diloom</a><a href="mailto:contact@diloom.dev">contact@diloom.dev</a></nav>
+        <small>MIT license. Copyright (c) 2026 Belgalli Services</small>
+      </div>
+    </footer>
+
+    <script>
+      const demo = document.getElementById('demo')!, button = document.getElementById('toggle')!;
+      button.addEventListener('click', () => {
+        const on = demo.dataset.check !== 'on';
+        demo.dataset.check = on ? 'on' : 'off';
+        button.textContent = on ? 'Remove the check' : 'Put the check back';
+      });
+    </script>
+  </body>
+</html>

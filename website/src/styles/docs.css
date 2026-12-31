@@ -1,0 +1,25 @@
+:root {
+  --sl-font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --sl-content-width: 52rem;
+  --sl-color-accent-low: #3a1407;
+  --sl-color-accent: #ff5a1f;
+  --sl-color-accent-high: #ffb497;
+  --sl-color-text-invert: #0a0a0a;
+  --sl-color-bg: #0f0f10;
+  --sl-color-bg-nav: #0a0a0a;
+  --sl-color-bg-sidebar: #0a0a0a;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe3d8;
+  --sl-color-accent: #b93408;
+  --sl-color-accent-high: #6b1d03;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f6f6f7;
+}
+code, pre { font-variant-ligatures: none !important; }
+.site-title { color: var(--sl-color-white); font-weight: 700; letter-spacing: -0.02em; }
+.sl-markdown-content :is(h1, h2, h3), h1 { letter-spacing: -0.02em; text-wrap: balance; }
+.sl-markdown-content td code { overflow-wrap: anywhere; }

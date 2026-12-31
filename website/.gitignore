@@ -1,0 +1,6 @@
+# written by scripts/sync.mjs from docs/
+src/content/docs/
+src/sidebar.json
+.astro/
+# the one of the repository leaves out every public/
+!public/

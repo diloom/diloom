@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-31
+
 - `diloom link` shows the code and the tests each requirement of OpenSpec could be linked to: what the archived change wrote, then what is closest to its words. The coding assistant chooses among them (`diloom link --delegate`, then `--collect`), or a model does (`--run`); nothing counts as confirmed before `diloom link --accept`. `diloom init` tells the assistant to do it after each `openspec archive`, through the guidance OpenSpec reads in its configuration
 - `diloom link`: a project on OpenSpec keeps its specs as OpenSpec writes them, and diloom keeps the ids, the code and the tests of each requirement beside them, in `openspec/diloom-links.yml`. Archiving a change replaces the whole text of a requirement and lost what was written in it; a requirement reworded now stays linked to its code, without any command, and is said to check again until `diloom link --accept`. Renames are followed, ids of removed requirements never given again. Every command that reads or edits a requirement works on such a spec, and the amendments of `diloom drift` can be merged by `openspec archive`
 - `diloom graph` no longer refuses a spec of OpenSpec that is not linked yet: it says so, with the command

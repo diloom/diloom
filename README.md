@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/icon-256.png" alt="diloom" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/diloom/diloom/main/assets/brand/icon-256.png" alt="diloom" width="96"></p>
 
 # diloom
 
@@ -59,25 +59,25 @@ diloom bundle <unit> --delegate    # writes the request for your coding assistan
 diloom next                        # what to give it, and the command that follows
 ```
 
-Prefer an editor? The [VS Code extension](docs/editors.md) goes with you through the same steps.
+Prefer an editor? The [VS Code extension](https://github.com/diloom/diloom/blob/main/docs/editors.md) goes with you through the same steps.
 
-→ **[Getting started](docs/getting-started.md)**: the whole road on a small application, with what you will see.
+→ **[Getting started](https://github.com/diloom/diloom/blob/main/docs/getting-started.md)**: the whole road on a small application, with what you will see.
 
 ## Documentation
 
 | I want to | Read |
 |---|---|
-| go from my code to a first requirement | [Getting started](docs/getting-started.md) |
-| understand the words: unit, anchor, proof, drift | [Concepts](docs/concepts.md) |
-| know whether a change breaks a rule | [Checking changes](docs/checking-changes.md) |
-| set it up for a team | [Set up a project with your team](docs/team-setup.md) |
-| know what goes to a model | [Working with your assistant](docs/assistants.md) |
-| find a command | [Command line](docs/cli.md) |
+| go from my code to a first requirement | [Getting started](https://github.com/diloom/diloom/blob/main/docs/getting-started.md) |
+| understand the words: unit, anchor, proof, drift | [Concepts](https://github.com/diloom/diloom/blob/main/docs/concepts.md) |
+| know whether a change breaks a rule | [Checking changes](https://github.com/diloom/diloom/blob/main/docs/checking-changes.md) |
+| set it up for a team | [Set up a project with your team](https://github.com/diloom/diloom/blob/main/docs/team-setup.md) |
+| know what goes to a model | [Working with your assistant](https://github.com/diloom/diloom/blob/main/docs/assistants.md) |
+| find a command | [Command line](https://github.com/diloom/diloom/blob/main/docs/cli.md) |
 
-[All the pages](docs/README.md).
+[All the pages](https://github.com/diloom/diloom/blob/main/docs/README.md).
 
-diloom is described with diloom: its own [requirements](openspec/specs), and the [pages it writes from
-them](docs/overview.md).
+diloom is described with diloom: its own [requirements](https://github.com/diloom/diloom/tree/main/openspec/specs), and the [pages it writes from
+them](https://github.com/diloom/diloom/blob/main/docs/overview.md).
 
 ## Without specs: `diloom diff` (experimental)
 
@@ -87,7 +87,7 @@ uvx diloom diff main
 
 Says what a change does to the routes of an application, who may call them and the rules it declares, with nothing to
 set up and no model. It still cries wolf too often: in the last blind measure, 26 alerts out of 41 were right (63 %).
-Take it as questions for the reviewer. [How it works, and how it was measured](docs/diff.md).
+Take it as questions for the reviewer. [How it works, and how it was measured](https://github.com/diloom/diloom/blob/main/docs/diff.md).
 
 ## What state is it in?
 
@@ -108,5 +108,5 @@ Found a security problem? Please report it privately, from the **Security** tab 
 
 ## License
 
-[MIT](LICENSE), for the command and the VS Code extension. The name diloom and its icon ([assets/brand](assets/brand))
+[MIT](https://github.com/diloom/diloom/blob/main/LICENSE), for the command and the VS Code extension. The name diloom and its icon ([assets/brand](https://github.com/diloom/diloom/tree/main/assets/brand))
 are not covered by it.

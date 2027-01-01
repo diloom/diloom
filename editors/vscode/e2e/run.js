@@ -16,7 +16,8 @@
 // attaches them to the journeys and says when one was played on other code
 // (review.proofs.002). Exit code 1 when a journey fails.
 //
-// Environment: VSCODE_PATH (the VS Code executable; default: the macOS app),
+// Environment: VSCODE_PATH (the VS Code executable; default: the macOS app.
+// On Linux, the file `code` at the root of its archive; without a screen, under xvfb-run),
 // DILOOM (the diloom command; default: `diloom` on PATH), E2E_KEEP=1 (keep the copies),
 // E2E_VSIX (a packaged extension: installed and played in place of the sources, what a user
 // gets; nothing is written in _played.json, which is about the code of this repository).
@@ -100,7 +101,7 @@ function helpers(page, app, project, out, result) {
     cmd: async (title) => {
       // the palette does not offer a command of diloom before the extension has started: opened again until it does
       for (let i = 0; ; i++) {
-        await page.keyboard.press('Meta+Shift+P');
+        await page.keyboard.press('ControlOrMeta+Shift+P');
         const box = page.locator('.quick-input-widget input');
         await box.waitFor({ state: 'visible', timeout: 10000 });
         await box.fill('>' + title);
@@ -152,10 +153,13 @@ function helpers(page, app, project, out, result) {
     cursor: async () => (await h.text('.statusbar-item')).join(' ').match(/Ln (\d+), Col (\d+)/)?.slice(1).map(Number),
     /** Open a file of the project in the editor, cursor at line (1-based). */
     open: async (rel, line) => {
-      await page.keyboard.press('Meta+P');
+      await page.keyboard.press('ControlOrMeta+P');
       await page.waitForTimeout(400);
       await page.keyboard.type(rel);
-      await page.waitForTimeout(1200);
+      const [name, dir] = [path.basename(rel), path.dirname(rel)];
+      await h.until(async () => { const first = (await h.quickItems())[0]; return first?.includes(name) && (dir === '.' || first.includes(dir)); },
+        `${rel} is not found`);
+      await page.waitForTimeout(300);
       await page.keyboard.press('Enter');
       await page.waitForTimeout(2000);
       if (line) { await h.goto(line); }
@@ -169,10 +173,10 @@ function helpers(page, app, project, out, result) {
     /** Replace the whole (logical) line n of the active editor. */
     replaceLine: async (n, text) => {
       await h.goto(n);
-      await page.keyboard.press('Meta+L');
+      await page.keyboard.press('ControlOrMeta+L');
       await page.keyboard.type(text + '\n');
     },
-    save: async () => { await page.keyboard.press('Meta+S'); await page.waitForTimeout(800); },
+    save: async () => { await page.keyboard.press('ControlOrMeta+S'); await page.waitForTimeout(800); },
     problems: async () => {
       await h.cmd('View: Focus Problems (Errors, Warnings, Infos)');
       await page.waitForTimeout(1200);
@@ -216,7 +220,8 @@ async function play(script) {
     }
     cleanup = extra.cleanup;
     app = await _electron.launch({
-      env: { ...process.env, ...(extra.env || {}) },
+      // VSCODE_CLI: the PATH is the one given here, VS Code does not ask the login shell for its own
+      env: { ...process.env, VSCODE_CLI: '1', ...(extra.env || {}) },
       executablePath: VSCODE,
       args: [...(VSIX ? [] : [`--extensionDevelopmentPath=${EXT}`]), `--user-data-dir=${tmp}/user`,
         '--use-mock-keychain', '--password-store=basic',      // no window of the system asking for a password

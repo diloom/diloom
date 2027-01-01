@@ -249,4 +249,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.projects, vscode.projects.001, vscode.projects.002, vscode.projects.003, vscode.projects.004, vscode.projects.005, vscode.projects.006, vscode.projects.007, vscode.projects.008 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

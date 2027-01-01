@@ -46,7 +46,7 @@ If the rule was meant to change, diloom proposes the new wording instead, and yo
 You need Python 3.10 or later and git.
 
 ```sh
-uv tool install "diloom[lsp]"      # or: pipx install "diloom[lsp]"
+uv tool install --python ">=3.10" "diloom[lsp]"   # or: pipx install "diloom[lsp]"
 cd your-project
 diloom init                        # looks at the code, proposes how to cut it into units
 diloom estimate                    # what each unit takes, and a small one to start with

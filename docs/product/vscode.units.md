@@ -322,4 +322,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.units, vscode.units.001, vscode.units.002, vscode.units.003, vscode.units.004, vscode.units.005, vscode.units.006, vscode.units.007, vscode.units.008, vscode.units.009, vscode.units.010, vscode.units.011 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

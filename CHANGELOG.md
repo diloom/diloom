@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- VS Code extension: on a computer where uv finds only a Python older than 3.10, as on many Macs, "Install the diloom command" no longer ends with "No solution found": uv is asked for a later Python, and downloads it if there is none; a pipx that runs on such a Python is given a later one of the computer
+
 ## VS Code extension 0.1.4 - 2027-01-01
 
 The command does not change: it stays at 0.1.3.

@@ -9,10 +9,12 @@ import * as vscode from 'vscode';
 import { ask, fail, INSTALL, reason, warn } from './say';
 
 const PACKAGE = 'diloom[lsp]';
+const PYTHON = '>=3.10';      // uv finds it, or downloads it; without this it stops at the first Python, too old or not
 const TIMEOUT_MS = 600_000;
 const UV = 'https://docs.astral.sh/uv/getting-started/installation/';
 /** The Python versions diloom runs on, and what a folder of its own needs: Debian leaves ensurepip apart. */
 const PYTHON_CHECK = 'import sys, venv, ensurepip; sys.exit(sys.version_info < (3, 10))';
+const VERSION_CHECK = 'import sys; sys.exit(sys.version_info < (3, 10))';
 
 export interface Way {
   tool: 'uv' | 'pipx' | 'Python';
@@ -38,23 +40,43 @@ function run(line: string[], log: (text: string) => void, token?: vscode.Cancell
   });
 }
 
+/** A command as it is typed in a terminal, where > and [ mean something else without quotes. */
+const shown = (line: string[]) => line.map(a => /^[\w./:\\-]+$/.test(a) ? a : `"${a}"`).join(' ');
+
+/** Whether pipx installs with a Python too old for diloom. A pipx that does not tell its Python is left to try. */
+async function tooOld(pipx: string): Promise<boolean> {
+  const python = (await run([pipx, 'environment', '--value', 'PIPX_DEFAULT_PYTHON'], () => undefined)).out.trim();
+  return path.isAbsolute(python) && fs.existsSync(python) &&
+    (await run([python, '-c', VERSION_CHECK], () => undefined)).failed !== undefined;
+}
+
+/** A Python of this computer that diloom runs on. */
+async function recentPython(everywhere: (name: string) => string[]): Promise<string | undefined> {
+  const names = ['python3', 'python3.13', 'python3.12', 'python3.11', 'python3.10', 'python'];
+  // the python3 of macOS is too old, and asks to install developer tools when it is run without them
+  for (const python of new Set(names.flatMap(everywhere).filter(p => p !== '/usr/bin/python3' || process.platform !== 'darwin'))) {
+    if ((await run([python, '-c', PYTHON_CHECK], () => undefined)).failed === undefined) { return python; }
+  }
+  return undefined;
+}
+
 /** How to install on this computer: `everywhere` gives the files a command name stands for. */
 export async function findWay(everywhere: (name: string) => string[], own: string): Promise<Way | undefined> {
   const [uv] = everywhere('uv');
-  if (uv) { return { tool: 'uv', steps: [[uv, 'tool', 'install', PACKAGE]], bin: [uv, 'tool', 'dir', '--bin'] }; }
+  if (uv) { return { tool: 'uv', steps: [[uv, 'tool', 'install', '--python', PYTHON, PACKAGE]], bin: [uv, 'tool', 'dir', '--bin'] }; }
   const [pipx] = everywhere('pipx');
-  if (pipx) { return { tool: 'pipx', steps: [[pipx, 'install', PACKAGE]], bin: [pipx, 'environment', '--value', 'PIPX_BIN_DIR'] }; }
+  const old = pipx !== undefined && await tooOld(pipx);
+  const recent = !pipx || old ? await recentPython(everywhere) : undefined;
+  if (pipx && (!old || recent)) {
+    const python = recent ? ['--python', recent] : [];
+    return { tool: 'pipx', steps: [[pipx, 'install', ...python, PACKAGE]], bin: [pipx, 'environment', '--value', 'PIPX_BIN_DIR'] };
+  }
   const mine = path.join(ownBin(own), process.platform === 'win32' ? 'python.exe' : 'python');
   const pip = [mine, '-m', 'pip', 'install', '--upgrade', '--disable-pip-version-check', PACKAGE];
   if (fs.existsSync(mine) && (await run([mine, '-c', PYTHON_CHECK], () => undefined)).failed === undefined) {
     return { tool: 'Python', steps: [pip] };          // brought up to date: what works is not thrown away first
   }
-  const names = ['python3', 'python3.13', 'python3.12', 'python3.11', 'python3.10', 'python'];
-  // the python3 of macOS is too old, and asks to install developer tools when it is run without them
-  for (const python of new Set(names.flatMap(everywhere).filter(p => p !== '/usr/bin/python3' || process.platform !== 'darwin'))) {
-    if ((await run([python, '-c', PYTHON_CHECK], () => undefined)).failed !== undefined) { continue; }
-    return { tool: 'Python', steps: [[python, '-m', 'venv', '--clear', own], pip] };
-  }
+  if (recent) { return { tool: 'Python', steps: [[recent, '-m', 'venv', '--clear', own], pip] }; }
   return undefined;
 }
 
@@ -72,7 +94,7 @@ export async function install(everywhere: (name: string) => string[], own: strin
   }
   const yes = 'Install';
   const where = way.tool === 'Python' ? `With the Python of this computer, in a folder of the extension (${own}): ` +
-    'it serves the editor, a terminal does not find it.' : `With ${way.tool}, for you only: ${way.steps[0].join(' ')}`;
+    'it serves the editor, a terminal does not find it.' : `With ${way.tool}, for you only: ${shown(way.steps[0])}`;
   if (await ask('Install the diloom command?', `It reads your code on this computer. ${where}\n\nIt is downloaded from PyPI; nothing of your code is sent.`, yes) !== yes) {
     return undefined;
   }

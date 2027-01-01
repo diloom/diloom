@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- On a computer where uv finds only a Python older than 3.10, as on many Macs, "Install the diloom command" no longer
+  ends with "No solution found": uv is asked for a later Python, and downloads it if there is none. A pipx that runs on such
+  a Python is given a later one of the computer; without one, the page of uv is offered.
+
 ## 0.1.4
 
 - The diloom command is installed from the editor, in one click: with uv, pipx or your Python 3.10 or later, after

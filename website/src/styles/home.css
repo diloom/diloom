@@ -39,7 +39,7 @@ pre { overflow-x: auto; }
 h1 { font-size: clamp(38px, 5.5vw, 68px); font-weight: 780; line-height: .99; letter-spacing: -0.035em; }
 .pitch p { font-size: 18px; }
 .pitch .actions { margin-top: 20px; }
-.copy { position: relative; border: 0; background: none; color: inherit; padding: 11px 0; cursor: copy; }
+.copy { position: relative; text-align: left; border: 0; background: none; color: inherit; padding: 11px 0; cursor: copy; }
 .copy:hover code { text-decoration: underline; text-underline-offset: 4px; }
 .copied { position: absolute; left: 0; top: 100%; font: 600 14px/1 'Schibsted Grotesk Variable', sans-serif; }
 

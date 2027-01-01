@@ -2,8 +2,9 @@
 // then what to do, and a button that does it. Every notification starts with "diloom: ".
 import * as vscode from 'vscode';
 
-/** How the diloom command is installed: said the same everywhere. */
-export const INSTALL = 'uv tool install "diloom[lsp]"';
+/** How the diloom command is installed: said the same everywhere. With the Python asked for: uv takes the first one it
+ *  finds, on a Mac the 3.9 of Apple, and then says that no solution is found. */
+export const INSTALL = 'uv tool install --python ">=3.10" "diloom[lsp]"';
 
 /** Said in every view that needs the command, a click away from its installation. */
 export const MISSING = 'Install the diloom command';

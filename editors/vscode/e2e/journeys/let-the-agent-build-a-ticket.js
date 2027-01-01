@@ -100,8 +100,9 @@ module.exports = {
     await h.until(async () => (await h.quickItems()).some(i => i.includes('shop/orders.py')), 'the changed files are not offered');
     const tabs = await h.text('.tabs-container .tab');
     h.expect(tabs.some(t => t.includes('#12 [Shop] Delivery date')), `the summary did not open: ${tabs}`);
-    const summary = await h.text('.editor-group-container .view-lines');
-    h.expect(summary.join(' ').includes('tested by tests/test_delivery.py'), 'the summary is not shown');
+    // without the spaces: a small window cuts the line in two
+    await h.until(async () => (await h.text('.editor-group-container .view-lines')).join('').replace(/\s+/g, '').includes('testedbytests/test_delivery.py'),
+      'the summary is not shown');
     await h.pick('shop/orders.py');
     await h.until(async () => (await h.activeTab()).includes('base ↔ agent'), 'the diff did not open');
     await h.until(async () => (await h.text('.editor-group-container.active .modified-in-monaco-diff-editor .view-lines, .editor-group-container.active .editor.modified .view-lines'))

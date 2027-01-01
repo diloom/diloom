@@ -20,7 +20,7 @@ TERMINAL    diloom graph                      links everything together
 ## 1. Install
 
 ```sh
-uv tool install "diloom[lsp]"      # or: pipx install "diloom[lsp]"
+uv tool install --python ">=3.10" "diloom[lsp]"   # or: pipx install "diloom[lsp]"
 diloom --version
 ```
 

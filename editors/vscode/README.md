@@ -25,7 +25,7 @@ configure, no account, and no model: the same change always gives the same answe
 
 1. Open a git repository and click the diloom icon.
 2. Click **Install the diloom command**, the program that reads your code. It is installed with uv, pipx or your
-   Python 3.10 or later, after showing you how. In a terminal instead: `uv tool install "diloom[lsp]"`; the extension
+   Python 3.10 or later, after showing you how. In a terminal instead: `uv tool install --python ">=3.10" "diloom[lsp]"`; the extension
    finds it by itself.
 
 **diloom: First steps**, in the command palette, goes with you from there to a first

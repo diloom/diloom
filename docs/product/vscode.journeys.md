@@ -253,4 +253,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.journeys, vscode.journeys.001, vscode.journeys.002, vscode.journeys.003, vscode.journeys.004, vscode.journeys.005, vscode.journeys.006, vscode.journeys.007, vscode.journeys.008 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -154,4 +154,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.setup, connectors.setup.001, connectors.setup.002, connectors.setup.003, connectors.setup.004, connectors.setup.005 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -757,7 +757,7 @@
           {
             "id": "command",
             "title": "Install the diloom command",
-            "description": "The extension shows what this command reads. It runs on your computer.\n[Install It](command:diloom.install)\nOr in a terminal: uv tool install \"diloom[lsp]\"\nInstalled elsewhere? [Tell where it is](command:workbench.action.openSettings?%5B%22diloom.path%22%5D).",
+            "description": "The extension shows what this command reads. It runs on your computer.\n[Install It](command:diloom.install)\nOr in a terminal: uv tool install --python \">=3.10\" \"diloom[lsp]\"\nInstalled elsewhere? [Tell where it is](command:workbench.action.openSettings?%5B%22diloom.path%22%5D).",
             "media": {
               "markdown": "resources/first-steps/command.md"
             },

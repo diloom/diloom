@@ -191,7 +191,7 @@ await vscode.commands.executeCommand('diloom.restart');
 done(L.messages.filter(m => m.includes('is not at nope-xyz')));
 ''', {'folders': [self.shop, depot], 'config': {'diloom.path': 'nope-xyz'}})
         self.assertEqual(len(missing), 1)   # once per session
-        self.assertIn('uv tool install "diloom[lsp]"', missing[0])
+        self.assertIn('uv tool install --python ">=3.10" "diloom[lsp]"', missing[0])
 
         failed = self.activate('await until(() => L.messages.length); done(L.messages);', {'lspFails': True})
         self.assertTrue(any(m.startswith('diloom: hovers and links are off in shop: its language server did not start') for m in failed), failed)
@@ -361,7 +361,7 @@ done(seen);
         self.estimate()
         away = {'folders': [code], 'config': {'diloom.path': '/nowhere/diloom'}}
         guide = self.activate(self.SET_UP, dict(away, answers=['How to Install']))
-        self.assertIn('Install it with `uv tool install "diloom[lsp]"`: it is then found by itself.', guide['messages'][0])
+        self.assertIn('Install it with `uv tool install --python ">=3.10" "diloom[lsp]"`: it is then found by itself.', guide['messages'][0])
         self.assertIn(['workbench.action.openWalkthrough', 'diloom.diloom#first-steps', False], guide['commands'])
         self.assertIn(['setContext', 'diloom.hasCommand', False], guide['commands'])
         chosen = self.activate(self.SET_UP, dict(away, answers=['Choose the File…', self.diloom, 'With the code']))
@@ -401,15 +401,15 @@ done(seen);
         self.assertEqual(asked(), [], 'nothing runs before the user agrees')
         question = refused['dialogs'][0]
         self.assertEqual((question[1], question[2]), ('Install the diloom command?', ['Install']))
-        self.assertIn('uv tool install diloom[lsp]', question[3])
+        self.assertIn('tool install --python ">=3.10" "diloom[lsp]"', question[3], 'as typed in a terminal')
         open(os.path.join(self.root, 'offline'), 'w').close()
         failed = self.activate(go, dict(away, answers=['Install', 'Copy the Command']), env)
         self.assertEqual(failed['messages'][-1], 'diloom: its command was not installed: Failed to fetch: simple/diloom.')
         self.assertIn('Caused by: refused', ''.join(failed['output']))
-        self.assertEqual(failed['clipboard'], ['uv tool install "diloom[lsp]"'])
+        self.assertEqual(failed['clipboard'], ['uv tool install --python ">=3.10" "diloom[lsp]"'])
         os.remove(os.path.join(self.root, 'offline'))
         done = self.activate(go, dict(away, answers=['Install']), env)
-        self.assertEqual(asked()[-1], 'tool install diloom[lsp]')
+        self.assertEqual(asked()[-1], 'tool install --python >=3.10 diloom[lsp]')
         self.assertEqual(done['messages'][1:], ['diloom: its command is installed: the views now read your code.'])
         self.assertIn(['setContext', 'diloom.hasCommand', True], done['commands'])
         with open(os.path.join(self.root, 'where'), encoding='utf-8') as fh:
@@ -438,6 +438,13 @@ out({ file: file ?? null, messages: vscodeLog.messages, dialogs: vscodeLog.dialo
 ''' % (json.dumps(tools), json.dumps(own)), state={'answers': list(answers)}, imports=[('i', 'install')], cwd=self.home)
         self.assertEqual(install({'pipx': [pipx]})['file'], os.path.join(self.root, 'px', 'diloom'),
                          'put where the extension does not look: its file is given')
+        # a pipx on a Python too old is given a recent one of the computer, else uv is offered
+        stuck = self.tool('pipx-old', '[ "$3" = PIPX_DEFAULT_PYTHON ] && { echo %s; exit; }\nexec %s "$@"\n' % (old, pipx))
+        given = install({'pipx': [stuck], 'python3': [old], 'python3.12': [new]})
+        self.assertIn(f'pipx-old install --python {new} "diloom[lsp]"', given['dialogs'][0][3])
+        self.assertEqual(given['file'], os.path.join(self.root, 'px', 'diloom'))
+        self.assertEqual(install({'pipx': [stuck], 'python3': [old]}, ['Get uv'])['opened'],
+                         ['https://docs.astral.sh/uv/getting-started/installation/'])
         none = install({'python3': [old]}, ['Get uv'])
         self.assertIn('needs uv, pipx, or Python 3.10 or later, and none was found', none['messages'][0])
         self.assertEqual((none['file'], none['opened']), (None, ['https://docs.astral.sh/uv/getting-started/installation/']))

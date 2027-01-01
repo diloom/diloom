@@ -246,4 +246,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.suspects, review.suspects.001, review.suspects.002, review.suspects.003, review.suspects.004, review.suspects.005, review.suspects.006, review.suspects.007, review.suspects.008, review.suspects.009 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

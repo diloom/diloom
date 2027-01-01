@@ -38,7 +38,7 @@ requirements:
     code: [5, 6, 7, 8, 23]
     roles: [role.system]
     scenarios:
-      - [command missing, the diloom command is not found, projects are set up, "a single warning suggests `uv tool install \"diloom[lsp]\"` or setting diloom.path, and no client starts"]
+      - [command missing, the diloom command is not found, projects are set up, "a single warning suggests `uv tool install --python \">=3.10\" \"diloom[lsp]\"` or setting diloom.path, and no client starts"]
       - [server fails, the lsp process exits at start, the client starts, "a warning names the project and suggests installing diloom[lsp]"]
       - [deactivate, clients are running, the extension is deactivated, all clients are stopped and errors are ignored]
   - name: Refresh projects and react to file changes

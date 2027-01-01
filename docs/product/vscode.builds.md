@@ -10,7 +10,7 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [The view lists the tickets waiting and the runs](#vscodebuilds001) `vscode.builds.001` | confirmed | up to date | 5 | anchored |
+| [The view lists the tickets waiting and the runs](#vscodebuilds001) `vscode.builds.001` | confirmed | up to date | 5 | passed |
 | [A run is started from a ticket and followed](#vscodebuilds002) `vscode.builds.002` | assumed | up to date | 0 | anchored |
 | [A run is reviewed as a diff](#vscodebuilds003) `vscode.builds.003` | assumed | up to date | 0 | anchored |
 | [A run is submitted or discarded from the view](#vscodebuilds004) `vscode.builds.004` | assumed | up to date | 0 | anchored |
@@ -33,7 +33,7 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 
 The system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.
 
-Proof: code anchored, no test; the proof of 2027-01-01 no longer holds: its code and wording changed.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -422,4 +422,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -8,25 +8,25 @@
 #   namespace in an issue of github.com/EclipseFdn/open-vsx.org
 # In Settings > Environments > extension, ask for an approval: nothing goes out before a click.
 name: extension
-run-name: ${{ github.event_name == 'workflow_dispatch' && format('Rehearsal of {0}', inputs.tag) || '' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.tag && format('Rehearsal of {0}', inputs.tag) || 'Journeys without a tag') || '' }}
 on:
   release:
     types: [published]
   workflow_dispatch:      # a rehearsal: everything but the publication, before the tag exists
     inputs:
       tag:
-        description: The tag of the release to come, for example extension-0.1.5
-        required: true
+        description: The tag of the release to come, for example extension-0.1.5. Empty to play main as it is
+        required: false
   pull_request:
     paths: [editors/vscode/**, .github/workflows/extension.yml]
 permissions:
   contents: read
 jobs:
   tests:
-    if: startsWith(inputs.tag || github.event.release.tag_name, 'extension-')
+    if: startsWith(inputs.tag || github.event.release.tag_name, 'extension-') || (github.event_name == 'workflow_dispatch' && !inputs.tag)
     uses: ./.github/workflows/tests.yml
   install:
-    if: startsWith(inputs.tag || github.event.release.tag_name, 'extension-')
+    if: startsWith(inputs.tag || github.event.release.tag_name, 'extension-') || (github.event_name == 'workflow_dispatch' && !inputs.tag)
     uses: ./.github/workflows/install.yml
   package:
     needs: [tests, install]
@@ -46,7 +46,7 @@ jobs:
           node-version: 24
           package-manager-cache: false      # what is published is never built from a cache others can fill
       - name: The version and its notes are ready
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'release' || inputs.tag
         working-directory: .
         env:
           TAG: ${{ inputs.tag || github.event.release.tag_name }}
@@ -60,15 +60,15 @@ jobs:
           if-no-files-found: error
   journeys:
     # the package itself, installed in the real VS Code and used as a person does (editors/vscode/e2e). In a rehearsal.
-    # Shown, not required yet: first see that they pass every time. On macOS: they type the shortcuts of a Mac
+    # Shown, not required yet: first see that they pass every time. On Linux: a machine is there at once, those of macOS are rare
     needs: package
     if: ${{ !cancelled() && needs.package.result == 'success' && github.event_name == 'workflow_dispatch' }}
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     continue-on-error: true
     env:
-      VSCODE_VERSION: 1.151.1      # the address and the sum: update.code.visualstudio.com/api/versions/<version>/darwin-arm64/stable
-      VSCODE_SHA256: c802ae7f615d363eb5c1b7e69618b8abf5d7423be6cf513966054431a018e643
+      VSCODE_VERSION: 1.151.1      # the address and the sum: update.code.visualstudio.com/api/versions/<version>/linux-x64/stable
+      VSCODE_SHA256: c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,13 +88,14 @@ jobs:
           path: vsix
       - name: VS Code
         run: |
-          curl -fsSLo "$RUNNER_TEMP/vscode.zip" "https://update.code.visualstudio.com/$VSCODE_VERSION/darwin-arm64/stable"
-          echo "$VSCODE_SHA256  $RUNNER_TEMP/vscode.zip" | shasum -a 256 -c -
-          ditto -xk "$RUNNER_TEMP/vscode.zip" "$RUNNER_TEMP/vscode"
+          curl -fsSLo "$RUNNER_TEMP/vscode.tar.gz" "https://update.code.visualstudio.com/$VSCODE_VERSION/linux-x64/stable"
+          echo "$VSCODE_SHA256  $RUNNER_TEMP/vscode.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/vscode"
+          tar -xzf "$RUNNER_TEMP/vscode.tar.gz" -C "$RUNNER_TEMP/vscode" --strip-components=1
       - name: The journeys
         run: |
-          export VSCODE_PATH="$RUNNER_TEMP/vscode/Visual Studio Code.app/Contents/MacOS/Code"
-          E2E_VSIX=vsix/diloom.vsix node editors/vscode/e2e/run.js
+          export VSCODE_PATH="$RUNNER_TEMP/vscode/code" E2E_VSIX=vsix/diloom.vsix
+          xvfb-run -a -s "-screen 0 1440x900x24" node editors/vscode/e2e/run.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "91c35604506d",
+ "version": "86275eafd240",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -38,10 +38,10 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 10,
+    "anchored": 9,
     "stated": 0,
     "tested": 0,
-    "passed": 251,
+    "passed": 252,
     "played": 46
    }
   },
@@ -11015,16 +11015,16 @@
     "result": "passed",
     "date": "2027-01-01",
     "tests": [
+     "tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked",
+     "tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened",
+     "tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end",
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker",
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"
     ],
-    "state": "stale",
-    "changed": [
-     "code",
-     "wording"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13804,8 +13804,8 @@
    "status": "confirmed",
    "conformance": "up to date",
    "feature": "Project setup",
-   "statement": "The system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.",
-   "text": "### Requirement: The command installed from the editor\n`vscode.extension.020` · **confirmed** · Project setup\n\nThe system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.\n\n- Code: `editors/vscode/src/install.ts::findWay`, `editors/vscode/src/install.ts::install`, `editors/vscode/src/install.ts::ownBin`, `editors/vscode/src/extension.ts::activate`, `editors/vscode/src/extension.ts::commandMissing`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install`\n- Roles: `role.developer`\n\n#### Scenario: uv is there\n- **GIVEN** an editor without the diloom command, on a computer that has uv\n- **WHEN** the user clicks Install the diloom command and agrees\n- **THEN** the views read the code, without a terminal nor a restart\n\n#### Scenario: no network\n- **GIVEN** a computer without network\n- **WHEN** the installation fails\n- **THEN** a message gives the reason, the details and the command to copy\n\n#### Scenario: nothing to install with\n- **GIVEN** neither uv, pipx nor a recent Python\n- **WHEN** the user clicks Install the diloom command\n- **THEN** nothing is installed and the page that gives uv is offered",
+   "statement": "The system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, asking it for a Python 3.10 or later, else `pipx install`, with a recent Python of the computer when its own is too old, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.",
+   "text": "### Requirement: The command installed from the editor\n`vscode.extension.020` · **confirmed** · Project setup\n\nThe system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, asking it for a Python 3.10 or later, else `pipx install`, with a recent Python of the computer when its own is too old, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.\n\n- Code: `editors/vscode/src/install.ts::findWay`, `editors/vscode/src/install.ts::install`, `editors/vscode/src/install.ts::ownBin`, `editors/vscode/src/extension.ts::activate`, `editors/vscode/src/extension.ts::commandMissing`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install`\n- Roles: `role.developer`\n\n#### Scenario: uv is there\n- **GIVEN** an editor without the diloom command, on a computer that has uv\n- **WHEN** the user clicks Install the diloom command and agrees\n- **THEN** the views read the code, without a terminal nor a restart\n\n#### Scenario: no network\n- **GIVEN** a computer without network\n- **WHEN** the installation fails\n- **THEN** a message gives the reason, the details and the command to copy\n\n#### Scenario: nothing to install with\n- **GIVEN** neither uv, pipx nor a recent Python\n- **WHEN** the user clicks Install the diloom command\n- **THEN** nothing is installed and the page that gives uv is offered",
    "basis": "inferred",
    "proof": {
     "result": "passed",
@@ -26015,8 +26015,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    42,
-    59
+    64,
+    81
    ]
   },
   {
@@ -26030,8 +26030,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    63,
-    103
+    85,
+    125
    ]
   },
   {
@@ -26045,8 +26045,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    26,
-    26
+    28,
+    28
    ]
   },
   {
@@ -26840,8 +26840,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    20,
-    22
+    21,
+    23
    ]
   },
   {
@@ -26855,8 +26855,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    14,
-    16
+    15,
+    17
    ]
   },
   {
@@ -26870,8 +26870,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    35,
-    41
+    36,
+    42
    ]
   },
   {
@@ -26885,8 +26885,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    49,
-    49
+    50,
+    50
    ]
   },
   {
@@ -26900,8 +26900,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    17,
-    19
+    18,
+    20
    ]
   },
   {
@@ -26915,8 +26915,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    44,
-    46
+    45,
+    47
    ]
   },
   {
@@ -33680,8 +33680,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    665,
-    688
+    672,
+    695
    ]
   },
   {
@@ -33710,8 +33710,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    549,
-    589
+    556,
+    596
    ]
   },
   {
@@ -33725,8 +33725,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    599,
-    642
+    606,
+    649
    ]
   },
   {
@@ -33755,8 +33755,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    507,
-    528
+    514,
+    535
    ]
   },
   {
@@ -33815,8 +33815,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    690,
-    739
+    697,
+    746
    ]
   },
   {
@@ -33860,8 +33860,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    644,
-    663
+    651,
+    670
    ]
   },
   {
@@ -33875,8 +33875,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    460,
-    477
+    467,
+    484
    ]
   },
   {
@@ -33890,8 +33890,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    479,
-    505
+    486,
+    512
    ]
   },
   {
@@ -33905,8 +33905,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    530,
-    547
+    537,
+    554
    ]
   },
   {
@@ -33921,7 +33921,7 @@
    "resolved": true,
    "lines": [
     421,
-    458
+    465
    ]
   },
   {
@@ -33950,8 +33950,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    757,
-    769
+    764,
+    776
    ]
   },
   {
@@ -35176,7 +35176,7 @@
     "result": "passed",
     "step": 4,
     "error": "",
-    "date": "2027-01-01T18:13:58Z",
+    "date": "2027-01-01T21:39:49Z",
     "extension": "0.1.4",
     "vscode": "1.151.1",
     "shots": [
@@ -35190,7 +35190,7 @@
      "vscode.changes.005": "58e12c843216",
      "vscode.extension.001": "08a72988ff56",
      "vscode.extension.016": "13b5421dee59",
-     "vscode.extension.020": "97c945e0afbb",
+     "vscode.extension.020": "2d793f897afb",
      "vscode.extension.018": "1e05f7619541",
      "vscode.changes.002": "fe7e7457f755"
     }

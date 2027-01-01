@@ -9,7 +9,7 @@ cursor, and what your change does before you commit. Its own page is [editors/vs
    Marketplace; an editor that reads Open VSX instead (Cursor, Windsurf, VSCodium) does not find it yet: install the
    `.vsix` built as below.
 2. In its first view, click **Install the diloom command**: with uv, pipx or your Python 3.10 or later, after showing
-   you how. Or in a terminal: `uv tool install "diloom[lsp]"`.
+   you how. Or in a terminal: `uv tool install --python ">=3.10" "diloom[lsp]"`.
 3. **diloom: First steps**, in the command palette, goes with you to a first requirement read.
 
 To build it from this repository: `cd editors/vscode && npm install && npx tsc -p ./ && npx vsce package`, then

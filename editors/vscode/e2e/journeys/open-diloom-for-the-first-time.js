@@ -39,8 +39,8 @@ module.exports = {
     const home = path.join(tmp, 'home'), bin = path.join(tmp, 'bin');
     fs.mkdirSync(home); fs.mkdirSync(bin);
     fs.symlinkSync(tool('uv'), path.join(bin, 'uv'));
-    // a new home, a PATH with uv alone, and no shell of the user asked for its own (VSCODE_CLI)
-    const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin`, VSCODE_CLI: '1' };
+    // a new home, a PATH with uv alone
+    const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin` };
     for (const name of Object.keys(process.env)) { if (/^(UV|PIPX|XDG|PIP)_/.test(name)) { env[name] = undefined; } }
     return { settings: { 'diloom.path': undefined, 'window.dialogStyle': 'custom', 'workbench.startupEditor': undefined }, env };
   },
@@ -66,7 +66,7 @@ module.exports = {
     const dialog = h.page.locator('.monaco-dialog-box');
     await h.until(() => dialog.isVisible(), 'nothing is asked before the installation');
     const asked = (await dialog.innerText()).replace(/\s+/g, ' ');
-    h.expect(asked.includes('uv tool install diloom[lsp]'), `the question does not show what will run: ${asked}`);
+    h.expect(asked.includes('tool install --python ">=3.10" "diloom[lsp]"'), `the question does not show what will run: ${asked}`);
     await h.shot('question');
     await dialog.locator('.monaco-button', { hasText: /^Install$/ }).click();
 

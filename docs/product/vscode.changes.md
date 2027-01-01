@@ -241,7 +241,7 @@ Roles: Developer.
 - code [`testCommand`](../../editors/vscode/src/changes.ts#L284-L289)
 - code [`activate`](../../editors/vscode/src/extension.ts#L350-L1033)
 - test [`TheChangesView.test_the_tests_to_run`](../../tests/test_vscode_changes.py#L152-L163)
-- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L757-L769)
+- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L764-L776)
 
 </details>
 
@@ -312,4 +312,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008, vscode.changes.009, vscode.changes.010 -->
-_Generated from the specification graph (version 91c35604506d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

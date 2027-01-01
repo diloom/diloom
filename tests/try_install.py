@@ -87,9 +87,11 @@ def main(tool):
             os.makedirs(d)
         changed(code)
         # the folders this machine sets for its own tools would hide where they go for a user
-        env = {k: v for k, v in os.environ.items() if not k.upper().startswith(('UV_', 'PIPX_', 'XDG_', 'PIP_'))}
+        env = {k: v for k, v in os.environ.items() if not k.upper().startswith(('UV_', 'PIPX_', 'XDG_', 'PIP_', 'CONDA_', 'VIRTUAL_ENV'))}
         system = os.path.join(env.get('SystemRoot', r'C:\Windows'), 'System32') if WINDOWS else '/bin'
         env.update(HOME=home, USERPROFILE=home, PATH=os.pathsep.join([only(tool, folder), git(folder), system]))
+        if tool == 'uv' and sys.platform == 'darwin':
+            env['PATH'] += ':/usr/bin'          # the Python of Apple, too old: uv finds it first on a Mac
         if WINDOWS:
             env.update(LOCALAPPDATA=os.path.join(home, 'AppData', 'Local'), APPDATA=os.path.join(home, 'AppData', 'Roaming'))
         os.environ.clear()

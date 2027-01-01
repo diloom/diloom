@@ -29,6 +29,11 @@ names the file. `diloom check <unit>` gives the same for one unit. Warnings do n
 
 `diloom graph && diloom render`, then commit what they wrote.
 
+### uv finds no solution when it installs diloom
+
+`No solution found when resolving dependencies`: uv took the first Python it found, older than 3.10. On a Mac it is often
+the one of Apple. Ask for a later one, which uv downloads if there is none: `uv tool install --python ">=3.10" "diloom[lsp]"`.
+
 ### The language server does not start
 
 `diloom lsp --check` says why. Most often the extra is missing: `uv tool install --force "diloom[lsp]"`.

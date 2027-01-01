@@ -1180,9 +1180,9 @@
 - requirement: vscode.builds.001
   result: passed
   date: 2027-01-01
-  tests: ["tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker", "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"]
-  code: "6b0230fdf65d"
-  wording: "3a78d33f51c7"
+  tests: ["tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked", "tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened", "tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end", "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker", "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"]
+  code: "569e0efe7001"
+  wording: "53598b89dbd7"
 - requirement: vscode.builds.005
   result: passed
   date: 2027-01-01
@@ -1409,8 +1409,8 @@
   result: passed
   date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor", "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install"]
-  code: "97c945e0afbb"
-  wording: "c6259ab02eb3"
+  code: "2d793f897afb"
+  wording: "895a8c779c2f"
 - requirement: vscode.graph.001
   result: passed
   date: 2027-01-01

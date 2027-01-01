@@ -813,7 +813,7 @@
     "e2e": "node e2e/run.js"
   },
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

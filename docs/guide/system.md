@@ -9,4 +9,4 @@ _No journey is described for this role._
 ---
 
 <!-- sources: role.system -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

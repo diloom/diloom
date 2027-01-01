@@ -17,7 +17,9 @@
 // (review.proofs.002). Exit code 1 when a journey fails.
 //
 // Environment: VSCODE_PATH (the VS Code executable; default: the macOS app),
-// DILOOM (the diloom command; default: `diloom` on PATH), E2E_KEEP=1 (keep the copies).
+// DILOOM (the diloom command; default: `diloom` on PATH), E2E_KEEP=1 (keep the copies),
+// E2E_VSIX (a packaged extension: installed and played in place of the sources, what a user
+// gets; nothing is written in _played.json, which is about the code of this repository).
 const { _electron } = require('playwright-core');
 const childProcess = require('child_process');
 const fs = require('fs');
@@ -29,6 +31,7 @@ const EXT = path.resolve(E2E, '..');
 const SPEC_ROOT = path.resolve(EXT, '..', '..');            // diloom's own openspec/
 const PLAYED = path.join(SPEC_ROOT, 'openspec', 'journeys', '_played.json');
 const VSCODE = process.env.VSCODE_PATH || '/Applications/Visual Studio Code.app/Contents/MacOS/Code';
+const VSIX = process.env.E2E_VSIX && path.resolve(process.env.E2E_VSIX);
 const DILOOM = process.env.DILOOM || which('diloom')
   || [path.join(os.homedir(), '.local', 'bin', 'diloom'), '/opt/homebrew/bin/diloom', '/usr/local/bin/diloom']
     .find(p => fs.existsSync(p)) || 'diloom';   // uv / pipx installs, when not on PATH
@@ -71,6 +74,14 @@ function fixture(tmp) {
   return project;
 }
 
+/** The packaged extension, installed in the profile of a journey by the command of VS Code itself. */
+function install(tmp) {
+  const code = process.platform === 'darwin' ? path.resolve(VSCODE, '..', '..', 'Resources', 'app', 'bin', 'code')
+    : path.join(path.dirname(VSCODE), 'bin', 'code');
+  childProcess.execFileSync(code, [`--user-data-dir=${tmp}/user`, `--extensions-dir=${tmp}/exts`, '--install-extension', VSIX],
+    { stdio: 'pipe' });
+}
+
 function helpers(page, app, project, out, result) {
   let shots = 0;
   const h = {
@@ -102,6 +113,8 @@ function helpers(page, app, project, out, result) {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(800);
     },
+    /** The messages shown at the bottom right. */
+    notifications: async () => h.text('.notifications-toasts .notification-list-item'),
     quickItems: async () => h.text('.quick-input-widget .monaco-list-row'),
     /** Type a filter in the open quick pick and accept the first item. */
     pick: async (filter) => {
@@ -194,6 +207,7 @@ async function play(script) {
   let app, cleanup;
   try {
     const project = fixture(tmp);
+    if (VSIX) { install(tmp); }
     // A journey may prepare more: a git repository, a fake server, settings, environment.
     const extra = scenario.prepare ? await scenario.prepare({ tmp, project, diloom: DILOOM }) : {};
     if (extra.settings) {
@@ -204,7 +218,8 @@ async function play(script) {
     app = await _electron.launch({
       env: { ...process.env, ...(extra.env || {}) },
       executablePath: VSCODE,
-      args: [`--extensionDevelopmentPath=${EXT}`, `--user-data-dir=${tmp}/user`,
+      args: [...(VSIX ? [] : [`--extensionDevelopmentPath=${EXT}`]), `--user-data-dir=${tmp}/user`,
+        '--use-mock-keychain', '--password-store=basic',      // no window of the system asking for a password
         `--extensions-dir=${tmp}/exts`, '--disable-workspace-trust', '--skip-welcome',
         '--skip-release-notes', '--disable-telemetry', '--no-sandbox', '--new-window', project],
       timeout: 60000,
@@ -247,6 +262,10 @@ async function play(script) {
     const r = await play(script);
     results.push(r);
     if (r.result !== 'passed') { failed++; }
+  }
+  if (VSIX) {
+    console.log(`\n${scripts.length - failed}/${scripts.length} journeys passed · ${path.basename(VSIX)}`);
+    process.exit(failed ? 1 : 0);
   }
   // read at the end: several runs side by side each add their own results
   const played = fs.existsSync(PLAYED) ? JSON.parse(fs.readFileSync(PLAYED, 'utf8')) : {};

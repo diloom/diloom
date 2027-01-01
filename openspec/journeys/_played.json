@@ -84,6 +84,30 @@
    "vscode.panel.008": "48ae563605f2"
   }
  },
+ "journey.get-past-what-blocks-me": {
+  "journey": "journey.get-past-what-blocks-me",
+  "script": "editors/vscode/e2e/journeys/get-past-what-blocks-me.js",
+  "result": "passed",
+  "step": 4,
+  "error": "",
+  "date": "2027-01-01T18:14:10Z",
+  "extension": "0.1.4",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/get-past-what-blocks-me/01-no-git.png",
+   "editors/vscode/e2e/out/get-past-what-blocks-me/02-command-gone.png",
+   "editors/vscode/e2e/out/get-past-what-blocks-me/03-graph.png",
+   "editors/vscode/e2e/out/get-past-what-blocks-me/04-spec.png",
+   "editors/vscode/e2e/out/get-past-what-blocks-me/05-end.png"
+  ],
+  "code": {
+   "vscode.changes.005": "58e12c843216",
+   "vscode.extension.016": "13b5421dee59",
+   "vscode.extension.018": "1e05f7619541",
+   "vscode.projects.006": "19632f55e77e",
+   "vscode.views.007": "3a4b1a9c11cc"
+  }
+ },
  "journey.let-the-agent-build-a-ticket": {
   "journey": "journey.let-the-agent-build-a-ticket",
   "script": "editors/vscode/e2e/journeys/let-the-agent-build-a-ticket.js",
@@ -141,6 +165,31 @@
    "review.work.002": "0d118c318471",
    "vscode.changes.008": "831e0cea5d9c",
    "review.work.005": "3a1ea98b1b2d"
+  }
+ },
+ "journey.open-diloom-for-the-first-time": {
+  "journey": "journey.open-diloom-for-the-first-time",
+  "script": "editors/vscode/e2e/journeys/open-diloom-for-the-first-time.js",
+  "result": "passed",
+  "step": 4,
+  "error": "",
+  "date": "2027-01-01T18:13:58Z",
+  "extension": "0.1.4",
+  "vscode": "1.151.1",
+  "shots": [
+   "editors/vscode/e2e/out/open-diloom-for-the-first-time/01-missing.png",
+   "editors/vscode/e2e/out/open-diloom-for-the-first-time/02-first-steps.png",
+   "editors/vscode/e2e/out/open-diloom-for-the-first-time/03-question.png",
+   "editors/vscode/e2e/out/open-diloom-for-the-first-time/04-read.png",
+   "editors/vscode/e2e/out/open-diloom-for-the-first-time/05-end.png"
+  ],
+  "code": {
+   "vscode.changes.005": "58e12c843216",
+   "vscode.extension.001": "08a72988ff56",
+   "vscode.extension.016": "13b5421dee59",
+   "vscode.extension.020": "97c945e0afbb",
+   "vscode.extension.018": "1e05f7619541",
+   "vscode.changes.002": "fe7e7457f755"
   }
  },
  "journey.organise-products": {

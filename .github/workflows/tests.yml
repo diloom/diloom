@@ -69,11 +69,10 @@ jobs:
         with:
           comment: 'false'
   windows:
-    # the command installs and reads a repository there. Shown, not required: the whole suite was never run on Windows,
-    # and `diloom agent` stops its assistant with signals Windows does not have
+    # the command installs and reads a repository there. Not the whole suite: it was never run on Windows, and
+    # `diloom agent` stops its assistant with signals Windows does not have
     runs-on: windows-latest
     timeout-minutes: 15
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

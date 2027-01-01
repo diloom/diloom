@@ -15,7 +15,7 @@ Module `vscode` · capability `cap.vscode.projects` · status draft
 | [Workspace folders with an openspec folder, else a workspace search](#vscodeprojects003) `vscode.projects.003` | confirmed | up to date | 1 | passed |
 | [Code root read from code_root in the config](#vscodeprojects004) `vscode.projects.004` | confirmed | up to date | 1 | passed |
 | [Project name and graph file](#vscodeprojects005) `vscode.projects.005` | confirmed | up to date | 1 | passed |
-| [Graph loading with a readable error](#vscodeprojects006) `vscode.projects.006` | confirmed | up to date | 1 | passed |
+| [Graph loading with a readable error](#vscodeprojects006) `vscode.projects.006` | confirmed | up to date | 1 | played |
 | [A project owns files under its code or spec root](#vscodeprojects007) `vscode.projects.007` | assumed | up to date | 0 | played |
 | [Several applications of one folder](#vscodeprojects008) `vscode.projects.008` | confirmed | up to date | 1 | passed |
 
@@ -169,7 +169,9 @@ Roles: Developer.
 
 The system SHALL load the project's graph from graph.json against its code root, clearing any previous error; when it cannot be read, drop the graph and say that no requirement is written yet when the specs folder holds none, else that the graph is missing or not readable, with the command of the editor that rebuilds it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Get past what blocks me.
 
 Roles: Developer.
 
@@ -247,4 +249,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.projects, vscode.projects.001, vscode.projects.002, vscode.projects.003, vscode.projects.004, vscode.projects.005, vscode.projects.006, vscode.projects.007, vscode.projects.008 -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

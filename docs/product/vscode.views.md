@@ -16,7 +16,7 @@ Module `vscode` · capability `cap.vscode.views` · status draft
 | [Capabilities, requirements, code and tests below a module](#vscodeviews004) `vscode.views.004` | confirmed | up to date | 1 | passed |
 | [Suspects view lists only requirements with a suspect](#vscodeviews005) `vscode.views.005` | confirmed | up to date | 1 | passed |
 | [This file view lists the requirements linked to the active file](#vscodeviews006) `vscode.views.006` | assumed | up to date | 0 | played |
-| [This file view explains why it is empty](#vscodeviews007) `vscode.views.007` | confirmed | up to date | 1 | passed |
+| [This file view explains why it is empty](#vscodeviews007) `vscode.views.007` | confirmed | up to date | 1 | played |
 | [Items show counts, status icons and tooltips](#vscodeviews008) `vscode.views.008` | confirmed | up to date | 1 | passed |
 | [Clicking an item opens its location or requirement](#vscodeviews009) `vscode.views.009` | assumed | up to date | 0 | played |
 | [Status bar summarises the active file](#vscodeviews010) `vscode.views.010` | confirmed | up to date | 1 | played |
@@ -199,7 +199,9 @@ Roles: Developer.
 
 The system SHALL show the workspace error if any, otherwise "Open a code file." when no file is active, "No specs describe this file: it is outside the code they were written for." when no project owns it, the project's load error when its graph is missing, or "No requirement of &lt;project> is about this file." when nothing is linked.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Get past what blocks me.
 
 Roles: Developer.
 
@@ -345,4 +347,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.views, vscode.views.001, vscode.views.002, vscode.views.003, vscode.views.004, vscode.views.005, vscode.views.006, vscode.views.007, vscode.views.008, vscode.views.009, vscode.views.010, vscode.views.011 -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -1,10 +1,10 @@
 {
  "overview:product.diloom": {
-  "input": "5640561ab5515b09",
+  "input": "1c28a1128982063e",
   "output": {
    "paragraphs": [
     {
-     "text": "diloom keeps the functional specifications of an existing code base under version control, next to the code they describe. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.",
+     "text": "diloom keeps the functional specifications of an existing code base under version control. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.",
      "sources": [
       "product.diloom",
       "role.developer",
@@ -12,8 +12,9 @@
      ]
     },
     {
-     "text": "diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
+     "text": "The editor installs the command diloom needs. diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
      "sources": [
+      "journey.open-diloom-for-the-first-time",
       "cap.connectors.init",
       "cap.connectors.links",
       "cap.vscode.panel",
@@ -163,7 +164,7 @@
   }
  },
  "rules:cap.vscode.changes": {
-  "input": "61e770a7bb925afc",
+  "input": "fdd24f4cfdf5f7cb",
   "output": {
    "rules": [
     {
@@ -183,6 +184,10 @@
      "text": "The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own."
     },
     {
+     "id": "vscode.changes.005",
+     "text": "When your changes cannot be compared, the view says why, and one click takes you to what to do about it."
+    },
+    {
      "id": "vscode.changes.007",
      "text": "After the effects on routes and rules, the view lists the requirements to keep true, the functions with no test found, and the functions with tests; opening a requirement shows its sheet with the changed functions beneath it, opening a function shows its code with its tests beneath it, and if the project keeps its specs apart from its code, you can tell diloom which folder holds them."
     },
@@ -198,9 +203,13 @@
   }
  },
  "rules:cap.vscode.extension": {
-  "input": "eddf4e6cb775517f",
+  "input": "ab219b106a73a80d",
   "output": {
    "rules": [
+    {
+     "id": "vscode.extension.001",
+     "text": "The diloom command is found by itself in the usual places, or where your settings say it is."
+    },
     {
      "id": "vscode.extension.004",
      "text": "Setting up specs asks where to keep them, with the code or in a separate folder, uses specs already there only once you agree, says why when it fails, and ends by naming a small unit to start with."
@@ -230,8 +239,20 @@
      "text": "Before anything is written, you see what the folder holds: you choose the application to describe when there are several, and are told when there is no code that can be described."
     },
     {
+     "id": "vscode.extension.016",
+     "text": "A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart."
+    },
+    {
      "id": "vscode.extension.017",
      "text": "When an extraction ends, you are told how many requirements were written and how many have something to check, and can read them at once; you are also told when it stopped early, wrote nothing or needs corrections."
+    },
+    {
+     "id": "vscode.extension.018",
+     "text": "Every message starts with the name of diloom, says what happened and then what to do, and gives the reason of a failure in one line."
+    },
+    {
+     "id": "vscode.extension.020",
+     "text": "The editor installs the command diloom needs once you have seen what will run and agreed, then reads your code without a restart, and tells you why if the installation fails."
     }
    ]
   }
@@ -306,9 +327,13 @@
   }
  },
  "rules:cap.vscode.projects": {
-  "input": "4443d1ba764f14e6",
+  "input": "de0e35ed166033ae",
   "output": {
    "rules": [
+    {
+     "id": "vscode.projects.006",
+     "text": "When the specs of a project cannot be shown, you are told whether nothing is written yet or whether their index is missing or damaged, and what to run to build it again."
+    },
     {
      "id": "vscode.projects.007",
      "text": null
@@ -359,7 +384,7 @@
   }
  },
  "rules:cap.vscode.views": {
-  "input": "e5d08c574a475eb8",
+  "input": "c35a3b48a07ff4d9",
   "output": {
    "rules": [
     {
@@ -369,6 +394,10 @@
     {
      "id": "vscode.views.006",
      "text": "The This file view lists the parts of the file you are editing that are linked to requirements, with their line, and under each the requirements it implements or tests."
+    },
+    {
+     "id": "vscode.views.007",
+     "text": "When the view of the open file is empty, it says why: no code file is open, no specs cover this file, the specs could not be read, or no requirement is about it."
     },
     {
      "id": "vscode.views.009",

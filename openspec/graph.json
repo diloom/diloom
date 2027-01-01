@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "57ed03a380d2",
+ "version": "b1154e485d28",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -41,8 +41,8 @@
     "anchored": 10,
     "stated": 0,
     "tested": 0,
-    "passed": 258,
-    "played": 39
+    "passed": 251,
+    "played": 46
    }
   },
   {
@@ -12049,7 +12049,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.changes.005#1",
@@ -12391,7 +12391,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -13593,7 +13593,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.extension.016#1",
@@ -13726,7 +13726,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.extension.018#1",
@@ -13817,7 +13817,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.extension.020#1",
@@ -16298,7 +16298,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -17953,7 +17953,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -34941,6 +34941,69 @@
    ]
   },
   {
+   "id": "journey.get-past-what-blocks-me",
+   "type": "journey",
+   "title": "Get past what blocks me",
+   "source": "openspec/journeys/get-past-what-blocks-me.md",
+   "goal": "When something stops diloom, I read what it is where I look, and the way out works.",
+   "status": "draft",
+   "product": "product.diloom",
+   "played_by": "editors/vscode/e2e/journeys/get-past-what-blocks-me.js",
+   "played": {
+    "journey": "journey.get-past-what-blocks-me",
+    "script": "editors/vscode/e2e/journeys/get-past-what-blocks-me.js",
+    "result": "passed",
+    "step": 4,
+    "error": "",
+    "date": "2027-01-01T18:14:10Z",
+    "extension": "0.1.4",
+    "vscode": "1.151.1",
+    "shots": [
+     "editors/vscode/e2e/out/get-past-what-blocks-me/01-no-git.png",
+     "editors/vscode/e2e/out/get-past-what-blocks-me/02-command-gone.png",
+     "editors/vscode/e2e/out/get-past-what-blocks-me/03-graph.png",
+     "editors/vscode/e2e/out/get-past-what-blocks-me/04-spec.png",
+     "editors/vscode/e2e/out/get-past-what-blocks-me/05-end.png"
+    ],
+    "code": {
+     "vscode.changes.005": "58e12c843216",
+     "vscode.extension.016": "13b5421dee59",
+     "vscode.extension.018": "1e05f7619541",
+     "vscode.projects.006": "19632f55e77e",
+     "vscode.views.007": "3a4b1a9c11cc"
+    }
+   },
+   "steps": [
+    {
+     "text": "My folder has no git: Changes says so, and starts a repository in one click.",
+     "requirements": [
+      "vscode.changes.005"
+     ]
+    },
+    {
+     "text": "My setting names a file that is gone: I am told which one, and what to do.",
+     "requirements": [
+      "vscode.extension.016",
+      "vscode.extension.018"
+     ]
+    },
+    {
+     "text": "My graph cannot be read: the view says so, and the command that rebuilds it brings my file back.",
+     "requirements": [
+      "vscode.projects.006",
+      "vscode.views.007"
+     ]
+    },
+    {
+     "text": "A spec names a function that is gone: the rebuild says it stopped, and works once the spec is right.",
+     "requirements": [
+      "vscode.extension.018"
+     ]
+    }
+   ],
+   "played_on": "current"
+  },
+  {
    "id": "journey.let-the-agent-build-a-ticket",
    "type": "journey",
    "title": "Let the agent build a ticket",
@@ -35093,6 +35156,71 @@
      "requirements": [
       "vscode.changes.008",
       "review.work.005"
+     ]
+    }
+   ],
+   "played_on": "current"
+  },
+  {
+   "id": "journey.open-diloom-for-the-first-time",
+   "type": "journey",
+   "title": "Open diloom for the first time",
+   "source": "openspec/journeys/open-diloom-for-the-first-time.md",
+   "goal": "With the extension alone, I install the command it needs and see what my change does, without a terminal.",
+   "status": "draft",
+   "product": "product.diloom",
+   "played_by": "editors/vscode/e2e/journeys/open-diloom-for-the-first-time.js",
+   "played": {
+    "journey": "journey.open-diloom-for-the-first-time",
+    "script": "editors/vscode/e2e/journeys/open-diloom-for-the-first-time.js",
+    "result": "passed",
+    "step": 4,
+    "error": "",
+    "date": "2027-01-01T18:13:58Z",
+    "extension": "0.1.4",
+    "vscode": "1.151.1",
+    "shots": [
+     "editors/vscode/e2e/out/open-diloom-for-the-first-time/01-missing.png",
+     "editors/vscode/e2e/out/open-diloom-for-the-first-time/02-first-steps.png",
+     "editors/vscode/e2e/out/open-diloom-for-the-first-time/03-question.png",
+     "editors/vscode/e2e/out/open-diloom-for-the-first-time/04-read.png",
+     "editors/vscode/e2e/out/open-diloom-for-the-first-time/05-end.png"
+    ],
+    "code": {
+     "vscode.changes.005": "58e12c843216",
+     "vscode.extension.001": "08a72988ff56",
+     "vscode.extension.016": "13b5421dee59",
+     "vscode.extension.020": "97c945e0afbb",
+     "vscode.extension.018": "1e05f7619541",
+     "vscode.changes.002": "fe7e7457f755"
+    }
+   },
+   "steps": [
+    {
+     "text": "I open the diloom side bar: Changes offers to install the command it misses.",
+     "requirements": [
+      "vscode.changes.005",
+      "vscode.extension.001"
+     ]
+    },
+    {
+     "text": "I open the first steps, which start with this installation.",
+     "requirements": [
+      "vscode.extension.016"
+     ]
+    },
+    {
+     "text": "I read what will run, and agree.",
+     "requirements": [
+      "vscode.extension.020"
+     ]
+    },
+    {
+     "text": "The command is installed, its step is ticked, and the route that lost its guard is shown.",
+     "requirements": [
+      "vscode.extension.020",
+      "vscode.extension.018",
+      "vscode.changes.002"
      ]
     }
    ],
@@ -48318,6 +48446,67 @@
    "step": 6
   },
   {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "role.developer",
+   "type": "performed_by"
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "cap.vscode.changes",
+   "type": "uses"
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "cap.vscode.extension",
+   "type": "uses"
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "cap.vscode.projects",
+   "type": "uses"
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "cap.vscode.views",
+   "type": "uses"
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.changes.005",
+   "type": "encounters",
+   "step": 1
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.extension.016",
+   "type": "encounters",
+   "step": 2
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.extension.018",
+   "type": "encounters",
+   "step": 2
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.projects.006",
+   "type": "encounters",
+   "step": 3
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.views.007",
+   "type": "encounters",
+   "step": 3
+  },
+  {
+   "from": "journey.get-past-what-blocks-me",
+   "to": "vscode.extension.018",
+   "type": "encounters",
+   "step": 4
+  },
+  {
    "from": "journey.let-the-agent-build-a-ticket",
    "to": "role.developer",
    "type": "performed_by"
@@ -48476,6 +48665,63 @@
   {
    "from": "journey.look-after-what-i-change",
    "to": "review.work.005",
+   "type": "encounters",
+   "step": 4
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "role.developer",
+   "type": "performed_by"
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "cap.vscode.extension",
+   "type": "uses"
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "cap.vscode.changes",
+   "type": "uses"
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.changes.005",
+   "type": "encounters",
+   "step": 1
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.extension.001",
+   "type": "encounters",
+   "step": 1
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.extension.016",
+   "type": "encounters",
+   "step": 2
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.extension.020",
+   "type": "encounters",
+   "step": 3
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.extension.020",
+   "type": "encounters",
+   "step": 4
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.extension.018",
+   "type": "encounters",
+   "step": 4
+  },
+  {
+   "from": "journey.open-diloom-for-the-first-time",
+   "to": "vscode.changes.002",
    "type": "encounters",
    "step": 4
   },
@@ -56844,6 +57090,7 @@
     "journey.see-what-my-change-does"
    ],
    "vscode.changes.002": [
+    "journey.open-diloom-for-the-first-time",
     "journey.see-what-my-change-does"
    ],
    "vscode.changes.003": [
@@ -56851,6 +57098,10 @@
    ],
    "vscode.changes.004": [
     "journey.see-what-my-change-does"
+   ],
+   "vscode.changes.005": [
+    "journey.get-past-what-blocks-me",
+    "journey.open-diloom-for-the-first-time"
    ],
    "vscode.changes.007": [
     "journey.look-after-what-i-change"
@@ -56860,6 +57111,9 @@
    ],
    "vscode.changes.009": [
     "journey.see-what-my-change-does"
+   ],
+   "vscode.extension.001": [
+    "journey.open-diloom-for-the-first-time"
    ],
    "vscode.extension.004": [
     "journey.describe-my-code"
@@ -56883,8 +57137,19 @@
    "vscode.extension.015": [
     "journey.describe-my-code"
    ],
+   "vscode.extension.016": [
+    "journey.get-past-what-blocks-me",
+    "journey.open-diloom-for-the-first-time"
+   ],
    "vscode.extension.017": [
     "journey.describe-my-code"
+   ],
+   "vscode.extension.018": [
+    "journey.get-past-what-blocks-me",
+    "journey.open-diloom-for-the-first-time"
+   ],
+   "vscode.extension.020": [
+    "journey.open-diloom-for-the-first-time"
    ],
    "vscode.graph.006": [
     "journey.find-a-requirement"
@@ -56926,6 +57191,9 @@
    "vscode.panel.012": [
     "journey.find-a-requirement"
    ],
+   "vscode.projects.006": [
+    "journey.get-past-what-blocks-me"
+   ],
    "vscode.projects.007": [
     "journey.read-what-a-file-implements"
    ],
@@ -56956,6 +57224,9 @@
    ],
    "vscode.views.006": [
     "journey.read-what-a-file-implements"
+   ],
+   "vscode.views.007": [
+    "journey.get-past-what-blocks-me"
    ],
    "vscode.views.009": [
     "journey.read-what-a-file-implements"

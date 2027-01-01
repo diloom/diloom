@@ -252,4 +252,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.links, connectors.links.001, connectors.links.002, connectors.links.003, connectors.links.004, connectors.links.005, connectors.links.006, connectors.links.007 -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -14,7 +14,7 @@ Module `vscode` · capability `cap.vscode.changes` · status draft
 | [What lets more people in comes first](#vscodechanges002) `vscode.changes.002` | confirmed | up to date | 2 | played |
 | [A line opens its code](#vscodechanges003) `vscode.changes.003` | confirmed | up to date | 2 | played |
 | [Compared again when files change](#vscodechanges004) `vscode.changes.004` | confirmed | up to date | 1 | played |
-| [What cannot be compared is said](#vscodechanges005) `vscode.changes.005` | confirmed | up to date | 1 | passed |
+| [What cannot be compared is said](#vscodechanges005) `vscode.changes.005` | confirmed | up to date | 1 | played |
 | [The version to compare with is chosen](#vscodechanges006) `vscode.changes.006` | confirmed | up to date | 1 | passed |
 | [What the work asks to look after](#vscodechanges007) `vscode.changes.007` | confirmed | up to date | 2 | played |
 | [The tests of my changes in one click](#vscodechanges008) `vscode.changes.008` | confirmed | up to date | 2 | played |
@@ -57,7 +57,7 @@ The system SHALL show the sections of `diloom diff` in its order and with its wo
 
 Proof: played in a journey on the current code.
 
-Journeys: See what my change does before I commit it.
+Journeys: Open diloom for the first time, See what my change does before I commit it.
 
 Roles: Developer.
 
@@ -148,7 +148,9 @@ Roles: Developer.
 
 The system SHALL say in the view, with what to do a click away, that the diloom command is missing or too old, that the folder is not a git repository, that the version to compare with does not exist, or why the comparison failed.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Get past what blocks me, Open diloom for the first time.
 
 Roles: Developer.
 
@@ -310,4 +312,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008, vscode.changes.009, vscode.changes.010 -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

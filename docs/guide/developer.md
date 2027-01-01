@@ -62,6 +62,22 @@ Access needed: a clone of the repository, diloom installed.
 6. I copy its id to quote it in a commit.
    - Clicking Copy id copies the requirement id and shows "Copied" with the id in the status bar for 2 seconds. <!-- vscode.panel.008 -->
 
+## Get past what blocks me
+<!-- journey.get-past-what-blocks-me -->
+
+**Goal.** When something stops diloom, I read what it is where I look, and the way out works.
+
+1. My folder has no git: Changes says so, and starts a repository in one click.
+   - When your changes cannot be compared, the view says why, and one click takes you to what to do about it. <!-- vscode.changes.005 -->
+2. My setting names a file that is gone: I am told which one, and what to do.
+   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
+   - Every message starts with the name of diloom, says what happened and then what to do, and gives the reason of a failure in one line. <!-- vscode.extension.018 -->
+3. My graph cannot be read: the view says so, and the command that rebuilds it brings my file back.
+   - When the specs of a project cannot be shown, you are told whether nothing is written yet or whether their index is missing or damaged, and what to run to build it again. <!-- vscode.projects.006 -->
+   - When the view of the open file is empty, it says why: no code file is open, no specs cover this file, the specs could not be read, or no requirement is about it. <!-- vscode.views.007 -->
+4. A spec names a function that is gone: the rebuild says it stopped, and works once the spec is right.
+   - Every message starts with the name of diloom, says what happened and then what to do, and gives the reason of a failure in one line. <!-- vscode.extension.018 -->
+
 ## Let the agent build a ticket
 <!-- journey.let-the-agent-build-a-ticket -->
 
@@ -104,6 +120,23 @@ Access needed: a clone of the repository, diloom installed.
    - Clicking the view's test button, which appears when there are tests to run, runs them in a terminal at the top of the repository using your test command setting if you have set one, filling in the tests and the Odoo add-ons that hold them, or otherwise the command diloom finds; if there is no command at all, the tests are copied to your clipboard and you are offered the chance to set one, and the tests never run on their own. <!-- vscode.changes.008 -->
    - The system gives the command that runs the listed tests with the project's testing tool, splitting it by file when there are more than sixty tests, and when it cannot determine the command, as in Odoo, it lists the tests by the names the tool uses instead. <!-- review.work.005 -->
 
+## Open diloom for the first time
+<!-- journey.open-diloom-for-the-first-time -->
+
+**Goal.** With the extension alone, I install the command it needs and see what my change does, without a terminal.
+
+1. I open the diloom side bar: Changes offers to install the command it misses.
+   - When your changes cannot be compared, the view says why, and one click takes you to what to do about it. <!-- vscode.changes.005 -->
+   - The diloom command is found by itself in the usual places, or where your settings say it is. <!-- vscode.extension.001 -->
+2. I open the first steps, which start with this installation.
+   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
+3. I read what will run, and agree.
+   - The editor installs the command diloom needs once you have seen what will run and agreed, then reads your code without a restart, and tells you why if the installation fails. <!-- vscode.extension.020 -->
+4. The command is installed, its step is ticked, and the route that lost its guard is shown.
+   - The editor installs the command diloom needs once you have seen what will run and agreed, then reads your code without a restart, and tells you why if the installation fails. <!-- vscode.extension.020 -->
+   - Every message starts with the name of diloom, says what happened and then what to do, and gives the reason of a failure in one line. <!-- vscode.extension.018 -->
+   - The changes are listed in a fixed order, with the sections that matter opened and highlighted and the others folded away, the routes that one change touches grouped on a single line that expands, a headline above them with one entry per folder when the workspace has several, and the diloom icon counts the routes that lost all their guards and the access rights that were widened. <!-- vscode.changes.002 -->
+
 ## See what my change does before I commit it
 <!-- journey.see-what-my-change-does -->
 
@@ -137,5 +170,5 @@ Access needed: a clone of the repository, diloom installed.
 
 ---
 
-<!-- sources: role.developer, journey.ask-the-assistant, journey.describe-my-code, journey.find-a-requirement, journey.let-the-agent-build-a-ticket, journey.look-after-what-i-change, journey.see-what-my-change-does, journey.read-what-a-file-implements -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: role.developer, journey.ask-the-assistant, journey.describe-my-code, journey.find-a-requirement, journey.get-past-what-blocks-me, journey.let-the-agent-build-a-ticket, journey.look-after-what-i-change, journey.open-diloom-for-the-first-time, journey.see-what-my-change-does, journey.read-what-a-file-implements -->
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

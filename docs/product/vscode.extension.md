@@ -10,7 +10,7 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Resolve the diloom command](#vscodeextension001) `vscode.extension.001` | confirmed | up to date | 1 | passed |
+| [Resolve the diloom command](#vscodeextension001) `vscode.extension.001` | confirmed | up to date | 1 | played |
 | [Start one language server per spec project](#vscodeextension002) `vscode.extension.002` | confirmed | up to date | 2 | passed |
 | [Refresh projects and react to file changes](#vscodeextension003) `vscode.extension.003` | confirmed | up to date | 1 | passed |
 | [Set up specs for the open code folder](#vscodeextension004) `vscode.extension.004` | confirmed | up to date | 2 | played |
@@ -25,11 +25,11 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 | [Check drift of staged changes](#vscodeextension013) `vscode.extension.013` | confirmed | up to date | 1 | passed |
 | [Badge staged changes touching requirements](#vscodeextension014) `vscode.extension.014` | confirmed | up to date | 1 | passed |
 | [Say what a folder holds before writing anything](#vscodeextension015) `vscode.extension.015` | confirmed | up to date | 1 | played |
-| [First steps, from the command to a requirement read](#vscodeextension016) `vscode.extension.016` | confirmed | up to date | 2 | passed |
+| [First steps, from the command to a requirement read](#vscodeextension016) `vscode.extension.016` | confirmed | up to date | 2 | played |
 | [The end of an extraction is told, with what to do next](#vscodeextension017) `vscode.extension.017` | confirmed | up to date | 1 | played |
-| [Messages in one voice](#vscodeextension018) `vscode.extension.018` | confirmed | up to date | 2 | passed |
+| [Messages in one voice](#vscodeextension018) `vscode.extension.018` | confirmed | up to date | 2 | played |
 | [Help a click away](#vscodeextension019) `vscode.extension.019` | confirmed | up to date | 1 | passed |
-| [The command installed from the editor](#vscodeextension020) `vscode.extension.020` | confirmed | up to date | 2 | passed |
+| [The command installed from the editor](#vscodeextension020) `vscode.extension.020` | confirmed | up to date | 2 | played |
 
 ## Resolve the diloom command
 <a id="vscodeextension001"></a>
@@ -38,7 +38,9 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 
 The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin, /usr/local/bin and the folder where the extension installs it (with .exe/.cmd on Windows), and always pass --repo &lt;code root> and --spec-root &lt;spec root> to every call.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Open diloom for the first time.
 
 Roles: Developer, System.
 
@@ -554,7 +556,9 @@ Roles: Developer, Product owner.
 
 The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Get past what blocks me, Open diloom for the first time.
 
 Roles: Developer.
 
@@ -614,7 +618,9 @@ Roles: Developer, Product owner.
 
 The system SHALL show every notification through one module, each starting with "diloom: ", saying what happened then what to do, and give as the reason of a failure the last line of the errors of the command, without the name of a Python exception nor of the command, else the first line it printed.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Get past what blocks me, Open diloom for the first time.
 
 Roles: Developer.
 
@@ -668,7 +674,9 @@ Roles: Developer, Product owner.
 
 The system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
+
+Journeys: Open diloom for the first time.
 
 Roles: Developer.
 
@@ -703,4 +711,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019, vscode.extension.020 -->
-_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version b1154e485d28, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

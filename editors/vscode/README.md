@@ -23,22 +23,30 @@ configure, no account, and no model: the same change always gives the same answe
 
 ## Start
 
-1. Install the diloom command: `uv tool install "diloom[lsp]"` (or `pipx`, or `pip`).
-   The extension finds it by itself, even installed while the editor is open.
-2. Open a git repository and click the diloom icon.
+1. Open a git repository and click the diloom icon.
+2. Click **Install the diloom command**, the program that reads your code. It is installed with uv, pipx or your
+   Python 3.10 or later, after showing you how. In a terminal instead: `uv tool install "diloom[lsp]"`; the extension
+   finds it by itself.
 
 **diloom: First steps**, in the command palette, goes with you from there to a first
 requirement read. The **…** menu of each view opens it too, with the documentation and
 a report of a problem.
 
-Click a line to open its code; the button at its right shows the file before and
+The same is written **above each route, in its code**, as soon as its file is open: which guard is gone, which one took
+its place, a new route, a response that differs. Click it to see the file before and after. The setting
+`diloom.changesInCode` turns it off.
+
+Click a line of the view to open its code; the button at its right shows the file before and
 after. The view compares your files, saved or written by an assistant, with the
 start of your branch; **Compare with…** takes the last commit, another branch or a
 tag. The number on the icon counts the routes and access rights now open to more
 people.
 
-What a handler checks inside its own code is not read: a guard that changed is a
-question to ask, not a verdict. When diloom cannot read a route, it says so.
+**This comparison is experimental.** In the last blind measure, on public projects it had never read, 26 of its
+41 alerts of a route that lost every guard were right (63 %), 9 debatable and 6 wrong: take them as questions for the
+reviewer, not as verdicts.
+What a handler checks inside its own code is not read. When diloom cannot read a route, it says so.
+[How it was measured](https://github.com/diloom/diloom/blob/main/docs/diff.md#does-it-cry-wolf).
 
 In a terminal or in CI, `diloom diff` says the same thing.
 
@@ -72,7 +80,7 @@ From then on:
 
 ## What leaves your machine
 
-The extension calls no server and collects nothing. Changes, the lists, the hovers
+The extension calls no server and collects nothing. Installing the command, when you ask for it, downloads it from PyPI. Changes, the lists, the hovers
 and the search are computed on your machine.
 
 Code or specs go to a model only when you ask for it, through the assistant you
@@ -86,6 +94,7 @@ it is off by default. Builds also talks to the tracker and code host you connect
 | Setting | Use |
 |---|---|
 | `diloom.path` | where the diloom command is, when it is not on the PATH nor in `~/.local/bin` |
+| `diloom.changesInCode` | say above each route, in its code, what your changes do to it (on by default) |
 | `diloom.testCommand` | how this project runs its tests, `{tests}` standing for them, when diloom does not find it. Odoo: `odoo-bin -d my_test_db -u {modules} --test-tags {tests} --stop-after-init` |
 | `diloom.specRoot` | the folder holding `openspec/`, when it is not found by itself |
 | `diloom.projects` | the specs kept apart from the code, filled by **Use an existing specs folder…** |

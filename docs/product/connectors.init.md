@@ -10,15 +10,15 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | anchored |
-| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | anchored |
-| [Nothing to describe, nothing written](#connectorsinit003) `connectors.init.003` | confirmed | up to date | 1 | anchored |
+| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | played |
+| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | played |
+| [Nothing to describe, nothing written](#connectorsinit003) `connectors.init.003` | confirmed | up to date | 1 | passed |
 | [A small web application has its units](#connectorsinit004) `connectors.init.004` | confirmed | up to date | 1 | passed |
 | [The size of each unit, before extracting it](#connectorsinit005) `connectors.init.005` | confirmed | up to date | 2 | passed |
-| [What to do after init](#connectorsinit006) `connectors.init.006` | confirmed | up to date | 1 | anchored |
+| [What to do after init](#connectorsinit006) `connectors.init.006` | confirmed | up to date | 1 | passed |
 | [A word that is no command](#connectorsinit007) `connectors.init.007` | confirmed | up to date | 2 | passed |
-| [A project already on OpenSpec keeps its configuration](#connectorsinit008) `connectors.init.008` | confirmed | up to date | 2 | anchored |
-| [The changes of OpenSpec stay in git](#connectorsinit009) `connectors.init.009` | confirmed | up to date | 1 | anchored |
+| [A project already on OpenSpec keeps its configuration](#connectorsinit008) `connectors.init.008` | confirmed | up to date | 2 | passed |
+| [The changes of OpenSpec stay in git](#connectorsinit009) `connectors.init.009` | confirmed | up to date | 1 | passed |
 
 ## A dry run says what would be proposed
 <a id="connectorsinit001"></a>
@@ -27,7 +27,7 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 With `--dry-run`, the system SHALL say, without writing anything, the kind of code recognised and the units it would propose, in text or, with `--json`, in JSON (profile, label, units and applications below), and exit with 0 when there are units, else 2.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: played in a journey on the current code.
 
 Journeys: Describe a code base that has no specs.
 
@@ -54,7 +54,7 @@ Roles: Developer.
 
 When a folder has no unit of its own, the system SHALL look for applications up to three levels below it, leaving out dependencies, builds, tests, documentation and examples, and SHALL list each with its kind, its units and the command that sets it up, writing nothing.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: played in a journey on the current code.
 
 Journeys: Describe a code base that has no specs.
 
@@ -82,7 +82,7 @@ Roles: Developer.
 
 When the system recognises no code in the folder nor below it, or when the folder does not exist, it SHALL say so, with the code it describes, write nothing and exit with 2.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -106,7 +106,7 @@ Roles: Developer.
 
 For a Python web application without any package, the system SHALL propose one unit per module and per folder of Python code at its top, leaving out tests, documentation, data and the files that set up the project.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -129,7 +129,7 @@ Roles: Developer.
 
 
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -155,7 +155,7 @@ Roles: Developer.
 
 Once `openspec/` is written, `diloom init` SHALL list the files written or kept, then the three commands that follow, ready to paste with the folders it was given: the size of the units, the extraction of one, the check of what was written.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -178,7 +178,7 @@ Roles: Developer.
 
 The system SHALL answer a word that is no command in one line on the error output, with the closest command when there is one and how to list them, and exit with 2; `diloom --version` SHALL say the version installed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -204,7 +204,7 @@ Roles: Developer.
 
 When `openspec/config.yaml` exists without the keys of diloom, `diloom init` SHALL add them at its end, keep everything the file holds, and name the OpenSpec specs already there with the command that takes them in.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -236,7 +236,7 @@ Roles: Developer.
 
 The system SHALL never hide from git the changes people write with OpenSpec, and SHALL say when an earlier version did, taking that line out on the next `diloom init`.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -262,4 +262,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.init, connectors.init.001, connectors.init.002, connectors.init.003, connectors.init.004, connectors.init.005, connectors.init.006, connectors.init.007, connectors.init.008, connectors.init.009 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

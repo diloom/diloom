@@ -3,1657 +3,1687 @@
 # proved; the graph says when either has changed since.
 - requirement: agent.local.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_no_tracker_no_queue", "tests/test_agent.py::TestAgent.test_the_tickets_waiting", "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab", "tests/test_agent.py::TestTrackersForTheAgent.test_jira", "tests/test_connectors.py::TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones"]
   code: "9003c3312ca1"
   wording: "d9b18de9a5b9"
 - requirement: agent.local.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab", "tests/test_agent.py::TestTrackersForTheAgent.test_jira"]
   code: "b086a849960e"
   wording: "d1fb2cd9b725"
 - requirement: agent.local.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"]
   code: "c09cecf1f659"
   wording: "ef3bb12e8c9a"
 - requirement: agent.local.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestAgent.test_the_assistant_command_and_its_tools"]
   code: "627a5846c967"
   wording: "4465717478f5"
 - requirement: agent.local.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"]
   code: "b457feb72016"
   wording: "8b64eab5ebb3"
 - requirement: agent.local.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_question_goes_to_the_ticket", "tests/test_agent.py::TestTrackersForTheAgent.test_jira"]
   code: "141a1677f935"
   wording: "8bea4323a021"
 - requirement: agent.local.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_an_interrupted_run_is_failed", "tests/test_agent.py::TestAgent.test_failing_or_too_long"]
   code: "20270552e8b8"
   wording: "b50fc2242cfd"
 - requirement: agent.local.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_one_run_at_a_time"]
   code: "a9674e52d293"
   wording: "7b15faaa51a3"
 - requirement: agent.local.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_jira_ticket_names_its_key", "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket", "tests/test_agent.py::TestAgent.test_submitted_with_no_code_host", "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab"]
   code: "d7abc6d8278d"
   wording: "7533552155b0"
 - requirement: agent.local.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_discarded_gives_the_ticket_back", "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab", "tests/test_agent.py::TestTrackersForTheAgent.test_jira"]
   code: "f09b947a46a8"
   wording: "fe537e5814b1"
 - requirement: agent.local.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_cli_answers_json"]
   code: "85a385c0c8df"
   wording: "7536e9d93941"
 - requirement: agent.local.012
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_specs_in_a_plain_folder"]
-  code: "70db3529d221"
+  code: "b3239f626bac"
   wording: "da0f7822129a"
 - requirement: agent.local.013
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_question_goes_to_the_ticket", "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestAgent.test_failing_or_too_long", "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket"]
   code: "8aff222a835c"
   wording: "11f54bb739ed"
 - requirement: agent.local.014
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_an_answer_resumes_the_run"]
   code: "90f522a4758e"
   wording: "e01827bf9dcf"
 - requirement: agent.local.015
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_an_answer_resumes_the_run"]
   code: "66b8fb062210"
   wording: "2634a4505ca2"
 - requirement: agent.local.016
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_submitted_at_once", "tests/test_agent.py::TestAgent.test_watch"]
   code: "ca58da53b9df"
   wording: "c38b4399efa2"
 - requirement: agent.local.017
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_watch", "tests/test_agent.py::TestAgent.test_watch_waits_between_two_looks"]
   code: "a37d1e18c8d1"
   wording: "cd1df7ec5ad5"
 - requirement: agent.local.018
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_defect", "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestAgent.test_the_kinds_of_work"]
   code: "6c4a8e17ec29"
   wording: "62ae49ef698e"
 - requirement: agent.local.019
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_base_branch_of_the_project"]
   code: "21001a0992b9"
   wording: "f81e636b7e19"
 - requirement: agent.local.020
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket"]
   code: "a30dbac53263"
   wording: "4b46c2bd8517"
 - requirement: agent.local.021
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review", "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket"]
   code: "c0f7c29393e3"
   wording: "747ce8af291c"
 - requirement: agent.local.022
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"]
   code: "f86946409eeb"
   wording: "e90dc274936f"
 - requirement: agent.local.023
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_discarded_gives_the_ticket_back"]
   code: "e2981ec617af"
   wording: "fe13048f13f1"
 - requirement: agent.local.024
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_changes_asked_and_nothing_done", "tests/test_agent.py::TestAgent.test_changes_asked_resume_the_run"]
   code: "d2ea3bcbe6ed"
   wording: "762fc27dca70"
 - requirement: agent.local.025
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_rule_nobody_wrote"]
   code: "bcae7d9f181f"
   wording: "52081ab2d979"
 - requirement: agent.local.026
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_rule_only_the_code_knows", "tests/test_agent.py::TestAgent.test_what_a_review_starts_from"]
-  code: "742d15524cca"
+  code: "c80192ca0920"
   wording: "124bcf0cb959"
 - requirement: agent.local.027
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_base_the_forge_does_not_link", "tests/test_agent.py::TestAgent.test_changes_asked_resume_the_run", "tests/test_agent.py::TestAgent.test_closed_unmerged_leaves_the_ticket_open"]
   code: "c5103f0eab16"
   wording: "d677e3f286ec"
 - requirement: agent.local.028
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_ticket_asks_a_kind_of_work_diloom_does_not_know"]
   code: "e0eb40edbf4e"
   wording: "c34600ab7cf3"
 - requirement: agent.local.030
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_requirement_confirmed_without_a_scenario", "tests/test_agent.py::TestAgent.test_an_error_already_on_the_base"]
-  code: "606da606367d"
+  code: "c4edb7484b2f"
   wording: "1c428cae302d"
 - requirement: agent.local.031
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_specs_of_the_branch_have_errors"]
   code: "2a0cb8684de9"
   wording: "31f64ccd4b13"
 - requirement: agent.local.032
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_reworked_run"]
   code: "57b0276aee23"
   wording: "6275084b118c"
 - requirement: agent.local.033
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_reviewer_added_a_note"]
   code: "c7b66181488f"
   wording: "d28a48d24647"
 - requirement: agent.local.034
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_reviewer_reads_the_change_request"]
   code: "1295cd00fc1f"
   wording: "49b4c6c5d1a5"
 - requirement: agent.local.035
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_new_field", "tests/test_agent.py::TestAgent.test_modules_to_upgrade", "tests/test_agent.py::TestAgent.test_the_version_asked_of_odoo_projects_only"]
   code: "491d0074da3e"
   wording: "6f3cdac99420"
 - requirement: agent.local.036
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_version_forgotten"]
   code: "cfb01128a58c"
   wording: "b99c4422097e"
 - requirement: agent.local.037
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_two_branches_raise_the_same_module"]
   code: "5b3982b9f705"
   wording: "015dd2df6df2"
 - requirement: agent.local.038
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_specs_repository_of_its_own"]
-  code: "9a7b64bbf1cb"
+  code: "e25257afed6e"
   wording: "b5a9b24dbb1a"
 - requirement: agent.local.039
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_both_changed"]
   code: "8c28d0d6e83c"
   wording: "570983fea9c6"
 - requirement: agent.local.040
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_one_merged_one_open"]
   code: "c9db0fe4b48f"
   wording: "e313a42e1eb8"
 - requirement: agent.local.041
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_code_closed", "tests/test_connectors.py::TestTickets.test_a_change_request_commented"]
   code: "8b1192ea0d93"
   wording: "3dd832102cd4"
 - requirement: agent.local.042
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_held_then_submitted"]
   code: "adf36497c571"
   wording: "71d3934b52d7"
 - requirement: agent.local.043
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_code_closed_seen_by_the_developer", "tests/test_vscode_builds.py::RunWhoseCodeWasClosed.test_the_code_closed_seen_by_the_developer"]
   code: "05435c9cea15"
   wording: "24acf906e5b9"
 - requirement: agent.local.044
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_read_by_a_program"]
   code: "5c93479eeae9"
   wording: "141fea42b43e"
 - requirement: agent.local.045
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_tracker_out_of_reach"]
   code: "bdb2ed23fe56"
   wording: "f503f218c351"
 - requirement: agent.local.046
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_conflict_on_another_file", "tests/test_agent.py::TestAgent.test_the_graph_moved_on_the_base"]
-  code: "255a6edef1d0"
+  code: "ade8832e1667"
   wording: "6fea54fb4ad7"
 - requirement: agent.local.047
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_the_views_moved_on_the_base"]
-  code: "d9cf0cdc12ee"
+  code: "c19d7f4e84fc"
   wording: "883eb2e9dc2a"
 - requirement: agent.local.048
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_new_project"]
   code: "6b8a02852af9"
   wording: "3cec3846891c"
 - requirement: agent.local.049
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_merged_by_hand"]
-  code: "27740e9383ee"
+  code: "ac1975c10a07"
   wording: "42ac9c27e0b6"
 - requirement: agent.local.050
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_rendering_fails"]
-  code: "96271fdbe0ac"
+  code: "bfb60873849c"
   wording: "b681c87b9939"
 - requirement: agent.local.051
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_views_that_fail_to_render"]
-  code: "d4c050335e3a"
+  code: "64a3750169f7"
   wording: "36f580fd41c6"
 - requirement: agent.local.052
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_resumed_once"]
   code: "6fd1c53f4596"
   wording: "249672788d67"
 - requirement: agent.local.053
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_resumed_once_time_and_turns"]
   code: "ebb408eabd9a"
   wording: "7476d619cecc"
 - requirement: agent.local.054
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_built_signs_its_cost"]
   code: "a960cf046b8c"
   wording: "0175cf950f8b"
 - requirement: agent.local.055
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_project_ignoring_its_graph"]
-  code: "9434605f6a79"
+  code: "9bfa29d0d18b"
   wording: "186dfbfbda15"
 - requirement: agent.local.056
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_run_adds_a_requirement"]
-  code: "681e3f990a71"
+  code: "19c4a6523e61"
   wording: "a9b758a6d8c8"
 - requirement: agent.local.057
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_release_of_a_version"]
   code: "a5b043a37f7e"
   wording: "8612dffd4d80"
 - requirement: agent.local.058
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_written_guide_describes_the_changed_capability", "tests/test_agent.py::TestAgent.test_a_written_guide_left_out_of_date"]
   code: "b3c963070c38"
   wording: "4d6233ad8e56"
 - requirement: agent.local.067
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_scenario_the_code_does_not_meet"]
   code: "f764df7717ad"
   wording: "1b1458570b12"
 - requirement: agent.local.068
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_rewording_drafted_by_the_agent"]
   code: "646031e0b8e3"
   wording: "679320f7c71e"
 - requirement: connectors.agents.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_mcp.py::TestAgentsReadTheSpecs.test_a_requirement_its_code_tests_and_validation_and_a_product", "tests/test_mcp.py::TestAgentsReadTheSpecs.test_what_does_this_file_implement"]
-  code: "9ec9068d9124"
+  code: "946e82b7151f"
   wording: "7181cc75265a"
 - requirement: connectors.agents.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_mcp.py::TestAgentsReadTheSpecs.test_a_change_asked"]
   code: "babb2f0b4626"
   wording: "fc477ce1f2fe"
 - requirement: connectors.docs.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"]
   code: "e6b34d59322d"
   wording: "7fb0d4d54d06"
 - requirement: connectors.docs.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"]
   code: "9b908e69bbe7"
   wording: "7b10ab365ac1"
 - requirement: connectors.docs.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"]
   code: "2294c4ffe9d9"
   wording: "d99c56b9ad4b"
 - requirement: connectors.docs.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"]
   code: "ae5e7930f1e7"
   wording: "7426648e3336"
 - requirement: connectors.docs.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_imported_becomes_proposed_requirements"]
   code: "5c5e55f89629"
   wording: "31c3379c22d6"
 - requirement: connectors.docs.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_a_page_imported_becomes_proposed_requirements", "tests/test_connectors.py::TestDocs.test_the_rules_of_a_page"]
   code: "9af413a56a67"
   wording: "eb9b4cbbb8bd"
 - requirement: connectors.docs.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_an_indicator_not_measured_and_a_zero"]
   code: "7064c9f28899"
   wording: "6be80279319b"
 - requirement: connectors.imports.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_import_specs.py::ImportOpenSpecTest.test_the_specs_of_a_project_taken_in"]
-  code: "33343964a3d6"
+  code: "218cbc17beb4"
   wording: "1f3cc6785089"
 - requirement: connectors.imports.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_import_specs.py::ImportOpenSpecTest.test_a_first_look", "tests/test_import_specs.py::ImportOpenSpecTest.test_a_spec_already_in_diloom_layout", "tests/test_import_specs.py::ImportOpenSpecTest.test_a_wrong_unit_refused"]
-  code: "d3d066254d77"
+  code: "c1174f90dad7"
   wording: "faa338bac8a0"
 - requirement: connectors.imports.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_import_specs.py::ImportOpenSpecTest.test_a_change_still_open", "tests/test_import_specs.py::ImportOpenSpecTest.test_an_original_kept_when_not_written", "tests/test_import_specs.py::ImportOpenSpecTest.test_specs_moved_in_place"]
-  code: "526abc59a918"
+  code: "c5bd8d2b9c66"
   wording: "74376a2b696b"
 - requirement: connectors.init.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_a_dry_run_writes_nothing"]
-  code: "c990dd1d7ead"
+  code: "8737c5276ff5"
   wording: "aa6f98c04d98"
 - requirement: connectors.init.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_applications_side_by_side"]
-  code: "a35277f12b07"
+  code: "08ea358eb135"
   wording: "9c112963dfd5"
 - requirement: connectors.init.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_nothing_to_describe"]
-  code: "419c7370f693"
+  code: "3d15e768e51a"
   wording: "1183cce1af02"
 - requirement: connectors.init.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_a_small_web_application_without_packages"]
   code: "c92a25875083"
   wording: "f32526a37756"
 - requirement: connectors.init.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestInitOdoo.test_the_smallest_unit_worth_reading_comes_first", "tests/test_init_estimate.py::TestInitOdoo.test_the_tokens_of_an_extraction_and_the_unit_to_start_with"]
   code: "87194e91062f"
   wording: "f941f6e831f3"
 - requirement: connectors.init.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestInitOdoo.test_what_to_do_after_init_can_be_pasted"]
-  code: "2039b3704cc5"
+  code: "0364e0012772"
   wording: "27a691f001fd"
 - requirement: connectors.init.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestTheCommand.test_a_word_that_is_no_command", "tests/test_init_estimate.py::TestTheCommand.test_its_version"]
   code: "615e52e1a78c"
   wording: "f79a98fcc811"
 - requirement: connectors.init.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched", "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_configuration_completed"]
-  code: "7f82da18cd54"
+  code: "2ac7925b160c"
   wording: "c3c3736e015c"
 - requirement: connectors.init.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_changes_stay_in_git"]
-  code: "bd1066df2db1"
+  code: "ff5211871a56"
   wording: "18650dd9bc21"
 - requirement: connectors.links.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestLinks.test_a_link_to_nothing_refused", "tests/test_links.py::TestLinks.test_a_spec_linked_and_its_file_untouched", "tests/test_links.py::TestLinks.test_the_unit_asked_for_when_there_are_several", "tests/test_links.py::TestLinks.test_the_whole_text_and_back"]
   code: "7c848e37f15a"
   wording: "ec0a498b6a8a"
 - requirement: connectors.links.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestLinks.test_a_requirement_reworded_keeps_its_links", "tests/test_links.py::TestWithOpenSpec.test_two_changes_archived"]
   code: "128ac1acb879"
   wording: "fe750e50cc70"
 - requirement: connectors.links.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestLinks.test_renamed_and_removed", "tests/test_links.py::TestWithOpenSpec.test_two_changes_archived"]
   code: "2ef258d8b940"
   wording: "60e4db5ca882"
 - requirement: connectors.links.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestLinks.test_an_amendment_openspec_can_merge", "tests/test_links.py::TestLinks.test_an_edit_goes_where_it_belongs"]
   code: "3324dfe163b6"
   wording: "04e934ad02a6"
 - requirement: connectors.links.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestCandidates.test_a_change_in_several_commits", "tests/test_links.py::TestCandidates.test_a_file_not_added_yet", "tests/test_links.py::TestCandidates.test_a_rule_the_code_already_held", "tests/test_links.py::TestCandidates.test_tests_no_unit_holds", "tests/test_links.py::TestCandidates.test_the_unit_the_change_wrote_in", "tests/test_links.py::TestCandidates.test_what_a_reworded_requirement_brought", "tests/test_links.py::TestCandidates.test_what_the_change_wrote", "tests/test_links.py::TestCandidates.test_without_a_change_nor_git"]
   code: "cb0742149ebd"
   wording: "bd3edfb8d850"
 - requirement: connectors.links.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_links.py::TestProposed.test_a_change_written_later_replaces_a_proposal", "tests/test_links.py::TestProposed.test_an_answer_refused", "tests/test_links.py::TestProposed.test_chosen_by_a_model", "tests/test_links.py::TestProposed.test_chosen_by_the_assistant_accepted_by_a_person"]
   code: "48be9762b806"
   wording: "ae4f32b02c6a"
 - requirement: connectors.links.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_own_guidance_kept", "tests/test_links.py::TestWithOpenSpec.test_the_assistant_told_to_link_after_an_archive"]
-  code: "ec462a4d0181"
+  code: "6519b9f73c93"
   wording: "21897f3275e8"
 - requirement: connectors.roles.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone"]
-  code: "10bee597741b"
+  code: "339be8b8c9b7"
   wording: "a95790127a5a"
 - requirement: connectors.roles.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone", "tests/test_connectors.py::TestRoles.test_github_alone", "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"]
-  code: "2a00ce896e28"
+  code: "4ad8cd228bd9"
   wording: "18ffd44d440d"
 - requirement: connectors.roles.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRoles.test_github_alone", "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"]
-  code: "5a19992c7df2"
+  code: "74730d0dc270"
   wording: "e1e973b57277"
 - requirement: connectors.roles.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestDocs.test_no_documentation_space", "tests/test_connectors.py::TestRoles.test_no_tracker_says_so"]
   code: "09818cfc945c"
   wording: "595abbcf893c"
 - requirement: connectors.roles.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_a_tool_refusing_is_named"]
   code: "284f0974bab6"
   wording: "6967856ecac3"
 - requirement: connectors.roles.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_the_tools_are_checked_one_by_one"]
   code: "f6120a920e5b"
   wording: "e9422b11219e"
 - requirement: connectors.roles.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRoles.test_the_environment_wins_and_tokens_stay_there"]
-  code: "b8c0b11858be"
+  code: "c6373f386b75"
   wording: "c0be030c36ed"
 - requirement: connectors.roles.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRateLimit.test_limit_of_the_minute_reached"]
   code: "5ba5273d0b30"
   wording: "c73dbac101e7"
+- requirement: connectors.roles.009
+  result: passed
+  date: 2027-01-01
+  tests: ["tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose", "tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token", "tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused", "tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to"]
+  code: "210d48e5b229"
+  wording: "8c16b4c32d34"
 - requirement: connectors.setup.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_doctor.py::DoctorTest.test_a_project_ready", "tests/test_doctor.py::DoctorTest.test_an_old_python_fails_first"]
-  code: "8f342d782ee9"
+  code: "48a3e00a0d6c"
   wording: "8119eb68cbd8"
 - requirement: connectors.setup.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_doctor.py::DoctorTest.test_a_graph_not_written_again", "tests/test_doctor.py::DoctorTest.test_a_graph_with_errors", "tests/test_doctor.py::DoctorTest.test_a_project_without_specs"]
-  code: "a234608ce71c"
+  code: "66eebd15fa2c"
   wording: "c0bd7ca42c64"
 - requirement: connectors.setup.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_doctor.py::DoctorTest.test_skills_left_behind"]
   code: "a8ce27d2eedc"
   wording: "337f87206dab"
 - requirement: connectors.setup.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_doctor.py::DoctorTest.test_the_mcp_server_declared"]
-  code: "a1463d2b895d"
+  code: "aba99dd1a1dc"
   wording: "43c14e87e508"
 - requirement: connectors.setup.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_doctor.py::DoctorTest.test_proofs_that_no_longer_hold"]
   code: "29024dd35233"
   wording: "431cb85c99ad"
 - requirement: connectors.tickets.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones", "tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request", "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close", "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"]
   code: "c9ccfc70f66c"
   wording: "b3a059a92805"
 - requirement: connectors.tickets.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close", "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"]
   code: "649a9c3ba7fc"
   wording: "06a4ae44e633"
 - requirement: connectors.tickets.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request", "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close", "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"]
   code: "70ef68297f60"
   wording: "4945dfd83f1a"
 - requirement: connectors.tickets.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close", "tests/test_connectors.py::TestTickets.test_jira_and_github_joined_by_the_key"]
   code: "3bd8c38086a4"
   wording: "2ef7edabc149"
 - requirement: connectors.tickets.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_a_gitlab_tracker_with_no_code_host", "tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request", "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close"]
   code: "f0ce3dc4f894"
   wording: "3a5db98ec825"
 - requirement: connectors.tickets.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_jira_and_bitbucket_joined_by_the_key", "tests/test_connectors.py::TestTickets.test_jira_and_github_joined_by_the_key"]
   code: "67d1b8f76492"
   wording: "759273ecea24"
 - requirement: connectors.tickets.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close", "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"]
   code: "9a7d87a0126b"
   wording: "10c59ace4475"
 - requirement: connectors.tickets.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestRoles.test_no_tracker_says_so", "tests/test_connectors.py::TestTickets.test_the_cli_answers_json"]
   code: "83c49fa57c7b"
   wording: "721e14857ab5"
 - requirement: connectors.tickets.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestEvents.test_events_on_github", "tests/test_connectors.py::TestEvents.test_events_on_gitlab", "tests/test_connectors.py::TestEvents.test_events_on_jira"]
   code: "444a1ff4513d"
   wording: "3b8f5773c1e0"
 - requirement: connectors.tickets.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestEvents.test_the_cli_comments_a_ticket"]
   code: "821f180d8f1a"
   wording: "fe3f7706f55a"
 - requirement: connectors.tickets.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_a_base_the_forge_does_not_link"]
   code: "2aa194545bc5"
   wording: "4660d769b23b"
 - requirement: connectors.tickets.012
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_connectors.py::TestChangeRequests.test_a_change_request_read_by_its_address", "tests/test_connectors.py::TestChangeRequests.test_no_code_host_says_so", "tests/test_connectors.py::TestChangeRequests.test_the_cockpit_proposes_its_initialisation"]
   code: "8808bfde0c06"
   wording: "c53715a20ad5"
 - requirement: profiles.django.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_django_back_end_beside_a_next_js_front_end"]
   code: "b85925ea3376"
   wording: "b7281eced45f"
 - requirement: profiles.django.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_back_end_and_a_front_end", "tests/test_django.py::TestDjangoLaSuiteDocs.test_units_of_a_project_with_services_and_load_tests"]
-  code: "0622e8abe58d"
+  code: "08a2ffac6c7d"
   wording: "05351def959f"
 - requirement: profiles.django.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_an_extra_action_of_a_view_set", "tests/test_django.py::TestDjangoLaSuiteDocs.test_a_root_url_configuration_extended_under_conditions", "tests/test_django.py::TestDjangoLaSuiteDocs.test_settings_declared_in_configuration_classes"]
   code: "341878f2fb7c"
   wording: "097f46b9d82a"
 - requirement: profiles.django.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_view_set_with_no_permission_of_its_own", "tests/test_django.py::TestDjango.test_an_action_open_to_anyone", "tests/test_django.py::TestDjangoLaSuiteDocs.test_commands_and_tasks_take_no_guard_from_their_text", "tests/test_django.py::TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded"]
   code: "3bf144db0e7b"
   wording: "668681c42d4b"
 - requirement: profiles.django.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_constraint_on_a_document"]
   code: "50d685686709"
   wording: "3701d7f127bb"
 - requirement: profiles.django.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_sharing_a_document"]
   code: "26209e78dfd0"
   wording: "000f5d9981da"
 - requirement: profiles.django.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_back_end_test_and_a_browser_test"]
   code: "de88bfe29a26"
   wording: "626199e9f1cd"
 - requirement: profiles.django.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_the_sharing_of_a_document"]
   code: "98dbe9c8667a"
   wording: "ff7e41cd3282"
 - requirement: profiles.django.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_preview_open_to_anyone", "tests/test_django.py::TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded"]
   code: "fc13bd7d96c7"
   wording: "a11fe3339873"
 - requirement: profiles.django.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_reading_open_writing_guarded"]
   code: "fc13bd7d96c7"
   wording: "24f4370f97e5"
 - requirement: profiles.django.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_permission_that_always_says_yes"]
   code: "3860acc4879e"
   wording: "795596cda5e1"
 - requirement: profiles.django.012
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_route_for_another_server"]
   code: "8e2a926466cb"
   wording: "04289bcc609f"
 - requirement: profiles.django.013
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_the_sharing_of_a_front_end_document"]
   code: "23c9fb07d60a"
   wording: "a371e3d5b1b1"
 - requirement: profiles.django.014
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_feature_holding_others"]
   code: "2041cfd282f7"
   wording: "91a651d5ec16"
 - requirement: profiles.django.015
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_a_capability_written_under_the_former_id", "tests/test_django.py::TestDjango.test_a_component_named_with_capitals", "tests/test_django.py::TestDjango.test_an_answer_written_under_the_former_id"]
-  code: "5f1b41f948d9"
+  code: "95220d3eb701"
   wording: "6226ca003836"
 - requirement: profiles.django.016
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_extracting_the_front_end_again"]
   code: "bb16933e46fb"
   wording: "4660e384b7ac"
 - requirement: profiles.django.017
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_block_mappings_of_the_export"]
   code: "49c3da78d1f6"
   wording: "f7b749dbf611"
 - requirement: profiles.django.018
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_an_icon_folded_into_the_interface_feature"]
-  code: "29f7c47fb56d"
+  code: "e57b149e974d"
   wording: "854197da54ae"
 - requirement: profiles.django.019
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_looking_up_a_folded_id"]
   code: "975cb56ba56e"
   wording: "b95f2122305b"
 - requirement: profiles.django.020
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_folds_proposed_after_an_extraction"]
   code: "f8e9c5712101"
   wording: "ca43d812c72d"
 - requirement: profiles.django.021
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_django.py::TestDjango.test_an_analytics_capability_proposed_for_a_fold"]
   code: "d7e68bf4b3e9"
   wording: "a246692a5428"
 - requirement: profiles.python.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_python.py::TestPython.test_a_data_pipeline_initialised"]
-  code: "7c90afcfcbe2"
+  code: "340006befd85"
   wording: "a05079c8c3e6"
 - requirement: profiles.python.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_python.py::TestPython.test_units_of_a_pipeline"]
-  code: "6c0cfb08b279"
+  code: "c775fd2dad1d"
   wording: "ff6a187383d0"
 - requirement: profiles.python.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_python.py::TestPython.test_an_entry_point_found"]
   code: "98427111aafc"
   wording: "094d426a293c"
 - requirement: profiles.python.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_python.py::TestPython.test_a_pytest_test_linked"]
   code: "54fdaaa3eeda"
   wording: "0a2ff2d433e4"
 - requirement: review.behaviour.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_replaced", "tests/test_behaviour.py::BehaviourDiffTest.test_lines_change_behaviours_do_not", "tests/test_behaviour.py::BehaviourDiffTest.test_opened_closed_added_gone_moved", "tests/test_behaviour.py::BehaviourDiffTest.test_two_services_with_the_same_path", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped", "tests/test_behaviour.py::BehaviourOdooTest.test_verbs_that_change"]
   code: "06b205179eef"
   wording: "7e27bc27b54c"
 - requirement: review.behaviour.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_database_session_replaced", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_replaced_by_something_unknown", "tests/test_behaviour.py::BehaviourDiffTest.test_a_server_written_again_elsewhere", "tests/test_behaviour.py::BehaviourDiffTest.test_no_guard_found_is_said_only_beside_guards", "tests/test_behaviour.py::BehaviourDiffTest.test_routes_that_cannot_be_read_are_said", "tests/test_behaviour.py::BehaviourDjangoTest.test_permissions_added_to_the_defaults", "tests/test_behaviour.py::BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project"]
   code: "eb56421e6e19"
   wording: "012c2939e160"
 - requirement: review.behaviour.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_behind_a_dependency", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_on_the_router", "tests/test_behaviour.py::BehaviourDiffTest.test_a_router_written_other_ways", "tests/test_behaviour.py::BehaviourDiffTest.test_a_service_is_not_a_guard", "tests/test_behaviour.py::BehaviourDiffTest.test_an_application_beside_its_requirements", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_appbuilder", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_decorators", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_resources", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_url_rules", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults", "tests/test_behaviour.py::BehaviourDjangoTest.test_modules_of_patterns_included_by_name", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb", "tests/test_behaviour.py::BehaviourDjangoTest.test_the_permissions_of_the_other_actions", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_group_written_as_an_array", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_resource_written_in_several_parts", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_next_handlers_made_by_a_call", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_routes_kept_by_a_package", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_the_groups_of_laravel_11", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_comment_is_no_guard", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_handler_named_by_a_constant", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_shared_dependency_is_followed", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_shared_dependency_named_through_its_module", "tests/test_behaviour.py::BehaviourUnsureTest.test_dependencies_of_the_project_own_class", "tests/test_behaviour.py::BehaviourUnsureTest.test_what_flask_asks_for_before_every_route"]
   code: "ec9edd9c9ee4"
   wording: "ab3526fe3cc6"
 - requirement: review.behaviour.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications", "tests/test_behaviour.py::BehaviourOdooTest.test_odoo_rights_and_controllers"]
   code: "18163717ac83"
   wording: "f07b4e8347d3"
 - requirement: review.behaviour.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_before_a_commit", "tests/test_behaviour.py::BehaviourDiffTest.test_what_cannot_be_compared_is_said"]
   code: "bb6a5bf08f18"
   wording: "85011b511402"
 - requirement: review.behaviour.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_check_that_fails", "tests/test_behaviour.py::BehaviourDiffTest.test_text_of_the_code_is_never_markup", "tests/test_behaviour.py::BehaviourDiffTest.test_the_comment_on_the_change_request"]
   code: "613652e3b64b"
   wording: "a283fab7976d"
 - requirement: review.behaviour.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_story.py::StoryTest.test_a_repository_without_releases", "tests/test_story.py::StoryTest.test_each_release_against_the_one_before", "tests/test_story.py::StoryTest.test_one_release_per_minor_version", "tests/test_story.py::StoryTest.test_releases_that_cannot_be_read_are_left_out", "tests/test_story.py::StoryTest.test_the_page_stands_alone"]
   code: "af034303e77d"
   wording: "08df6b21be55"
 - requirement: review.behaviour.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourOdooTest.test_a_route_of_odoo_itself_opened", "tests/test_behaviour.py::BehaviourOdooTest.test_a_route_opened_by_an_extension", "tests/test_behaviour.py::BehaviourOdooTest.test_an_extension_that_repeats_the_path"]
   code: "543ef0f29446"
   wording: "d0ea430ce08f"
 - requirement: review.behaviour.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider", "tests/test_behaviour.py::BehaviourOdooTest.test_more_people_let_in", "tests/test_behaviour.py::BehaviourOdooTest.test_odoo_rights_and_controllers"]
   code: "8f7a666b1c9f"
   wording: "92f41871ade9"
 - requirement: review.behaviour.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourOdooTest.test_a_model_renamed"]
   code: "fa27d64204ed"
   wording: "8985874c62aa"
 - requirement: review.behaviour.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered", "tests/test_behaviour.py::BehaviourAnswersTest.test_many_fields_are_one_line", "tests/test_behaviour.py::BehaviourAnswersTest.test_models_written_another_way"]
   code: "0b66836e352f"
   wording: "11e5481c5793"
 - requirement: review.behaviour.012
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourAnswersTest.test_statuses", "tests/test_behaviour.py::BehaviourAnswersTest.test_what_is_not_declared_is_not_said"]
   code: "ab077cedfb9a"
   wording: "4bb2a99db05e"
 - requirement: review.behaviour.013
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_routes_grouped_for_a_view", "tests/test_behaviour.py::BehaviourDiffTest.test_the_same_words_for_a_view"]
   code: "2c3c02f289fe"
   wording: "8ff3242a32a9"
 - requirement: review.behaviour.014
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_made_by_a_function", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_nothing_includes", "tests/test_behaviour.py::BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown", "tests/test_behaviour.py::BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone"]
   code: "7fe48e54aed8"
   wording: "1e89c0a6852f"
 - requirement: review.behaviour.015
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over", "tests/test_behaviour.py::BehaviourDjangoTest.test_another_view_at_the_same_address", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_called_by_hand", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_authenticates_itself", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_laravel_route_moved_to_another_file", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_function_named_after_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_handler_that_calls_something_new", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_made_by_the_project", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_that_is_gone", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_that_only_redirects", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_one_calls_before_signing_in", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_that_says_it_is_gone", "tests/test_behaviour.py::BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently", "tests/test_behaviour.py::BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes"]
   code: "80431d6b1c62"
   wording: "6208f24f36d5"
 - requirement: review.behaviour.016
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_spring.py::SpringTest.test_annotations", "tests/test_behaviour_spring.py::SpringTest.test_paths_and_verbs", "tests/test_behaviour_spring.py::SpringTest.test_written_on_an_interface_or_a_parent"]
   code: "6ef111374f89"
   wording: "d508b2f395cd"
 - requirement: review.behaviour.017
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_spring.py::SpringTest.test_a_rule_under_a_condition", "tests/test_behaviour_spring.py::SpringTest.test_patterns", "tests/test_behaviour_spring.py::SpringTest.test_rules_written_by_another_function", "tests/test_behaviour_spring.py::SpringTest.test_the_chain_of_its_module", "tests/test_behaviour_spring.py::SpringTest.test_the_rules_of_the_application", "tests/test_behaviour_spring.py::SpringTest.test_what_stands_before_a_route"]
   code: "c9022435a88f"
   wording: "9aa60a32ccd8"
 - requirement: review.behaviour.018
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_spring.py::SpringDiffTest.test_a_guard_gone_is_to_check", "tests/test_behaviour_spring.py::SpringDiffTest.test_an_interface_made_by_a_tool", "tests/test_behaviour_spring.py::SpringDiffTest.test_what_may_still_guard_it", "tests/test_behaviour_spring.py::SpringDiffTest.test_without_the_parser"]
   code: "d635d8f34f5c"
   wording: "db5736a0a154"
 - requirement: review.behaviour.019
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour.py::NothingChanged.test_nothing_else_is_said"]
   code: "6cc071269cf4"
   wording: "38775d13693d"
 - requirement: review.proofs.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_the_fingerprint_follows_the_code"]
   code: "0f6251d98df1"
   wording: "f4e1a9c453b9"
 - requirement: review.proofs.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_a_journey_meeting_a_requirement_it_did_not_meet_then", "tests/test_proofs.py::ProofsTest.test_a_journey_played_on_other_code", "tests/test_proofs.py::ProofsTest.test_a_run_without_fingerprints_is_read_as_it_is"]
   code: "f2315fa8c94b"
   wording: "e3407a1ce63f"
 - requirement: review.proofs.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_a_requirement_some_tests_of_which_did_not_run_is_left", "tests/test_proofs.py::ProofsTest.test_a_test_run_is_recorded"]
   code: "d05d5ef99f79"
   wording: "1fdf8368b111"
 - requirement: review.proofs.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_prove_records_the_linked_tests"]
   code: "fd9a66fa749f"
   wording: "b630d66a01ae"
 - requirement: review.proofs.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_a_proof_goes_stale_when_the_code_changes", "tests/test_proofs.py::ProofsTest.test_a_proof_goes_stale_when_the_requirement_is_reworded", "tests/test_proofs.py::ProofsTest.test_an_entry_for_no_requirement_is_a_warning"]
   code: "1e7014cfe464"
   wording: "6fe8f30851f1"
 - requirement: review.proofs.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_a_failed_run_is_no_proof", "tests/test_proofs.py::ProofsTest.test_each_requirement_gets_the_level_of_its_strongest_proof"]
   code: "0880a21e856d"
   wording: "669fc5ee3907"
 - requirement: review.proofs.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_the_requirements_under_a_level_are_listed"]
   code: "55799bcb439b"
   wording: "a61b4e64f288"
 - requirement: review.proofs.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_a_product_measures_how_strongly_it_is_proved"]
   code: "65aa9d1eb25a"
   wording: "56e3b7645309"
 - requirement: review.proofs.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::ProofsTest.test_how_a_requirement_is_proved_is_said_where_it_is_read", "tests/test_proofs.py::ProofsTest.test_the_extension_says_the_same"]
   code: "bb6c3b311b27"
   wording: "36c18533dd53"
 - requirement: review.proofs.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_mcp.py::TestAgentsReadTheSpecs.test_the_requirements_proved_the_least"]
-  code: "ac88f285c8ab"
+  code: "d491a9946cb8"
   wording: "3d4a53d4b58e"
 - requirement: review.proofs.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_proofs.py::NegativeCasesTest.test_the_requirements_without_a_negative_case"]
   code: "fdc7f41a7fc2"
   wording: "c2eb10cd24bd"
 - requirement: review.summary.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestDomains.test_a_capability_in_an_unknown_domain", "tests/test_summary.py::TestDomains.test_a_domain_without_title_is_an_error"]
   code: "065ca6a10bcc"
   wording: "c2bf1e439d32"
 - requirement: review.summary.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_an_icon_component"]
   code: "73dcaa87af1f"
   wording: "f7b0930ce891"
 - requirement: review.summary.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_a_product_of_two_domains"]
   code: "de3304187647"
   wording: "951a50a3663b"
 - requirement: review.summary.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestProposal.test_accepted_proposal_is_applied", "tests/test_summary.py::TestProposal.test_domains_of_a_large_front_end", "tests/test_summary.py::TestProposal.test_more_than_nine_domains_are_refused"]
-  code: "3a14c9bd0c42"
+  code: "8e5775d845dd"
   wording: "6a39ed0e69b8"
 - requirement: review.summary.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_an_icon_placed_in_a_domain"]
   code: "b3e1acbab3a8"
   wording: "2169b10dd893"
 - requirement: review.summary.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_a_shared_capability", "tests/test_summary.py::TestSummary.test_a_shared_capability_in_a_domain_another_product_does_not_declare", "tests/test_summary.py::TestSummary.test_an_accepted_proposal_keeps_the_domain_of_the_other_product"]
-  code: "1d9d6dd40810"
+  code: "d96ede749203"
   wording: "2f987ba116f6"
 - requirement: review.summary.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_from_the_list_of_products"]
   code: "578554aac2ce"
   wording: "5f1dc4b39e6d"
 - requirement: review.summary.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSummary.test_one_suspect_left"]
   code: "68a1d9b7a396"
   wording: "899bea5acaa8"
 - requirement: review.summary.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestMap.test_a_product_with_a_gap"]
   code: "a7d9beab1d64"
   wording: "cc3a1a26da78"
 - requirement: review.summary.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_summary.py::TestSiteMap.test_site_without_the_cockpit"]
   code: "b2758f7dc46d"
   wording: "0790c53dae02"
 - requirement: review.suspects.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_a_real_suspect_needs_its_severity", "tests/test_review.py::SuspectsTest.test_a_security_suspect_triaged"]
-  code: "a6e48eb3033b"
+  code: "7445d7335304"
   wording: "09c96150c327"
 - requirement: review.suspects.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_two_suspects_one_triaged"]
   code: "9fa64b5fa66a"
   wording: "2b7ceb0890be"
 - requirement: review.suspects.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_the_extraction_rewords_a_suspect"]
-  code: "c2ea53aa4a86"
+  code: "cbffb520d920"
   wording: "5c29a710137f"
 - requirement: review.suspects.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_suspects_view_after_triage"]
-  code: "49a1ceffba6f"
+  code: "01a7e1d31762"
   wording: "2ed653b8f26a"
 - requirement: review.suspects.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_a_public_site_of_a_project_with_a_security_suspect"]
   code: "d2e80331cef2"
   wording: "352752be7afa"
 - requirement: review.suspects.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_a_suspect_known_to_the_team", "tests/test_review.py::SuspectsTest.test_a_ticket_address_on_other_trackers"]
-  code: "8d491d5fc418"
+  code: "2925e81a730d"
   wording: "b7bed5d98588"
 - requirement: review.suspects.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_the_pages_of_the_repository"]
   code: "cbdd33130888"
   wording: "49a661e29546"
 - requirement: review.suspects.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_a_false_suspect", "tests/test_review.py::SuspectsTest.test_a_real_suspect_needs_its_severity"]
   code: "fd6e2c8571b5"
   wording: "b699f903a92c"
 - requirement: review.suspects.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_review.py::SuspectsTest.test_a_reworded_suspect"]
   code: "20ca9f0d8f21"
   wording: "ce06a42c084c"
 - requirement: review.work.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_functions_changed"]
   code: "13ec081c205d"
   wording: "5c8f41a3ae04"
 - requirement: review.work.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_a_field_computed", "tests/test_behaviour_work.py::WorkTest.test_a_name_defined_twice", "tests/test_behaviour_work.py::WorkTest.test_a_route_asked_by_its_path", "tests/test_behaviour_work.py::WorkTest.test_many_tests_that_call_it", "tests/test_behaviour_work.py::WorkTest.test_many_tests_through_it", "tests/test_behaviour_work.py::WorkTest.test_odoo", "tests/test_behaviour_work.py::WorkTest.test_odoo_called_by_odoo", "tests/test_behaviour_work.py::WorkTest.test_odoo_from_another_addon", "tests/test_behaviour_work.py::WorkTest.test_odoo_inherited_by_the_tests", "tests/test_behaviour_work.py::WorkTest.test_odoo_route_extended", "tests/test_behaviour_work.py::WorkTest.test_odoo_the_same_addon_first", "tests/test_behaviour_work.py::WorkTest.test_tests_that_call_it", "tests/test_behaviour_work.py::WorkTest.test_through_another_function", "tests/test_behaviour_work.py::WorkTest.test_through_other_files"]
   code: "0d118c318471"
   wording: "6226125e426d"
 - requirement: review.work.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_helpers_of_the_tests", "tests/test_behaviour_work.py::WorkTest.test_no_test_found", "tests/test_behaviour_work.py::WorkTest.test_odoo"]
-  code: "b27a0e96f0a7"
+  code: "daed6815517c"
   wording: "054b5f8538b1"
 - requirement: review.work.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_requirements_to_keep_true"]
-  code: "3ec9e9bcb99e"
+  code: "58eaaa40a7e2"
   wording: "2a1842746258"
 - requirement: review.work.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_odoo", "tests/test_behaviour_work.py::WorkTest.test_the_command", "tests/test_behaviour_work.py::WorkTest.test_the_command_works"]
   code: "3a1ea98b1b2d"
   wording: "7ad70d71b0bb"
 - requirement: review.work.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_only_when_asked"]
   code: "8490d95d15e6"
   wording: "774b2dc0985f"
 - requirement: review.work.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_behaviour_work.py::WorkTest.test_a_recording_of_another_version", "tests/test_behaviour_work.py::WorkTest.test_what_the_tests_ran"]
   code: "2d9d88bb07e9"
   wording: "55a2ec80170c"
 - requirement: review.work.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_languages.py::LanguagesTest.test_every_language", "tests/test_languages.py::LanguagesTest.test_the_text_of_a_string", "tests/test_languages.py::LanguagesTest.test_what_is_a_test", "tests/test_languages.py::WorkLanguagesTest.test_a_function_of_another_module", "tests/test_languages.py::WorkLanguagesTest.test_go", "tests/test_languages.py::WorkLanguagesTest.test_java_and_ruby", "tests/test_languages.py::WorkLanguagesTest.test_rust_tests_beside_the_code"]
   code: "4e5e7a33d0a8"
   wording: "4517e1885821"
 - requirement: review.work.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_languages.py::LanguagesTest.test_nothing_downloaded_while_reading", "tests/test_languages.py::NotReadyTest.test_said_with_what_to_do", "tests/test_languages.py::NotReadyTest.test_the_command"]
   code: "38e0e98c63d9"
   wording: "6589a15f389e"
 - requirement: vscode.builds.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker", "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"]
-  code: "5eb746c5b789"
+  code: "6b0230fdf65d"
   wording: "3a78d33f51c7"
 - requirement: vscode.builds.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_auto.py::TheAutomaticMode.test_the_next_ticket_is_taken"]
   code: "86a21ae02542"
   wording: "18620434151f"
 - requirement: vscode.builds.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_auto.py::TheAutomaticMode.test_the_agent_is_set_in_the_editor"]
-  code: "d773d4546558"
+  code: "ad7c7119b8e5"
   wording: "eb1976c259ad"
 - requirement: vscode.builds.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_references_by_code_host", "tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_submitted_on_gitlab"]
-  code: "cd47266a09d3"
+  code: "8bbcd1a15629"
   wording: "61e8a7335dfa"
 - requirement: vscode.builds.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::ReportOfARunOpensReadOnly.test_closing_the_report"]
   code: "4dbc382a1a06"
   wording: "6a3fb4a2d022"
 - requirement: vscode.builds.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::SpecChangesOpenAsDiffs.test_a_spec_file_changed"]
   code: "93e66f0e8898"
   wording: "94fc98260608"
 - requirement: vscode.builds.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::ReportOfASubmittedRunNamesItsChangeRequest.test_the_report_of_a_submitted_run"]
   code: "e25ccac059a6"
   wording: "cb6ebe97233a"
 - requirement: vscode.builds.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::ReportNamesTheSpecsChangeRequestToo.test_two_change_requests"]
   code: "e25ccac059a6"
   wording: "b838ac23ce53"
 - requirement: vscode.builds.012
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::LineOfARunOnSpecsApartNamesBothChangeRequests.test_two_change_requests_on_the_line"]
   code: "98401564f397"
   wording: "e293d4d85746"
 - requirement: vscode.builds.013
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::RunHeldByItsBaseSaysSoOnItsLine.test_held_by_its_base"]
   code: "72e2e6b87917"
   wording: "0d828c97a043"
 - requirement: vscode.builds.014
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_agent.py::TestAgent.test_resolving_the_conflict", "tests/test_vscode_builds.py::HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict"]
-  code: "9d62e0b2d06b"
+  code: "0e60b4f9d28e"
   wording: "d707169be2d1"
 - requirement: vscode.builds.015
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_builds.py::SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on"]
-  code: "60828828bad0"
+  code: "69319ba78061"
   wording: "71ec5e8b62ab"
 - requirement: vscode.changes.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_no_configuration_nor_specs"]
-  code: "7a7a64d2e1bc"
+  code: "9799baaccb11"
   wording: "e68cd93a023a"
 - requirement: vscode.changes.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_several_folders", "tests/test_vscode_changes.py::TheChangesView.test_what_matters_is_open_and_first"]
   code: "fe7e7457f755"
   wording: "2b0c6cc04575"
 - requirement: vscode.changes.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_a_folder_opened_through_a_link", "tests/test_vscode_changes.py::TheChangesView.test_a_line_opens_its_code"]
-  code: "b399a1df7564"
+  code: "690d085e2e8e"
   wording: "f68ec254e9b6"
 - requirement: vscode.changes.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_compared_again_when_files_change"]
-  code: "ea51be9466c4"
+  code: "5fa30549f48a"
   wording: "d201aadd2aee"
 - requirement: vscode.changes.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_what_cannot_be_compared_is_said"]
-  code: "db9b0227ae46"
+  code: "58e12c843216"
   wording: "0f6bb3879dcf"
 - requirement: vscode.changes.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_the_version_to_compare_with"]
   code: "84eba448e2d6"
   wording: "ae083a4e6fc2"
 - requirement: vscode.changes.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_specs_kept_apart", "tests/test_vscode_changes.py::TheChangesView.test_the_work_in_progress"]
-  code: "64f893fd5623"
+  code: "ea572e95fe1d"
   wording: "daa8a8976bc0"
 - requirement: vscode.changes.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_changes.py::TheChangesView.test_the_tests_to_run", "tests/test_vscode_extension.py::TheTestsOfMyChanges.test_run_or_copied"]
-  code: "82af336ccf3d"
+  code: "831e0cea5d9c"
   wording: "0b8ec1206d35"
+- requirement: vscode.changes.009
+  result: passed
+  date: 2027-01-01
+  tests: ["tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing", "tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code", "tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route"]
+  code: "eba65253ec58"
+  wording: "5d62fadec9b1"
+- requirement: vscode.changes.010
+  result: passed
+  date: 2027-01-01
+  tests: ["tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited"]
+  code: "0ed024605446"
+  wording: "fd52805243ec"
 - requirement: vscode.extension.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_resolved"]
-  code: "1f42df9b8ca7"
-  wording: "8e16aa791c57"
+  code: "08a72988ff56"
+  wording: "c235620bc0e4"
 - requirement: vscode.extension.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_lsp.py::TestLsp.test_whether_it_can_start", "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_one_language_server_per_project"]
   code: "75033d8b39d6"
   wording: "99cda94a4a77"
 - requirement: vscode.extension.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_projects_are_found_again_and_watched"]
-  code: "df9d6fe18cea"
+  code: "51129d42520c"
   wording: "08719795d9de"
 - requirement: vscode.extension.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_setup_that_fails_says_why", "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_setting_up_specs"]
-  code: "26c58b150b5e"
+  code: "1935cf4f4a97"
   wording: "01828dfac190"
 - requirement: vscode.extension.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_linking_a_specs_folder"]
-  code: "2bfc8c55dedc"
+  code: "4fdecd27b78b"
   wording: "2592b5b33303"
 - requirement: vscode.extension.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_project_of_a_command"]
-  code: "3c4ddf0a8a64"
+  code: "60cc4f8315a9"
   wording: "d9a91c6056ed"
 - requirement: vscode.extension.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly"]
-  code: "92feca14d952"
+  code: "fe42f71eb07c"
   wording: "44f6cc5b2b9c"
 - requirement: vscode.extension.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_extracting_a_unit"]
-  code: "609c622bac79"
+  code: "30de9ae547b9"
   wording: "8ab2e1dabcd0"
 - requirement: vscode.extension.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_product_map_opens_in_the_site"]
-  code: "b5807b59eb89"
+  code: "b5532edfede0"
   wording: "ea13a19c23c6"
 - requirement: vscode.extension.013
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"]
-  code: "7ee6baadd6d2"
+  code: "33e2f9540602"
   wording: "f29d0e67f957"
 - requirement: vscode.extension.014
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"]
-  code: "490a4fc3caf3"
+  code: "99c5e9a553ed"
   wording: "66dd6bc516a2"
 - requirement: vscode.extension.015
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_what_is_found_before_anything_is_written"]
   code: "bbaf29265a16"
   wording: "805a4deaa96d"
 - requirement: vscode.extension.016
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing", "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete"]
-  code: "c219fc537781"
-  wording: "5d40414341dd"
+  code: "13b5421dee59"
+  wording: "70645f235cd0"
 - requirement: vscode.extension.017
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_end_of_an_extraction"]
-  code: "df9d6fe18cea"
+  code: "51129d42520c"
   wording: "d7f85a486cd1"
 - requirement: vscode.extension.018
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_say.py::TheVoiceOfTheExtension.test_every_message_goes_through_one_module", "tests/test_vscode_say.py::TheVoiceOfTheExtension.test_the_reason_of_a_failure"]
   code: "1e05f7619541"
   wording: "53303e0f7798"
+- requirement: vscode.extension.019
+  result: passed
+  date: 2027-01-01
+  tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help"]
+  code: "92ffda25d9cc"
+  wording: "ad2bed9a67c2"
+- requirement: vscode.extension.020
+  result: passed
+  date: 2027-01-01
+  tests: ["tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor", "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install"]
+  code: "97c945e0afbb"
+  wording: "c6259ab02eb3"
 - requirement: vscode.graph.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_nodes_indexed_by_type"]
   code: "d7fec264473c"
   wording: "984fc2075f70"
 - requirement: vscode.graph.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_traceability_edges_indexed"]
   code: "d7fec264473c"
   wording: "6a04bacd2a10"
 - requirement: vscode.graph.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_stable_ordering"]
   code: "cbd1d1f2ee6f"
   wording: "86f910af4aee"
 - requirement: vscode.graph.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_module_ordering"]
   code: "6e3fe80f0b17"
   wording: "9f49154ae930"
 - requirement: vscode.graph.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_node_locations"]
   code: "f688b0c423d0"
   wording: "4ce9f7e42b12"
 - requirement: vscode.graph.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_suspect_detection"]
   code: "1419df45c026"
   wording: "487805ef0ff6"
 - requirement: vscode.journeys.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_journeys.py::TheJourneysView.test_the_inventory_loaded_once_and_cached"]
   code: "f6ff4b2af0e5"
   wording: "571c1784a510"
 - requirement: vscode.journeys.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_journeys.py::TheJourneysView.test_what_fails_is_said_in_the_view"]
-  code: "6f0fa0b57aa9"
-  wording: "f94a0a777d46"
+  code: "6f530a782b87"
+  wording: "b6fbfdc3c5a1"
 - requirement: vscode.journeys.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_journeys.py::TheJourneysView.test_a_refresh_runs_the_cli_again"]
   code: "6b8d089aa28b"
   wording: "0d73f51623d5"
 - requirement: vscode.journeys.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_journeys.py::TheJourneysView.test_the_root_and_the_levels_below"]
-  code: "9d85a2199d0c"
+  code: "bce66c9ab9dc"
   wording: "6cd0d85ce930"
 - requirement: vscode.journeys.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_journeys.py::TheJourneysView.test_a_step_shows_what_it_cites"]
-  code: "9d85a2199d0c"
+  code: "bce66c9ab9dc"
   wording: "9f59ca48daac"
 - requirement: vscode.panel.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_sheet.py::TheRequirementSheet.test_the_history_and_back"]
   code: "a0b1765b2405"
   wording: "515f12d755b8"
 - requirement: vscode.panel.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_sheet.py::TheRequirementSheet.test_renders_follow_the_model_and_only_the_latest_is_kept"]
   code: "2acc8f70be60"
   wording: "6ade0392a848"
 - requirement: vscode.panel.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_sheet.py::TheRequirementSheet.test_the_tabs_of_an_artifact_and_its_context"]
   code: "1cdf06099e4f"
   wording: "0ef68f0110ab"
 - requirement: vscode.panel.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_sheet.py::TheRequirementSheet.test_uncommitted_changes_and_the_drift_check"]
   code: "cbed5475af8a"
   wording: "6787ac557c28"
 - requirement: vscode.panel.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_sheet.py::TheRequirementSheet.test_the_html_is_escaped_and_the_page_locked"]
   code: "ef9ab81765a1"
   wording: "0f20e66374ed"
 - requirement: vscode.panel.012
   result: passed
-  date: 2026-12-31
-  tests: ["tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec", "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code", "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice"]
-  code: "21f3543510d2"
-  wording: "524041b3f43b"
+  date: 2027-01-01
+  tests: ["tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec", "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code", "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice", "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front"]
+  code: "bee2bbc1eef7"
+  wording: "230214cc867f"
 - requirement: vscode.projects.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_spec_root_setting_wins"]
   code: "cf5069fc9da2"
   wording: "dcf19b071f16"
 - requirement: vscode.projects.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_linked_spec_folders"]
   code: "7000876b75d1"
   wording: "9baa547b6d6f"
 - requirement: vscode.projects.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_workspace_folders_else_a_search"]
   code: "2ad040c28f85"
   wording: "589e5c641735"
 - requirement: vscode.projects.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_code_root_from_the_config"]
   code: "17473188f8df"
   wording: "3bb063af760b"
 - requirement: vscode.projects.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_name_and_graph_of_a_project"]
   code: "682a5f85588c"
   wording: "ddd9880b468f"
 - requirement: vscode.projects.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_a_graph_that_cannot_be_read"]
   code: "19632f55e77e"
   wording: "ebd51d5825e1"
 - requirement: vscode.projects.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_applications_of_a_folder"]
   code: "cf5069fc9da2"
   wording: "15d9e39037cc"
 - requirement: vscode.prompts.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_suspect_action_asks_to_settle_each_suspect"]
   code: "a5056181feff"
   wording: "d81fc9bccfcb"
 - requirement: vscode.prompts.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_confirm_action_checks_the_statement_against_the_code"]
   code: "a5056181feff"
   wording: "e89cdbfa0596"
 - requirement: vscode.prompts.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_explain_action_edits_nothing"]
   code: "a5056181feff"
   wording: "8dca747a6fa1"
 - requirement: vscode.prompts.006
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_spec_update_depends_on_a_known_location"]
   code: "a5056181feff"
   wording: "e3dc4f850544"
 - requirement: vscode.prompts.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_drift_request_lists_every_pending_request"]
   code: "cec763a4fd6c"
   wording: "ce0cd1f560aa"
 - requirement: vscode.units.001
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_one_estimate_cached_and_shared"]
   code: "bd2614e6ab6c"
   wording: "aad573b1d638"
 - requirement: vscode.units.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_what_fails_is_said_in_the_view"]
-  code: "51cf33a56e68"
-  wording: "3fe7dd01f944"
+  code: "2172098fd597"
+  wording: "1a8e4b303994"
 - requirement: vscode.units.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_a_refresh_runs_the_estimate_again"]
   code: "1baaed12e4b3"
   wording: "2ad96ba54525"
 - requirement: vscode.units.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_units_extracted_first_then_by_size"]
   code: "831f31ca6f7b"
   wording: "412cbcd01f6e"
 - requirement: vscode.units.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_the_root_depends_on_the_number_of_projects"]
   code: "6377352d5fea"
   wording: "dd5777c52a4c"
 - requirement: vscode.units.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_the_size_of_a_unit"]
   code: "0cd7e1e7bd54"
   wording: "c6a1225b2d8d"
 - requirement: vscode.units.009
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_sizes_in_compact_notation"]
   code: "85d334d47b97"
   wording: "a01ee6e136e4"
 - requirement: vscode.units.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_a_unit_opens_on_its_specs"]
   code: "a8fc8b64e844"
   wording: "7c384b7c8256"
 - requirement: vscode.units.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_units.py::TheUnitsView.test_what_to_do_when_nothing_is_written"]
   code: "f732b77bfd1c"
   wording: "8bdb4522ddee"
 - requirement: vscode.views.002
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_a_file_belongs_to_the_deepest_project"]
   code: "a2a52af994e2"
   wording: "50d8c35940bd"
 - requirement: vscode.views.003
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_workspace_error"]
   code: "1d4d0edea3e0"
   wording: "83a828a2f1ab"
 - requirement: vscode.views.004
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_specs_view"]
   code: "c94e847604aa"
   wording: "a7c4780cf7ad"
 - requirement: vscode.views.005
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_suspects_view"]
   code: "7db2049ec767"
   wording: "8c8a5af3ed08"
 - requirement: vscode.views.007
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_this_file_view_says_why_it_is_empty"]
   code: "3a4b1a9c11cc"
   wording: "b10c2705f011"
 - requirement: vscode.views.008
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_items_show_counts_icons_and_tooltips"]
   code: "55768f0d8682"
   wording: "65a75971b7a5"
 - requirement: vscode.views.010
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_status_bar_speaks_when_it_has_something_to_say"]
   code: "a28f839fcc81"
   wording: "59c611cdab56"
 - requirement: vscode.views.011
   result: passed
-  date: 2026-12-31
+  date: 2027-01-01
   tests: ["tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_views_and_their_buttons"]
-  code: "df9d6fe18cea"
+  code: "51129d42520c"
   wording: "18103a4b2e40"

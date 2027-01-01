@@ -23,8 +23,8 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 | [The report names the specs change request too](#vscodebuilds011) `vscode.builds.011` | confirmed | up to date | 1 | passed |
 | [The line of a run on specs apart names both change requests](#vscodebuilds012) `vscode.builds.012` | confirmed | up to date | 1 | passed |
 | [A run held by its base says so on its line](#vscodebuilds013) `vscode.builds.013` | confirmed | up to date | 1 | passed |
-| [A held run merges its base from its line](#vscodebuilds014) `vscode.builds.014` | confirmed | up to date | 2 | anchored |
-| [A switch turns the automatic mode on and off](#vscodebuilds015) `vscode.builds.015` | confirmed | up to date | 1 | anchored |
+| [A held run merges its base from its line](#vscodebuilds014) `vscode.builds.014` | confirmed | up to date | 2 | passed |
+| [A switch turns the automatic mode on and off](#vscodebuilds015) `vscode.builds.015` | confirmed | up to date | 1 | passed |
 
 ## The view lists the tickets waiting and the runs
 <a id="vscodebuilds001"></a>
@@ -146,7 +146,7 @@ Roles: Developer.
 
 While the automatic mode is on, the system SHALL, whenever no run is in progress, resume a run whose question was answered or else start a run on the oldest ticket waiting, checking at the interval set.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -175,7 +175,7 @@ Roles: Developer.
 
 The system SHALL let the developer set the assistant command, the time limit of a run and the automatic mode, and pass them to each run.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -199,7 +199,7 @@ Roles: Developer.
 
 The system SHALL show, on the line of a submitted run in the Builds view, its change request by its reference on the code host (!9 on GitLab, #9 on GitHub, Gitea or Bitbucket) before its state, so that a narrow side bar still shows it, and SHALL open the change request in the browser from that line.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — submitted on GitLab**
 - *GIVEN* a run submitted whose change request is merge request 9 on GitLab, in a narrow side bar
@@ -224,7 +224,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL open the report of a run (state, reports, commits, files) as a read-only document named after the run, which closes without asking to be saved.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — closing the report**
 - *GIVEN* a run ready for review
@@ -247,7 +247,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the specs of a project are in a repository of their own, the system SHALL open a file of the specs changed by a run as a diff against the base of the specs, as it does for a file of the code.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a spec file changed**
 - *GIVEN* a run on specs apart that changed specs:openspec/specs/shop/spec.md
@@ -269,7 +269,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL show, in the report of a submitted run, its change request by its reference on the code host, linked to it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the report of a submitted run**
 - *GIVEN* a run submitted whose change request is merge request 9 on GitLab
@@ -291,7 +291,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL show, in the report of a submitted run on specs apart, the change request of its specs by its reference on the code host, linked to it, beside the one of its code.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — two change requests**
 - *GIVEN* a run on specs apart submitted as merge requests 9 (code) and 4 (specs)
@@ -313,7 +313,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL show, on the line of a submitted run on specs apart, the reference of the change request of its specs after the one of its code (!9 !4 · submitted), and SHALL offer to open either from that line.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — two change requests on the line**
 - *GIVEN* a run on specs apart submitted as merge requests 9 (code) and 4 (specs)
@@ -335,7 +335,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL show, on the line of a run held back because its base conflicts with it, that it waits for a merge of its base, naming the files in its tooltip.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — held by its base**
 - *GIVEN* a run ready but not submitted because shop/orders.py conflicts with its base
@@ -358,7 +358,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL offer, on the line of a run that waits for a merge of its base, to merge the base in its worktree and open the files in conflict, so that the developer resolves them and submits the run again.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — resolving the conflict**
 - *GIVEN* a run held because shop/orders.py conflicts with its base
@@ -387,7 +387,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 The system SHALL offer, in the toolbar of the Builds view, a switch that turns the automatic mode on or off for every window, showing the action that changes the current mode, and SHALL look for a ticket to build as soon as the mode is turned on.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -399,7 +399,7 @@ Roles: Developer.
 <details><summary>Code and tests (3)</summary>
 
 - code [`BuildsTree.setAuto`](../../editors/vscode/src/builds.ts#L396-L400)
-- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- code [`activate`](../../editors/vscode/src/extension.ts#L350-L1033)
 - test [`SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on`](../../tests/test_vscode_builds.py#L295-L307)
 
 </details>
@@ -408,4 +408,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

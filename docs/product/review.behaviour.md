@@ -37,7 +37,7 @@ Module `review` · capability `cap.review.behaviour` · status draft
 
 When a developer compares two revisions of a repository, the system SHALL list the routes that lost every guard, whose guards changed, that gained a first guard, that are new, that are gone and that answer another path or verb, each with its verb, full path and file, the routes one same change touches told together, without a configuration, a spec or a model.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -75,7 +75,7 @@ Roles: Developer.
 
 The system SHALL leave out of the guards what only opens a database session, limits a rate or prepares a request, SHALL say of a new route without guard that none was found, only when other routes of its file show theirs, SHALL ask whether what replaces a known guard is one when it does not know it, SHALL say when no route could be read or when most went at once, and SHALL say that checks written inside handlers are not read.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -122,7 +122,7 @@ Roles: Developer.
 
 The system SHALL read for a FastAPI or Flask route the guards of its parameters, of its decorators, of its class, of its router and of the call that includes the router, an annotated alias imported from another file, by its name or through its module, a list of dependencies kept in a constant, and a guard asked for by another dependency or by the function a dependency returns included, and its path with the prefixes of both; SHALL read the class views of Flask extensions and the rules added by `add_url_rule`, the handlers a Next.js file exports from a call or from elsewhere, and the prefixes and guards of Laravel groups and Django patterns wherever the framework lets them be written, a module of patterns included by name among them; a permission written with a type annotation, or left to the defaults of a settings module of any name, SHALL be read as the same guard, and so SHALL a decorator written on the `dispatch` of a Django view or of its parent. A Laravel resource written in several parts SHALL be compared action by action, a comment SHALL NOT be read as a guard, and a Next.js handler exported from a relative path SHALL be read in the file that path names, and one given by a constant (`export const GET = handler`) in the function of that name.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -184,7 +184,7 @@ Roles: Developer.
 
 The system SHALL list the rules declared by the framework that a change adds, drops or rewords: validation rules and schedules in Laravel, constraints in Django, access rights, constraints and schedules in Odoo.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -210,7 +210,7 @@ Roles: Developer.
 
 When no revision is given, the system SHALL compare the working copy, new files included, with the point where the branch left the default branch, and SHALL change nothing in the repository nor run any of its code.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -237,7 +237,7 @@ Roles: Developer.
 
 The system SHALL write the comparison as Markdown for a change request, text from the code never interpreted as markup, SHALL write JSON for a script, and SHALL fail only when asked to and a route lost its guards.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -264,7 +264,7 @@ Roles: Developer.
 
 The system SHALL compare each release tag with the one before, one per minor version when they are many, and SHALL write one HTML page that loads nothing from elsewhere: the routes served at each release, what they newly serve or no longer serve, the guards and the declared rules that changed. It SHALL leave out, and name, the first and last releases whose routes cannot be read.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -293,7 +293,7 @@ Roles: Developer.
 
 The system SHALL read an Odoo route as the addons that extend its controller serve it, every addon of the repository taken as installed: what an extension does not state is kept, the extension that lets anybody in counts and is the file shown, and a route written outside the repository is named by its handler when an extension opens it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -319,7 +319,7 @@ Roles: Developer.
 
 The system SHALL tell apart, before the other rules, the Odoo access rights a change gives to everyone, employees, portal users or visitors who had none, the operations a group gains and the record rules that no longer limit a group, compared over all the addons; it SHALL leave out the models the change creates and SHALL show a condition replaced by another without saying it is wider.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -351,7 +351,7 @@ Roles: Developer.
 
 When a change renames an Odoo model, the system SHALL say it in one line, SHALL leave out the rules that say the same thing under the new name, and SHALL still list the rules that changed otherwise.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -375,7 +375,7 @@ Roles: Developer.
 
 The system SHALL list, for the routes of a FastAPI application that declare a response model, the fields that go, change type, may now be null or are added, each once with the routes that answer it, through lists, generic models, parent classes and imports; a model renamed or moved with the same fields SHALL change nothing.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -403,7 +403,7 @@ Roles: Developer.
 
 The system SHALL say when the status of a success of a FastAPI route changes and which errors its handler, or a function it calls directly, newly writes; it SHALL say that an error went only when all the calls of the handler can be followed as before, and SHALL say nothing of the fields of a response that declares none.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -456,7 +456,7 @@ Roles: Developer.
 
 When files of a project declare routes the system cannot read (Django patterns nothing it reads includes, a list of patterns made by code, a FastAPI or Flask router filled by a function of the project, a Laravel file of routes that gives none), tests left out, the system SHALL say in the headline how many and name the first three, and give them all in the JSON (`unread`), so that its silence on their routes does not pass for an answer; it SHALL NOT show the warnings Python raises on the code it reads. When a file is missing from a partial clone, it SHALL stop and name it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -488,7 +488,7 @@ Roles: Developer.
 
 When a route shows no guard any more, the system SHALL say that it lost every guard only when nothing suggests another reading; otherwise it SHALL list it apart, to check, with the reason: a dependency it cannot follow, a check in the code of the handler or in a function of the project the handler calls, a guard that did not say who may call (a trap for robots, an address to confirm, a table that must exist), a Next.js handler that now calls another function, a Laravel route moved to another file, a guard that came with the whole file of routes, a route one calls before signing in, a route that now only refuses or sends elsewhere (by itself, by a function of the project, by a Django redirect view or by its Laravel controller), a Laravel controller that checks who calls or asks for a guard in its constructor, a view that only hands its request to something diloom cannot follow, another function that answers at the address while the guarded one is still guarded at another, a permission of the project that only looked at an object where there is none, or the same guard gone from five routes of an application or more. Such a route SHALL NOT fail the check asked to fail on opened routes.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -538,7 +538,7 @@ Roles: Developer.
 
 In an application whose Maven or Gradle build speaks of Spring, the system SHALL read the routes of the controllers written in Java, the path of the class before that of the method, constants, several paths and several verbs followed, a mapping written on an interface or a parent class of the repository included, clients of other services left out; and as their guards the annotations that ask for a right, on the method before those of its class, a project's own annotation that carries one included. The names of these annotations SHALL be data, in `packs/spring.routes.yml`. Routes made by code (`RouterFunction`) SHALL be said not to be read.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -567,7 +567,7 @@ Roles: Developer.
 
 The system SHALL give a Spring route the rule of the `SecurityFilterChain` that answers for it: the first whose verb and paths take it, in the chains of its module or, when it has none, of the modules it uses, the scope and the order of each chain respected. A rule written under a condition, or for paths it cannot work out, SHALL be taken neither for a guard nor for an opening; nor SHALL rules given to a function the repository does not hold, named as not read. Filters and interceptors of the project SHALL not be read as guards; an interceptor whose name speaks of who calls, or a filter of Sa-Token that checks, SHALL be kept as what stands before the routes its paths take, paths it cannot work out taken for all.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -599,7 +599,7 @@ Roles: Developer.
 
 Until enough real changes have been judged, the system SHALL list a Spring route that shows no guard any more under what to check, never among the routes that lost every guard; one whose address is in an interface the repository does not hold SHALL be compared under the name of that interface and method, while the methods of a parent class it does not hold SHALL not be taken for routes. The question SHALL name the interceptor that still stands before the route, or the manager of the project that decided who could call it. Without the parser of Java, it SHALL name the files whose routes it did not read and give the command that downloads it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -626,7 +626,7 @@ Roles: Developer.
 
 When no file differs from the version compared with, the system SHALL say only that nothing has changed yet, and nothing of what it could not read.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -646,4 +646,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.behaviour, review.behaviour.001, review.behaviour.002, review.behaviour.003, review.behaviour.004, review.behaviour.005, review.behaviour.006, review.behaviour.007, review.behaviour.008, review.behaviour.009, review.behaviour.010, review.behaviour.011, review.behaviour.012, review.behaviour.013, review.behaviour.014, review.behaviour.015, review.behaviour.016, review.behaviour.017, review.behaviour.018, review.behaviour.019 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

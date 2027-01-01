@@ -21,7 +21,7 @@ Module `agent` · capability `cap.agent.local` · status draft
 | [A run submitted becomes the change request](#agentlocal009) `agent.local.009` | confirmed | up to date | 4 | played |
 | [A run discarded gives the ticket back](#agentlocal010) `agent.local.010` | confirmed | up to date | 3 | played |
 | [The runs are listed for tools](#agentlocal011) `agent.local.011` | confirmed | up to date | 1 | played |
-| [Specs apart from the code must be a repository](#agentlocal012) `agent.local.012` | confirmed | up to date | 1 | anchored |
+| [Specs apart from the code must be a repository](#agentlocal012) `agent.local.012` | confirmed | up to date | 1 | passed |
 | [The agent signs what it says on the ticket](#agentlocal013) `agent.local.013` | assumed | up to date | 4 | passed |
 | [An answer resumes the run](#agentlocal014) `agent.local.014` | assumed | up to date | 1 | passed |
 | [The answered tickets come first](#agentlocal015) `agent.local.015` | assumed | up to date | 1 | passed |
@@ -36,9 +36,9 @@ Module `agent` · capability `cap.agent.local` · status draft
 | [Changes asked by the product review resume the run](#agentlocal024) `agent.local.024` | assumed | up to date | 2 | passed |
 | [A ticket merged into the base is closed](#agentlocal027) `agent.local.027` | assumed | up to date | 3 | passed |
 | [The agent proposes, the owner decides](#agentlocal025) `agent.local.025` | confirmed | up to date | 1 | passed |
-| [An agent reviews the specs of a product](#agentlocal026) `agent.local.026` | confirmed | up to date | 2 | anchored |
+| [An agent reviews the specs of a product](#agentlocal026) `agent.local.026` | confirmed | up to date | 2 | passed |
 | [A ticket of an unknown kind of work is refused, not built](#agentlocal028) `agent.local.028` | confirmed | up to date | 1 | passed |
-| [No submission while the specs have errors](#agentlocal030) `agent.local.030` | confirmed | up to date | 2 | anchored |
+| [No submission while the specs have errors](#agentlocal030) `agent.local.030` | confirmed | up to date | 2 | passed |
 | [Not submitted is not failed](#agentlocal031) `agent.local.031` | confirmed | up to date | 1 | passed |
 | [Errors of the base named again on a new push](#agentlocal032) `agent.local.032` | confirmed | up to date | 1 | passed |
 | [A description edited by hand is kept on a new push](#agentlocal033) `agent.local.033` | confirmed | up to date | 1 | passed |
@@ -46,7 +46,7 @@ Module `agent` · capability `cap.agent.local` · status draft
 | [A module changed in its database is versioned](#agentlocal035) `agent.local.035` | confirmed | up to date | 3 | passed |
 | [The modules to upgrade are named for the review](#agentlocal036) `agent.local.036` | confirmed | up to date | 1 | passed |
 | [The version is compared with the base at submission](#agentlocal037) `agent.local.037` | confirmed | up to date | 1 | passed |
-| [Specs apart are built in a second worktree](#agentlocal038) `agent.local.038` | confirmed | up to date | 1 | anchored |
+| [Specs apart are built in a second worktree](#agentlocal038) `agent.local.038` | confirmed | up to date | 1 | passed |
 | [Specs apart are submitted as two linked change requests](#agentlocal039) `agent.local.039` | confirmed | up to date | 1 | passed |
 | [A run on specs apart is discarded and closed as a whole](#agentlocal040) `agent.local.040` | confirmed | up to date | 1 | passed |
 | [Specs whose code is closed are told so](#agentlocal041) `agent.local.041` | confirmed | up to date | 2 | passed |
@@ -54,17 +54,17 @@ Module `agent` · capability `cap.agent.local` · status draft
 | [A run whose code was closed says so](#agentlocal043) `agent.local.043` | confirmed | up to date | 2 | passed |
 | [The answer in JSON of watch is JSON only](#agentlocal044) `agent.local.044` | confirmed | up to date | 1 | passed |
 | [watch answers in JSON when it fails](#agentlocal045) `agent.local.045` | confirmed | up to date | 1 | passed |
-| [A run takes in its base before it is submitted](#agentlocal046) `agent.local.046` | confirmed | up to date | 2 | anchored |
-| [The rendered views are rebuilt when the base is taken in](#agentlocal047) `agent.local.047` | confirmed | up to date | 1 | anchored |
+| [A run takes in its base before it is submitted](#agentlocal046) `agent.local.046` | confirmed | up to date | 2 | passed |
+| [The rendered views are rebuilt when the base is taken in](#agentlocal047) `agent.local.047` | confirmed | up to date | 1 | passed |
 | [The views of a project without capabilities are rendered](#agentlocal048) `agent.local.048` | confirmed | up to date | 1 | passed |
-| [A merge finished by hand still rebuilds the generated files](#agentlocal049) `agent.local.049` | confirmed | up to date | 1 | anchored |
-| [A view that cannot be rendered again is told](#agentlocal050) `agent.local.050` | confirmed | up to date | 1 | anchored |
-| [A run held because its views cannot be rendered is told on the ticket](#agentlocal051) `agent.local.051` | confirmed | up to date | 1 | anchored |
+| [A merge finished by hand still rebuilds the generated files](#agentlocal049) `agent.local.049` | confirmed | up to date | 1 | passed |
+| [A view that cannot be rendered again is told](#agentlocal050) `agent.local.050` | confirmed | up to date | 1 | passed |
+| [A run held because its views cannot be rendered is told on the ticket](#agentlocal051) `agent.local.051` | confirmed | up to date | 1 | passed |
 | [The report counts the tokens of the run](#agentlocal052) `agent.local.052` | confirmed | up to date | 1 | passed |
 | [The time and the turns of a resumed run cover all its sessions](#agentlocal053) `agent.local.053` | confirmed | up to date | 1 | passed |
 | [The cost of a run is signed in its comment](#agentlocal054) `agent.local.054` | confirmed | up to date | 1 | passed |
-| [A graph ignored by git is rebuilt, never staged](#agentlocal055) `agent.local.055` | confirmed | up to date | 1 | anchored |
-| [Each run writes its entry of the release notes](#agentlocal056) `agent.local.056` | confirmed | up to date | 1 | anchored |
+| [A graph ignored by git is rebuilt, never staged](#agentlocal055) `agent.local.055` | confirmed | up to date | 1 | passed |
+| [Each run writes its entry of the release notes](#agentlocal056) `agent.local.056` | confirmed | up to date | 1 | passed |
 | [A release gathers the entries of the release notes under its version](#agentlocal057) `agent.local.057` | confirmed | up to date | 1 | passed |
 | [A change that touches a written guide is flagged with the guide](#agentlocal058) `agent.local.058` | confirmed | up to date | 2 | passed |
 | [Each finding of a review is settled with the line read](#agentlocal059) `agent.local.059` | proposed | up to date | 0 | none |
@@ -260,7 +260,7 @@ Roles: Developer, Product owner.
 
 If the assistant fails, ends with neither commits nor a question, or runs past the time limit, the system SHALL stop it and mark the run failed with the reason, keeping its worktree for the developer.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -286,7 +286,7 @@ Roles: Developer.
 
 While a run is in progress in a repository, the system SHALL refuse to start another one there.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -408,7 +408,7 @@ Roles: System.
 
 If the specs of a project are outside its code repository and are not themselves in a git repository, the system SHALL refuse to start a run, saying why, before taking the ticket.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -432,7 +432,7 @@ Roles: Developer.
 
 The system SHALL sign each comment of a run on the ticket with what happened: taken, question, failed with the reason, built with the summary and the change request, given back.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -466,7 +466,7 @@ Roles: Developer, Product owner.
 
 When the ticket of a run waiting for an answer has been answered, the system SHALL resume the run in its worktree and on its branch, giving the assistant its question and the answers; before an answer, it SHALL refuse to resume it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -492,7 +492,7 @@ Roles: Developer, Product owner.
 
 The system SHALL list, before the tickets waiting, the tickets of the runs waiting for an answer that have been answered.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -515,7 +515,7 @@ Roles: Developer.
 
 Where the project asks for it, the system SHALL submit a run as soon as it is ready for review, so that the developer reviews it on the change request before merging it; a run that cannot be submitted stays ready for review, saying why.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -547,7 +547,7 @@ Roles: Developer.
 
 While a developer lets their agent listen, the system SHALL, at the interval set, resume the answered runs and build the oldest ticket waiting, one run at a time, without the editor; stopped, it stops the run in progress and says so on its ticket.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -573,7 +573,7 @@ Roles: Developer.
 
 The system SHALL tell the assistant the kind of work the ticket asks, to build new requirements, to bring the code in line with requirements that changed, or to fix a defect against a requirement, and how to go about each.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -601,7 +601,7 @@ Roles: Developer, Product owner.
 
 The system SHALL start each run from the base branch the project names, and aim its change request at it; with none named, from the default branch of the repository; and SHALL refuse a run whose base branch does not exist.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -631,7 +631,7 @@ Roles: Developer.
 
 The system SHALL ask the assistant for two reports, one for the product owner in plain language, requirement by requirement, saying what a user can now do and how to check it, and one for the developer reviewing the change, and SHALL put both in the change request and the first on the ticket.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -658,7 +658,7 @@ Roles: Developer, Product owner.
 
 The system SHALL keep, for each run, the assistant and its model, its session, how long it took, its turns, what its tokens cost, the files it read and edited and the commands it ran, and SHALL say it in one paragraph on the ticket and the change request.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -684,7 +684,7 @@ Roles: Developer, Product owner.
 
 The system SHALL sign each commit of a run, before anything is pushed, with the agent, its model, its session and the ticket.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -708,7 +708,7 @@ Roles: Developer.
 
 When a run is discarded, the system SHALL keep its record and the log of the assistant, apart from the runs.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -732,7 +732,7 @@ Roles: Developer.
 
 When the product review of a submitted run asks for changes while its change request is open, the system SHALL list its ticket to resume, then run the assistant again on its branch with the changes asked, and push its new commits to the same change request; with no new commit, the run fails and says so on the ticket.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -767,7 +767,7 @@ Roles: Developer, Product owner.
 
 When the change request of a submitted run is merged and its ticket is still open, the system SHALL close the ticket with a note naming the change request and the base branch, because a forge closes a ticket only on a merge into its default branch; a change request closed without merge SHALL leave the ticket open.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -799,7 +799,7 @@ Roles: Developer, Product owner.
 
 The system SHALL let the assistant of a run propose, apart from what the ticket asks, at most three improvements, each a missing rule, a new wording, a contradiction or an idea for the product, with why and its evidence, and SHALL post them on the ticket for the product owner to decide, never changing a validated requirement nor putting them in the change request.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -829,7 +829,7 @@ Roles: Developer, Product owner.
 
 When a developer asks their agent to review the specs of a product, the system SHALL give it the contradictions, the requirements no test verifies, the rules the code applies that no spec states, the drift and the objectives behind target. (A second requirement: the system SHALL send the proposals of a review to the product owner as those of a run.)
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -863,7 +863,7 @@ Roles: Developer, Product owner.
 
 The system SHALL refuse to build a ticket whose kind of work it does not know, without taking it, naming the kinds it knows.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a ticket asks a kind of work diloom does not know**
 - *GIVEN* a ticket whose block asks the kind of work "rewrite"
@@ -886,7 +886,7 @@ Proof: its tests passed on 2026-12-31.
 
 Before it pushes a run, the system SHALL check the specs of its branch and SHALL NOT submit while they have errors its base branch does not have: the run stays ready, its reason naming the errors, and the ticket is told; the errors already on the base are named on the change request; the base is the one the run started from.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -914,7 +914,7 @@ Roles: Developer.
 
 When a run is ready but not submitted because the specs of its branch have errors, the system SHALL sign it on the ticket with an event of its own, not as failed, so that the cockpit shows it as waiting for the developer.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -939,7 +939,7 @@ Roles: Developer.
 
 When a run whose change request is already open is pushed again, the system SHALL name on its change request the errors of the specs already on the base, as when it was opened.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a reworked run**
 - *GIVEN* a run whose change request is open and names an error already on the base
@@ -964,7 +964,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a run is pushed again, the system SHALL NOT replace what a developer wrote by hand on the description of its change request; it SHALL update only the parts it wrote itself.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a reviewer added a note**
 - *GIVEN* an open change request whose description a developer completed by hand
@@ -990,7 +990,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL say on the change request, visibly, that the part written by diloom is replaced on each push and that notes go above or below it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a reviewer reads the change request**
 - *GIVEN* a change request opened by the agent
@@ -1012,7 +1012,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the profile of the project is odoo and a run changes the stored fields, the records loaded as data or the access rules of a module, the system SHALL ask the assistant to raise the version of that module in its manifest.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a new field**
 - *GIVEN* a project of the odoo profile and a ticket whose build adds a stored field to a module
@@ -1045,7 +1045,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the profile of the project is odoo, the system SHALL name in the change request, for the technical review, the modules a run changed in their database with their version before and after, and SHALL flag those whose version is not higher than on the base.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a version forgotten**
 - *GIVEN* a run that adds a stored field to a module without raising its version
@@ -1069,7 +1069,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the base branch raised the version of a module after the run started, the system SHALL compare the version of the run with the version on the base at the time of submission, and SHALL flag the module when it is not higher.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — two branches raise the same module**
 - *GIVEN* a run that raised shop to 19.0.1.1.0, while another change merged into the base raised it to 19.0.1.1.0 too
@@ -1092,7 +1092,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the specs of a project are in a git repository of their own, the system SHALL start the run in a worktree of the code repository and a worktree of the specs repository, each on a branch of the same name started from its base branch (agent.spec_base for the specs, else their default branch), SHALL make the specs of the run name the code of the run rather than the developer's checkout, and SHALL give both worktrees to the assistant; the checks of the specs and the files and commits of the run cover both.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -1124,7 +1124,7 @@ Roles: Developer.
 
 When a run on specs apart is submitted, the system SHALL push both branches and open a change request on the specs repository, then one on the code repository that closes the ticket, each naming the other; the built event names both. A run that did not change the specs SHALL open only the change request of the code.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -1151,7 +1151,7 @@ Roles: Developer.
 
 When a run on specs apart is discarded, the system SHALL remove both worktrees and both branches; once submitted, the run SHALL be archived only when both of its change requests are merged or closed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -1179,7 +1179,7 @@ Roles: Developer.
 
 When the change request of the code of a run on specs apart is closed without being merged while the change request of its specs is open, the system SHALL say so on the change request of the specs, once, so that they are not merged alone.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the code closed**
 - *GIVEN* a run submitted whose code change request is closed without merge and whose specs change request is open
@@ -1208,7 +1208,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a run held back (its specs had errors, or the code host refused it) is then submitted, the system SHALL clear the reason it was held, so that no tool shows it any more.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — held, then submitted**
 - *GIVEN* a run ready but not submitted because its specs had an error
@@ -1229,7 +1229,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL show, on a run waiting for its specs change request whose code change request was closed without merge, that its code was closed, in the queue and therefore in the Builds view.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the code closed, seen by the developer**
 - *GIVEN* a run on specs apart whose code change request was closed without merge, its specs one open
@@ -1255,7 +1255,7 @@ Proof: its tests passed on 2026-12-31.
 
 When diloom agent watch is asked to answer in JSON, the system SHALL write on its standard output the JSON answer only, and the lines that follow its work on the standard error.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — read by a program**
 - *GIVEN* two tickets waiting
@@ -1276,7 +1276,7 @@ Proof: its tests passed on 2026-12-31.
 
 When diloom agent watch is asked to answer in JSON and stops on an error of a tool, the system SHALL write on its standard output a JSON answer saying it failed, with the tool and the error, as the other agent commands do.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the tracker out of reach**
 - *GIVEN* a tracker that does not answer
@@ -1298,7 +1298,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the base branch moved since a run started, the system SHALL merge the base into the branch of the run before submitting it, rebuilding the files diloom generates (the graph, the journeys played) instead of leaving them in conflict; a conflict on any other file SHALL leave the run ready, not submitted, naming the files.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the graph moved on the base**
 - *GIVEN* a run whose branch and base both changed openspec/graph.json
@@ -1327,7 +1327,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When the system merges the base into the branch of a run, it SHALL rebuild the views it renders from the specs (docs/) the same way as the graph, instead of leaving them in conflict.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — the views moved on the base**
 - *GIVEN* a project that commits the views diloom renders, changed on both sides
@@ -1351,7 +1351,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 The system SHALL render the views of a project that has a product and roles but no capability yet, writing no capability page instead of stopping on an error.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a new project**
 - *GIVEN* a project with a product and two roles and no capability yet
@@ -1372,7 +1372,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the developer committed the merge of the base themselves, the system SHALL still rebuild the files it generates from both sides when the run is submitted.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — merged by hand**
 - *GIVEN* a run whose developer merged its base and committed the merge, the graph as their side had it
@@ -1395,7 +1395,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When the system cannot render the views again after taking in the base of a run, it SHALL say so on the run, naming the error, instead of submitting views left as one side wrote them.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — rendering fails**
 - *GIVEN* a run taking in its base, and views that fail to render
@@ -1419,7 +1419,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When a run is not submitted because its views could not be rendered again, the system SHALL say so on the ticket, naming the error, as it does for a conflict with the base or an error of the specs.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Views that fail to render**
 - *GIVEN* a run whose views fail to render after the base is merged
@@ -1441,7 +1441,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 The system SHALL record in the report of a run the tokens it used, input, output, cache read and cache write, summed over every model and every resumed session of the run, beside its cost, and SHALL state them in the report text.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A run resumed once**
 - *GIVEN* a run whose assistant was resumed once after a pause
@@ -1467,7 +1467,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL state in the report of a run the time it took and its turns summed over every resumed session of the run, as it does for its cost and its tokens.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A run resumed once**
 - *GIVEN* a run of 10 minutes and 20 turns resumed for 5 minutes and 8 turns
@@ -1490,7 +1490,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL write, in the signed block of the comment the agent posts on the ticket when a run is built, failed or not submitted, the cost in USD and the tokens of the run.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A run built**
 - *GIVEN* a run that cost 2.01 USD and 3.6 million tokens
@@ -1516,7 +1516,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the base is merged into a run at its submission, the system SHALL rebuild the graph of the specs and SHALL stage it only when git tracks it.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A project ignoring its graph**
 - *GIVEN* a spec project whose .gitignore holds openspec/graph.json, and a run held by its base
@@ -1539,7 +1539,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When the agent builds a ticket, it SHALL write an entry in the Unreleased section of the release notes of the product, drawn from the requirements the run adds or changes and written for the people who use the product, and SHALL commit it with the change request, so that the product review reads it with the rest. When the change request is submitted again, the entry of its ticket SHALL be kept as it is written, reworded on review or not, and never added twice.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a run adds a requirement**
 - *GIVEN* a ticket asks for a new requirement
@@ -1573,7 +1573,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When a version of the product is released, the system SHALL move the entries of the Unreleased section of the release notes under that version and its date, so that the release notes of a version list every change merged into it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — release of a version**
 - *GIVEN* three entries under Unreleased
@@ -1596,7 +1596,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a run changes a capability that a guide written by hand describes (a document under docs/ that the system does not render), the agent SHALL name that guide in its report and propose its update in the change request, instead of leaving the guide out of date.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — a written guide describes the changed capability**
 - *GIVEN* docs/installation.md describes the installer
@@ -1717,7 +1717,7 @@ Proof: no code yet.
 
 When a ticket asks for the tests of built requirements, the system SHALL tell the assistant to write tests checking the scenarios of each requirement against the code as it is, and to change no code; a scenario the code does not meet is reported as a defect, not fixed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -1742,7 +1742,7 @@ Roles: Developer.
 
 When a ticket asks for a draft (kind draft): a need described in its owner's words, or the rewording of a requirement, the agent SHALL read the specs of the product, write the draft in the form the ticket gives, and post it on the ticket, signed, changing no code and no specs and opening no change request.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -1765,4 +1765,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.agent.local, agent.local.001, agent.local.002, agent.local.003, agent.local.004, agent.local.005, agent.local.006, agent.local.007, agent.local.008, agent.local.009, agent.local.010, agent.local.011, agent.local.012, agent.local.013, agent.local.014, agent.local.015, agent.local.016, agent.local.017, agent.local.018, agent.local.019, agent.local.020, agent.local.021, agent.local.022, agent.local.023, agent.local.024, agent.local.027, agent.local.025, agent.local.026, agent.local.028, agent.local.030, agent.local.031, agent.local.032, agent.local.033, agent.local.034, agent.local.035, agent.local.036, agent.local.037, agent.local.038, agent.local.039, agent.local.040, agent.local.041, agent.local.042, agent.local.043, agent.local.044, agent.local.045, agent.local.046, agent.local.047, agent.local.048, agent.local.049, agent.local.050, agent.local.051, agent.local.052, agent.local.053, agent.local.054, agent.local.055, agent.local.056, agent.local.057, agent.local.058, agent.local.059, agent.local.060, agent.local.061, agent.local.062, agent.local.063, agent.local.064, agent.local.065, agent.local.066, agent.local.067, agent.local.068 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

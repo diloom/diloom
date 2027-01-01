@@ -43,8 +43,9 @@ esac
 ACTIVATE = '''
 const vscode = await import('vscode');
 const fs = await import('fs');
-const context = { subscriptions: [], extension: { id: 'diloom.diloom', packageJSON: { version: '0.1.1' } }, workspaceState: { m: new Map(), get(k) { return this.m.get(k); },
+const context = { subscriptions: [], globalStorageUri: vscode.Uri.file(process.env.HOME + '/.storage'), extension: { id: 'diloom.diloom', packageJSON: { version: '0.1.1' } }, workspaceState: { m: new Map(), get(k) { return this.m.get(k); },
   update(k, v) { this.m.set(k, v); return Promise.resolve(); } } };
+ext.SHARED.length = 0;      // a diloom or a uv of this machine is none of the tests' business
 await ext.activate(context);
 const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));
 const until = async f => { for (let i = 0; i < 400 && !f(); i++) { await tick(25); } };
@@ -365,6 +366,90 @@ done(seen);
         found = self.activate('fs.copyFileSync(%s, %s); await tick(3400); done(L.messages);' % (json.dumps(self.diloom), json.dumps(late)),
                               {'folders': [code], 'config': {'diloom.path': late}})
         self.assertIn('diloom: the command is found: the views now read your code.', found)
+
+    def tool(self, name, script):
+        path = os.path.join(self.dir('tools'), name)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write('#!/bin/sh\n' + script)
+        os.chmod(path, 0o755)
+        return path
+
+    def test_installed_from_the_editor(self):
+        """vscode.extension.020: with uv, once agreed; the views then read the code"""
+        code = self.dir('bare')
+        local = os.path.join(self.home, '.local', 'bin')
+        self.tool('uv', 'pwd >> %s/where; echo "$@" >> %s/uv-calls\n[ -f %s/offline ] && { echo "error: Failed to fetch: simple/diloom" >&2;'
+                        ' echo "  Caused by: refused (os error 61)" >&2; exit 2; }\nmkdir -p %s && cp %s %s/diloom\n'
+                  % (self.root, self.root, self.root, local, self.diloom, local))
+        away = {'folders': [code], 'extensions': []}
+        env = {'PATH': os.path.join(self.root, 'tools') + ':/usr/bin:/bin'}
+        go = "await vscode.commands.executeCommand('diloom.install'); done({ messages: L.messages, dialogs: L.dialogs, commands: L.commands, output: L.output, clipboard: L.clipboard });"
+
+        def asked():
+            path = os.path.join(self.root, 'uv-calls')
+            if not os.path.exists(path):
+                return []
+            with open(path, encoding='utf-8') as fh:
+                return fh.read().splitlines()
+        refused = self.activate(go, away, env)
+        self.assertEqual(asked(), [], 'nothing runs before the user agrees')
+        question = refused['dialogs'][0]
+        self.assertEqual((question[1], question[2]), ('Install the diloom command?', ['Install']))
+        self.assertIn('uv tool install diloom[lsp]', question[3])
+        open(os.path.join(self.root, 'offline'), 'w').close()
+        failed = self.activate(go, dict(away, answers=['Install', 'Copy the Command']), env)
+        self.assertEqual(failed['messages'][-1], 'diloom: its command was not installed: Failed to fetch: simple/diloom.')
+        self.assertIn('Caused by: refused', ''.join(failed['output']))
+        self.assertEqual(failed['clipboard'], ['uv tool install "diloom[lsp]"'])
+        os.remove(os.path.join(self.root, 'offline'))
+        done = self.activate(go, dict(away, answers=['Install']), env)
+        self.assertEqual(asked()[-1], 'tool install diloom[lsp]')
+        self.assertEqual(done['messages'][1:], ['diloom: its command is installed: the views now read your code.'])
+        self.assertIn(['setContext', 'diloom.hasCommand', True], done['commands'])
+        with open(os.path.join(self.root, 'where'), encoding='utf-8') as fh:
+            self.assertEqual(set(fh.read().split()), {self.home}, 'never from the open folder')
+        again = self.activate(go, away, env)
+        self.assertIn('diloom: its command is already installed: ~/.local/bin/diloom.', again['messages'][0])
+        self.assertEqual(len(asked()), 2)
+
+    def test_the_way_to_install(self):
+        """vscode.extension.020: pipx without uv, then a Python recent enough, in a folder of the extension"""
+        own = os.path.join(self.root, 'own')
+        pipx = self.tool('pipx', '[ "$1" = environment ] && echo %s || { mkdir -p %s && cp %s %s/diloom; }\n'
+                         % ((os.path.join(self.root, 'px'),) * 2 + (self.diloom, os.path.join(self.root, 'px'))))
+        old = self.tool('python3', 'exit 1\n')
+        new = self.tool('python3.12', 'case "$1$2" in -mvenv) mkdir -p "$4/bin"; cp "$0" "$4/bin/python";; '
+                        '-mpip) echo "$@" >> %s/pip; [ -f %s/offline ] && { echo "ERROR: No matching distribution" >&2; exit 1; }; '
+                        'cp %s "$(dirname "$0")/diloom";; esac\n' % (self.root, self.root, self.diloom))
+
+        def install(tools, answers=('Install',), body='install'):
+            return vscode_ts.run('''
+const vscode = await import('vscode');
+const have = %s; const own = %s;
+const output = vscode.window.createOutputChannel('diloom');
+const file = await i.install(n => have[n] ?? [], own, () => false, output);
+out({ file: file ?? null, messages: vscodeLog.messages, dialogs: vscodeLog.dialogs, opened: vscodeLog.opened });
+''' % (json.dumps(tools), json.dumps(own)), state={'answers': list(answers)}, imports=[('i', 'install')], cwd=self.home)
+        self.assertEqual(install({'pipx': [pipx]})['file'], os.path.join(self.root, 'px', 'diloom'),
+                         'put where the extension does not look: its file is given')
+        none = install({'python3': [old]}, ['Get uv'])
+        self.assertIn('needs uv, pipx, or Python 3.10 or later, and none was found', none['messages'][0])
+        self.assertEqual((none['file'], none['opened']), (None, ['https://docs.astral.sh/uv/getting-started/installation/']))
+        open(os.path.join(self.root, 'offline'), 'w').close()
+        pythons = {'python3': [old], 'python3.12': [new]}
+        failed = install(pythons)
+        self.assertEqual(failed['messages'][-1], 'diloom: its command was not installed: No matching distribution.')
+        self.assertFalse(os.path.exists(own), 'nothing left behind')
+        os.remove(os.path.join(self.root, 'offline'))
+        self.assertIn('a terminal does not find it', install(pythons)['dialogs'][0][3])
+        self.assertTrue(os.path.isfile(os.path.join(own, 'bin', 'diloom')))
+        open(os.path.join(self.root, 'offline'), 'w').close()
+        install(pythons)
+        self.assertTrue(os.path.isfile(os.path.join(own, 'bin', 'diloom')), 'an update that fails keeps what works')
+        # and the extension finds it there
+        shutil.copytree(own, os.path.join(self.home, '.storage', 'command'))
+        found = self.activate(self.SERVERS, env={'PATH': '/usr/bin:/bin'})
+        self.assertEqual(found[0][0], os.path.join(self.home, '.storage', 'command', 'bin', 'diloom'))
 
     def test_the_first_steps_are_complete(self):
         """vscode.extension.016: every page, command and context the guide names exists"""

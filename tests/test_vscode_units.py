@@ -86,7 +86,7 @@ out(said);'''
     def test_what_fails_is_said_in_the_view(self):
         """vscode.units.002"""
         none = self.play('out(names(await tree.getChildren()));', runner='undefined')
-        self.assertEqual(none, ['diloom is not installed: see how'])
+        self.assertEqual(none, ['Install the diloom command'])
         failed = self.play('out(names(await tree.getChildren()).concat([tree.units(model.projects[0]).length]));',
                            runner=self.shell('echo first >&2; echo "no config here" >&2; exit 2'))
         self.assertEqual(failed, ['The units could not be read: no config here', 0])
@@ -152,7 +152,7 @@ out([top.map(line), caps.map(line), reqs.map(line)]);'''
                                ['apart', '1 requirement · 1 to review', 1]])
         self.assertEqual((caps[0][0], reqs[0][:2]), ('A', ['Rule', 'done.a.001']))
         self.assertEqual([t[0] for t in self.play(body, runner='undefined')[0]],
-                         ['diloom is not installed: see how', 'apart', 'done'])
+                         ['Install the diloom command', 'apart', 'done'])
 
     def test_the_size_of_a_unit(self):
         """vscode.units.008: what an extraction from the editor takes; an older diloom gives another figure."""

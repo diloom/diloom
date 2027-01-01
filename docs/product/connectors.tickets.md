@@ -30,7 +30,7 @@ Module `connectors` · capability `cap.connectors.tickets` · status draft
 
 When asked to open a ticket, the system SHALL create it on the tracker of the project and give back its reference and its address.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -74,7 +74,7 @@ Roles: System.
 
 The system SHALL keep the block a program reads back intact on every tracker, hidden from readers where the tracker allows it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -104,7 +104,7 @@ Roles: System.
 
 The system SHALL read back from a ticket whether it is open, who it is assigned to, and its last comment written by a person.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -137,7 +137,7 @@ Roles: System.
 
 The system SHALL give, with a ticket, the change requests of the code host that deliver it, each open, merged or closed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -161,7 +161,7 @@ Roles: System.
 
 When the tracker is a forge (GitHub, GitLab, Gitea), the system SHALL take the change requests of that forge that close the ticket, whatever the code host.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -188,7 +188,7 @@ Roles: System.
 
 When the ticket is on another tool than the code, the system SHALL take the change requests naming the ticket's key in their title, description or branch.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -220,7 +220,7 @@ Roles: System.
 
 When asked to close a ticket, the system SHALL comment it with the note given, then close it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -246,7 +246,7 @@ Roles: System.
 
 The system SHALL give each answer about tickets as one JSON object, refusals included, for the applications that call it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -270,7 +270,7 @@ Roles: System.
 
 The system SHALL give, with a ticket, its comments in order as events: those signed by diloom with their kind (taken, question, answer, failed, not submitted, built, given back, product review, proposal), those of people as plain comments, without their signature.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -300,7 +300,7 @@ Roles: System.
 
 The system SHALL add to a ticket a comment given by an application, signed with the kind of event it names and the fields it gives, which the events read back.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -330,7 +330,7 @@ Roles: System.
 
 The system SHALL count among the change requests of a ticket the one its signed `built` events name, read from the code host, when the forge links none to it: a forge links a change request closing a ticket only when it targets the default branch, and a project may build on another one.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System, Product owner.
 
@@ -359,7 +359,7 @@ Roles: System, Product owner.
 
 The system SHALL let a tool open a change request on the code host of a project, from a branch to a base with a title and a body, and read one by its address, each answered in JSON like the tickets, so that a tool reaching no forge itself can propose and follow a change.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -382,4 +382,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.connectors.tickets, connectors.tickets.001, connectors.tickets.002, connectors.tickets.003, connectors.tickets.004, connectors.tickets.005, connectors.tickets.006, connectors.tickets.007, connectors.tickets.008, connectors.tickets.009, connectors.tickets.010, connectors.tickets.011, connectors.tickets.012 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

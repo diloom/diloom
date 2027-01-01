@@ -15,6 +15,8 @@ steps:
     requirements: [vscode.changes.002, vscode.changes.004, review.behaviour.013]
   - text: "I click it and land on its code."
     requirements: [vscode.changes.003]
+  - text: "The same is written above the route, in its code."
+    requirements: [vscode.changes.009]
   - text: "I open its file before and after the change."
     requirements: [vscode.changes.003]
 ---

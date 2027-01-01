@@ -15,12 +15,12 @@ Module `vscode` · capability `cap.vscode.units` · status draft
 | [Refresh on model change clears the cache](#vscodeunits003) `vscode.units.003` | confirmed | up to date | 1 | passed |
 | [Units ordered extracted first, then by size](#vscodeunits004) `vscode.units.004` | confirmed | up to date | 1 | passed |
 | [Root level depends on the number of projects](#vscodeunits005) `vscode.units.005` | confirmed | up to date | 1 | passed |
-| [Units grouped by product with a "No product" group](#vscodeunits006) `vscode.units.006` | assumed | up to date | 0 | anchored |
-| [Product node shows unit counts and flags a missing vision](#vscodeunits007) `vscode.units.007` | assumed | up to date | 0 | anchored |
+| [Units grouped by product with a "No product" group](#vscodeunits006) `vscode.units.006` | assumed | up to date | 0 | played |
+| [Product node shows unit counts and flags a missing vision](#vscodeunits007) `vscode.units.007` | assumed | up to date | 0 | played |
 | [Unit node shows extraction state and size](#vscodeunits008) `vscode.units.008` | confirmed | up to date | 1 | passed |
 | [Sizes shown in compact k / M notation](#vscodeunits009) `vscode.units.009` | confirmed | up to date | 1 | passed |
 | [A unit opens on its specs](#vscodeunits010) `vscode.units.010` | confirmed | up to date | 1 | passed |
-| [Nothing written yet, the view says what to do](#vscodeunits011) `vscode.units.011` | confirmed | up to date | 1 | passed |
+| [Nothing written yet, the view says what to do](#vscodeunits011) `vscode.units.011` | confirmed | up to date | 1 | played |
 
 ## Estimate loaded once per spec root and shared by concurrent callers
 <a id="vscodeunits001"></a>
@@ -29,7 +29,7 @@ Module `vscode` · capability `cap.vscode.units` · status draft
 
 The system SHALL run `diloom estimate --json` in the project's code root (16 MiB buffer, 180 s timeout) when a project's units are first needed, reuse the in-flight run for concurrent requests on the same spec root, read again when a refresh came meanwhile, cache units, products and product problems per spec root, and expose them to commands via ensure/units/products (empty lists while the cache holds an error).
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -53,16 +53,16 @@ Roles: System.
 
 `vscode.units.002` · confirmed · up to date · Estimate loading
 
-The system SHALL cache and show one message instead of units: that diloom is not installed, opening the first steps when clicked; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.
+The system SHALL cache and show one message instead of units: that the diloom command is to be installed, which a click does; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
 **Scenario — no CLI**
 - *GIVEN* diloom is not installed
 - *WHEN* the Specs view opens
-- *THEN* an info node says diloom is not installed and opens the first steps
+- *THEN* an info node offers to install the diloom command
 
 **Scenario — no unit**
 - *GIVEN* a config without units
@@ -85,7 +85,7 @@ Roles: Developer.
 
 The system SHALL clear the estimate cache and redraw the tree whenever the project model changes or refresh is called.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -109,7 +109,7 @@ Roles: System.
 
 The system SHALL list units with at least one requirement before units without, and within each group by decreasing number of symbols.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -132,7 +132,7 @@ Roles: Developer.
 
 The system SHALL show the single project's units (or product groups) directly at the root when exactly one project is open, otherwise one expanded project node per project, labelled with the project name and its spec root as description.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -156,7 +156,7 @@ Roles: Developer.
 
 The system SHALL when products are declared, show one node per product holding the units whose product is its id, then a "No product" node with units whose product is missing or unknown; when no product is declared, list units flat.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code, Organise units into products.
 
@@ -187,7 +187,7 @@ Roles: Developer, Product owner.
 
 The system SHALL label a product node with its title, "&lt;n> unit(s)", "· &lt;k> extracted" when some are extracted and "· vision to write" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the "No product" group is collapsed with a question icon and a tooltip asking to move its units to a product.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Organise units into products.
 
@@ -216,7 +216,7 @@ Roles: Product owner.
 
 The system SHALL label a unit with its name and either "&lt;n> requirement(s)", plus "· &lt;s> to review" when some are suspect (green pass icon, context unit-done), "to split, then extract" when it is too big for one pass (yellow warning, unit-split) or "to extract · ~&lt;tokens> tokens" (outline circle, unit-todo); its tooltip gives files, lines, symbols and tests, the tokens an extraction from the editor takes (connectors.init.005), a split hint above 2,000 symbols and a warning that requirements will be "assumed" when the unit has no tests.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Find a requirement and go to its code.
 
@@ -247,7 +247,7 @@ Roles: Developer.
 
 The system SHALL format counts of at least one million as "&lt;x.y>M", of at least one thousand as rounded "&lt;n>k", and smaller counts as is.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -275,7 +275,7 @@ Roles: Developer.
 
 The system SHALL open a unit on its capabilities, then their requirements, code and tests, list last the modules with specs that no unit of openspec/config.yaml names, and keep the specs readable when the units cannot be read.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -299,7 +299,7 @@ Roles: Developer, Product owner.
 
 The system SHALL, as long as no requirement is written in any project, say above the list that extracting a unit writes its requirements and that they are then to be checked.
 
-Proof: its tests passed on 2026-12-31.
+Proof: played in a journey on the current code.
 
 Journeys: Describe a code base that has no specs.
 
@@ -322,4 +322,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.units, vscode.units.001, vscode.units.002, vscode.units.003, vscode.units.004, vscode.units.005, vscode.units.006, vscode.units.007, vscode.units.008, vscode.units.009, vscode.units.010, vscode.units.011 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

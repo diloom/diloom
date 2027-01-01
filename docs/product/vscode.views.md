@@ -20,7 +20,7 @@ Module `vscode` · capability `cap.vscode.views` · status draft
 | [Items show counts, status icons and tooltips](#vscodeviews008) `vscode.views.008` | confirmed | up to date | 1 | passed |
 | [Clicking an item opens its location or requirement](#vscodeviews009) `vscode.views.009` | assumed | up to date | 0 | played |
 | [Status bar summarises the active file](#vscodeviews010) `vscode.views.010` | confirmed | up to date | 1 | played |
-| [A side bar that shows what is of use](#vscodeviews011) `vscode.views.011` | confirmed | up to date | 1 | anchored |
+| [A side bar that shows what is of use](#vscodeviews011) `vscode.views.011` | confirmed | up to date | 1 | passed |
 
 ## Projects are loaded and reloaded on demand
 <a id="vscodeviews001"></a>
@@ -60,7 +60,7 @@ Roles: System.
 
 The system SHALL attribute a file to the project that owns it, preferring among several owners the one whose code root (or spec root when the file is not under the code root) is the longest path, and attribute no project when no file is given.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -88,7 +88,7 @@ Roles: System.
 
 The system SHALL report "No specs here yet: set them up in the Specs view." when there is no project, report the joined errors of all projects when every project failed, and report no error when at least one project loaded.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -116,7 +116,7 @@ Roles: Developer.
 
 The system SHALL show, under a module of a project, each capability with its requirements, and under each requirement a "Code" and a "Tests" group listing the linked artifacts, omitting empty groups.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -139,7 +139,7 @@ Roles: Developer, Product owner.
 
 The system SHALL list under each project only the modules holding at least one suspect requirement and under each module those suspect requirements, labelling projects and modules with "&lt;n> to review", in a view named To review that exists only while there is a suspect.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -199,7 +199,7 @@ Roles: Developer.
 
 The system SHALL show the workspace error if any, otherwise "Open a code file." when no file is active, "No specs describe this file: it is outside the code they were written for." when no project owns it, the project's load error when its graph is missing, or "No requirement of &lt;project> is about this file." when nothing is linked.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -227,7 +227,7 @@ Roles: Developer.
 
 The system SHALL label modules and capabilities with "&lt;n> requirement(s)" plus "· &lt;s> to review" when any, a requirement with its title then its id, mark a requirement red when contradictory, yellow when suspect, green when confirmed and with an empty circle otherwise, and give it a tooltip with title, id, status, conformance, code and test counts, statement, contradiction and suspect lines with "&lt;" and ">" escaped.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -325,7 +325,7 @@ Roles: Developer.
 
 The system SHALL show Changes first and in every workspace, Specs with how to set them up when there are none, and This file, To review, Journeys and Builds only once the workspace has specs, folded so that Changes has the room; SHALL give each view at most three buttons, its other actions in its menu; and SHALL offer in the command palette only the commands that can run.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -336,7 +336,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
+- code [`activate`](../../editors/vscode/src/extension.ts#L350-L1033)
 - test [`TheViewsOfTheExtension.test_the_views_and_their_buttons`](../../tests/test_vscode_views.py#L152-L176)
 
 </details>
@@ -345,4 +345,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.views, vscode.views.001, vscode.views.002, vscode.views.003, vscode.views.004, vscode.views.005, vscode.views.006, vscode.views.007, vscode.views.008, vscode.views.009, vscode.views.010, vscode.views.011 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -16,6 +16,8 @@ import { RequirementPanel } from './panel';
 import { configPath, discoverProjects, hasSpecs, linkSpecRoot, Project } from './projects';
 import { BuildItem, BuildsTree } from './builds';
 import { ChangeItem, ChangesTree, pickBase, READ, testCommand } from './changes';
+import { ChangeLenses } from './lenses';
+import { install, ownBin } from './install';
 import { JourneyItem, JourneysTree } from './journeys';
 import { buildDriftPrompt, sendToAssistant } from './prompts';
 import { revealAt } from './reveal';
@@ -27,11 +29,15 @@ import { FileTree, Item, Model, StatusBar, SuspectTree } from './views';
 const LANGUAGES = ['python', 'php', 'typescript', 'typescriptreact', 'javascript', 'javascriptreact', 'xml'];
 const clients = new Map<string, LanguageClient>();   // by spec root
 let warnedMissing = false;
+let own = '';        // where the extension installs the command when neither uv nor pipx is there (install.ts)
 
 /** A file, not a folder: a folder named diloom (a checkout, the package) is no command. */
 function isFile(p: string): boolean {
   try { return fs.statSync(p).isFile(); } catch { return false; }
 }
+
+/** Where Homebrew and installers for every user put commands. */
+export const SHARED = ['/opt/homebrew/bin', '/usr/local/bin'];
 
 // Editors started from the Dock or a launcher do not get the shell PATH, so a
 // bare `diloom` is also looked for where pip, pipx and uv put user commands.
@@ -39,20 +45,20 @@ function findCommand(command: string): string | undefined {
   if (command.includes('/') || command.includes('\\')) {
     return isFile(command) ? command : undefined;
   }
+  return everywhere(command)[0];
+}
+
+/** The files a command name stands for, the first one being the one that runs. */
+function everywhere(command: string): string[] {
   const home = os.homedir();
   const names = process.platform === 'win32' ? [command + '.exe', command + '.cmd', command] : [command];
   const dirs = [
     ...(process.env.PATH || '').split(path.delimiter),
     path.join(home, '.local', 'bin'),
-    '/opt/homebrew/bin', '/usr/local/bin',
+    ...SHARED,
+    ...(command === 'diloom' && own ? [ownBin(own)] : []),
   ];
-  for (const dir of dirs.filter(Boolean)) {
-    for (const name of names) {
-      const full = path.join(dir, name);
-      if (isFile(full)) { return full; }
-    }
-  }
-  return undefined;
+  return dirs.filter(Boolean).flatMap(dir => names.map(name => path.join(dir, name))).filter(isFile);
 }
 
 /** Claude Code, where diloom itself looks for it. */
@@ -60,8 +66,10 @@ function hasClaude(): boolean {
   return findCommand('claude') !== undefined || isFile(path.join(os.homedir(), '.claude', 'local', 'claude'));
 }
 
+function setPath(): string { return (vscode.workspace.getConfiguration('diloom').get<string>('path') || 'diloom').trim(); }
+
 function cli() {
-  const setting = (vscode.workspace.getConfiguration('diloom').get<string>('path') || 'diloom').trim();
+  const setting = setPath();
   // a full path may hold spaces (Program Files, a folder with a space): taken whole when it exists
   if (isFile(setting)) { return { command: setting, found: true, prefix: [] as string[] }; }
   const parts = setting.split(/\s+/).filter(Boolean);
@@ -91,14 +99,15 @@ function glob(dir: string, rest: string): string {
 
 /** The command is not there: how to get it, or where it is. True once the user chose its file. */
 async function commandMissing(): Promise<boolean> {
-  const install = 'How to Install';
+  const set = setPath();
+  const first = set === 'diloom' ? 'Install' : 'How to Install';
   const choose = 'Choose the File…';
   const help = 'Troubleshooting';
-  const set = (vscode.workspace.getConfiguration('diloom').get<string>('path') || 'diloom').trim();
   const choice = await warn((set === 'diloom' ? 'the command that reads your code is not installed. '
     : `the command that reads your code is not at ${set}, where the setting diloom.path says. `) +
-    `Install it with \`${INSTALL}\`: it is then found by itself.`, install, choose, help);
-  if (choice === install) { await vscode.commands.executeCommand('diloom.firstSteps'); }
+    `Install it ${set === 'diloom' ? 'here, or ' : ''}with \`${INSTALL}\`: it is then found by itself.`, first, choose, help);
+  if (choice === 'Install') { await vscode.commands.executeCommand('diloom.install'); return cli().found; }
+  if (choice === first) { await vscode.commands.executeCommand('diloom.firstSteps'); }
   if (choice === help) { await openDocs('troubleshooting/#diloom-command-not-found'); }
   if (choice !== choose) { return false; }
   const picked = await vscode.window.showOpenDialog({ canSelectFiles: true, canSelectFolders: false, canSelectMany: false,
@@ -339,6 +348,7 @@ function activeFile(): string | undefined {
 }
 
 export async function activate(context: vscode.ExtensionContext) {
+  own = path.join(context.globalStorageUri.fsPath, 'command');
   const model = new Model();
 
   /** The project of the active file; else the only one; else ask. */
@@ -512,7 +522,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.executeCommand('setContext', 'diloom.hasCommand', cli().found);
     if (cli().found) { return; }
     waiting = setInterval(() => {
-      if (!cli().found) { return; }
+      if (installing || !cli().found) { return; }
       clearInterval(waiting);
       info('the command is found: the views now read your code.');
       setup();
@@ -520,6 +530,26 @@ export async function activate(context: vscode.ExtensionContext) {
     waiting.unref?.();
   };
   context.subscriptions.push({ dispose: () => clearInterval(waiting) });
+
+  let installing = false;
+  const installCommand = async () => {
+    if (installing) { return; }
+    const now = cli();
+    const mine = now.found && now.command.startsWith(ownBin(own));
+    if (now.found && !mine) {
+      info(`its command is already installed: ${short(now.command, os.homedir())}. To update it: \`uv tool upgrade diloom\`, or the way you installed it.`);
+      return;
+    }
+    if (setPath() !== 'diloom') { await commandMissing(); return; }
+    installing = true;
+    try {
+      const file = await install(everywhere, own, () => cli().found, output);
+      if (file === undefined) { return; }
+      if (file) { await vscode.workspace.getConfiguration('diloom').update('path', file, vscode.ConfigurationTarget.Global); }
+      await setup();
+      info('its command is installed: the views now read your code.');
+    } finally { installing = false; }
+  };
 
   let watchers: vscode.Disposable[] = [];
   const setup = async () => {
@@ -899,6 +929,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('diloom.setup', () => setUpProject()),
     vscode.commands.registerCommand('diloom.firstSteps', () =>
       vscode.commands.executeCommand('workbench.action.openWalkthrough', `${context.extension.id}#first-steps`, false)),
+    vscode.commands.registerCommand('diloom.install', () => installCommand()),
     vscode.commands.registerCommand('diloom.openDocs', () => openDocs()),
     vscode.commands.registerCommand('diloom.reportProblem', () => reportProblem(context.extension.packageJSON.version, cli())),
     vscode.commands.registerCommand('diloom.linkSpecs', () => linkProject()),
@@ -995,7 +1026,10 @@ export async function activate(context: vscode.ExtensionContext) {
   readFiles.onDidChange(u => changes.touched(u.fsPath));
   readFiles.onDidCreate(u => changes.touched(u.fsPath));
   readFiles.onDidDelete(u => changes.touched(u.fsPath));
-  context.subscriptions.push(readFiles);
+  const inCode = new ChangeLenses(changes, () => vscode.workspace.getConfiguration('diloom').get<boolean>('changesInCode') ?? true);
+  context.subscriptions.push(readFiles,
+    vscode.languages.registerCodeLensProvider({ scheme: 'file', pattern: READ }, inCode),
+    vscode.workspace.onDidChangeConfiguration(e => { if (e.affectsConfiguration('diloom.changesInCode')) { inCode.refresh(); } }));
 }
 
 export async function deactivate() {

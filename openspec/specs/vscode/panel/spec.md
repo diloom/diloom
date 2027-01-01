@@ -246,9 +246,14 @@ The system SHALL HTML-escape every graph value (&, <, >, ") before inserting it,
 When the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.
 
 - Code: `editors/vscode/src/reveal.ts::revealAt`, `editors/vscode/src/reveal.ts::stolen`, `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/extension.ts::openLocation`
-- Tests: `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`
+- Tests: `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front`
 
 #### Scenario: open in spec
 - **GIVEN** the sheet of a requirement
 - **WHEN** the developer clicks Open in spec
 - **THEN** the spec is the active editor, its cursor on the heading of the requirement, and the status bar reads its line
+
+#### Scenario: the window back in front
+- **GIVEN** a link of the sheet just clicked
+- **WHEN** the window of VS Code comes back to the front and the sheet becomes the active tab
+- **THEN** the file opened is made the active editor again

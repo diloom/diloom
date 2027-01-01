@@ -11,7 +11,7 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
 | [A Django project is recognised](#profilesdjango001) `profiles.django.001` | confirmed | up to date | 1 | passed |
-| [Each Django app is a unit](#profilesdjango002) `profiles.django.002` | confirmed | up to date | 2 | anchored |
+| [Each Django app is a unit](#profilesdjango002) `profiles.django.002` | confirmed | up to date | 2 | passed |
 | [Every route of the API is an entry point](#profilesdjango003) `profiles.django.003` | confirmed | up to date | 3 | passed |
 | [Permissions guard the routes](#profilesdjango004) `profiles.django.004` | confirmed | up to date | 4 | passed |
 | [Rules the models declare are read without a model](#profilesdjango005) `profiles.django.005` | confirmed | up to date | 1 | passed |
@@ -24,10 +24,10 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 | [A route authenticated by its own scheme is not public](#profilesdjango012) `profiles.django.012` | confirmed | up to date | 1 | passed |
 | [A front end is extracted by feature](#profilesdjango013) `profiles.django.013` | confirmed | up to date | 1 | passed |
 | [What counts as a feature folder](#profilesdjango014) `profiles.django.014` | confirmed | up to date | 1 | passed |
-| [Every extracted capability gets a valid key](#profilesdjango015) `profiles.django.015` | confirmed | up to date | 3 | anchored |
+| [Every extracted capability gets a valid key](#profilesdjango015) `profiles.django.015` | confirmed | up to date | 3 | passed |
 | [A capability keeps its key when extracted again](#profilesdjango016) `profiles.django.016` | confirmed | up to date | 1 | passed |
 | [A helper folder stays in its feature](#profilesdjango017) `profiles.django.017` | confirmed | up to date | 1 | passed |
-| [A capability written per file is folded into its feature](#profilesdjango018) `profiles.django.018` | confirmed | up to date | 1 | anchored |
+| [A capability written per file is folded into its feature](#profilesdjango018) `profiles.django.018` | confirmed | up to date | 1 | passed |
 | [A former id leads to the rule that replaced it](#profilesdjango019) `profiles.django.019` | confirmed | up to date | 1 | passed |
 | [Propose the folds after an extraction by feature](#profilesdjango020) `profiles.django.020` | confirmed | up to date | 1 | passed |
 | [A proposed fold folds](#profilesdjango021) `profiles.django.021` | confirmed | up to date | 1 | passed |
@@ -39,7 +39,7 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 
 When a developer initialises a project whose code holds a Django settings module or names Django among its dependencies, the system SHALL choose the django profile.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -62,7 +62,7 @@ Roles: Developer.
 
 When it initialises a Django project, the system SHALL propose one unit per Django app and one per front-end application, each holding its own tests, and SHALL NOT include migrations, settings, static builds and third-party code.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -89,7 +89,7 @@ Roles: Developer.
 
 The system SHALL read as entry points the routes of the URL configuration and of the REST routers, including each standard and extra action of a view set, with its method and full path.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -121,7 +121,7 @@ Roles: Developer.
 
 The system SHALL read as the guards of a route the permission classes of its view, those its action overrides, and the decorators requiring a signed-in user or a permission.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -154,7 +154,7 @@ Roles: Developer.
 
 The system SHALL list, without a model, the rules a Django project declares: route access, unique and check constraints of its models, the choices a field accepts and the validators of its fields and serializers.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -178,7 +178,7 @@ Roles: Developer.
 
 The system SHALL link a front-end function to the Django route its request names, the API prefix and the path parameters taken into account, making the screen action, the client call and the view one call chain.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -202,7 +202,7 @@ Roles: Developer.
 
 The system SHALL count as tests the test modules of each Django app and the end-to-end tests of the front end, each linked to the routes and functions it exercises.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -227,7 +227,7 @@ Roles: Developer.
 
 When it prepares the extraction of a Django unit, the system SHALL cut it by API resource, each request holding the routes of a resource with the models and the front-end code that serve them, not one request per file.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -250,7 +250,7 @@ Roles: Developer.
 
 When neither its view, nor its action, nor the project defaults require a signed-in user, a permission or an authentication of its own, the system SHALL report the route as public.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -274,7 +274,7 @@ Roles: Developer.
 
 When a route's permission lets anyone read and only signed-in users write, the system SHALL report its reading routes as public and its writing routes as guarded.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Reading open, writing guarded**
 - *GIVEN* a view set whose permission lets anyone read and signed-in users write
@@ -295,7 +295,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a permission class written in the project grants every request, the system SHALL report the routes it alone guards as public.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A permission that always says yes**
 - *GIVEN* a view set guarded only by a permission of the project that grants every request
@@ -318,7 +318,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a route requires its own authentication, such as a server-to-server token, without any permission, the system SHALL report it as guarded by that authentication, not as public.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A route for another server**
 - *GIVEN* an action with no permission, whose authentication requires the token of a partner server
@@ -342,7 +342,7 @@ Proof: its tests passed on 2026-12-31.
 
 When it prepares the extraction of a front-end unit, the system SHALL group its code by feature folder, each request holding the screens, hooks and client calls of one feature, not one request per file.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — The sharing of a document**
 - *GIVEN* a front end whose sharing feature holds twenty files across components, hooks and client calls
@@ -364,7 +364,7 @@ Proof: its tests passed on 2026-12-31.
 
 When it groups a front end by feature, the system SHALL take as a feature each folder under the features folder that sorts its files by kind, and SHALL NOT merge the sub-features of a feature holding others.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A feature holding others**
 - *GIVEN* a docs feature holding the sharing, export and tree features
@@ -387,7 +387,7 @@ Proof: its tests passed on 2026-12-31.
 
 When an extraction request is named after a component written with capitals, the system SHALL write its capability and requirement keys in lower case.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — A component named with capitals**
 - *GIVEN* a front end whose drop button component is extracted alone
@@ -412,7 +412,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When the extraction of a unit already extracted is prepared again, the system SHALL keep the key of each capability already written and SHALL NOT rename a request whose answer or spec exists.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Extracting the front end again**
 - *GIVEN* a front end whose alert modal capability is written
@@ -434,7 +434,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a folder inside a feature holds its files directly without sorting them by kind, the system SHALL keep its files in the request of the feature around it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Block mappings of the export**
 - *GIVEN* an export feature holding a folder of block mappings
@@ -457,7 +457,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the developer folds a capability written for one file into its feature, the system SHALL move its requirements there, renumbered, keep the former ids as replaced, and SHALL NOT lose a validation.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — An icon folded into the interface feature**
 - *GIVEN* a front end with a capability icon written for one file of the ui feature
@@ -484,7 +484,7 @@ Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code
 
 When someone looks up the id of a requirement folded into another capability, the system SHALL show the requirement that replaces it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Looking up a folded id**
 - *GIVEN* the requirement impress.icon.001 folded into impress.ui as impress.ui.014
@@ -505,7 +505,7 @@ Proof: its tests passed on 2026-12-31.
 
 After preparing the extraction of a front end grouped by feature, the system SHOULD list the capabilities still written per file inside a feature folder, each with the feature it would be folded into.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — Folds proposed after an extraction**
 - *GIVEN* a front end whose feature ui holds the capabilities icon and button written per file
@@ -527,7 +527,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the system proposes to fold a capability into a feature, folding that capability without naming where SHALL fold it into the feature proposed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — An analytics capability proposed for a fold**
 - *GIVEN* a front end where analytics is proposed to be folded into doc_management
@@ -546,4 +546,4 @@ Proof: its tests passed on 2026-12-31.
 ---
 
 <!-- sources: cap.profiles.django, profiles.django.001, profiles.django.002, profiles.django.003, profiles.django.004, profiles.django.005, profiles.django.006, profiles.django.007, profiles.django.008, profiles.django.009, profiles.django.010, profiles.django.011, profiles.django.012, profiles.django.013, profiles.django.014, profiles.django.015, profiles.django.016, profiles.django.017, profiles.django.018, profiles.django.019, profiles.django.020, profiles.django.021 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

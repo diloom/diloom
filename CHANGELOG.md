@@ -1,5 +1,13 @@
 # Release notes
 
+## VS Code extension 0.1.4 - 2027-01-01
+
+The command does not change: it stays at 0.1.3.
+
+- VS Code extension: a file opened from the sheet of a requirement stays the active one when the window comes back to the front just after the click. The sheet became the active tab again, and the status bar lost the line
+- The VS Code extension installs the diloom command itself, in one click and without a terminal: with uv, pipx or a Python 3.10 or later, after showing what will run
+- The VS Code extension writes above each route, in its code, what your changes do to it: the guard it lost, the one that took its place, a new route, a response that differs. It no longer needs the Changes view to be open; the setting `diloom.changesInCode` turns it off
+
 ## 0.1.3 - 2027-01-01
 
 - Security: in the HTML site, an identifier of a spec holding an apostrophe could run a script when its box of the map, or its row of the list, was clicked. The address of a ticket in `openspec/suspects.yml` becomes a link only when it is a web one. Build your site again with `diloom render --site`

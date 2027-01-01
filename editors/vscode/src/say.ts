@@ -5,9 +5,9 @@ import * as vscode from 'vscode';
 /** How the diloom command is installed: said the same everywhere. */
 export const INSTALL = 'uv tool install "diloom[lsp]"';
 
-/** Said in every view that needs the command, a click away from how to install it. */
-export const MISSING = 'diloom is not installed: see how';
-export const FIRST_STEPS: vscode.Command = { command: 'diloom.firstSteps', title: 'First steps' };
+/** Said in every view that needs the command, a click away from its installation. */
+export const MISSING = 'Install the diloom command';
+export const INSTALL_IT: vscode.Command = { command: 'diloom.install', title: MISSING };
 
 const said = (text: string) => 'diloom: ' + text;
 

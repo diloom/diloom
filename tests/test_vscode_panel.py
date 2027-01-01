@@ -15,9 +15,12 @@ NODE = shutil.which('node')
 # `steal` (ms after a file is shown, or -1 for at once) gives the focus back to the sheet once.
 FAKE = r'''
 import * as reveal from %(reveal)s;
-const listeners = new Set();
+const listeners = new Set(), tabs = new Set();
+const on = (set, f) => { set.add(f); return { dispose: () => set.delete(f) }; };
 const ed = { active: undefined, focused: 'sheet', shows: 0, steals: 0, shown: [] };
-const activate = e => { ed.active = e; ed.focused = e ? e.document.uri.path : 'sheet'; listeners.forEach(f => f(e)); };
+const activate = e => { ed.active = e; ed.focused = e ? e.document.uri.path : 'sheet'; ed.tab = e ? { uri: e.document.uri } : { viewType: 'mainThreadWebview-diloom.requirement' }; listeners.forEach(f => f(e)); };
+// the window comes back to the front: the tab of the sheet is the active one, the text editor is still given
+const sheetTabComesFirst = () => { ed.steals++; ed.focused = 'sheet'; ed.tab = { viewType: 'mainThreadWebview-diloom.requirement' }; tabs.forEach(f => f()); };
 const sheetTakesFocus = () => { ed.steals++; activate(undefined); };
 class Position { constructor(line, character) { this.line = line; this.character = character; } }
 class Range { constructor(start, end) { this.start = start; this.end = end; } }
@@ -27,7 +30,8 @@ const code = {
   commands: { executeCommand: async c => { if (c === 'workbench.action.focusActiveEditorGroup' && ed.active) { ed.focused = ed.active.document.uri.path; } } },
   window: {
     get activeTextEditor() { return ed.active; },
-    onDidChangeActiveTextEditor: f => { listeners.add(f); return { dispose: () => listeners.delete(f) }; },
+    onDidChangeActiveTextEditor: f => on(listeners, f),
+    tabGroups: { get activeTabGroup() { return { activeTab: { input: ed.tab } }; }, onDidChangeTabGroups: f => on(tabs, f), onDidChangeTabs: f => on(tabs, f) },
     showTextDocument: async (document, opts) => {
       ed.shows++;
       ed.shown.push(document.uri.path);
@@ -44,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 %(play)s
 await sleep(%(after)s);
 process.stdout.write(JSON.stringify({ active: ed.active?.document.uri.path ?? null, focused: ed.focused,
-  status: statusBar(), shows: ed.shows, shown: ed.shown, steals: ed.steals, column: ed.active?.viewColumn ?? null }));
+  status: statusBar(), shows: ed.shows, shown: ed.shown, steals: ed.steals, left: listeners.size + tabs.size, column: ed.active?.viewColumn ?? null }));
 '''
 
 
@@ -117,6 +121,14 @@ class WhatTheSheetOpensTakesTheFocus(unittest.TestCase):
         seen = play('setTimeout(sheetTakesFocus, 30); setTimeout(sheetTakesFocus, 330); '
                     'await reveal.revealAt(code, %s, 31, 2, reveal.SHEET_HOLD_MS);' % json.dumps(self.SPEC), None, 100)
         self.assertEqual((seen['active'], seen['focused'], seen['steals'], seen['shows']), (self.SPEC, self.SPEC, 2, 3))
+
+    def test_the_window_back_in_front(self):
+        # seen in VS Code: the window comes back to the front after the click, the tab of the sheet
+        # becomes the active one, and no change of the active text editor is said
+        seen = play('setTimeout(sheetTabComesFirst, 300); '
+                    'await reveal.revealAt(code, %s, 31, 2, reveal.SHEET_HOLD_MS);' % json.dumps(self.SPEC), None, 100)
+        self.assertEqual((seen['active'], seen['focused'], seen['steals'], seen['shows']), (self.SPEC, self.SPEC, 1, 2))
+        self.assertEqual(seen['left'], 0, 'nothing is listened to once the hold is over')
 
     def test_open_in_spec_after_the_code(self):
         # the journey find-a-requirement: the code opened from the sheet (orders.py), then Open in

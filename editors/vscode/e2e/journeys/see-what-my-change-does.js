@@ -82,7 +82,12 @@ module.exports = {
     await h.until(async () => Math.abs((await h.cursor())?.[0] - at) <= 1, `the cursor is not on the route (line ${at})`);
     await h.shot('code');
 
-    h.step(4, 'before and after');
+    h.step(4, 'said above the route');
+    await h.until(async () => (await h.text('.codelens-decoration')).some(t => t.includes('Lost every guard: get_admin_user')),
+      'nothing is written above the route', 20000);
+    await h.shot('in-code');
+
+    h.step(5, 'before and after');
     await line.hover();
     await line.locator('.action-label[aria-label*="before and after"]').first().click();
     await h.until(async () => (await h.activeTab()).includes('before ↔ now'), 'the diff did not open');

@@ -34,7 +34,7 @@ module.exports = {
 
     h.step(4, 'code link');
     await sheet.locator('a', { hasText: 'cancel_order' }).first().click();
-    await h.until(async () => (await h.activeTab()) === 'orders.py', 'orders.py did not open');
+    await h.until(async () => (await h.activeTab()) === 'orders.py', 'orders.py is not the active tab');
     const def = lineOf(path.join(h.project, 'shop/orders.py'), 'def cancel_order');
     await h.until(async () => (await h.cursor())?.[0] === def, `the cursor is not on line ${def} of cancel_order`);
     await h.shot('code');
@@ -42,7 +42,7 @@ module.exports = {
     h.step(5, 'open in spec');
     sheet = await h.sheet();
     await sheet.locator('button', { hasText: 'Open in spec' }).click();
-    await h.until(async () => (await h.activeTab()) === 'spec.md', 'the spec did not open');
+    await h.until(async () => (await h.activeTab()) === 'spec.md', 'the spec is not the active tab');
     const spec = path.join(h.project, 'openspec/specs/shop/orders/spec.md');
     const heading = lineOf(spec, 'Requirement: Cancelled by its author');
     const cur = await h.until(async () => { const c = await h.cursor(); return c && [heading, heading + 1].includes(c[0]) && c; },

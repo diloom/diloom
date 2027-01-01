@@ -9,7 +9,7 @@
 import * as cp from 'child_process';
 import * as vscode from 'vscode';
 import { configPath, Project } from './projects';
-import { count, FIRST_STEPS, MISSING, reason, why } from './say';
+import { count, INSTALL_IT, MISSING, reason, why } from './say';
 import { Item, Model, SpecTree } from './views';
 
 export interface UnitInfo {
@@ -155,7 +155,7 @@ export class UnitsTree implements vscode.TreeDataProvider<SpecItem> {
     await this.ensure(p);
     const got = this.cache.get(p.specRoot);
     // the specs written stay readable when no unit is known: no command, no configuration
-    if (typeof got === 'string') { return [{ kind: 'message', project: p, text: got, ...(got === MISSING ? { command: FIRST_STEPS } : {}) }, ...this.written(p, [])]; }
+    if (typeof got === 'string') { return [{ kind: 'message', project: p, text: got, ...(got === MISSING ? { command: INSTALL_IT } : {}) }, ...this.written(p, [])]; }
     if (!got || !got.units.length) {
       return [{ kind: 'message', project: p, text: 'No unit yet: name the folders to describe',
         tooltip: 'Click to open openspec/config.yaml and add them under `units:`.',

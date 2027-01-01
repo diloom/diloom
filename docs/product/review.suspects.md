@@ -10,12 +10,12 @@ Module `review` · capability `cap.review.suspects` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A suspect is triaged](#reviewsuspects001) `review.suspects.001` | confirmed | up to date | 2 | anchored |
+| [A suspect is triaged](#reviewsuspects001) `review.suspects.001` | confirmed | up to date | 2 | passed |
 | [The suspects are listed with their triage](#reviewsuspects002) `review.suspects.002` | confirmed | up to date | 1 | passed |
-| [A reworded suspect is triaged again](#reviewsuspects003) `review.suspects.003` | confirmed | up to date | 1 | anchored |
-| [A false suspect is not counted](#reviewsuspects004) `review.suspects.004` | confirmed | up to date | 1 | anchored |
+| [A reworded suspect is triaged again](#reviewsuspects003) `review.suspects.003` | confirmed | up to date | 1 | passed |
+| [A false suspect is not counted](#reviewsuspects004) `review.suspects.004` | confirmed | up to date | 1 | passed |
 | [What is published leaves out sensitive suspects](#reviewsuspects005) `review.suspects.005` | confirmed | up to date | 1 | passed |
-| [A suspect already tracked shows its ticket](#reviewsuspects006) `review.suspects.006` | confirmed | up to date | 2 | anchored |
+| [A suspect already tracked shows its ticket](#reviewsuspects006) `review.suspects.006` | confirmed | up to date | 2 | passed |
 | [What counts as published](#reviewsuspects007) `review.suspects.007` | confirmed | up to date | 1 | passed |
 | [The severity of a suspect judged false](#reviewsuspects008) `review.suspects.008` | confirmed | up to date | 2 | passed |
 | [Show the former triage of a reworded suspect](#reviewsuspects009) `review.suspects.009` | confirmed | up to date | 1 | passed |
@@ -27,7 +27,7 @@ Module `review` · capability `cap.review.suspects` · status draft
 
 When a developer triages the suspect of a requirement, the system SHALL record beside the specs its verdict (real or false), its severity (user, operator, security, accessibility or cosmetic), the ticket that already tracks it if any, a note, who triaged it and when.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -53,7 +53,7 @@ Roles: Developer.
 
 The system SHALL list every suspect of the spec project with its requirement, the file and line it names and its triage, SHALL say which are not triaged yet, and SHALL answer in JSON when asked.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -78,7 +78,7 @@ Roles: Developer, Product owner.
 
 When the text of a triaged suspect changes, the system SHALL no longer apply its former triage and SHALL list it as to triage.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -103,7 +103,7 @@ Roles: Developer.
 
 The system SHALL NOT count a suspect triaged as false among the suspects of the graph and of the views, and SHALL keep it in the spec with its triage.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -127,7 +127,7 @@ Roles: Developer, Product owner.
 
 When it renders a site for publication, the system SHALL leave out the text of every suspect triaged as security and of every suspect not triaged yet, and SHALL say on the page how many were left out.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -151,7 +151,7 @@ Roles: Product owner.
 
 When a suspect is triaged with the ticket that tracks it, the system SHALL show that ticket as a link beside the suspect wherever the suspect is shown.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -176,7 +176,7 @@ Roles: Developer, Product owner.
 
 When it renders the pages of the specifications that may be read outside the team (the HTML site and the pages written in the repository), the system SHALL leave out the text of every suspect triaged as security and of every suspect not triaged yet.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -200,7 +200,7 @@ Roles: Product owner.
 
 A suspect triaged as false MAY have no severity; one triaged as real SHALL have one.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -224,7 +224,7 @@ Roles: Developer.
 
 When a reworded suspect is listed as to triage, the system SHALL show beside it the verdict, severity and ticket of its former triage, for the developer to confirm or change.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -246,4 +246,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.suspects, review.suspects.001, review.suspects.002, review.suspects.003, review.suspects.004, review.suspects.005, review.suspects.006, review.suspects.007, review.suspects.008, review.suspects.009 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

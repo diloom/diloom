@@ -6,7 +6,7 @@
 import * as cp from 'child_process';
 import * as vscode from 'vscode';
 import { Project } from './projects';
-import { FIRST_STEPS, MISSING, reason, why } from './say';
+import { INSTALL_IT, MISSING, reason, why } from './say';
 import { Model } from './views';
 
 export interface JourneyStepInfo { text: string; requirements: string[]; line: number }
@@ -117,7 +117,7 @@ export class JourneysTree implements vscode.TreeDataProvider<JourneyItem> {
         const t = new vscode.TreeItem(item.text);
         t.tooltip = item.text;
         t.iconPath = new vscode.ThemeIcon('info');
-        t.command = item.text === MISSING ? FIRST_STEPS : undefined;
+        t.command = item.text === MISSING ? INSTALL_IT : undefined;
         return t;
       }
       case 'product': {

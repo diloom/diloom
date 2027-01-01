@@ -116,7 +116,9 @@ Access needed: a clone of the repository, diloom installed.
    - The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own. <!-- vscode.changes.004 -->
 3. I click it and land on its code.
    - Clicking a line opens its file at that line, or shows the file as it was when the route or rule no longer exists, and you can open the file as it was before and after the change. <!-- vscode.changes.003 -->
-4. I open its file before and after the change.
+4. The same is written above the route, in its code.
+   - Above each entry point your change touches, a line in the code says what the change does to it, and a click shows the file before and after; a setting turns these lines off. <!-- vscode.changes.009 -->
+5. I open its file before and after the change.
    - Clicking a line opens its file at that line, or shows the file as it was when the route or rule no longer exists, and you can open the file as it was before and after the change. <!-- vscode.changes.003 -->
 
 ## See what the file I edit implements
@@ -136,4 +138,4 @@ Access needed: a clone of the repository, diloom installed.
 ---
 
 <!-- sources: role.developer, journey.ask-the-assistant, journey.describe-my-code, journey.find-a-requirement, journey.let-the-agent-build-a-ticket, journey.look-after-what-i-change, journey.see-what-my-change-does, journey.read-what-a-file-implements -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

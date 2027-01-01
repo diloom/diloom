@@ -9,7 +9,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { configPath, Project } from './projects';
 import { Model } from './views';
-import { ask, confirm, count, fail, FIRST_STEPS, info, MISSING, reason, sentence, warn } from './say';
+import { ask, confirm, count, fail, INSTALL_IT, info, MISSING, reason, sentence, warn } from './say';
 import { Listing, Merged, NO_TRACKER, PLUG_ONE, Review, Run, STATES, Ticket, diffSides, groupLine, mergedBase, projectLines, refLabel, runLine,
   runReport, withReview } from './runs';
 
@@ -156,7 +156,7 @@ export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Di
         const t = new vscode.TreeItem(item.text);
         t.iconPath = new vscode.ThemeIcon('info');
         t.tooltip = item.text;
-        if (item.text === MISSING) { t.command = FIRST_STEPS; }
+        if (item.text === MISSING) { t.command = INSTALL_IT; }
         if (item.text === NO_TRACKER && item.project) {
           t.tooltip = PLUG_ONE;
           t.command = { command: 'diloom.openLocation', title: 'Open the configuration', arguments: [configPath(item.project.specRoot), 1] };
@@ -217,7 +217,7 @@ export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Di
     const run = this.runner(p, args);
     if (!run) {
       const how = 'How to Install';
-      if (await warn('the diloom command is not installed.', how) === how) { await vscode.commands.executeCommand(FIRST_STEPS.command); }
+      if (await warn('the diloom command is not installed.', how) === how) { await vscode.commands.executeCommand(INSTALL_IT.command); }
       return;
     }
     const label = `${/^\d+$/.test(item.ticket.ref) ? '#' : ''}${item.ticket.ref}`;

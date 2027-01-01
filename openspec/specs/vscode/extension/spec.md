@@ -6,7 +6,7 @@ title: "VS Code extension commands"
 description: "The diloom VS Code extension discovers spec projects, starts one language server per project and exposes commands to set up, link, extract, check drift, manage products and journeys, and build the site."
 status: draft
 scope:
-  in: ["resolution of the diloom command and its arguments", "language server lifecycle per spec project", "first steps and messages", "set up and link of a specs folder to a code folder", "unit extraction and split proposals", "products (create, assign units, open map)", "journeys (draft, new)", "drift check of staged changes and its badge", "requirement search and opening", "graph rebuild, site build and opening"]
+  in: ["resolution of the diloom command and its arguments", "language server lifecycle per spec project", "installation of the diloom command", "first steps and messages", "set up and link of a specs folder to a code folder", "unit extraction and split proposals", "products (create, assign units, open map)", "journeys (draft, new)", "drift check of staged changes and its badge", "requirement search and opening", "graph rebuild, site build and opening"]
   out: ["the diloom CLI itself (extraction, graph, drift computation)", "tree views, requirement panel and status bar rendering", "project discovery and config parsing", "prompt construction for the assistant"]
 ---
 # VS Code extension commands
@@ -20,9 +20,9 @@ Brings the diloom CLI into the editor so a developer or product owner can create
 ### Requirement: Resolve the diloom command
 `vscode.extension.001` · **confirmed** · CLI resolution
 
-The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.
+The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin, /usr/local/bin and the folder where the extension installs it (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.
 
-- Code: `editors/vscode/src/extension.ts::findCommand`, `editors/vscode/src/extension.ts::cli`, `editors/vscode/src/extension.ts::cliArgs`, `editors/vscode/src/extension.ts::commandLine`
+- Code: `editors/vscode/src/extension.ts::findCommand`, `editors/vscode/src/extension.ts::everywhere`, `editors/vscode/src/extension.ts::cli`, `editors/vscode/src/extension.ts::cliArgs`, `editors/vscode/src/extension.ts::commandLine`
 - Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_resolved`
 - Roles: `role.developer`, `role.system`
 
@@ -347,7 +347,7 @@ The system SHALL, before asking where the specs are kept, look at the code folde
 ### Requirement: First steps, from the command to a requirement read
 `vscode.extension.016` · **confirmed** · Project setup
 
-The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, give the install command, open the guide or let the user choose the file of the command, and find by itself a command installed while the editor is open.
+The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.
 
 - Code: `editors/vscode/src/extension.ts::commandMissing`, `editors/vscode/src/extension.ts::activate`
 - Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete`
@@ -409,3 +409,27 @@ The system SHALL offer, in the menu of every view, the first steps, the document
 - **GIVEN** a project open in the editor
 - **WHEN** the user picks "Report a problem…" in the menu of a view
 - **THEN** a new issue opens with the versions filled in, and is sent only when the user submits it
+
+### Requirement: The command installed from the editor
+`vscode.extension.020` · **confirmed** · Project setup
+
+The system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.
+
+- Code: `editors/vscode/src/install.ts::findWay`, `editors/vscode/src/install.ts::install`, `editors/vscode/src/install.ts::ownBin`, `editors/vscode/src/extension.ts::activate`, `editors/vscode/src/extension.ts::commandMissing`
+- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install`
+- Roles: `role.developer`
+
+#### Scenario: uv is there
+- **GIVEN** an editor without the diloom command, on a computer that has uv
+- **WHEN** the user clicks Install the diloom command and agrees
+- **THEN** the views read the code, without a terminal nor a restart
+
+#### Scenario: no network
+- **GIVEN** a computer without network
+- **WHEN** the installation fails
+- **THEN** a message gives the reason, the details and the command to copy
+
+#### Scenario: nothing to install with
+- **GIVEN** neither uv, pipx nor a recent Python
+- **WHEN** the user clicks Install the diloom command
+- **THEN** nothing is installed and the page that gives uv is offered

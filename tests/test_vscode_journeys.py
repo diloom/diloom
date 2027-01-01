@@ -75,7 +75,7 @@ await tree.getChildren(); out([asked, tree.inventory(model.projects[0]) ?? null]
     def test_what_fails_is_said_in_the_view(self):
         """vscode.journeys.002"""
         none = self.play('out(names(await tree.getChildren()));', runner='undefined')
-        self.assertEqual(none, ['diloom is not installed: see how'])
+        self.assertEqual(none, ['Install the diloom command'])
         failed = self.play('out(names(await tree.getChildren()));',
                            runner=self.shell('echo "no journeys folder" >&2; exit 1'))
         self.assertEqual(failed, ['The journeys could not be read: no journeys folder'])

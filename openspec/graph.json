@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "9db91cb0b357",
+ "version": "174dd35ff9e8",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -38,11 +38,11 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 76,
+    "anchored": 6,
     "stated": 0,
-    "tested": 2,
-    "passed": 202,
-    "played": 24
+    "tested": 0,
+    "passed": 249,
+    "played": 52
    }
   },
   {
@@ -111,7 +111,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_no_tracker_no_queue",
      "tests/test_agent.py::TestAgent.test_the_tickets_waiting",
@@ -163,7 +163,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
      "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab",
@@ -213,7 +213,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"
     ],
@@ -265,7 +265,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
      "tests/test_agent.py::TestAgent.test_the_assistant_command_and_its_tools"
@@ -318,7 +318,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"
     ],
@@ -370,7 +370,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_question_goes_to_the_ticket",
      "tests/test_agent.py::TestTrackersForTheAgent.test_jira"
@@ -423,7 +423,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_an_interrupted_run_is_failed",
      "tests/test_agent.py::TestAgent.test_failing_or_too_long"
@@ -472,7 +472,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_one_run_at_a_time"
     ],
@@ -520,7 +520,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_jira_ticket_names_its_key",
      "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket",
@@ -613,7 +613,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_discarded_gives_the_ticket_back",
      "tests/test_agent.py::TestTrackersForTheAgent.test_gitlab",
@@ -667,7 +667,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_cli_answers_json"
     ],
@@ -716,16 +716,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_specs_in_a_plain_folder"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -766,7 +764,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_question_goes_to_the_ticket",
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
@@ -838,7 +836,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_an_answer_resumes_the_run"
     ],
@@ -890,7 +888,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_an_answer_resumes_the_run"
     ],
@@ -938,7 +936,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_submitted_at_once",
      "tests/test_agent.py::TestAgent.test_watch"
@@ -1012,7 +1010,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_watch",
      "tests/test_agent.py::TestAgent.test_watch_waits_between_two_looks"
@@ -1061,7 +1059,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_defect",
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
@@ -1111,7 +1109,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_base_branch_of_the_project"
     ],
@@ -1180,7 +1178,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
      "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket"
@@ -1233,7 +1231,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review",
      "tests/test_agent.py::TestAgent.test_submitted_as_a_pull_request_closing_the_ticket"
@@ -1282,7 +1280,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_ready_for_review"
     ],
@@ -1330,7 +1328,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_discarded_gives_the_ticket_back"
     ],
@@ -1378,7 +1376,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_changes_asked_and_nothing_done",
      "tests/test_agent.py::TestAgent.test_changes_asked_resume_the_run"
@@ -1452,7 +1450,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_base_the_forge_does_not_link",
      "tests/test_agent.py::TestAgent.test_changes_asked_resume_the_run",
@@ -1527,7 +1525,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_rule_nobody_wrote"
     ],
@@ -1579,17 +1577,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_rule_only_the_code_knows",
      "tests/test_agent.py::TestAgent.test_what_a_review_starts_from"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -1629,7 +1625,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_ticket_asks_a_kind_of_work_diloom_does_not_know"
     ],
@@ -1677,17 +1673,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_requirement_confirmed_without_a_scenario",
      "tests/test_agent.py::TestAgent.test_an_error_already_on_the_base"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -1728,7 +1722,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_specs_of_the_branch_have_errors"
     ],
@@ -1776,7 +1770,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_reworked_run"
     ],
@@ -1824,7 +1818,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_reviewer_added_a_note"
     ],
@@ -1872,7 +1866,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_reviewer_reads_the_change_request"
     ],
@@ -1920,7 +1914,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_new_field",
      "tests/test_agent.py::TestAgent.test_modules_to_upgrade",
@@ -1970,7 +1964,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_version_forgotten"
     ],
@@ -2018,7 +2012,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_two_branches_raise_the_same_module"
     ],
@@ -2066,16 +2060,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_specs_repository_of_its_own"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2116,7 +2108,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_both_changed"
     ],
@@ -2164,7 +2156,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_one_merged_one_open"
     ],
@@ -2212,7 +2204,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_code_closed",
      "tests/test_connectors.py::TestTickets.test_a_change_request_commented"
@@ -2261,7 +2253,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_held_then_submitted"
     ],
@@ -2309,7 +2301,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_code_closed_seen_by_the_developer",
      "tests/test_vscode_builds.py::RunWhoseCodeWasClosed.test_the_code_closed_seen_by_the_developer"
@@ -2358,7 +2350,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_read_by_a_program"
     ],
@@ -2406,7 +2398,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_tracker_out_of_reach"
     ],
@@ -2454,17 +2446,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_conflict_on_another_file",
      "tests/test_agent.py::TestAgent.test_the_graph_moved_on_the_base"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2505,16 +2495,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_views_moved_on_the_base"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2555,7 +2543,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_new_project"
     ],
@@ -2603,16 +2591,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_merged_by_hand"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2653,16 +2639,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_rendering_fails"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2703,16 +2687,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_views_that_fail_to_render"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2753,7 +2735,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_resumed_once"
     ],
@@ -2801,7 +2783,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_resumed_once_time_and_turns"
     ],
@@ -2849,7 +2831,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_built_signs_its_cost"
     ],
@@ -2897,16 +2879,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_project_ignoring_its_graph"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2947,16 +2927,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_adds_a_requirement"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -3018,7 +2996,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_release_of_a_version"
     ],
@@ -3066,7 +3044,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_written_guide_describes_the_changed_capability",
      "tests/test_agent.py::TestAgent.test_a_written_guide_left_out_of_date"
@@ -3313,7 +3291,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_scenario_the_code_does_not_meet"
     ],
@@ -3361,7 +3339,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_rewording_drafted_by_the_agent"
     ],
@@ -3426,17 +3404,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_a_requirement_its_code_tests_and_validation_and_a_product",
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_what_does_this_file_implement"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    },
@@ -3478,7 +3454,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_a_change_asked"
     ],
@@ -3548,7 +3524,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"
     ],
@@ -3596,7 +3572,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"
     ],
@@ -3644,7 +3620,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"
     ],
@@ -3693,7 +3669,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_per_product_and_capability_replaced_next_time"
     ],
@@ -3741,7 +3717,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_imported_becomes_proposed_requirements"
     ],
@@ -3790,7 +3766,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_a_page_imported_becomes_proposed_requirements",
      "tests/test_connectors.py::TestDocs.test_the_rules_of_a_page"
@@ -3839,7 +3815,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_an_indicator_not_measured_and_a_zero"
     ],
@@ -3905,16 +3881,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_import_specs.py::ImportOpenSpecTest.test_the_specs_of_a_project_taken_in"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.imports.001#1",
@@ -3956,18 +3930,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_first_look",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_spec_already_in_diloom_layout",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_wrong_unit_refused"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.imports.002#1",
@@ -4030,18 +4002,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_change_still_open",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_an_original_kept_when_not_written",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_specs_moved_in_place"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.imports.003#1",
@@ -4123,16 +4093,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_a_dry_run_writes_nothing"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "connectors.init.001#1",
@@ -4170,16 +4138,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_applications_side_by_side"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "connectors.init.002#1",
@@ -4217,16 +4183,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_nothing_to_describe"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.init.003#1",
@@ -4264,7 +4228,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_a_small_web_application_without_packages"
     ],
@@ -4308,7 +4272,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestInitOdoo.test_the_smallest_unit_worth_reading_comes_first",
      "tests/test_init_estimate.py::TestInitOdoo.test_the_tokens_of_an_extraction_and_the_unit_to_start_with"
@@ -4354,16 +4318,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestInitOdoo.test_what_to_do_after_init_can_be_pasted"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.init.006#1",
@@ -4401,7 +4363,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestTheCommand.test_a_word_that_is_no_command",
      "tests/test_init_estimate.py::TestTheCommand.test_its_version"
@@ -4447,17 +4409,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched",
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_configuration_completed"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.init.008#1",
@@ -4520,16 +4480,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_changes_stay_in_git"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.init.009#1",
@@ -4610,7 +4568,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestLinks.test_a_link_to_nothing_refused",
      "tests/test_links.py::TestLinks.test_a_spec_linked_and_its_file_untouched",
@@ -4683,7 +4641,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestLinks.test_a_requirement_reworded_keeps_its_links",
      "tests/test_links.py::TestWithOpenSpec.test_two_changes_archived"
@@ -4754,7 +4712,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestLinks.test_renamed_and_removed",
      "tests/test_links.py::TestWithOpenSpec.test_two_changes_archived"
@@ -4821,7 +4779,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestLinks.test_an_amendment_openspec_can_merge",
      "tests/test_links.py::TestLinks.test_an_edit_goes_where_it_belongs"
@@ -4888,7 +4846,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestCandidates.test_a_change_in_several_commits",
      "tests/test_links.py::TestCandidates.test_a_file_not_added_yet",
@@ -4982,7 +4940,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_links.py::TestProposed.test_a_change_written_later_replaces_a_proposal",
      "tests/test_links.py::TestProposed.test_an_answer_refused",
@@ -5047,17 +5005,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_own_guidance_kept",
      "tests/test_links.py::TestWithOpenSpec.test_the_assistant_told_to_link_after_an_archive"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.links.007#1",
@@ -5117,16 +5073,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -5167,18 +5121,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone",
      "tests/test_connectors.py::TestRoles.test_github_alone",
      "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -5261,17 +5213,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRoles.test_github_alone",
      "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    },
@@ -5313,7 +5263,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestDocs.test_no_documentation_space",
      "tests/test_connectors.py::TestRoles.test_no_tracker_says_so"
@@ -5362,7 +5312,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_a_tool_refusing_is_named"
     ],
@@ -5414,7 +5364,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_the_tools_are_checked_one_by_one"
     ],
@@ -5462,16 +5412,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRoles.test_the_environment_wins_and_tokens_stay_there"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    },
@@ -5513,7 +5461,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRateLimit.test_limit_of_the_minute_reached"
     ],
@@ -5558,7 +5506,19 @@
    "feature": "tokens",
    "statement": "If the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.",
    "text": "### Requirement: The repository does not choose who receives a token\n`connectors.roles.009` · **proposed** · tokens\n\nIf the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.\n\n- Code: `diloom/connectors.py::refusal`, `diloom/connectors.py::settings`, `diloom/connectors.py::_held`, `diloom/agent.py::tools`\n- Tests: `tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token`, `tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to`, `tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused`, `tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose`\n- Roles: `role.developer`\n\n#### Scenario: A repository names a server of its own\n- **GIVEN** a repository whose origin is on github.com and whose configuration gives another server as the address of GitHub\n- **WHEN** a developer signed in with `gh` lists the tickets waiting\n- **THEN** no request leaves for that server, and the answer says to give the address in the environment to accept it\n\n#### Scenario: A Jira server of the company\n- **GIVEN** a configuration whose tracker is a Jira server of the company, and the same address in `DILOOM_TRACKER_URL`\n- **WHEN** a ticket is read\n- **THEN** the token is sent to that server",
-   "proof_level": "tested"
+   "proof": {
+    "result": "passed",
+    "date": "2027-01-01",
+    "tests": [
+     "tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose",
+     "tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token",
+     "tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused",
+     "tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to"
+    ],
+    "state": "current",
+    "changed": []
+   },
+   "proof_level": "passed"
   },
   {
    "id": "connectors.roles.009#1",
@@ -5637,17 +5597,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_a_project_ready",
      "tests/test_doctor.py::DoctorTest.test_an_old_python_fails_first"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.setup.001#1",
@@ -5685,18 +5643,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_a_graph_not_written_again",
      "tests/test_doctor.py::DoctorTest.test_a_graph_with_errors",
      "tests/test_doctor.py::DoctorTest.test_a_project_without_specs"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.setup.002#1",
@@ -5734,7 +5690,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_skills_left_behind"
     ],
@@ -5779,16 +5735,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_the_mcp_server_declared"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "connectors.setup.004#1",
@@ -5826,7 +5780,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_proofs_that_no_longer_hold"
     ],
@@ -5914,7 +5868,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones",
      "tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request",
@@ -6029,7 +5983,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close",
      "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"
@@ -6100,7 +6054,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request",
      "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close",
@@ -6172,7 +6126,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close",
      "tests/test_connectors.py::TestTickets.test_jira_and_github_joined_by_the_key"
@@ -6222,7 +6176,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_a_gitlab_tracker_with_no_code_host",
      "tests/test_connectors.py::TestTickets.test_github_issue_and_its_closing_pull_request",
@@ -6273,7 +6227,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_jira_and_bitbucket_joined_by_the_key",
      "tests/test_connectors.py::TestTickets.test_jira_and_github_joined_by_the_key"
@@ -6344,7 +6298,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestTickets.test_gitlab_issue_open_read_close",
      "tests/test_connectors.py::TestTickets.test_jira_work_item_with_its_block_as_code"
@@ -6394,7 +6348,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestRoles.test_no_tracker_says_so",
      "tests/test_connectors.py::TestTickets.test_the_cli_answers_json"
@@ -6444,7 +6398,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestEvents.test_events_on_github",
      "tests/test_connectors.py::TestEvents.test_events_on_gitlab",
@@ -6499,7 +6453,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestEvents.test_the_cli_comments_a_ticket"
     ],
@@ -6569,7 +6523,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_base_the_forge_does_not_link"
     ],
@@ -6618,7 +6572,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_connectors.py::TestChangeRequests.test_a_change_request_read_by_its_address",
      "tests/test_connectors.py::TestChangeRequests.test_no_code_host_says_so",
@@ -6695,7 +6649,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_django_back_end_beside_a_next_js_front_end"
     ],
@@ -6743,17 +6697,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_back_end_and_a_front_end",
      "tests/test_django.py::TestDjangoLaSuiteDocs.test_units_of_a_project_with_services_and_load_tests"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -6794,7 +6746,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_an_extra_action_of_a_view_set",
      "tests/test_django.py::TestDjangoLaSuiteDocs.test_a_root_url_configuration_extended_under_conditions",
@@ -6844,7 +6796,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_view_set_with_no_permission_of_its_own",
      "tests/test_django.py::TestDjango.test_an_action_open_to_anyone",
@@ -6916,7 +6868,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_constraint_on_a_document"
     ],
@@ -6964,7 +6916,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_sharing_a_document"
     ],
@@ -7012,7 +6964,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_back_end_test_and_a_browser_test"
     ],
@@ -7060,7 +7012,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_the_sharing_of_a_document"
     ],
@@ -7108,7 +7060,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_preview_open_to_anyone",
      "tests/test_django.py::TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded"
@@ -7157,7 +7109,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_reading_open_writing_guarded"
     ],
@@ -7205,7 +7157,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_permission_that_always_says_yes"
     ],
@@ -7253,7 +7205,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_route_for_another_server"
     ],
@@ -7301,7 +7253,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_the_sharing_of_a_front_end_document"
     ],
@@ -7349,7 +7301,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_feature_holding_others"
     ],
@@ -7397,18 +7349,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_a_capability_written_under_the_former_id",
      "tests/test_django.py::TestDjango.test_a_component_named_with_capitals",
      "tests/test_django.py::TestDjango.test_an_answer_written_under_the_former_id"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7449,7 +7399,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_extracting_the_front_end_again"
     ],
@@ -7497,7 +7447,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_block_mappings_of_the_export"
     ],
@@ -7545,16 +7495,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_an_icon_folded_into_the_interface_feature"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -7595,7 +7543,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_looking_up_a_folded_id"
     ],
@@ -7643,7 +7591,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_folds_proposed_after_an_extraction"
     ],
@@ -7691,7 +7639,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_django.py::TestDjango.test_an_analytics_capability_proposed_for_a_fold"
     ],
@@ -7751,16 +7699,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_python.py::TestPython.test_a_data_pipeline_initialised"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7801,16 +7747,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_python.py::TestPython.test_units_of_a_pipeline"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7851,7 +7795,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_python.py::TestPython.test_an_entry_point_found"
     ],
@@ -7899,7 +7843,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_python.py::TestPython.test_a_pytest_test_linked"
     ],
@@ -7970,7 +7914,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted",
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line",
@@ -8039,7 +7983,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_database_session_replaced",
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_replaced_by_something_unknown",
@@ -8145,7 +8089,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted",
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_behind_a_dependency",
@@ -8223,7 +8167,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped",
      "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications",
@@ -8266,7 +8210,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_before_a_commit",
      "tests/test_behaviour.py::BehaviourDiffTest.test_what_cannot_be_compared_is_said"
@@ -8312,7 +8256,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_a_check_that_fails",
      "tests/test_behaviour.py::BehaviourDiffTest.test_text_of_the_code_is_never_markup",
@@ -8359,7 +8303,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_story.py::StoryTest.test_a_repository_without_releases",
      "tests/test_story.py::StoryTest.test_each_release_against_the_one_before",
@@ -8408,7 +8352,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourOdooTest.test_a_route_of_odoo_itself_opened",
      "tests/test_behaviour.py::BehaviourOdooTest.test_a_route_opened_by_an_extension",
@@ -8455,7 +8399,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider",
      "tests/test_behaviour.py::BehaviourOdooTest.test_more_people_let_in",
@@ -8519,7 +8463,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourOdooTest.test_a_model_renamed"
     ],
@@ -8560,7 +8504,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered",
      "tests/test_behaviour.py::BehaviourAnswersTest.test_many_fields_are_one_line",
@@ -8607,7 +8551,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourAnswersTest.test_statuses",
      "tests/test_behaviour.py::BehaviourAnswersTest.test_what_is_not_declared_is_not_said"
@@ -8653,7 +8597,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_routes_grouped_for_a_view",
      "tests/test_behaviour.py::BehaviourDiffTest.test_the_same_words_for_a_view"
@@ -8699,7 +8643,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project",
      "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_made_by_a_function",
@@ -8748,7 +8692,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object",
      "tests/test_behaviour.py::BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over",
@@ -8813,7 +8757,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_spring.py::SpringTest.test_annotations",
      "tests/test_behaviour_spring.py::SpringTest.test_paths_and_verbs",
@@ -8860,7 +8804,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_spring.py::SpringTest.test_a_rule_under_a_condition",
      "tests/test_behaviour_spring.py::SpringTest.test_patterns",
@@ -8910,7 +8854,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_spring.py::SpringDiffTest.test_a_guard_gone_is_to_check",
      "tests/test_behaviour_spring.py::SpringDiffTest.test_an_interface_made_by_a_tool",
@@ -8958,7 +8902,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour.py::NothingChanged.test_nothing_else_is_said"
     ],
@@ -9025,7 +8969,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_the_fingerprint_follows_the_code"
     ],
@@ -9070,7 +9014,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_a_journey_meeting_a_requirement_it_did_not_meet_then",
      "tests/test_proofs.py::ProofsTest.test_a_journey_played_on_other_code",
@@ -9117,7 +9061,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_a_requirement_some_tests_of_which_did_not_run_is_left",
      "tests/test_proofs.py::ProofsTest.test_a_test_run_is_recorded"
@@ -9163,7 +9107,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_prove_records_the_linked_tests"
     ],
@@ -9208,7 +9152,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_a_proof_goes_stale_when_the_code_changes",
      "tests/test_proofs.py::ProofsTest.test_a_proof_goes_stale_when_the_requirement_is_reworded",
@@ -9276,7 +9220,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_a_failed_run_is_no_proof",
      "tests/test_proofs.py::ProofsTest.test_each_requirement_gets_the_level_of_its_strongest_proof"
@@ -9322,7 +9266,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_the_requirements_under_a_level_are_listed"
     ],
@@ -9367,7 +9311,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_a_product_measures_how_strongly_it_is_proved"
     ],
@@ -9412,7 +9356,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::ProofsTest.test_how_a_requirement_is_proved_is_said_where_it_is_read",
      "tests/test_proofs.py::ProofsTest.test_the_extension_says_the_same"
@@ -9458,16 +9402,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_the_requirements_proved_the_least"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "review.proofs.010#1",
@@ -9505,7 +9447,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_proofs.py::NegativeCasesTest.test_the_requirements_without_a_negative_case"
     ],
@@ -9592,7 +9534,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestDomains.test_a_capability_in_an_unknown_domain",
      "tests/test_summary.py::TestDomains.test_a_domain_without_title_is_an_error"
@@ -9641,7 +9583,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_an_icon_component"
     ],
@@ -9689,7 +9631,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_a_product_of_two_domains"
     ],
@@ -9737,18 +9679,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestProposal.test_accepted_proposal_is_applied",
      "tests/test_summary.py::TestProposal.test_domains_of_a_large_front_end",
      "tests/test_summary.py::TestProposal.test_more_than_nine_domains_are_refused"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -9789,7 +9729,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_an_icon_placed_in_a_domain"
     ],
@@ -9837,18 +9777,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_a_shared_capability",
      "tests/test_summary.py::TestSummary.test_a_shared_capability_in_a_domain_another_product_does_not_declare",
      "tests/test_summary.py::TestSummary.test_an_accepted_proposal_keeps_the_domain_of_the_other_product"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -9889,7 +9827,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_from_the_list_of_products"
     ],
@@ -9937,7 +9875,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSummary.test_one_suspect_left"
     ],
@@ -9985,7 +9923,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestMap.test_a_product_with_a_gap"
     ],
@@ -10033,7 +9971,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_summary.py::TestSiteMap.test_site_without_the_cockpit"
     ],
@@ -10103,17 +10041,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_a_real_suspect_needs_its_severity",
      "tests/test_review.py::SuspectsTest.test_a_security_suspect_triaged"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10154,7 +10090,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_two_suspects_one_triaged"
     ],
@@ -10202,16 +10138,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_the_extraction_rewords_a_suspect"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10252,16 +10186,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_suspects_view_after_triage"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10302,7 +10234,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_a_public_site_of_a_project_with_a_security_suspect"
     ],
@@ -10350,17 +10282,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_a_suspect_known_to_the_team",
      "tests/test_review.py::SuspectsTest.test_a_ticket_address_on_other_trackers"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10401,7 +10331,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_the_pages_of_the_repository"
     ],
@@ -10449,7 +10379,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_a_false_suspect",
      "tests/test_review.py::SuspectsTest.test_a_real_suspect_needs_its_severity"
@@ -10498,7 +10428,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_review.py::SuspectsTest.test_a_reworded_suspect"
     ],
@@ -10570,14 +10500,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_functions_changed"
     ],
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "review.work.001#1",
@@ -10615,7 +10545,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_a_field_computed",
      "tests/test_behaviour_work.py::WorkTest.test_a_name_defined_twice",
@@ -10635,7 +10565,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "review.work.002#1",
@@ -10715,18 +10645,16 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_helpers_of_the_tests",
      "tests/test_behaviour_work.py::WorkTest.test_no_test_found",
      "tests/test_behaviour_work.py::WorkTest.test_odoo"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "review.work.003#1",
@@ -10764,16 +10692,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_requirements_to_keep_true"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "review.work.004#1",
@@ -10811,7 +10737,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_odoo",
      "tests/test_behaviour_work.py::WorkTest.test_the_command",
@@ -10820,7 +10746,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "review.work.005#1",
@@ -10858,7 +10784,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_only_when_asked"
     ],
@@ -10899,7 +10825,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_a_recording_of_another_version",
      "tests/test_behaviour_work.py::WorkTest.test_what_the_tests_ran"
@@ -10966,7 +10892,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_languages.py::LanguagesTest.test_every_language",
      "tests/test_languages.py::LanguagesTest.test_the_text_of_a_string",
@@ -11017,7 +10943,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_languages.py::LanguagesTest.test_nothing_downloaded_while_reading",
      "tests/test_languages.py::NotReadyTest.test_said_with_what_to_do",
@@ -11087,7 +11013,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker",
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"
@@ -11278,7 +11204,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_auto.py::TheAutomaticMode.test_the_next_ticket_is_taken"
     ],
@@ -11347,7 +11273,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_auto.py::TheAutomaticMode.test_the_agent_is_set_in_the_editor"
     ],
@@ -11395,7 +11321,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_references_by_code_host",
      "tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_submitted_on_gitlab"
@@ -11444,7 +11370,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::ReportOfARunOpensReadOnly.test_closing_the_report"
     ],
@@ -11492,7 +11418,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::SpecChangesOpenAsDiffs.test_a_spec_file_changed"
     ],
@@ -11540,7 +11466,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::ReportOfASubmittedRunNamesItsChangeRequest.test_the_report_of_a_submitted_run"
     ],
@@ -11588,7 +11514,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::ReportNamesTheSpecsChangeRequestToo.test_two_change_requests"
     ],
@@ -11636,7 +11562,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::LineOfARunOnSpecsApartNamesBothChangeRequests.test_two_change_requests_on_the_line"
     ],
@@ -11684,7 +11610,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::RunHeldByItsBaseSaysSoOnItsLine.test_held_by_its_base"
     ],
@@ -11732,17 +11658,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_agent.py::TestAgent.test_resolving_the_conflict",
      "tests/test_vscode_builds.py::HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -11783,16 +11707,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_builds.py::SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "vscode.builds.015#1",
@@ -11830,6 +11752,7 @@
      "comparing again when files change",
      "the requirements, functions and tests of the work in progress, and running those tests",
      "choosing the version to compare with",
+     "saying it above the routes, in their code",
      "saying why nothing can be compared"
     ],
     "out": [
@@ -11854,7 +11777,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_no_configuration_nor_specs"
     ],
@@ -11899,7 +11822,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_several_folders",
      "tests/test_vscode_changes.py::TheChangesView.test_what_matters_is_open_and_first"
@@ -11966,7 +11889,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_a_folder_opened_through_a_link",
      "tests/test_vscode_changes.py::TheChangesView.test_a_line_opens_its_code"
@@ -12012,7 +11935,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_compared_again_when_files_change"
     ],
@@ -12074,7 +11997,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_what_cannot_be_compared_is_said"
     ],
@@ -12119,7 +12042,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_the_version_to_compare_with"
     ],
@@ -12164,7 +12087,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_specs_kept_apart",
      "tests/test_vscode_changes.py::TheChangesView.test_the_work_in_progress"
@@ -12172,7 +12095,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.changes.007#1",
@@ -12210,17 +12133,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_changes.py::TheChangesView.test_the_tests_to_run",
      "tests/test_vscode_extension.py::TheTestsOfMyChanges.test_run_or_copied"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "vscode.changes.008#1",
@@ -12244,6 +12165,136 @@
    ]
   },
   {
+   "id": "vscode.changes.009",
+   "type": "requirement",
+   "title": "Said above the route, in its code",
+   "source": "openspec/specs/vscode/changes/spec.md:152",
+   "capability": "cap.vscode.changes",
+   "module": "vscode",
+   "status": "confirmed",
+   "conformance": "up to date",
+   "feature": "code",
+   "statement": "When a file diloom reads is open, the system SHALL write above each of its routes the change touches, over its decorators, what the Changes view says of it (guard, new route, path or verb, response), with the routes concerned and the file before and after a click away, and SHALL make the comparison this needs without the view being opened. It SHALL write nothing, and compare nothing for it, when the `diloom.changesInCode` setting is off.",
+   "text": "### Requirement: Said above the route, in its code\n`vscode.changes.009` · **confirmed** · code\n\nWhen a file diloom reads is open, the system SHALL write above each of its routes the change touches, over its decorators, what the Changes view says of it (guard, new route, path or verb, response), with the routes concerned and the file before and after a click away, and SHALL make the comparison this needs without the view being opened. It SHALL write nothing, and compare nothing for it, when the `diloom.changesInCode` setting is off.\n\n- Code: `editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses`, `editors/vscode/src/lenses.ts::saidOf`, `editors/vscode/src/lenses.ts::aboveDecorators`, `editors/vscode/src/changes.ts::ChangesTree.latest`\n- Tests: `tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route`, `tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code`, `tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing`\n- Roles: `role.developer`\n\n#### Scenario: A guard removed\n- **GIVEN** a route whose guard the change removes\n- **WHEN** the developer opens its file, the diloom side bar closed\n- **THEN** the line above its decorators says that it lost every guard, and which one\n\n#### Scenario: A route gone\n- **GIVEN** a route the change removes\n- **WHEN** its file is open\n- **THEN** nothing is written in the code: the view lists it",
+   "basis": "inferred",
+   "proof": {
+    "result": "passed",
+    "date": "2027-01-01",
+    "tests": [
+     "tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing",
+     "tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code",
+     "tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route"
+    ],
+    "state": "current",
+    "changed": []
+   },
+   "proof_level": "played"
+  },
+  {
+   "id": "vscode.changes.009#1",
+   "type": "scenario",
+   "title": "A guard removed",
+   "source": "openspec/specs/vscode/changes/spec.md:161",
+   "requirement": "vscode.changes.009",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a route whose guard the change removes"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the developer opens its file, the diloom side bar closed"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the line above its decorators says that it lost every guard, and which one"
+    }
+   ]
+  },
+  {
+   "id": "vscode.changes.009#2",
+   "type": "scenario",
+   "title": "A route gone",
+   "source": "openspec/specs/vscode/changes/spec.md:166",
+   "requirement": "vscode.changes.009",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a route the change removes"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "its file is open"
+    },
+    {
+     "keyword": "THEN",
+     "text": "nothing is written in the code: the view lists it"
+    }
+   ]
+  },
+  {
+   "id": "vscode.changes.010",
+   "type": "requirement",
+   "title": "Never above the wrong route",
+   "source": "openspec/specs/vscode/changes/spec.md:172",
+   "capability": "cap.vscode.changes",
+   "module": "vscode",
+   "status": "confirmed",
+   "conformance": "up to date",
+   "feature": "code",
+   "statement": "While a file is edited after the comparison, the system SHALL keep what it says above the same route, and SHALL say nothing of a route that stands among the lines being edited until the file is compared again.",
+   "text": "### Requirement: Never above the wrong route\n`vscode.changes.010` · **confirmed** · code\n\nWhile a file is edited after the comparison, the system SHALL keep what it says above the same route, and SHALL say nothing of a route that stands among the lines being edited until the file is compared again.\n\n- Code: `editors/vscode/src/lenses.ts::follow`, `editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses`\n- Tests: `tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited`\n- Roles: `role.developer`\n\n#### Scenario: Lines added above\n- **GIVEN** a route said to have lost its guard\n- **WHEN** the developer adds an import at the top of the file, without saving\n- **THEN** the line stays above that route\n\n#### Scenario: The guard put back\n- **WHEN** the developer edits the route itself\n- **THEN** the line goes, until the file is saved and compared again",
+   "basis": "inferred",
+   "proof": {
+    "result": "passed",
+    "date": "2027-01-01",
+    "tests": [
+     "tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited"
+    ],
+    "state": "current",
+    "changed": []
+   },
+   "proof_level": "passed"
+  },
+  {
+   "id": "vscode.changes.010#1",
+   "type": "scenario",
+   "title": "Lines added above",
+   "source": "openspec/specs/vscode/changes/spec.md:181",
+   "requirement": "vscode.changes.010",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a route said to have lost its guard"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the developer adds an import at the top of the file, without saving"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the line stays above that route"
+    }
+   ]
+  },
+  {
+   "id": "vscode.changes.010#2",
+   "type": "scenario",
+   "title": "The guard put back",
+   "source": "openspec/specs/vscode/changes/spec.md:186",
+   "requirement": "vscode.changes.010",
+   "steps": [
+    {
+     "keyword": "WHEN",
+     "text": "the developer edits the route itself"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the line goes, until the file is saved and compared again"
+    }
+   ]
+  },
+  {
    "id": "cap.vscode.extension",
    "type": "capability",
    "title": "VS Code extension commands",
@@ -12255,6 +12306,7 @@
     "in": [
      "resolution of the diloom command and its arguments",
      "language server lifecycle per spec project",
+     "installation of the diloom command",
      "first steps and messages",
      "set up and link of a specs folder to a code folder",
      "unit extraction and split proposals",
@@ -12282,12 +12334,12 @@
    "status": "confirmed",
    "conformance": "up to date",
    "feature": "CLI resolution",
-   "statement": "The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.",
-   "text": "### Requirement: Resolve the diloom command\n`vscode.extension.001` · **confirmed** · CLI resolution\n\nThe system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.\n\n- Code: `editors/vscode/src/extension.ts::findCommand`, `editors/vscode/src/extension.ts::cli`, `editors/vscode/src/extension.ts::cliArgs`, `editors/vscode/src/extension.ts::commandLine`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_resolved`\n- Roles: `role.developer`, `role.system`\n\n#### Scenario: bare name in PATH\n- **GIVEN** diloom.path is empty and diloom is in ~/.local/bin\n- **WHEN** a command runs\n- **THEN** ~/.local/bin/diloom is used with --repo and --spec-root appended\n\n#### Scenario: command with prefix\n- **GIVEN** diloom.path is `uvx diloom`\n- **WHEN** a command runs\n- **THEN** uvx is executed with diloom as first argument\n\n#### Scenario: explicit path missing\n- **GIVEN** diloom.path is /opt/x/diloom and the file does not exist\n- **WHEN** the command is resolved\n- **THEN** it is reported as not found",
+   "statement": "The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin, /usr/local/bin and the folder where the extension installs it (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.",
+   "text": "### Requirement: Resolve the diloom command\n`vscode.extension.001` · **confirmed** · CLI resolution\n\nThe system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin, /usr/local/bin and the folder where the extension installs it (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.\n\n- Code: `editors/vscode/src/extension.ts::findCommand`, `editors/vscode/src/extension.ts::everywhere`, `editors/vscode/src/extension.ts::cli`, `editors/vscode/src/extension.ts::cliArgs`, `editors/vscode/src/extension.ts::commandLine`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_resolved`\n- Roles: `role.developer`, `role.system`\n\n#### Scenario: bare name in PATH\n- **GIVEN** diloom.path is empty and diloom is in ~/.local/bin\n- **WHEN** a command runs\n- **THEN** ~/.local/bin/diloom is used with --repo and --spec-root appended\n\n#### Scenario: command with prefix\n- **GIVEN** diloom.path is `uvx diloom`\n- **WHEN** a command runs\n- **THEN** uvx is executed with diloom as first argument\n\n#### Scenario: explicit path missing\n- **GIVEN** diloom.path is /opt/x/diloom and the file does not exist\n- **WHEN** the command is resolved\n- **THEN** it is reported as not found",
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_resolved"
     ],
@@ -12296,7 +12348,7 @@
    },
    "proof_level": "passed",
    "validation": {
-    "product.diloom": "validated"
+    "product.diloom": "to_review"
    },
    "technical": true
   },
@@ -12378,7 +12430,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_lsp.py::TestLsp.test_whether_it_can_start",
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_one_language_server_per_project"
@@ -12491,16 +12543,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_projects_are_found_again_and_watched"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -12563,17 +12613,15 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_setup_that_fails_says_why",
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_setting_up_specs"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12656,16 +12704,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_linking_a_specs_folder"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -12727,16 +12773,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_project_of_a_command"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -12798,16 +12842,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -12912,16 +12954,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_extracting_a_unit"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13023,7 +13063,7 @@
    "statement": "The system SHALL on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units (and report an error, assigning nothing, when no product file was written); on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and say where the units are now and offer to rebuild the site, since maps change only after a rebuild.",
    "text": "### Requirement: Create a product and move units to it\n`vscode.extension.009` · **assumed** · Products and journeys\n\nThe system SHALL on `diloom.newProduct`, ask a non-empty title, run `product new`, open the written file and refresh the units (and report an error, assigning nothing, when no product file was written); on `diloom.moveToProduct`, take the selected units of one project (or ask for units), offer existing products, a new product or no product, run `product assign` (with --none for no product), refresh, and say where the units are now and offer to rebuild the site, since maps change only after a rebuild.\n\n- Code: `editors/vscode/src/extension.ts::activate`\n- Roles: `role.product-owner`\n\n#### Scenario: move to existing\n- **GIVEN** two units are selected\n- **WHEN** the user picks product Reservation files\n- **THEN** `product assign product.reservation-files a b` runs and a message offers Build the Site\n\n#### Scenario: no product\n- **GIVEN** a unit is selected\n- **WHEN** the user picks No product\n- **THEN** `product assign --none <unit>` runs",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13085,16 +13125,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_a_product_map_opens_in_the_site"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13154,7 +13192,7 @@
    "statement": "The system SHALL on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` then the request sent to the assistant, or `--collect` then graph, saying when the journeys are there; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view.",
    "text": "### Requirement: Draft and create journeys\n`vscode.extension.011` · **assumed** · Products and journeys\n\nThe system SHALL on `diloom.draftJourneys`, pick a product, refuse with a warning when it has no requirement, then on modal choice run `journeys draft <id> --run` then graph, `--delegate` then the request sent to the assistant, or `--collect` then graph, saying when the journeys are there; on `diloom.newJourney`, pick a product, a role and a non-empty task title, run `journeys new`, open the written file and refresh the Journeys view.\n\n- Code: `editors/vscode/src/extension.ts::activate`\n- Roles: `role.product-owner`\n\n#### Scenario: no requirement\n- **GIVEN** the chosen product has 0 requirements\n- **WHEN** draft journeys runs\n- **THEN** a warning says to extract its units first\n\n#### Scenario: new journey\n- **GIVEN** product reservations and role role.agent are picked with title Review a reservation file\n- **WHEN** the user confirms\n- **THEN** `journeys new` runs and the written journey opens at line 1",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13214,7 +13252,7 @@
    "statement": "The system SHALL on `diloom.findRequirement`, say why when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped).",
    "text": "### Requirement: Find and open requirements\n`vscode.extension.012` · **assumed** · Requirement navigation\n\nThe system SHALL on `diloom.findRequirement`, say why when no graph is loaded, else list every requirement with an icon (error if contradictory, warning if suspect, pass if confirmed), searchable on title and statement, and open the chosen one in the panel; on `diloom.openRequirement`, show the requirement at the given spec line in the panel with the active code artifact as context, or just open the location when none is found; openSpec and openLocation open the file at the line (1-based, clamped).\n\n- Code: `editors/vscode/src/extension.ts::openLocation`, `editors/vscode/src/extension.ts::activeFile`, `editors/vscode/src/extension.ts::activate`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: no graph\n- **GIVEN** no project has a graph\n- **WHEN** find requirement runs\n- **THEN** a message shows why no specs can be read\n\n#### Scenario: found\n- **GIVEN** graphs are loaded\n- **WHEN** the user picks a requirement\n- **THEN** the requirement panel shows it",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13276,16 +13314,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -13368,16 +13404,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_badge_counts_staged_requirements"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "to_review"
    },
@@ -13440,14 +13474,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_what_is_found_before_anything_is_written"
     ],
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.extension.015#1",
@@ -13501,22 +13535,20 @@
    "status": "confirmed",
    "conformance": "up to date",
    "feature": "Project setup",
-   "statement": "The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, give the install command, open the guide or let the user choose the file of the command, and find by itself a command installed while the editor is open.",
-   "text": "### Requirement: First steps, from the command to a requirement read\n`vscode.extension.016` · **confirmed** · Project setup\n\nThe system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, give the install command, open the guide or let the user choose the file of the command, and find by itself a command installed while the editor is open.\n\n- Code: `editors/vscode/src/extension.ts::commandMissing`, `editors/vscode/src/extension.ts::activate`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete`\n- Roles: `role.developer`\n\n#### Scenario: installed meanwhile\n- **GIVEN** an editor opened before diloom was installed\n- **WHEN** the user installs it in a terminal\n- **THEN** the views read the code within seconds, without a restart\n\n#### Scenario: chosen by hand\n- **GIVEN** the command is in a folder diloom does not look in\n- **WHEN** the user sets up the specs and chooses its file\n- **THEN** diloom.path holds it and the setup goes on",
+   "statement": "The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.",
+   "text": "### Requirement: First steps, from the command to a requirement read\n`vscode.extension.016` · **confirmed** · Project setup\n\nThe system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.\n\n- Code: `editors/vscode/src/extension.ts::commandMissing`, `editors/vscode/src/extension.ts::activate`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete`\n- Roles: `role.developer`\n\n#### Scenario: installed meanwhile\n- **GIVEN** an editor opened before diloom was installed\n- **WHEN** the user installs it in a terminal\n- **THEN** the views read the code within seconds, without a restart\n\n#### Scenario: chosen by hand\n- **GIVEN** the command is in a folder diloom does not look in\n- **WHEN** the user sets up the specs and chooses its file\n- **THEN** diloom.path holds it and the setup goes on",
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing",
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "vscode.extension.016#1",
@@ -13575,16 +13607,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_end_of_an_extraction"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "played"
   },
   {
    "id": "vscode.extension.017#1",
@@ -13643,7 +13673,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_say.py::TheVoiceOfTheExtension.test_every_message_goes_through_one_module",
      "tests/test_vscode_say.py::TheVoiceOfTheExtension.test_the_reason_of_a_failure"
@@ -13687,7 +13717,16 @@
    "statement": "The system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.",
    "text": "### Requirement: Help a click away\n`vscode.extension.019` · **confirmed** · Messages\n\nThe system SHALL offer, in the menu of every view, the first steps, the documentation and the report of a problem, which opens in the browser an issue holding the versions of the extension, the command, the editor and the system and nothing of the project; and lead from the message of a missing command to its troubleshooting.\n\n- Code: `editors/vscode/src/help.ts::openDocs`, `editors/vscode/src/help.ts::reportProblem`, `editors/vscode/src/extension.ts::commandMissing`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: a problem to report\n- **GIVEN** a project open in the editor\n- **WHEN** the user picks \"Report a problem…\" in the menu of a view\n- **THEN** a new issue opens with the versions filled in, and is sent only when the user submits it",
    "basis": "inferred",
-   "proof_level": "tested"
+   "proof": {
+    "result": "passed",
+    "date": "2027-01-01",
+    "tests": [
+     "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help"
+    ],
+    "state": "current",
+    "changed": []
+   },
+   "proof_level": "passed"
   },
   {
    "id": "vscode.extension.019#1",
@@ -13707,6 +13746,94 @@
     {
      "keyword": "THEN",
      "text": "a new issue opens with the versions filled in, and is sent only when the user submits it"
+    }
+   ]
+  },
+  {
+   "id": "vscode.extension.020",
+   "type": "requirement",
+   "title": "The command installed from the editor",
+   "source": "openspec/specs/vscode/extension/spec.md:413",
+   "capability": "cap.vscode.extension",
+   "module": "vscode",
+   "status": "confirmed",
+   "conformance": "up to date",
+   "feature": "Project setup",
+   "statement": "The system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.",
+   "text": "### Requirement: The command installed from the editor\n`vscode.extension.020` · **confirmed** · Project setup\n\nThe system SHALL on `diloom.install`, offered by each view and message that misses the command, show what will run and run it only once the user agreed: `uv tool install` when uv is there, else `pipx install`, else a Python 3.10 or later into a folder of the extension, where the command is then also looked for; never from the open folder; the output in the diloom channel, with a way to cancel. It SHALL then read the code without a restart, keep in `diloom.path` the file of a command put where it does not look, and say why when it fails, leaving no half installation and keeping the one that worked; when none of the three is there, say so and open the page of uv.\n\n- Code: `editors/vscode/src/install.ts::findWay`, `editors/vscode/src/install.ts::install`, `editors/vscode/src/install.ts::ownBin`, `editors/vscode/src/extension.ts::activate`, `editors/vscode/src/extension.ts::commandMissing`\n- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install`\n- Roles: `role.developer`\n\n#### Scenario: uv is there\n- **GIVEN** an editor without the diloom command, on a computer that has uv\n- **WHEN** the user clicks Install the diloom command and agrees\n- **THEN** the views read the code, without a terminal nor a restart\n\n#### Scenario: no network\n- **GIVEN** a computer without network\n- **WHEN** the installation fails\n- **THEN** a message gives the reason, the details and the command to copy\n\n#### Scenario: nothing to install with\n- **GIVEN** neither uv, pipx nor a recent Python\n- **WHEN** the user clicks Install the diloom command\n- **THEN** nothing is installed and the page that gives uv is offered",
+   "basis": "inferred",
+   "proof": {
+    "result": "passed",
+    "date": "2027-01-01",
+    "tests": [
+     "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor",
+     "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install"
+    ],
+    "state": "current",
+    "changed": []
+   },
+   "proof_level": "passed"
+  },
+  {
+   "id": "vscode.extension.020#1",
+   "type": "scenario",
+   "title": "uv is there",
+   "source": "openspec/specs/vscode/extension/spec.md:422",
+   "requirement": "vscode.extension.020",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "an editor without the diloom command, on a computer that has uv"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the user clicks Install the diloom command and agrees"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the views read the code, without a terminal nor a restart"
+    }
+   ]
+  },
+  {
+   "id": "vscode.extension.020#2",
+   "type": "scenario",
+   "title": "no network",
+   "source": "openspec/specs/vscode/extension/spec.md:427",
+   "requirement": "vscode.extension.020",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a computer without network"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the installation fails"
+    },
+    {
+     "keyword": "THEN",
+     "text": "a message gives the reason, the details and the command to copy"
+    }
+   ]
+  },
+  {
+   "id": "vscode.extension.020#3",
+   "type": "scenario",
+   "title": "nothing to install with",
+   "source": "openspec/specs/vscode/extension/spec.md:432",
+   "requirement": "vscode.extension.020",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "neither uv, pipx nor a recent Python"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the user clicks Install the diloom command"
+    },
+    {
+     "keyword": "THEN",
+     "text": "nothing is installed and the page that gives uv is offered"
     }
    ]
   },
@@ -13750,7 +13877,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_nodes_indexed_by_type"
     ],
@@ -13820,7 +13947,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_traceability_edges_indexed"
     ],
@@ -13911,7 +14038,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_stable_ordering"
     ],
@@ -13981,7 +14108,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_module_ordering"
     ],
@@ -14051,7 +14178,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_node_locations"
     ],
@@ -14262,7 +14389,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_graph.py::TheGraphTheExtensionReads.test_suspect_detection"
     ],
@@ -14376,7 +14503,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_journeys.py::TheJourneysView.test_the_inventory_loaded_once_and_cached"
     ],
@@ -14441,12 +14568,12 @@
    "status": "confirmed",
    "conformance": "up to date",
    "feature": "Inventory loading",
-   "statement": "The system SHALL cache and show a single info message instead of the tree: that diloom is not installed, opening the first steps when clicked, or that the journeys could not be read, with the reason.",
-   "text": "### Requirement: CLI failures shown as a message node\n`vscode.journeys.002` · **confirmed** · Inventory loading\n\nThe system SHALL cache and show a single info message instead of the tree: that diloom is not installed, opening the first steps when clicked, or that the journeys could not be read, with the reason.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.load`, `editors/vscode/src/journeys.ts::JourneysTree.productsOf`, `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Tests: `tests/test_vscode_journeys.py::TheJourneysView.test_what_fails_is_said_in_the_view`\n- Roles: `role.developer`\n\n#### Scenario: no CLI\n- **GIVEN** diloom is not installed and diloom.path is unset\n- **WHEN** the Journeys view opens\n- **THEN** one info node says diloom is not installed and opens the first steps\n\n#### Scenario: CLI error\n- **GIVEN** diloom exits with an error\n- **WHEN** the Journeys view opens\n- **THEN** one info node says the journeys could not be read, with the last stderr line",
+   "statement": "The system SHALL cache and show a single info message instead of the tree: that the diloom command is to be installed, which a click does, or that the journeys could not be read, with the reason.",
+   "text": "### Requirement: CLI failures shown as a message node\n`vscode.journeys.002` · **confirmed** · Inventory loading\n\nThe system SHALL cache and show a single info message instead of the tree: that the diloom command is to be installed, which a click does, or that the journeys could not be read, with the reason.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.load`, `editors/vscode/src/journeys.ts::JourneysTree.productsOf`, `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Tests: `tests/test_vscode_journeys.py::TheJourneysView.test_what_fails_is_said_in_the_view`\n- Roles: `role.developer`\n\n#### Scenario: no CLI\n- **GIVEN** diloom is not installed and diloom.path is unset\n- **WHEN** the Journeys view opens\n- **THEN** one info node offers to install the diloom command\n\n#### Scenario: CLI error\n- **GIVEN** diloom exits with an error\n- **WHEN** the Journeys view opens\n- **THEN** one info node says the journeys could not be read, with the last stderr line",
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_journeys.py::TheJourneysView.test_what_fails_is_said_in_the_view"
     ],
@@ -14475,7 +14602,7 @@
     },
     {
      "keyword": "THEN",
-     "text": "one info node says diloom is not installed and opens the first steps"
+     "text": "one info node offers to install the diloom command"
     }
    ]
   },
@@ -14515,7 +14642,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_journeys.py::TheJourneysView.test_a_refresh_runs_the_cli_again"
     ],
@@ -14564,7 +14691,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_journeys.py::TheJourneysView.test_the_root_and_the_levels_below"
     ],
@@ -14631,7 +14758,7 @@
    "statement": "The system SHALL list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last \"In no product\" node holding them; when the inventory has no product, show the message \"No product yet: create one in the Specs view.\".",
    "text": "### Requirement: Products listed with an \"In no product\" group for orphan journeys\n`vscode.journeys.005` · **assumed** · Product tree\n\nThe system SHALL list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last \"In no product\" node holding them; when the inventory has no product, show the message \"No product yet: create one in the Specs view.\".\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.productsOf`, `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: orphans\n- **GIVEN** a product with two journeys and one journey without product\n- **WHEN** the project expands\n- **THEN** the product node and an \"In no product\" node with one journey are shown\n\n#### Scenario: no product\n- **GIVEN** an inventory with no product\n- **WHEN** the project expands\n- **THEN** {'the message \"No product yet': 'create one in the Specs view.\" is shown'}",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -14691,7 +14818,7 @@
    "statement": "The system SHALL label a product node with its title and \"<n> journey(s) · <met>/<requirements> requirements met\", adding \"· <k> technical\" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled \"<n> journey(s)\" with a question icon and a tooltip asking to set `product:` in the front matter.",
    "text": "### Requirement: Product coverage label and warning color\n`vscode.journeys.006` · **assumed** · Product tree\n\nThe system SHALL label a product node with its title and \"<n> journey(s) · <met>/<requirements> requirements met\", adding \"· <k> technical\" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled \"<n> journey(s)\" with a question icon and a tooltip asking to set `product:` in the front matter.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: low coverage\n- **GIVEN** a product with 10 requirements of which 3 are met\n- **WHEN** the tree shows it\n- **THEN** the description reads \"... 3/10 requirements met\" and the icon is yellow\n\n#### Scenario: no requirement\n- **GIVEN** a product whose units are not extracted\n- **WHEN** the tree shows it\n- **THEN** the tooltip says to extract its units first",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -14751,7 +14878,7 @@
    "statement": "The system SHALL label a journey with its title and \"<role or 'no role'> · <n> step(s)\", appending \"· draft\" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.",
    "text": "### Requirement: Journey node shows role, step count and draft state and opens the file\n`vscode.journeys.007` · **assumed** · Journey and step nodes\n\nThe system SHALL label a journey with its title and \"<role or 'no role'> · <n> step(s)\", appending \"· draft\" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.\n\n- Code: `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: draft journey\n- **GIVEN** a draft journey of role customer with 3 steps\n- **WHEN** the tree shows it\n- **THEN** the description reads \"customer · 3 steps · draft\"\n\n#### Scenario: open\n- **GIVEN** a journey node\n- **WHEN** the user clicks it\n- **THEN** the journey file opens at line 1",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -14813,7 +14940,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_journeys.py::TheJourneysView.test_a_step_shows_what_it_cites"
     ],
@@ -14989,7 +15116,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_sheet.py::TheRequirementSheet.test_the_history_and_back"
     ],
@@ -15079,7 +15206,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_sheet.py::TheRequirementSheet.test_renders_follow_the_model_and_only_the_latest_is_kept"
     ],
@@ -15332,7 +15459,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_sheet.py::TheRequirementSheet.test_the_tabs_of_an_artifact_and_its_context"
     ],
@@ -15498,7 +15625,7 @@
    "statement": "The system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.",
    "text": "### Requirement: Ask the assistant about the requirement\n`vscode.panel.009` · **assumed** · Panel actions\n\nThe system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.\n\n- Code: `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/panel.ts::RequirementPanel.ask`, `editors/vscode/src/panel.ts::sheet`\n- Roles: `role.developer`\n\n#### Scenario: ask\n- **GIVEN** the panel shows R1 and an action applies\n- **WHEN** the user clicks that action\n- **THEN** a prompt about R1 is sent to the coding assistant\n\n#### Scenario: missing requirement\n- **GIVEN** the requirement is no longer in the graph\n- **WHEN** an ask message arrives\n- **THEN** nothing is sent",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -15560,7 +15687,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_sheet.py::TheRequirementSheet.test_uncommitted_changes_and_the_drift_check"
     ],
@@ -15629,7 +15756,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_sheet.py::TheRequirementSheet.test_the_html_is_escaped_and_the_page_locked"
     ],
@@ -15695,22 +15822,23 @@
    "conformance": "up to date",
    "feature": "Navigation",
    "statement": "When the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.",
-   "text": "### Requirement: What the sheet opens takes the focus\n`vscode.panel.012` · **confirmed** · Navigation\n\nWhen the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.\n\n- Code: `editors/vscode/src/reveal.ts::revealAt`, `editors/vscode/src/reveal.ts::stolen`, `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/extension.ts::openLocation`\n- Tests: `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`\n\n#### Scenario: open in spec\n- **GIVEN** the sheet of a requirement\n- **WHEN** the developer clicks Open in spec\n- **THEN** the spec is the active editor, its cursor on the heading of the requirement, and the status bar reads its line",
+   "text": "### Requirement: What the sheet opens takes the focus\n`vscode.panel.012` · **confirmed** · Navigation\n\nWhen the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.\n\n- Code: `editors/vscode/src/reveal.ts::revealAt`, `editors/vscode/src/reveal.ts::stolen`, `editors/vscode/src/panel.ts::RequirementPanel.receive`, `editors/vscode/src/extension.ts::openLocation`\n- Tests: `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`, `tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front`\n\n#### Scenario: open in spec\n- **GIVEN** the sheet of a requirement\n- **WHEN** the developer clicks Open in spec\n- **THEN** the spec is the active editor, its cursor on the heading of the requirement, and the status bar reads its line\n\n#### Scenario: the window back in front\n- **GIVEN** a link of the sheet just clicked\n- **WHEN** the window of VS Code comes back to the front and the sheet becomes the active tab\n- **THEN** the file opened is made the active editor again",
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec",
      "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code",
-     "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice"
+     "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice",
+     "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front"
     ],
     "state": "current",
     "changed": []
    },
    "proof_level": "passed",
    "validation": {
-    "product.diloom": "validated"
+    "product.diloom": "to_review"
    }
   },
   {
@@ -15731,6 +15859,27 @@
     {
      "keyword": "THEN",
      "text": "the spec is the active editor, its cursor on the heading of the requirement, and the status bar reads its line"
+    }
+   ]
+  },
+  {
+   "id": "vscode.panel.012#2",
+   "type": "scenario",
+   "title": "the window back in front",
+   "source": "openspec/specs/vscode/panel/spec.md:256",
+   "requirement": "vscode.panel.012",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a link of the sheet just clicked"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the window of VS Code comes back to the front and the sheet becomes the active tab"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the file opened is made the active editor again"
     }
    ]
   },
@@ -15770,7 +15919,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_spec_root_setting_wins"
     ],
@@ -15819,7 +15968,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_linked_spec_folders"
     ],
@@ -15909,7 +16058,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_workspace_folders_else_a_search"
     ],
@@ -15979,7 +16128,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_code_root_from_the_config"
     ],
@@ -16049,7 +16198,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_name_and_graph_of_a_project"
     ],
@@ -16097,7 +16246,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_a_graph_that_cannot_be_read"
     ],
@@ -16227,7 +16376,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_the_applications_of_a_folder"
     ],
@@ -16292,7 +16441,7 @@
    "statement": "The system SHALL start every requirement request with its id, title and status (unknown when missing), its spec file and line relative to the code root, its statement (\"(none)\" when missing), then its contradiction lines, suspect lines, scenarios as \"keyword text\" steps, linked code with path, lines, symbol and kind, and linked tests, saying \"No code is linked to it yet.\" or \"No test verifies it yet.\" when there are none.",
    "text": "### Requirement: Request carries the requirement context\n`vscode.prompts.001` · **assumed** · Request context\n\nThe system SHALL start every requirement request with its id, title and status (unknown when missing), its spec file and line relative to the code root, its statement (\"(none)\" when missing), then its contradiction lines, suspect lines, scenarios as \"keyword text\" steps, linked code with path, lines, symbol and kind, and linked tests, saying \"No code is linked to it yet.\" or \"No test verifies it yet.\" when there are none.\n\n- Code: `editors/vscode/src/prompts.ts::buildPrompt`\n- Roles: `role.developer`, `role.system`\n\n#### Scenario: requirement without links\n- **GIVEN** a requirement has no linked code nor test\n- **WHEN** a request is built\n- **THEN** it says no code is linked yet and no test verifies it yet\n\n#### Scenario: requirement with suspects\n- **GIVEN** a requirement has two suspect lines\n- **WHEN** a request is built\n- **THEN** a \"Suspect\" section lists both lines",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    },
@@ -16355,7 +16504,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_suspect_action_asks_to_settle_each_suspect"
     ],
@@ -16401,7 +16550,7 @@
    "statement": "The system SHALL ask, for the test action, to write and run a test following the scenarios and the existing test conventions, to stop and report instead of changing the code when the requirement is not met, then to update the spec, rebuild the graph and add the test to the requirement's links.",
    "text": "### Requirement: Test action asks for a test without changing the code\n`vscode.prompts.003` · **assumed** · Action prompts\n\nThe system SHALL ask, for the test action, to write and run a test following the scenarios and the existing test conventions, to stop and report instead of changing the code when the requirement is not met, then to update the spec, rebuild the graph and add the test to the requirement's links.\n\n- Code: `editors/vscode/src/prompts.ts::buildPrompt`\n- Roles: `role.developer`\n\n#### Scenario: test request\n- **GIVEN** a requirement has scenarios\n- **WHEN** the test action is chosen\n- **THEN** the request asks for a test following them and forbids changing the code",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -16442,7 +16591,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_confirm_action_checks_the_statement_against_the_code"
     ],
@@ -16490,7 +16639,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_explain_action_edits_nothing"
     ],
@@ -16538,7 +16687,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_spec_update_depends_on_a_known_location"
     ],
@@ -16587,7 +16736,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_prompts.py::RequestsToTheAssistant.test_the_drift_request_lists_every_pending_request"
     ],
@@ -16634,7 +16783,7 @@
    "statement": "The system SHALL always copy the request to the clipboard, then when the diloom.assistant setting is \"claude-code\" (the default) and the anthropic.claude-code extension is installed open it in Claude Code and show \"diloom: request sent to Claude Code (also in the clipboard)\" for 4 seconds, and otherwise, or when opening Claude Code fails, show \"diloom: the request is copied: paste it into your coding assistant.\".",
    "text": "### Requirement: Requests go to Claude Code or the clipboard\n`vscode.prompts.008` · **assumed** · Request delivery\n\nThe system SHALL always copy the request to the clipboard, then when the diloom.assistant setting is \"claude-code\" (the default) and the anthropic.claude-code extension is installed open it in Claude Code and show \"diloom: request sent to Claude Code (also in the clipboard)\" for 4 seconds, and otherwise, or when opening Claude Code fails, show \"diloom: the request is copied: paste it into your coding assistant.\".\n\n- Code: `editors/vscode/src/prompts.ts::sendToAssistant`\n- Roles: `role.developer`\n\n#### Scenario: Claude Code installed\n- **GIVEN** the assistant setting is claude-code and the extension is installed\n- **WHEN** a request is sent\n- **THEN** it opens in Claude Code and is also in the clipboard\n\n#### Scenario: other assistant\n- **GIVEN** the assistant setting names another assistant\n- **WHEN** a request is sent\n- **THEN** it is copied and the user is told to paste it\n\n#### Scenario: opening fails\n- **GIVEN** Claude Code is installed but its open command throws\n- **WHEN** a request is sent\n- **THEN** the user is told the request was copied",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -16740,7 +16889,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_one_estimate_cached_and_shared"
     ],
@@ -16784,12 +16933,12 @@
    "status": "confirmed",
    "conformance": "up to date",
    "feature": "Estimate loading",
-   "statement": "The system SHALL cache and show one message instead of units: that diloom is not installed, opening the first steps when clicked; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.",
-   "text": "### Requirement: CLI failures shown as a message node\n`vscode.units.002` · **confirmed** · Estimate loading\n\nThe system SHALL cache and show one message instead of units: that diloom is not installed, opening the first steps when clicked; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.load`, `editors/vscode/src/units.ts::UnitsTree.unitsOf`, `editors/vscode/src/units.ts::UnitsTree.getTreeItem`\n- Tests: `tests/test_vscode_units.py::TheUnitsView.test_what_fails_is_said_in_the_view`\n- Roles: `role.developer`\n\n#### Scenario: no CLI\n- **GIVEN** diloom is not installed\n- **WHEN** the Specs view opens\n- **THEN** an info node says diloom is not installed and opens the first steps\n\n#### Scenario: no unit\n- **GIVEN** a config without units\n- **WHEN** the Specs view opens\n- **THEN** a line asks to name the folders to describe and opens the file",
+   "statement": "The system SHALL cache and show one message instead of units: that the diloom command is to be installed, which a click does; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.",
+   "text": "### Requirement: CLI failures shown as a message node\n`vscode.units.002` · **confirmed** · Estimate loading\n\nThe system SHALL cache and show one message instead of units: that the diloom command is to be installed, which a click does; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.load`, `editors/vscode/src/units.ts::UnitsTree.unitsOf`, `editors/vscode/src/units.ts::UnitsTree.getTreeItem`\n- Tests: `tests/test_vscode_units.py::TheUnitsView.test_what_fails_is_said_in_the_view`\n- Roles: `role.developer`\n\n#### Scenario: no CLI\n- **GIVEN** diloom is not installed\n- **WHEN** the Specs view opens\n- **THEN** an info node offers to install the diloom command\n\n#### Scenario: no unit\n- **GIVEN** a config without units\n- **WHEN** the Specs view opens\n- **THEN** a line asks to name the folders to describe and opens the file",
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_what_fails_is_said_in_the_view"
     ],
@@ -16818,7 +16967,7 @@
     },
     {
      "keyword": "THEN",
-     "text": "an info node says diloom is not installed and opens the first steps"
+     "text": "an info node offers to install the diloom command"
     }
    ]
   },
@@ -16858,7 +17007,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_a_refresh_runs_the_estimate_again"
     ],
@@ -16907,7 +17056,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_units_extracted_first_then_by_size"
     ],
@@ -16955,7 +17104,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_the_root_depends_on_the_number_of_projects"
     ],
@@ -17001,7 +17150,7 @@
    "statement": "The system SHALL when products are declared, show one node per product holding the units whose product is its id, then a \"No product\" node with units whose product is missing or unknown; when no product is declared, list units flat.",
    "text": "### Requirement: Units grouped by product with a \"No product\" group\n`vscode.units.006` · **assumed** · Tree structure\n\nThe system SHALL when products are declared, show one node per product holding the units whose product is its id, then a \"No product\" node with units whose product is missing or unknown; when no product is declared, list units flat.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.getChildren`, `editors/vscode/src/units.ts::UnitsTree.unitsOf`, `editors/vscode/src/units.ts::UnitsTree.flat`\n- Roles: `role.developer`, `role.product-owner`\n\n#### Scenario: unknown product\n- **GIVEN** a unit referencing an undeclared product\n- **WHEN** the tree is shown\n- **THEN** the unit appears under \"No product\"\n\n#### Scenario: no products\n- **GIVEN** a config without products\n- **WHEN** the tree is shown\n- **THEN** units are listed flat",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -17061,7 +17210,7 @@
    "statement": "The system SHALL label a product node with its title, \"<n> unit(s)\", \"· <k> extracted\" when some are extracted and \"· vision to write\" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the \"No product\" group is collapsed with a question icon and a tooltip asking to move its units to a product.",
    "text": "### Requirement: Product node shows unit counts and flags a missing vision\n`vscode.units.007` · **assumed** · Node display\n\nThe system SHALL label a product node with its title, \"<n> unit(s)\", \"· <k> extracted\" when some are extracted and \"· vision to write\" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the \"No product\" group is collapsed with a question icon and a tooltip asking to move its units to a product.\n\n- Code: `editors/vscode/src/units.ts::UnitsTree.getTreeItem`\n- Roles: `role.product-owner`\n\n#### Scenario: no vision\n- **GIVEN** a product without vision having 3 units of which 1 extracted\n- **WHEN** the tree shows it\n- **THEN** the description reads \"3 units · 1 extracted · vision to write\" with a yellow icon\n\n#### Scenario: open product\n- **GIVEN** a product node\n- **WHEN** the user clicks it\n- **THEN** the product page opens at line 1",
    "basis": "inferred",
-   "proof_level": "anchored",
+   "proof_level": "played",
    "validation": {
     "product.diloom": "validated"
    }
@@ -17123,7 +17272,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_the_size_of_a_unit"
     ],
@@ -17192,7 +17341,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_sizes_in_compact_notation"
     ],
@@ -17261,7 +17410,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_a_unit_opens_on_its_specs"
     ],
@@ -17306,14 +17455,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_units.py::TheUnitsView.test_what_to_do_when_nothing_is_written"
     ],
     "state": "current",
     "changed": []
    },
-   "proof_level": "passed"
+   "proof_level": "played"
   },
   {
    "id": "vscode.units.011#1",
@@ -17436,7 +17585,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_a_file_belongs_to_the_deepest_project"
     ],
@@ -17506,7 +17655,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_workspace_error"
     ],
@@ -17575,7 +17724,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_specs_view"
     ],
@@ -17623,7 +17772,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_suspects_view"
     ],
@@ -17752,7 +17901,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_this_file_view_says_why_it_is_empty"
     ],
@@ -17821,7 +17970,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_items_show_counts_icons_and_tooltips"
     ],
@@ -17950,7 +18099,7 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_status_bar_speaks_when_it_has_something_to_say"
     ],
@@ -18040,16 +18189,14 @@
    "basis": "inferred",
    "proof": {
     "result": "passed",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "tests": [
      "tests/test_vscode_views.py::TheViewsOfTheExtension.test_the_views_and_their_buttons"
     ],
-    "state": "stale",
-    "changed": [
-     "code"
-    ]
+    "state": "current",
+    "changed": []
    },
-   "proof_level": "anchored"
+   "proof_level": "passed"
   },
   {
    "id": "vscode.views.011#1",
@@ -24983,8 +25130,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    240,
-    243
+    256,
+    259
    ]
   },
   {
@@ -24998,8 +25145,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    120,
-    141
+    136,
+    157
    ]
   },
   {
@@ -25013,8 +25160,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    252,
-    259
+    268,
+    277
    ]
   },
   {
@@ -25028,8 +25175,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    155,
-    168
+    171,
+    184
    ]
   },
   {
@@ -25043,8 +25190,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    182,
-    229
+    198,
+    245
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/changes.ts::ChangesTree.latest",
+   "type": "artifact",
+   "title": "ChangesTree.latest",
+   "source": "editors/vscode/src/changes.ts",
+   "kind": "method",
+   "path": "editors/vscode/src/changes.ts",
+   "symbol": "ChangesTree.latest",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    103,
+    106
    ]
   },
   {
@@ -25058,8 +25220,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    105,
-    118
+    120,
+    134
    ]
   },
   {
@@ -25073,8 +25235,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    231,
-    238
+    247,
+    254
    ]
   },
   {
@@ -25088,8 +25250,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    85,
-    91
+    93,
+    100
    ]
   },
   {
@@ -25103,8 +25265,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    143,
-    153
+    159,
+    169
    ]
   },
   {
@@ -25118,8 +25280,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    246,
-    249
+    262,
+    265
    ]
   },
   {
@@ -25133,8 +25295,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    94,
-    100
+    109,
+    115
    ]
   },
   {
@@ -25148,8 +25310,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    275,
-    281
+    293,
+    299
    ]
   },
   {
@@ -25163,8 +25325,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    286,
-    303
+    315,
+    332
    ]
   },
   {
@@ -25178,8 +25340,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    51,
-    66
+    54,
+    69
    ]
   },
   {
@@ -25193,8 +25355,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    266,
-    271
+    284,
+    289
    ]
   },
   {
@@ -25208,8 +25370,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    341,
-    999
+    350,
+    1033
    ]
   },
   {
@@ -25223,8 +25385,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    336,
-    339
+    345,
+    348
    ]
   },
   {
@@ -25238,8 +25400,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    295,
-    329
+    304,
+    338
    ]
   },
   {
@@ -25253,8 +25415,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    63,
-    70
+    71,
+    78
    ]
   },
   {
@@ -25268,8 +25430,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    72,
-    74
+    80,
+    82
    ]
   },
   {
@@ -25283,8 +25445,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    84,
-    86
+    92,
+    94
    ]
   },
   {
@@ -25298,8 +25460,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    93,
-    109
+    101,
+    118
    ]
   },
   {
@@ -25313,8 +25475,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    1001,
-    1003
+    1035,
+    1037
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/extension.ts::everywhere",
+   "type": "artifact",
+   "title": "everywhere",
+   "source": "editors/vscode/src/extension.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/extension.ts",
+   "symbol": "everywhere",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    52,
+    62
    ]
   },
   {
@@ -25328,8 +25505,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    38,
-    56
+    44,
+    49
    ]
   },
   {
@@ -25343,8 +25520,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    245,
-    257
+    254,
+    266
    ]
   },
   {
@@ -25358,8 +25535,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    260,
-    265
+    269,
+    274
    ]
   },
   {
@@ -25373,8 +25550,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    88,
-    90
+    96,
+    98
    ]
   },
   {
@@ -25388,8 +25565,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    226,
-    228
+    235,
+    237
    ]
   },
   {
@@ -25403,8 +25580,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    332,
-    334
+    341,
+    343
    ]
   },
   {
@@ -25418,8 +25595,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    216,
-    224
+    225,
+    233
    ]
   },
   {
@@ -25433,8 +25610,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    231,
-    242
+    240,
+    251
    ]
   },
   {
@@ -25448,8 +25625,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    78,
-    82
+    86,
+    90
    ]
   },
   {
@@ -25463,8 +25640,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    175,
-    194
+    184,
+    203
    ]
   },
   {
@@ -25478,8 +25655,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    203,
-    212
+    212,
+    221
    ]
   },
   {
@@ -25493,8 +25670,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    116,
-    128
+    125,
+    137
    ]
   },
   {
@@ -25508,8 +25685,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    268,
-    273
+    277,
+    282
    ]
   },
   {
@@ -25523,8 +25700,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    277,
-    287
+    286,
+    296
    ]
   },
   {
@@ -25538,8 +25715,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    130,
-    157
+    139,
+    166
    ]
   },
   {
@@ -25553,8 +25730,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    165,
-    170
+    174,
+    179
    ]
   },
   {
@@ -25568,8 +25745,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    159,
-    163
+    168,
+    172
    ]
   },
   {
@@ -25583,8 +25760,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    197,
-    200
+    206,
+    209
    ]
   },
   {
@@ -25768,6 +25945,51 @@
    ]
   },
   {
+   "id": "artifact:editors/vscode/src/install.ts::findWay",
+   "type": "artifact",
+   "title": "findWay",
+   "source": "editors/vscode/src/install.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/install.ts",
+   "symbol": "findWay",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    42,
+    59
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/install.ts::install",
+   "type": "artifact",
+   "title": "install",
+   "source": "editors/vscode/src/install.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/install.ts",
+   "symbol": "install",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    63,
+    103
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/install.ts::ownBin",
+   "type": "artifact",
+   "title": "ownBin",
+   "source": "editors/vscode/src/install.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/install.ts",
+   "symbol": "ownBin",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    26,
+    26
+   ]
+  },
+  {
    "id": "artifact:editors/vscode/src/journeys.ts::JourneysTree.constructor",
    "type": "artifact",
    "title": "JourneysTree.constructor",
@@ -25885,6 +26107,66 @@
    "lines": [
     41,
     44
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses",
+   "type": "artifact",
+   "title": "ChangeLenses.provideCodeLenses",
+   "source": "editors/vscode/src/lenses.ts",
+   "kind": "method",
+   "path": "editors/vscode/src/lenses.ts",
+   "symbol": "ChangeLenses.provideCodeLenses",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    70,
+    91
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/lenses.ts::aboveDecorators",
+   "type": "artifact",
+   "title": "aboveDecorators",
+   "source": "editors/vscode/src/lenses.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/lenses.ts",
+   "symbol": "aboveDecorators",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    48,
+    58
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/lenses.ts::follow",
+   "type": "artifact",
+   "title": "follow",
+   "source": "editors/vscode/src/lenses.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/lenses.ts",
+   "symbol": "follow",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    37,
+    45
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/lenses.ts::saidOf",
+   "type": "artifact",
+   "title": "saidOf",
+   "source": "editors/vscode/src/lenses.ts",
+   "kind": "function",
+   "path": "editors/vscode/src/lenses.ts",
+   "symbol": "saidOf",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    19,
+    34
    ]
   },
   {
@@ -26363,8 +26645,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    61,
-    81
+    63,
+    85
    ]
   },
   {
@@ -33058,6 +33340,21 @@
    ]
   },
   {
+   "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing",
+   "type": "artifact",
+   "title": "TheChangesView.test_a_failed_comparison_says_nothing",
+   "source": "tests/test_vscode_changes.py",
+   "kind": "test",
+   "path": "tests/test_vscode_changes.py",
+   "symbol": "TheChangesView.test_a_failed_comparison_says_nothing",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    321,
+    323
+   ]
+  },
+  {
    "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_a_folder_opened_through_a_link",
    "type": "artifact",
    "title": "TheChangesView.test_a_folder_opened_through_a_link",
@@ -33118,6 +33415,36 @@
    ]
   },
   {
+   "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code",
+   "type": "artifact",
+   "title": "TheChangesView.test_nothing_said_in_the_code",
+   "source": "tests/test_vscode_changes.py",
+   "kind": "test",
+   "path": "tests/test_vscode_changes.py",
+   "symbol": "TheChangesView.test_nothing_said_in_the_code",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    313,
+    319
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route",
+   "type": "artifact",
+   "title": "TheChangesView.test_said_above_the_route",
+   "source": "tests/test_vscode_changes.py",
+   "kind": "test",
+   "path": "tests/test_vscode_changes.py",
+   "symbol": "TheChangesView.test_said_above_the_route",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    273,
+    299
+   ]
+  },
+  {
    "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_several_folders",
    "type": "artifact",
    "title": "TheChangesView.test_several_folders",
@@ -33145,6 +33472,21 @@
    "lines": [
     145,
     150
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited",
+   "type": "artifact",
+   "title": "TheChangesView.test_the_line_follows_the_code_being_edited",
+   "source": "tests/test_vscode_changes.py",
+   "kind": "test",
+   "path": "tests/test_vscode_changes.py",
+   "symbol": "TheChangesView.test_the_line_follows_the_code_being_edited",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    301,
+    311
    ]
   },
   {
@@ -33233,8 +33575,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    574,
-    597
+    659,
+    682
    ]
   },
   {
@@ -33248,8 +33590,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    338,
-    348
+    339,
+    349
    ]
   },
   {
@@ -33263,8 +33605,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    458,
-    498
+    543,
+    583
    ]
   },
   {
@@ -33278,8 +33620,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    508,
-    551
+    593,
+    636
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor",
+   "type": "artifact",
+   "title": "TheActivationOfTheExtension.test_installed_from_the_editor",
+   "source": "tests/test_vscode_extension.py",
+   "kind": "test",
+   "path": "tests/test_vscode_extension.py",
+   "symbol": "TheActivationOfTheExtension.test_installed_from_the_editor",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    377,
+    413
    ]
   },
   {
@@ -33293,8 +33650,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    416,
-    437
+    501,
+    522
    ]
   },
   {
@@ -33308,8 +33665,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    158,
-    195
+    159,
+    196
    ]
   },
   {
@@ -33323,8 +33680,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    197,
-    249
+    198,
+    250
    ]
   },
   {
@@ -33338,8 +33695,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    270,
-    312
+    271,
+    313
    ]
   },
   {
@@ -33353,8 +33710,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    599,
-    648
+    684,
+    733
    ]
   },
   {
@@ -33368,8 +33725,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    350,
-    367
+    351,
+    368
    ]
   },
   {
@@ -33383,8 +33740,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    134,
-    156
+    135,
+    157
    ]
   },
   {
@@ -33398,8 +33755,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    553,
-    572
+    638,
+    657
    ]
   },
   {
@@ -33413,8 +33770,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    369,
-    386
+    454,
+    471
    ]
   },
   {
@@ -33428,8 +33785,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    388,
-    414
+    473,
+    499
    ]
   },
   {
@@ -33443,8 +33800,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    439,
-    456
+    524,
+    541
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install",
+   "type": "artifact",
+   "title": "TheActivationOfTheExtension.test_the_way_to_install",
+   "source": "tests/test_vscode_extension.py",
+   "kind": "test",
+   "path": "tests/test_vscode_extension.py",
+   "symbol": "TheActivationOfTheExtension.test_the_way_to_install",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    415,
+    452
    ]
   },
   {
@@ -33458,8 +33830,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    314,
-    336
+    315,
+    337
    ]
   },
   {
@@ -33473,8 +33845,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    666,
-    678
+    751,
+    763
    ]
   },
   {
@@ -33653,8 +34025,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    101,
-    112
+    105,
+    116
    ]
   },
   {
@@ -33668,8 +34040,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    121,
-    138
+    133,
+    150
    ]
   },
   {
@@ -33683,8 +34055,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    114,
-    119
+    118,
+    123
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front",
+   "type": "artifact",
+   "title": "WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front",
+   "source": "tests/test_vscode_panel.py",
+   "kind": "test",
+   "path": "tests/test_vscode_panel.py",
+   "symbol": "WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    125,
+    131
    ]
   },
   {
@@ -34242,15 +34629,15 @@
     "result": "passed",
     "step": 3,
     "error": "",
-    "date": "2026-12-30T22:10:05Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:01:46Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/ask-the-assistant/01-copied.png",
      "editors/vscode/e2e/out/ask-the-assistant/02-end.png"
     ],
     "code": {
-     "vscode.extension.012": "5ed339afd18e",
+     "vscode.extension.012": "9c3c337fdff8",
      "vscode.panel.004": "78626063c0d2",
      "vscode.panel.009": "1358d52185c7",
      "vscode.prompts.001": "a5056181feff",
@@ -34281,10 +34668,7 @@
      ]
     }
    ],
-   "played_on": "other code",
-   "played_changed": [
-    "vscode.extension.012"
-   ]
+   "played_on": "current"
   },
   {
    "id": "journey.describe-my-code",
@@ -34301,8 +34685,8 @@
     "result": "passed",
     "step": 4,
     "error": "",
-    "date": "2026-12-30T22:10:51Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:02:18Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/describe-my-code/01-applications.png",
@@ -34316,14 +34700,14 @@
     ],
     "code": {
      "vscode.extension.015": "bbaf29265a16",
-     "connectors.init.001": "5be0d768450f",
-     "connectors.init.002": "e072f31dfeac",
-     "vscode.extension.004": "26c58b150b5e",
+     "connectors.init.001": "8737c5276ff5",
+     "connectors.init.002": "08ea358eb135",
+     "vscode.extension.004": "1935cf4f4a97",
      "vscode.units.011": "f732b77bfd1c",
      "vscode.views.010": "a28f839fcc81",
-     "vscode.extension.008": "609c622bac79",
-     "vscode.extension.007": "92feca14d952",
-     "vscode.extension.017": "df9d6fe18cea",
+     "vscode.extension.008": "30de9ae547b9",
+     "vscode.extension.007": "fe42f71eb07c",
+     "vscode.extension.017": "51129d42520c",
      "vscode.panel.004": "78626063c0d2"
     }
    },
@@ -34359,15 +34743,7 @@
      ]
     }
    ],
-   "played_on": "other code",
-   "played_changed": [
-    "connectors.init.001",
-    "connectors.init.002",
-    "vscode.extension.004",
-    "vscode.extension.008",
-    "vscode.extension.007",
-    "vscode.extension.017"
-   ]
+   "played_on": "current"
   },
   {
    "id": "journey.find-a-requirement",
@@ -34384,8 +34760,8 @@
     "result": "passed",
     "step": 6,
     "error": "",
-    "date": "2026-12-30T22:10:14Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:02:38Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/find-a-requirement/01-side-bar.png",
@@ -34396,10 +34772,10 @@
     ],
     "code": {
      "vscode.views.001": "fadc1552eb18",
-     "vscode.units.006": "fd58fb25ef88",
+     "vscode.units.006": "cd2ab91cbeb3",
      "vscode.units.008": "0cd7e1e7bd54",
-     "vscode.journeys.005": "989be2f9f2d1",
-     "vscode.extension.012": "5ed339afd18e",
+     "vscode.journeys.005": "9dcad0f3b76f",
+     "vscode.extension.012": "9c3c337fdff8",
      "vscode.panel.001": "eda358a43b30",
      "vscode.panel.004": "78626063c0d2",
      "vscode.panel.005": "42fa72aa8e97",
@@ -34456,7 +34832,7 @@
    ],
    "played_on": "other code",
    "played_changed": [
-    "vscode.extension.012"
+    "vscode.panel.012"
    ]
   },
   {
@@ -34477,8 +34853,8 @@
     "result": "passed",
     "step": 5,
     "error": "",
-    "date": "2026-12-30T22:10:10Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:00:35Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/let-the-agent-build-a-ticket/01-waiting.png",
@@ -34489,9 +34865,9 @@
      "editors/vscode/e2e/out/let-the-agent-build-a-ticket/06-end.png"
     ],
     "code": {
-     "vscode.builds.001": "5eb746c5b789",
+     "vscode.builds.001": "6b0230fdf65d",
      "agent.local.001": "9003c3312ca1",
-     "vscode.builds.002": "305ec21eb24f",
+     "vscode.builds.002": "b4183a394577",
      "agent.local.002": "b086a849960e",
      "agent.local.003": "c09cecf1f659",
      "agent.local.004": "627a5846c967",
@@ -34561,8 +34937,8 @@
     "result": "passed",
     "step": 4,
     "error": "",
-    "date": "2026-12-30T22:10:24Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:00:35Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/look-after-what-i-change/01-work.png",
@@ -34572,12 +34948,12 @@
      "editors/vscode/e2e/out/look-after-what-i-change/05-end.png"
     ],
     "code": {
-     "vscode.changes.007": "64f893fd5623",
+     "vscode.changes.007": "ea572e95fe1d",
      "review.work.001": "13ec081c205d",
-     "review.work.003": "b27a0e96f0a7",
-     "review.work.004": "3ec9e9bcb99e",
+     "review.work.003": "daed6815517c",
+     "review.work.004": "58eaaa40a7e2",
      "review.work.002": "0d118c318471",
-     "vscode.changes.008": "82af336ccf3d",
+     "vscode.changes.008": "831e0cea5d9c",
      "review.work.005": "3a1ea98b1b2d"
     }
    },
@@ -34612,12 +34988,7 @@
      ]
     }
    ],
-   "played_on": "other code",
-   "played_changed": [
-    "review.work.003",
-    "review.work.004",
-    "vscode.changes.008"
-   ]
+   "played_on": "current"
   },
   {
    "id": "journey.organise-products",
@@ -34634,8 +35005,8 @@
     "result": "passed",
     "step": 3,
     "error": "",
-    "date": "2026-12-30T22:10:38Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:00:35Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/organise-products/01-product.png",
@@ -34643,8 +35014,8 @@
      "editors/vscode/e2e/out/organise-products/03-end.png"
     ],
     "code": {
-     "vscode.extension.009": "df9d6fe18cea",
-     "vscode.units.006": "fd58fb25ef88",
+     "vscode.extension.009": "51129d42520c",
+     "vscode.units.006": "cd2ab91cbeb3",
      "vscode.units.007": "1547434309a0"
     }
    },
@@ -34669,10 +35040,7 @@
      ]
     }
    ],
-   "played_on": "other code",
-   "played_changed": [
-    "vscode.extension.009"
-   ]
+   "played_on": "current"
   },
   {
    "id": "journey.read-what-a-file-implements",
@@ -34689,8 +35057,8 @@
     "result": "passed",
     "step": 3,
     "error": "",
-    "date": "2026-12-30T22:10:26Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:01:09Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/read-what-a-file-implements/01-this-file.png",
@@ -34744,24 +35112,26 @@
     "journey": "journey.see-what-my-change-does",
     "script": "editors/vscode/e2e/journeys/see-what-my-change-does.js",
     "result": "passed",
-    "step": 4,
+    "step": 5,
     "error": "",
-    "date": "2026-12-30T22:10:36Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:01:11Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/see-what-my-change-does/01-nothing.png",
      "editors/vscode/e2e/out/see-what-my-change-does/02-changes.png",
      "editors/vscode/e2e/out/see-what-my-change-does/03-code.png",
-     "editors/vscode/e2e/out/see-what-my-change-does/04-diff.png",
-     "editors/vscode/e2e/out/see-what-my-change-does/05-end.png"
+     "editors/vscode/e2e/out/see-what-my-change-does/04-in-code.png",
+     "editors/vscode/e2e/out/see-what-my-change-does/05-diff.png",
+     "editors/vscode/e2e/out/see-what-my-change-does/06-end.png"
     ],
     "code": {
-     "vscode.changes.001": "7a7a64d2e1bc",
+     "vscode.changes.001": "9799baaccb11",
      "vscode.changes.002": "fe7e7457f755",
-     "vscode.changes.004": "ea51be9466c4",
+     "vscode.changes.004": "5fa30549f48a",
      "review.behaviour.013": "2c3c02f289fe",
-     "vscode.changes.003": "b399a1df7564"
+     "vscode.changes.003": "690d085e2e8e",
+     "vscode.changes.009": "eba65253ec58"
     }
    },
    "steps": [
@@ -34783,6 +35153,12 @@
      "text": "I click it and land on its code.",
      "requirements": [
       "vscode.changes.003"
+     ]
+    },
+    {
+     "text": "The same is written above the route, in its code.",
+     "requirements": [
+      "vscode.changes.009"
      ]
     },
     {
@@ -34809,18 +35185,18 @@
     "result": "passed",
     "step": 3,
     "error": "",
-    "date": "2026-12-30T22:10:45Z",
-    "extension": "0.11.0",
+    "date": "2027-01-01T15:01:18Z",
+    "extension": "0.1.1",
     "vscode": "1.151.1",
     "shots": [
      "editors/vscode/e2e/out/start-a-journey/01-journey.png",
      "editors/vscode/e2e/out/start-a-journey/02-end.png"
     ],
     "code": {
-     "vscode.extension.011": "df9d6fe18cea",
-     "vscode.journeys.005": "989be2f9f2d1",
-     "vscode.journeys.006": "c1714a170a6e",
-     "vscode.journeys.007": "c1714a170a6e"
+     "vscode.extension.011": "51129d42520c",
+     "vscode.journeys.005": "9dcad0f3b76f",
+     "vscode.journeys.006": "a71b229d90c2",
+     "vscode.journeys.007": "a71b229d90c2"
     }
    },
    "steps": [
@@ -34845,10 +35221,7 @@
      ]
     }
    ],
-   "played_on": "other code",
-   "played_changed": [
-    "vscode.extension.011"
-   ]
+   "played_on": "current"
   }
  ],
  "edges": [
@@ -44158,6 +44531,96 @@
    "type": "verifies"
   },
   {
+   "from": "cap.vscode.changes",
+   "to": "vscode.changes.009",
+   "type": "contains"
+  },
+  {
+   "from": "vscode.changes.009",
+   "to": "role.developer",
+   "type": "concerns"
+  },
+  {
+   "from": "vscode.changes.009",
+   "to": "vscode.changes.009#1",
+   "type": "has_scenario"
+  },
+  {
+   "from": "vscode.changes.009",
+   "to": "vscode.changes.009#2",
+   "type": "has_scenario"
+  },
+  {
+   "from": "artifact:editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses",
+   "to": "vscode.changes.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/lenses.ts::saidOf",
+   "to": "vscode.changes.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/lenses.ts::aboveDecorators",
+   "to": "vscode.changes.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/changes.ts::ChangesTree.latest",
+   "to": "vscode.changes.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route",
+   "to": "vscode.changes.009",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code",
+   "to": "vscode.changes.009",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing",
+   "to": "vscode.changes.009",
+   "type": "verifies"
+  },
+  {
+   "from": "cap.vscode.changes",
+   "to": "vscode.changes.010",
+   "type": "contains"
+  },
+  {
+   "from": "vscode.changes.010",
+   "to": "role.developer",
+   "type": "concerns"
+  },
+  {
+   "from": "vscode.changes.010",
+   "to": "vscode.changes.010#1",
+   "type": "has_scenario"
+  },
+  {
+   "from": "vscode.changes.010",
+   "to": "vscode.changes.010#2",
+   "type": "has_scenario"
+  },
+  {
+   "from": "artifact:editors/vscode/src/lenses.ts::follow",
+   "to": "vscode.changes.010",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses",
+   "to": "vscode.changes.010",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited",
+   "to": "vscode.changes.010",
+   "type": "verifies"
+  },
+  {
    "from": "product.diloom",
    "to": "cap.vscode.extension",
    "type": "has_capability"
@@ -44194,6 +44657,11 @@
   },
   {
    "from": "artifact:editors/vscode/src/extension.ts::findCommand",
+   "to": "vscode.extension.001",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/extension.ts::everywhere",
    "to": "vscode.extension.001",
    "type": "implements"
   },
@@ -45045,6 +45513,66 @@
   {
    "from": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_help",
    "to": "vscode.extension.019",
+   "type": "verifies"
+  },
+  {
+   "from": "cap.vscode.extension",
+   "to": "vscode.extension.020",
+   "type": "contains"
+  },
+  {
+   "from": "vscode.extension.020",
+   "to": "role.developer",
+   "type": "concerns"
+  },
+  {
+   "from": "vscode.extension.020",
+   "to": "vscode.extension.020#1",
+   "type": "has_scenario"
+  },
+  {
+   "from": "vscode.extension.020",
+   "to": "vscode.extension.020#2",
+   "type": "has_scenario"
+  },
+  {
+   "from": "vscode.extension.020",
+   "to": "vscode.extension.020#3",
+   "type": "has_scenario"
+  },
+  {
+   "from": "artifact:editors/vscode/src/install.ts::findWay",
+   "to": "vscode.extension.020",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/install.ts::install",
+   "to": "vscode.extension.020",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/install.ts::ownBin",
+   "to": "vscode.extension.020",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/extension.ts::activate",
+   "to": "vscode.extension.020",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:editors/vscode/src/extension.ts::commandMissing",
+   "to": "vscode.extension.020",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor",
+   "to": "vscode.extension.020",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install",
+   "to": "vscode.extension.020",
    "type": "verifies"
   },
   {
@@ -46088,6 +46616,11 @@
    "type": "has_scenario"
   },
   {
+   "from": "vscode.panel.012",
+   "to": "vscode.panel.012#2",
+   "type": "has_scenario"
+  },
+  {
    "from": "artifact:editors/vscode/src/reveal.ts::revealAt",
    "to": "vscode.panel.012",
    "type": "implements"
@@ -46119,6 +46652,11 @@
   },
   {
    "from": "artifact:tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code",
+   "to": "vscode.panel.012",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front",
    "to": "vscode.panel.012",
    "type": "verifies"
   },
@@ -47950,9 +48488,15 @@
   },
   {
    "from": "journey.see-what-my-change-does",
-   "to": "vscode.changes.003",
+   "to": "vscode.changes.009",
    "type": "encounters",
    "step": 4
+  },
+  {
+   "from": "journey.see-what-my-change-does",
+   "to": "vscode.changes.003",
+   "type": "encounters",
+   "step": 5
   },
   {
    "from": "journey.start-a-journey",
@@ -49477,7 +50021,7 @@
    "by": "Administrator",
    "date": "2026-12-07",
    "note": null,
-   "reworded": false
+   "reworded": true
   },
   {
    "from": "product.diloom",
@@ -49887,7 +50431,7 @@
    "by": "Administrator",
    "date": "2026-12-05",
    "note": "Found by the journey find-a-requirement: one time in three the spec opened but the sheet kept the focus.",
-   "reworded": false
+   "reworded": true
   },
   {
    "from": "product.diloom",
@@ -51828,6 +52372,20 @@
     "suspect": false,
     "contradiction": false
    },
+   "vscode.changes.009": {
+    "title": "Said above the route, in its code",
+    "status": "confirmed",
+    "spec": "openspec/specs/vscode/changes/spec.md",
+    "suspect": false,
+    "contradiction": false
+   },
+   "vscode.changes.010": {
+    "title": "Never above the wrong route",
+    "status": "confirmed",
+    "spec": "openspec/specs/vscode/changes/spec.md",
+    "suspect": false,
+    "contradiction": false
+   },
    "vscode.extension.001": {
     "title": "Resolve the diloom command",
     "status": "confirmed",
@@ -51956,6 +52514,13 @@
    },
    "vscode.extension.019": {
     "title": "Help a click away",
+    "status": "confirmed",
+    "spec": "openspec/specs/vscode/extension/spec.md",
+    "suspect": false,
+    "contradiction": false
+   },
+   "vscode.extension.020": {
+    "title": "The command installed from the editor",
     "status": "confirmed",
     "spec": "openspec/specs/vscode/extension/spec.md",
     "suspect": false,
@@ -54029,6 +54594,9 @@
     "vscode.changes.002",
     "vscode.changes.007"
    ],
+   "editors/vscode/src/changes.ts::ChangesTree.latest": [
+    "vscode.changes.009"
+   ],
    "editors/vscode/src/changes.ts::ChangesTree.load": [
     "vscode.changes.001",
     "vscode.changes.004"
@@ -54078,6 +54646,7 @@
     "vscode.extension.014",
     "vscode.extension.016",
     "vscode.extension.017",
+    "vscode.extension.020",
     "vscode.views.011"
    ],
    "editors/vscode/src/extension.ts::activeFile": [
@@ -54099,10 +54668,14 @@
    ],
    "editors/vscode/src/extension.ts::commandMissing": [
     "vscode.extension.016",
-    "vscode.extension.019"
+    "vscode.extension.019",
+    "vscode.extension.020"
    ],
    "editors/vscode/src/extension.ts::deactivate": [
     "vscode.extension.002"
+   ],
+   "editors/vscode/src/extension.ts::everywhere": [
+    "vscode.extension.001"
    ],
    "editors/vscode/src/extension.ts::findCommand": [
     "vscode.extension.001"
@@ -54203,6 +54776,15 @@
    "editors/vscode/src/help.ts::reportProblem": [
     "vscode.extension.019"
    ],
+   "editors/vscode/src/install.ts::findWay": [
+    "vscode.extension.020"
+   ],
+   "editors/vscode/src/install.ts::install": [
+    "vscode.extension.020"
+   ],
+   "editors/vscode/src/install.ts::ownBin": [
+    "vscode.extension.020"
+   ],
    "editors/vscode/src/journeys.ts::JourneysTree.constructor": [
     "vscode.journeys.003"
    ],
@@ -54234,6 +54816,19 @@
    ],
    "editors/vscode/src/journeys.ts::JourneysTree.refresh": [
     "vscode.journeys.003"
+   ],
+   "editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses": [
+    "vscode.changes.009",
+    "vscode.changes.010"
+   ],
+   "editors/vscode/src/lenses.ts::aboveDecorators": [
+    "vscode.changes.009"
+   ],
+   "editors/vscode/src/lenses.ts::follow": [
+    "vscode.changes.010"
+   ],
+   "editors/vscode/src/lenses.ts::saidOf": [
+    "vscode.changes.009"
    ],
    "editors/vscode/src/panel.ts::RequirementPanel.ask": [
     "vscode.panel.009"
@@ -55774,6 +56369,9 @@
    "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready": [
     "vscode.builds.001"
    ],
+   "tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing": [
+    "vscode.changes.009"
+   ],
    "tests/test_vscode_changes.py::TheChangesView.test_a_folder_opened_through_a_link": [
     "vscode.changes.003"
    ],
@@ -55786,11 +56384,20 @@
    "tests/test_vscode_changes.py::TheChangesView.test_no_configuration_nor_specs": [
     "vscode.changes.001"
    ],
+   "tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code": [
+    "vscode.changes.009"
+   ],
+   "tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route": [
+    "vscode.changes.009"
+   ],
    "tests/test_vscode_changes.py::TheChangesView.test_several_folders": [
     "vscode.changes.002"
    ],
    "tests/test_vscode_changes.py::TheChangesView.test_specs_kept_apart": [
     "vscode.changes.007"
+   ],
+   "tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited": [
+    "vscode.changes.010"
    ],
    "tests/test_vscode_changes.py::TheChangesView.test_the_tests_to_run": [
     "vscode.changes.008"
@@ -55818,6 +56425,9 @@
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_extracting_a_unit": [
     "vscode.extension.008"
+   ],
+   "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_installed_from_the_editor": [
+    "vscode.extension.020"
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_linking_a_specs_folder": [
     "vscode.extension.005"
@@ -55852,6 +56462,9 @@
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_project_of_a_command": [
     "vscode.extension.006"
+   ],
+   "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_way_to_install": [
+    "vscode.extension.020"
    ],
    "tests/test_vscode_extension.py::TheActivationOfTheExtension.test_what_is_found_before_anything_is_written": [
     "vscode.extension.015"
@@ -55899,6 +56512,9 @@
     "vscode.panel.012"
    ],
    "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice": [
+    "vscode.panel.012"
+   ],
+   "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front": [
     "vscode.panel.012"
    ],
    "tests/test_vscode_projects.py::TheProjectsOfTheWorkspace.test_a_graph_that_cannot_be_read": [
@@ -56091,6 +56707,9 @@
    ],
    "vscode.changes.008": [
     "journey.look-after-what-i-change"
+   ],
+   "vscode.changes.009": [
+    "journey.see-what-my-change-does"
    ],
    "vscode.extension.004": [
     "journey.describe-my-code"

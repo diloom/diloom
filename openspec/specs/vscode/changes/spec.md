@@ -6,7 +6,7 @@ title: "Changes view"
 description: "The first view of the side bar: what the work in progress does to routes, guards, declared rules and responses, from `diloom diff --json`, in any git repository."
 status: draft
 scope:
-  in: ["running `diloom diff --json` per workspace folder", "sections, lines and the code they open", "comparing again when files change", "the requirements, functions and tests of the work in progress, and running those tests", "choosing the version to compare with", "saying why nothing can be compared"]
+  in: ["running `diloom diff --json` per workspace folder", "sections, lines and the code they open", "comparing again when files change", "the requirements, functions and tests of the work in progress, and running those tests", "choosing the version to compare with", "saying it above the routes, in their code", "saying why nothing can be compared"]
   out: ["comparing (done by the diloom CLI, cap.review.behaviour)", "the wording of the sections (diloom's)", "finding the requirements and tests of a change (cap.review.work)"]
 ---
 # Changes view
@@ -147,3 +147,42 @@ When the developer clicks the button of the view, shown when there are tests to 
 - **GIVEN** changes whose tests are known and no command to run them
 - **WHEN** the developer clicks the button
 - **THEN** the test tags are in the clipboard and the setting is offered
+
+
+### Requirement: Said above the route, in its code
+`vscode.changes.009` · **confirmed** · code
+
+When a file diloom reads is open, the system SHALL write above each of its routes the change touches, over its decorators, what the Changes view says of it (guard, new route, path or verb, response), with the routes concerned and the file before and after a click away, and SHALL make the comparison this needs without the view being opened. It SHALL write nothing, and compare nothing for it, when the `diloom.changesInCode` setting is off.
+
+- Code: `editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses`, `editors/vscode/src/lenses.ts::saidOf`, `editors/vscode/src/lenses.ts::aboveDecorators`, `editors/vscode/src/changes.ts::ChangesTree.latest`
+- Tests: `tests/test_vscode_changes.py::TheChangesView.test_said_above_the_route`, `tests/test_vscode_changes.py::TheChangesView.test_nothing_said_in_the_code`, `tests/test_vscode_changes.py::TheChangesView.test_a_failed_comparison_says_nothing`
+- Roles: `role.developer`
+
+#### Scenario: A guard removed
+- **GIVEN** a route whose guard the change removes
+- **WHEN** the developer opens its file, the diloom side bar closed
+- **THEN** the line above its decorators says that it lost every guard, and which one
+
+#### Scenario: A route gone
+- **GIVEN** a route the change removes
+- **WHEN** its file is open
+- **THEN** nothing is written in the code: the view lists it
+
+
+### Requirement: Never above the wrong route
+`vscode.changes.010` · **confirmed** · code
+
+While a file is edited after the comparison, the system SHALL keep what it says above the same route, and SHALL say nothing of a route that stands among the lines being edited until the file is compared again.
+
+- Code: `editors/vscode/src/lenses.ts::follow`, `editors/vscode/src/lenses.ts::ChangeLenses.provideCodeLenses`
+- Tests: `tests/test_vscode_changes.py::TheChangesView.test_the_line_follows_the_code_being_edited`
+- Roles: `role.developer`
+
+#### Scenario: Lines added above
+- **GIVEN** a route said to have lost its guard
+- **WHEN** the developer adds an import at the top of the file, without saving
+- **THEN** the line stays above that route
+
+#### Scenario: The guard put back
+- **WHEN** the developer edits the route itself
+- **THEN** the line goes, until the file is saved and compared again

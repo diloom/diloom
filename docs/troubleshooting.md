@@ -7,7 +7,8 @@ Start with `diloom doctor`: it changes nothing and says, for each problem, the c
 ### `diloom: command not found`
 
 The folder of the tools is not on your PATH: run `uv tool update-shell` (or `pipx ensurepath`), then open a new
-terminal. In VS Code, the setting `diloom.path` takes the full path.
+terminal. In VS Code, **diloom: Install the diloom command**, in the command palette, installs it; the
+setting `diloom.path` takes the full path of one installed elsewhere.
 
 ### `diloom init` says there is nothing to describe
 

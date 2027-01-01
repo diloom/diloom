@@ -37,7 +37,7 @@ Not sure? Report it, and we will look at it together.
 | --- | --- |
 | Telemetry | None, in the command or in the extension. |
 | Model | The commands that need a model send it excerpts of your code: the one of `SPEC_LLM_*`, or Claude Code when it is installed. Quoted values given to names such as `password` or `token` are masked first; this is a help, not a guarantee. `diloom diff` uses no model. |
-| Other connections | The tracker, code host and documentation you plug in ([connectors](docs/connectors.md)), and the grammars that `diloom languages --get` downloads. |
+| Other connections | The tracker, code host and documentation you plug in ([connectors](docs/connectors.md)), the grammars that `diloom languages --get` downloads, and PyPI when you ask the extension to install the command. |
 | Tokens | Read from the environment. `diloom agent` also takes the one of `gh` or `glab` when you are logged in there. |
 | Programs | git, and when a command needs them: Claude Code or the assistant you chose, `gh`, `glab`, Semgrep, your tests. |
 | Editor | The extension does not run in a folder opened in Restricted Mode. |

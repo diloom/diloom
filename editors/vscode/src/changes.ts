@@ -10,7 +10,7 @@ import * as cp from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { FIRST_STEPS, INSTALL, MISSING } from './say';
+import { INSTALL_IT, INSTALL, MISSING } from './say';
 
 export interface ChangedRoute { label: string; file: string; line: number; gone?: boolean }
 export interface Change extends ChangedRoute { detail: string; was: string; gone: boolean; routes: ChangedRoute[];
@@ -26,17 +26,20 @@ export type ChangeItem =
   | { kind: 'route'; folder: string; change: Change; route: ChangedRoute }
   | { kind: 'message'; text: string; tooltip?: string; icon?: string; command?: vscode.Command };
 
+/** A comparison, and the files it speaks of as they were then: a file edited since is followed from there (lenses.ts). */
+export interface Latest { comparison: Comparison; texts: Map<string, string[]> }
+
 type Problem = Extract<ChangeItem, { kind: 'message' }>;
 type Runner = (args: string[]) => { command: string; args: string[] } | undefined;
 
 /** The files whose change can change what diloom says. */
 /** The code, and what coverage.py recorded of the tests. No braces within braces: VS Code watches nothing then. */
 export const READ = '**/{*.py,*.php,*.ts,*.tsx,*.js,*.jsx,*.mjs,*.xml,*.csv,.coverage}';
-const IGNORED = /[\\/](node_modules|\.venv|venv|vendor|dist|\.git|__pycache__|site-packages|\.next|\.diloom)[\\/]/;
+export const IGNORED = /[\\/](node_modules|\.venv|venv|vendor|dist|\.git|__pycache__|site-packages|\.next|\.diloom)[\\/]/;
 /** A comparison longer than this is not started again by itself. */
 export const SLOW_MS = 8000;
 
-const ICONS: Record<string, string> = {
+export const ICONS: Record<string, string> = {
   opened: 'unlock', unsure: 'question', 'rules-widened': 'warning', changed: 'shield', closed: 'lock',
   'responses-changed': 'reply', added: 'add', removed: 'remove', moved: 'arrow-right', 'responses-added': 'reply',
   'work-requirements': 'checklist', 'work-untested': 'question', 'work-tested': 'pass', 'work-other': 'symbol-field',
@@ -45,7 +48,7 @@ const ICONS: Record<string, string> = {
 const COLORS: Record<string, string> = { alert: 'charts.red', warn: 'charts.yellow', good: 'charts.green' };
 
 const TOO_OLD: Problem = { kind: 'message', text: 'The diloom command is too old for this view', icon: 'warning',
-  tooltip: 'Update the diloom command, for instance with `uv tool upgrade diloom`.' };
+  tooltip: 'Update the diloom command, for instance with `uv tool upgrade diloom`.', command: { command: 'diloom.install', title: 'Update' } };
 
 /** What went wrong, in words that say what to do. */
 export function problem(stderr: string): Problem {
@@ -69,6 +72,11 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
   private emitter = new vscode.EventEmitter<ChangeItem | undefined>();
   readonly onDidChangeTreeData = this.emitter.event;
   private cache = new Map<string, Comparison | Problem>();
+  /** The last comparison that succeeded, kept while the next one runs. */
+  private last = new Map<string, Latest>();
+  private compared = new vscode.EventEmitter<void>();
+  /** A comparison ended, or has to be made again. */
+  readonly onDidCompare = this.compared.event;
   private running = new Map<string, Promise<void>>();
   private generation = 0;
   private timer: NodeJS.Timeout | undefined;
@@ -88,6 +96,13 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
     this.outdated = false;
     this.cache.clear();
     this.emitter.fire(undefined);
+    this.compared.fire();
+  }
+
+  /** What is known now, a comparison being started when it is due: `onDidCompare` says when it ends. */
+  latest(folder: string): Latest | undefined {
+    if (!this.cache.has(folder) && !this.running.has(folder)) { this.load(folder).then(() => this.say()); }
+    return this.last.get(folder);
   }
 
   /** A file changed: compared again once the changes settle, unless it takes long. */
@@ -111,8 +126,9 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
         generation = this.generation;
         const got = await this.compare(folder);
         this.cache.set(folder, got);
+        if ('sections' in got) { this.last.set(folder, { comparison: got, texts: texts(folder, got) }); } else { this.last.delete(folder); }
       } while (generation !== this.generation);
-    })().finally(() => { this.running.delete(folder); });
+    })().finally(() => { this.running.delete(folder); this.compared.fire(); });
     this.running.set(folder, job);
     return job;
   }
@@ -124,8 +140,8 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
       ...(specs ? ['--spec-root', specs] : [])]);
     if (!run) {
       return Promise.resolve({ kind: 'message', text: MISSING, icon: 'warning',
-        tooltip: `This view shows what the diloom command reads. Install it with \`${INSTALL}\`: it is then found by itself.`,
-        command: FIRST_STEPS });
+        tooltip: `This view shows what the diloom command reads, and it is not installed. Click to install it, or run \`${INSTALL}\`: it is then found by itself.`,
+        command: INSTALL_IT });
     }
     const started = Date.now();
     return new Promise(resolve => {
@@ -251,11 +267,13 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
   /** The file of a line, before and after. */
   async diff(item?: ChangeItem) {
     if (item?.kind !== 'change' && item?.kind !== 'route') { return; }
-    const c = this.comparison(item.folder);
+    const c = this.comparison(item.folder) ?? this.last.get(item.folder)?.comparison;
     const file = item.kind === 'route' ? item.route.file : item.change.file;
     if (!c || !file) { return; }
+    const line = item.kind === 'route' ? item.route.line : item.change.line;
+    const at = new vscode.Position(Math.max(line - 1, 0), 0);
     await vscode.commands.executeCommand('vscode.diff', this.before(c, file), vscode.Uri.file(onDisk(item.folder, c.top, file)),
-      `${path.basename(file)} (before ↔ now)`);
+      `${path.basename(file)} (before ↔ now)`, line > 1 ? { selection: new vscode.Range(at, at) } : undefined);
   }
 }
 
@@ -279,6 +297,17 @@ export function onDisk(folder: string, top: string, file: string): string {
     return inside.startsWith('..') || path.isAbsolute(inside) ? full : path.join(folder, inside);
   } catch { return full; }
 }
+
+/** The files that hold what a comparison says, as they are on disk. */
+function texts(folder: string, c: Comparison): Map<string, string[]> {
+  const files = new Set(c.sections.flatMap(s => s.entries).flatMap(e => [e, ...e.routes])
+    .filter(e => e.file && !e.gone).map(e => onDisk(folder, c.top, e.file)));
+  return new Map([...files].flatMap(f => {
+    try { return [[f, linesOf(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''))] as [string, string[]]]; } catch { return []; }
+  }));
+}
+
+export function linesOf(text: string): string[] { return text.split(/\r\n|\r|\n/); }
 
 function where(at: { file: string; line: number }): string { return at.line > 1 ? `${at.file}:${at.line}` : at.file; }
 

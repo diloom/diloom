@@ -194,7 +194,7 @@ out([ignored, fired]);''')
         fail = lambda text: self.shell('echo "%s" >&2; exit 2' % text)                            # noqa: E731
         missing = first(runner='undefined')
         self.assertEqual((missing['label'], missing['command']),
-                         ('diloom is not installed: see how', ['diloom.firstSteps']))
+                         ('Install the diloom command', ['diloom.install']))
         self.assertEqual(first(runner=fail('diloom diff: fatal: not a git repository'))['label'],
                          'This folder is not in a git repository')
         self.assertEqual(first(runner=fail('diloom diff: fatal: Needed a single revision'))['command'], ['diloom.changes.base'])
@@ -224,6 +224,103 @@ out([ignored, fired]);''')
         self.assertEqual(self.play(pick, answers=['last commit'])[0], 'HEAD')
         self.assertEqual(self.play(pick, answers=['Another version', ' v1.2 '])[0], 'v1.2')
         self.assertIsNone(self.play(pick)[0], 'dismissed: nothing changes')
+
+
+    ROUTER = """router = APIRouter()
+
+
+@router.get("/")
+def list_orders():
+    return []
+
+
+@router.post(
+    "/{id}/refund",
+    status_code=201,
+)
+@audited
+def refund_order(id: int):
+    return {}
+
+
+@router.get("/mine")
+@router.get("/own")
+def own_orders():
+    return []
+"""
+
+    def lenses(self, sections, body, text=None, folders=None):
+        """The lenses of app/orders.py: `lens(text)` gives [[line, title], ...] for what the editor holds."""
+        os.makedirs(os.path.join(self.shop, 'app'), exist_ok=True)
+        file = os.path.join(self.shop, 'app/orders.py')
+        with open(file, 'w', encoding='utf-8') as fh:
+            fh.write(text or self.ROUTER)
+        self.write(sections)
+        return self.play('''
+const lenses = await import(%s);
+const saved = %s; const file = %s;
+let on = true; let fired = 0;
+const provider = new lenses.ChangeLenses(tree, () => on);
+provider.onDidChangeCodeLenses(() => { fired += 1; });
+const all = (t = saved, f = file) => provider.provideCodeLenses({ uri: vscode.Uri.file(f), getText: () => t });
+const lens = (t, f) => all(t, f).map(l => [l.range.start.line + 1, l.command.title]);
+const compared = async () => { lens(); await tick(400); };
+''' % (vscode_ts.module('lenses'), json.dumps(text or self.ROUTER), json.dumps(file)) + body, folders=folders)
+
+    OPENED = [{'kind': 'opened', 'title': 'Lost every guard', 'tone': 'alert', 'count': 1, 'entries': [
+        entry('POST /orders/{id}/refund', detail='get_admin_user → no guard', line=14)]}]
+
+    def test_said_above_the_route(self):
+        """vscode.changes.009: above its decorators, without the view being read, and one click from the diff"""
+        got = self.lenses(self.OPENED + [
+            {'kind': 'added', 'title': 'New routes', 'tone': '', 'count': 2, 'entries': [
+                entry('GET /orders/mine', detail='get_user', line=20), entry('GET /orders/own', detail='get_user', line=20)]},
+            {'kind': 'removed', 'title': 'Routes gone', 'tone': '', 'count': 1, 'entries': [entry('GET /old', gone=True, line=5)]},
+            {'kind': 'responses-changed', 'title': 'Answers differently', 'tone': 'warn', 'count': 1, 'entries': [
+                entry('Order.total: int → str', line=5, routes=[{'label': 'GET /orders', 'file': 'app/orders.py', 'line': 5}])]},
+            {'kind': 'rules-added', 'title': 'New rules', 'tone': '', 'count': 1, 'entries': [entry('name: required', line=1)]},
+            {'kind': 'work-untested', 'title': 'No test found', 'tone': 'warn', 'count': 1, 'entries': [entry('refund_order')]},
+        ], '''
+const before = lens(); await tick(400);
+const found = all();
+await tree.diff(found[0].command.arguments[0]);
+const diff = vscodeLog.commands.find(c => c[0] === 'vscode.diff');
+out({ before, lenses: lens(), fired, said: said.length, tooltip: found[0].command.tooltip, command: found[0].command.command,
+  at: diff[4].selection.start.line + 1, other: lens(saved, file + 'x') });''')
+        self.assertEqual(got['before'], [], 'nothing is waited for')
+        self.assertEqual(got['lenses'], [
+            [9, '$(unlock) Lost every guard: get_admin_user → no guard'],
+            [18, '$(add) New route: get_user (2 routes)'],
+            [4, '$(reply) Answers differently: Order.total: int → str']])
+        self.assertEqual((got['fired'], got['said']), (1, 1), 'told once compared, the icon too')
+        self.assertEqual(got['tooltip'].split('\n')[0], 'POST /orders/{id}/refund')
+        self.assertEqual((got['command'], got['at']), ('diloom.changes.diff', 14))
+        self.assertEqual(got['other'], [])
+        self.assertEqual(self.runs(), 1)
+
+    def test_the_line_follows_the_code_being_edited(self):
+        """vscode.changes.010: never above another route"""
+        title = '$(unlock) Lost every guard: get_admin_user → no guard'
+        got = self.lenses(self.OPENED, '''
+await compared();
+const edited = saved.replace('def refund_order(id: int)', 'def refund_order(id: int, user=Depends(admin))');
+out({ above: lens('import os\\n' + saved), below: lens(saved + 'x = 1\\n'), crlf: lens(saved.replaceAll('\\n', '\\r\\n')),
+  edited: lens(edited), gone: lens(saved.slice(0, 40)), empty: lens(''),
+  refreshing: (tree.refresh(), lens()) });''')
+        self.assertEqual(got, {'above': [[10, title]], 'below': [[9, title]], 'crlf': [[9, title]],
+                               'edited': [], 'gone': [], 'empty': [], 'refreshing': [[9, title]]})
+
+    def test_nothing_said_in_the_code(self):
+        """vscode.changes.009: turned off, outside the workspace or in a dependency, nothing is compared"""
+        got = self.lenses(self.OPENED, '''
+on = false; const off = lens(); on = true;
+const outside = lens(saved, '/elsewhere/a.py'); const vendor = lens(saved, file.replace('app', 'node_modules'));
+await tick(200); out([off, outside, vendor, calls.length]);''')
+        self.assertEqual(got, [[], [], [], 0])
+
+    def test_a_failed_comparison_says_nothing(self):
+        """vscode.changes.009: nor is it started again by itself"""
+        self.assertEqual(self.lenses(None, 'await compared(); const got = lens(); await tick(300); out([got, calls.length]);'), [[], 1])
 
 
 if __name__ == '__main__':

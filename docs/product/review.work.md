@@ -10,11 +10,11 @@ Module `review` · capability `cap.review.work` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [The functions changed](#reviewwork001) `review.work.001` | confirmed | up to date | 1 | passed |
-| [The tests to run](#reviewwork002) `review.work.002` | confirmed | up to date | 14 | passed |
-| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 3 | anchored |
-| [The requirements to keep true](#reviewwork004) `review.work.004` | confirmed | up to date | 1 | anchored |
-| [The command that runs them](#reviewwork005) `review.work.005` | confirmed | up to date | 3 | passed |
+| [The functions changed](#reviewwork001) `review.work.001` | confirmed | up to date | 1 | played |
+| [The tests to run](#reviewwork002) `review.work.002` | confirmed | up to date | 14 | played |
+| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 3 | played |
+| [The requirements to keep true](#reviewwork004) `review.work.004` | confirmed | up to date | 1 | played |
+| [The command that runs them](#reviewwork005) `review.work.005` | confirmed | up to date | 3 | played |
 | [Only asked for the work in progress](#reviewwork006) `review.work.006` | confirmed | up to date | 1 | passed |
 | [What the tests really ran](#reviewwork007) `review.work.007` | confirmed | up to date | 2 | passed |
 | [Other languages, with parsers diloom did not write](#reviewwork008) `review.work.008` | confirmed | up to date | 7 | passed |
@@ -27,7 +27,7 @@ Module `review` · capability `cap.review.work` · status draft
 
 When a developer asks for the work in progress, the system SHALL list the functions added, changed or removed in the working copy since the base, files not yet added to git included, in the languages diloom reads and with or without a framework, and SHALL leave out those where only a comment, a docstring, the layout or the place in the file changes.
 
-Proof: its tests passed on 2026-12-31.
+Proof: played in a journey on the current code.
 
 Journeys: Look after what I am changing.
 
@@ -54,7 +54,7 @@ Roles: Developer.
 
 The system SHALL list the tests that exercise a changed function: those that call it, ask for its route by its path and verb, or are linked to one of its requirements, what their helpers and set-up do, those of the classes they inherit from included, counted as theirs; when none does, those of the nearest functions of the code that call it, from file to file, saying through which; the ones that speak most of it when they are many (thirty that call it, twelve that go through others), those of its own addon first in Odoo; and the tests changed themselves. A name defined in several places SHALL count only where its module is imported, its class is named or, in Odoo, in its addon or beside its model; a method that computes an Odoo field is reached through the field, a constraint by a test that creates a record of its model, a route extended without its path by the path of the one it extends; a method Odoo runs by itself that no test reaches otherwise is given the tests of its addon named after it, else those that create records of its model, said to be likely.
 
-Proof: its tests passed on 2026-12-31.
+Proof: played in a journey on the current code.
 
 Journeys: Look after what I am changing.
 
@@ -112,7 +112,7 @@ Roles: Developer.
 
 The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: played in a journey on the current code.
 
 Journeys: Look after what I am changing.
 
@@ -140,7 +140,7 @@ Roles: Developer.
 
 Where the project has specs, in the repository or in the folder given, the system SHALL list the requirements written on the functions changed or removed, each with its id, the line of its spec and those functions; without specs it SHALL say nothing of them.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: played in a journey on the current code.
 
 Journeys: Look after what I am changing.
 
@@ -165,7 +165,7 @@ Roles: Developer.
 
 The system SHALL give the command that runs the tests listed with the tool the project uses (pytest, unittest, Django, artisan, Vitest, Jest), file names quoted for the shell, by file when they are more than sixty; when it cannot tell the command, as in Odoo, it SHALL give the tests as the tool names them and no command.
 
-Proof: its tests passed on 2026-12-31.
+Proof: played in a journey on the current code.
 
 Journeys: Look after what I am changing.
 
@@ -192,7 +192,7 @@ Roles: Developer.
 
 The system SHALL add these sections to `diloom diff` only when asked with `--work`, the comparison without it unchanged, and SHALL refuse `--work` with two revisions or for a change request.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -215,7 +215,7 @@ Roles: Developer.
 
 Where coverage.py left a recording, `.coverage` at the root of the repository or of the application or the file given with `--coverage`, the system SHALL count for a changed function the tests the recording says ran it, before those found by names, even when the function has moved since; a function run without the tests being recorded SHALL not be under "No test found"; one not run SHALL say on which day. A recording made on another version of the file SHALL say nothing, and the file SHALL only be read, without coverage.py installed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -247,7 +247,7 @@ Roles: Developer.
 
 Where the optional parsers of a language are on the machine, the system SHALL read its functions for the work in progress as it does in the languages it reads itself, with the class that holds them, the tests known by their name, by what is written on them or, in a file of tests without such a function, as the whole file: Go, Java, Ruby, C#, Rust, Kotlin, Scala, Swift, Elixir, Lua, R and Solidity, those for which the pack gives whole functions. A function SHALL be linked to a test of the same language only when its name is of several words and defined once, or its class is named, or it is in the same folder, or its module is written before it or imported. Their routes and guards SHALL not be read here (for Spring, see `review.behaviour.016`), nor a command given for their tests.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -280,7 +280,7 @@ Roles: Developer.
 
 The system SHALL download the parser of a language only when asked by `diloom languages --get`, never while it reads code; without it, it SHALL name the language of the files changed that it did not read and give the command, and read the rest.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -305,4 +305,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

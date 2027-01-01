@@ -39,7 +39,7 @@ The system SHALL load a project's journey inventory by running `diloom journeys 
 ### Requirement: CLI failures shown as a message node
 `vscode.journeys.002` · **confirmed** · Inventory loading
 
-The system SHALL cache and show a single info message instead of the tree: that diloom is not installed, opening the first steps when clicked, or that the journeys could not be read, with the reason.
+The system SHALL cache and show a single info message instead of the tree: that the diloom command is to be installed, which a click does, or that the journeys could not be read, with the reason.
 
 - Code: `editors/vscode/src/journeys.ts::JourneysTree.load`, `editors/vscode/src/journeys.ts::JourneysTree.productsOf`, `editors/vscode/src/journeys.ts::JourneysTree.getTreeItem`
 - Tests: `tests/test_vscode_journeys.py::TheJourneysView.test_what_fails_is_said_in_the_view`
@@ -48,7 +48,7 @@ The system SHALL cache and show a single info message instead of the tree: that 
 #### Scenario: no CLI
 - **GIVEN** diloom is not installed and diloom.path is unset
 - **WHEN** the Journeys view opens
-- **THEN** one info node says diloom is not installed and opens the first steps
+- **THEN** one info node offers to install the diloom command
 
 #### Scenario: CLI error
 - **GIVEN** diloom exits with an error

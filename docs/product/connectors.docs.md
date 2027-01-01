@@ -25,7 +25,7 @@ Module `connectors` · capability `cap.connectors.docs` · status draft
 
 When asked to publish, the system SHALL write a page per product and, under it, a page per capability of that product, under the page given.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -49,7 +49,7 @@ Roles: Developer.
 
 The system SHALL open each published page saying it is generated from git, at which commit, and where the specs are changed.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -72,7 +72,7 @@ Roles: Product owner.
 
 When a page of the same title exists under the same parent, the system SHALL replace its content rather than add another page.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -96,7 +96,7 @@ Roles: System.
 
 The system SHALL show on a product page its vision, its objectives with their indicators, and its journeys with their last play, and on a capability page each requirement with its scenarios and validation.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -120,7 +120,7 @@ Roles: Product owner.
 
 The system SHALL NOT change the specs from what was written in the documentation space, unless asked to import a page.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -143,7 +143,7 @@ Roles: System.
 
 When asked to import a page into a capability, the system SHALL add each rule of the page as a proposed requirement of that capability.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -168,7 +168,7 @@ Roles: Product owner.
 
 The system SHALL write "not measured" on a product page for an indicator that has no value, and SHALL show a value of zero as zero, never as an empty place.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Product owner.
 
@@ -188,4 +188,4 @@ Roles: Product owner.
 ---
 
 <!-- sources: cap.connectors.docs, connectors.docs.001, connectors.docs.002, connectors.docs.003, connectors.docs.004, connectors.docs.005, connectors.docs.006, connectors.docs.007 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

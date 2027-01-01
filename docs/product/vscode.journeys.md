@@ -14,9 +14,9 @@ Module `vscode` · capability `cap.vscode.journeys` · status draft
 | [CLI failures shown as a message node](#vscodejourneys002) `vscode.journeys.002` | confirmed | up to date | 1 | passed |
 | [Refresh on model change clears the cache](#vscodejourneys003) `vscode.journeys.003` | confirmed | up to date | 1 | passed |
 | [Root level depends on the number of projects](#vscodejourneys004) `vscode.journeys.004` | confirmed | up to date | 1 | passed |
-| [Products listed with an "In no product" group for orphan journeys](#vscodejourneys005) `vscode.journeys.005` | assumed | up to date | 0 | anchored |
-| [Product coverage label and warning color](#vscodejourneys006) `vscode.journeys.006` | assumed | up to date | 0 | anchored |
-| [Journey node shows role, step count and draft state and opens the file](#vscodejourneys007) `vscode.journeys.007` | assumed | up to date | 0 | anchored |
+| [Products listed with an "In no product" group for orphan journeys](#vscodejourneys005) `vscode.journeys.005` | assumed | up to date | 0 | played |
+| [Product coverage label and warning color](#vscodejourneys006) `vscode.journeys.006` | assumed | up to date | 0 | played |
+| [Journey node shows role, step count and draft state and opens the file](#vscodejourneys007) `vscode.journeys.007` | assumed | up to date | 0 | played |
 | [Step node shows its requirement citations and opens at its line](#vscodejourneys008) `vscode.journeys.008` | confirmed | up to date | 1 | passed |
 
 ## Inventory loaded from the diloom CLI and cached per spec root
@@ -26,7 +26,7 @@ Module `vscode` · capability `cap.vscode.journeys` · status draft
 
 The system SHALL load a project's journey inventory by running `diloom journeys list --json` in the project's code root (32 MiB buffer, 120 s timeout) the first time it is needed, cache the parsed result per spec root, and expose it to other commands via ensure/inventory (inventory returns nothing while the cache holds an error).
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -54,16 +54,16 @@ Roles: System.
 
 `vscode.journeys.002` · confirmed · up to date · Inventory loading
 
-The system SHALL cache and show a single info message instead of the tree: that diloom is not installed, opening the first steps when clicked, or that the journeys could not be read, with the reason.
+The system SHALL cache and show a single info message instead of the tree: that the diloom command is to be installed, which a click does, or that the journeys could not be read, with the reason.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
 **Scenario — no CLI**
 - *GIVEN* diloom is not installed and diloom.path is unset
 - *WHEN* the Journeys view opens
-- *THEN* one info node says diloom is not installed and opens the first steps
+- *THEN* one info node offers to install the diloom command
 
 **Scenario — CLI error**
 - *GIVEN* diloom exits with an error
@@ -86,7 +86,7 @@ Roles: Developer.
 
 The system SHALL clear the whole inventory cache and redraw the tree whenever the project model changes or refresh is called, so the next expansion re-runs the CLI.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -110,7 +110,7 @@ Roles: System.
 
 The system SHALL show the products of the single project directly at the root when exactly one project is open, otherwise one expanded project node (folder-library icon, project name) per project; products expand to journeys and journeys to their steps numbered from 1.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -139,7 +139,7 @@ Roles: Developer, Product owner.
 
 The system SHALL list one node per product of the inventory with its journeys, then, when orphan journeys exist, a last "In no product" node holding them; when the inventory has no product, show the message "No product yet: create one in the Specs view.".
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code, Start a user journey.
 
@@ -169,7 +169,7 @@ Roles: Product owner.
 
 The system SHALL label a product node with its title and "&lt;n> journey(s) · &lt;met>/&lt;requirements> requirements met", adding "· &lt;k> technical" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled "&lt;n> journey(s)" with a question icon and a tooltip asking to set `product:` in the front matter.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Start a user journey.
 
@@ -198,7 +198,7 @@ Roles: Product owner.
 
 The system SHALL label a journey with its title and "&lt;role or 'no role'> · &lt;n> step(s)", appending "· draft" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Start a user journey.
 
@@ -227,7 +227,7 @@ Roles: Developer, Product owner.
 
 The system SHALL label each step "&lt;n>. &lt;text>" with "&lt;r> requirement(s)" or "cites none" as description, list the cited requirement ids in the tooltip (or "This step cites no requirement."), and open the journey file at the step's line when clicked.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -253,4 +253,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.journeys, vscode.journeys.001, vscode.journeys.002, vscode.journeys.003, vscode.journeys.004, vscode.journeys.005, vscode.journeys.006, vscode.journeys.007, vscode.journeys.008 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

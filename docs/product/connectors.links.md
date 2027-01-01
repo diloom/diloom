@@ -16,7 +16,7 @@ Module `connectors` · capability `cap.connectors.links` · status draft
 | [Each part of a change goes where it belongs](#connectorslinks004) `connectors.links.004` | confirmed | up to date | 2 | passed |
 | [Candidates for a requirement not linked yet](#connectorslinks005) `connectors.links.005` | confirmed | up to date | 8 | passed |
 | [Proposed links wait for a person](#connectorslinks006) `connectors.links.006` | confirmed | up to date | 4 | passed |
-| [The assistant told to propose links after an archive](#connectorslinks007) `connectors.links.007` | confirmed | up to date | 2 | anchored |
+| [The assistant told to propose links after an archive](#connectorslinks007) `connectors.links.007` | confirmed | up to date | 2 | passed |
 
 ## The files of OpenSpec are left as they are
 <a id="connectorslinks001"></a>
@@ -25,7 +25,7 @@ Module `connectors` · capability `cap.connectors.links` · status draft
 
 When a developer links the specs of OpenSpec, the system SHALL keep the id, status, code and tests of each requirement in a file apart, refuse a link to code that does not exist, and leave every spec unchanged.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -61,7 +61,7 @@ Roles: Developer.
 
 When a change archived with OpenSpec rewords a requirement, the system SHALL keep it linked to its code without any command, and say that its links are to check again until someone accepts them.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -93,7 +93,7 @@ Roles: Developer.
 
 When the specs are read again, the system SHALL give a requirement renamed by a change its former id, and never give the id of a requirement removed to another one.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -123,7 +123,7 @@ Roles: Developer.
 
 When a linked requirement is edited or an amendment is proposed for it, the system SHALL write its words in the spec of OpenSpec, without id nor link, and the rest in the file apart.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -154,7 +154,7 @@ Roles: Developer.
 
 When a requirement of OpenSpec waits to be linked, the system SHALL show the functions and tests it could be linked to, what its archived change wrote before what is closest to its words, without a model.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -197,7 +197,7 @@ Roles: Developer.
 
 When the coding assistant or a model chooses the links of a requirement, the system SHALL keep only code and tests among its candidates, and count the requirement as confirmed only once a person has accepted them.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -231,7 +231,7 @@ Roles: Developer.
 
 When diloom is set up in a project on OpenSpec that gives no guidance to its assistant, the system SHALL add the guidance that makes the assistant propose the links after each archive.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -252,4 +252,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.links, connectors.links.001, connectors.links.002, connectors.links.003, connectors.links.004, connectors.links.005, connectors.links.006, connectors.links.007 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

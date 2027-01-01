@@ -1,6 +1,6 @@
 {
  "overview:product.diloom": {
-  "input": "f0cdc5ba0821be24",
+  "input": "5640561ab5515b09",
   "output": {
    "paragraphs": [
     {
@@ -12,7 +12,7 @@
      ]
     },
     {
-     "text": "diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
+     "text": "diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
      "sources": [
       "cap.connectors.init",
       "cap.connectors.links",
@@ -163,7 +163,7 @@
   }
  },
  "rules:cap.vscode.changes": {
-  "input": "b47a0504ec32522f",
+  "input": "61e770a7bb925afc",
   "output": {
    "rules": [
     {
@@ -189,6 +189,10 @@
     {
      "id": "vscode.changes.008",
      "text": "Clicking the view's test button, which appears when there are tests to run, runs them in a terminal at the top of the repository using your test command setting if you have set one, filling in the tests and the Odoo add-ons that hold them, or otherwise the command diloom finds; if there is no command at all, the tests are copied to your clipboard and you are offered the chance to set one, and the tests never run on their own."
+    },
+    {
+     "id": "vscode.changes.009",
+     "text": "Above each entry point your change touches, a line in the code says what the change does to it, and a click shows the file before and after; a setting turns these lines off."
     }
    ]
   }

@@ -10,7 +10,7 @@ Module `connectors` · capability `cap.connectors.agents` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [An agent asks the graph](#connectorsagents001) `connectors.agents.001` | confirmed | up to date | 2 | anchored |
+| [An agent asks the graph](#connectorsagents001) `connectors.agents.001` | confirmed | up to date | 2 | passed |
 | [An agent only reads](#connectorsagents002) `connectors.agents.002` | confirmed | up to date | 1 | passed |
 
 ## An agent asks the graph
@@ -20,7 +20,7 @@ Module `connectors` · capability `cap.connectors.agents` · status draft
 
 The system SHALL answer an agent through the Model Context Protocol about a requirement, its code, tests and validation, the requirements a file implements, and the objectives of a product.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -48,7 +48,7 @@ Roles: System.
 
 The system SHALL NOT change the specs through the Model Context Protocol.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -68,4 +68,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.connectors.agents, connectors.agents.001, connectors.agents.002 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

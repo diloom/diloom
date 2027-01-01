@@ -18,10 +18,10 @@ Module `vscode` · capability `cap.vscode.panel` · status draft
 | [Sibling requirement tabs for an artifact context](#vscodepanel006) `vscode.panel.006` | confirmed | up to date | 1 | passed |
 | [Open linked locations in the editor](#vscodepanel007) `vscode.panel.007` | assumed | up to date | 0 | anchored |
 | [Copy requirement id](#vscodepanel008) `vscode.panel.008` | assumed | up to date | 0 | anchored |
-| [Ask the assistant about the requirement](#vscodepanel009) `vscode.panel.009` | assumed | up to date | 0 | anchored |
+| [Ask the assistant about the requirement](#vscodepanel009) `vscode.panel.009` | assumed | up to date | 0 | played |
 | [Uncommitted changes notice and drift check](#vscodepanel010) `vscode.panel.010` | confirmed | up to date | 1 | passed |
 | [Safe webview HTML](#vscodepanel011) `vscode.panel.011` | confirmed | up to date | 1 | passed |
-| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 3 | passed |
+| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 4 | passed |
 
 ## Single requirement panel beside the editor
 <a id="vscodepanel001"></a>
@@ -65,7 +65,7 @@ Roles: Developer, Product owner.
 
 The system SHALL record each distinct requirement shown (with its spec root and artifact context) in a history capped at 50 entries, show a Back button when there is more than one entry, and return to the previous entry on Back.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -100,7 +100,7 @@ Roles: Developer, Product owner.
 
 The system SHALL re-render the sheet whenever the model changes, keep only the latest of concurrent renders, and show the project or model error ("No graph loaded." by default) when no graph is loaded, or a notice when the requirement is no longer in the graph.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System, Developer.
 
@@ -207,7 +207,7 @@ Roles: Developer, Product owner.
 
 The system SHALL when the requirement is opened from a code artifact implementing several requirements, show "&lt;symbol> implements N requirements" with one tab per requirement coloured by status (red contradictory, yellow suspect, green confirmed, grey otherwise), and keep that context when switching to a sibling but drop it for a requirement outside the artifact.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -295,7 +295,7 @@ Roles: Developer, Product owner.
 
 The system SHALL show the assistant actions applicable to the requirement and, on click, build a prompt for that action from the graph, the requirement and the project rebuild command and send it to the coding assistant; do nothing if the project, graph or requirement is missing.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Ask my coding assistant for a test of a requirement.
 
@@ -326,7 +326,7 @@ Roles: Developer.
 
 The system SHALL when linked code or test files have uncommitted changes, show how many and which, mark them modified, and offer a "Check drift of staged changes" button that runs diloom.driftStaged for the current project; treat a failure to read changes as no change.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -357,7 +357,7 @@ Roles: Developer.
 
 The system SHALL HTML-escape every graph value (&, &lt;, >, ") before inserting it, allow only backtick code and **bold** markup, and serve the page under a CSP that forbids everything but the webview styles and the single nonce-tagged script that relays clicks as messages.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -387,7 +387,7 @@ Roles: System.
 
 When the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Find a requirement and go to its code.
 
@@ -396,15 +396,21 @@ Journeys: Find a requirement and go to its code.
 - *WHEN* the developer clicks Open in spec
 - *THEN* the spec is the active editor, its cursor on the heading of the requirement, and the status bar reads its line
 
-<details><summary>Code and tests (7)</summary>
+**Scenario — the window back in front**
+- *GIVEN* a link of the sheet just clicked
+- *WHEN* the window of VS Code comes back to the front and the sheet becomes the active tab
+- *THEN* the file opened is made the active editor again
+
+<details><summary>Code and tests (8)</summary>
 
 - code [`revealAt`](../../editors/vscode/src/reveal.ts#L34-L55)
-- code [`stolen`](../../editors/vscode/src/reveal.ts#L61-L81)
+- code [`stolen`](../../editors/vscode/src/reveal.ts#L63-L85)
 - code [`RequirementPanel.receive`](../../editors/vscode/src/panel.ts#L52-L82)
-- code [`openLocation`](../../editors/vscode/src/extension.ts#L332-L334)
-- test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec`](../../tests/test_vscode_panel.py#L101-L112)
-- test [`WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`](../../tests/test_vscode_panel.py#L114-L119)
-- test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`](../../tests/test_vscode_panel.py#L121-L138)
+- code [`openLocation`](../../editors/vscode/src/extension.ts#L341-L343)
+- test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec`](../../tests/test_vscode_panel.py#L105-L116)
+- test [`WhatTheSheetOpensTakesTheFocus.test_the_focus_taken_twice`](../../tests/test_vscode_panel.py#L118-L123)
+- test [`WhatTheSheetOpensTakesTheFocus.test_open_in_spec_after_the_code`](../../tests/test_vscode_panel.py#L133-L150)
+- test [`WhatTheSheetOpensTakesTheFocus.test_the_window_back_in_front`](../../tests/test_vscode_panel.py#L125-L131)
 
 </details>
 
@@ -412,4 +418,4 @@ Journeys: Find a requirement and go to its code.
 ---
 
 <!-- sources: cap.vscode.panel, vscode.panel.001, vscode.panel.002, vscode.panel.003, vscode.panel.004, vscode.panel.005, vscode.panel.006, vscode.panel.007, vscode.panel.008, vscode.panel.009, vscode.panel.010, vscode.panel.011, vscode.panel.012 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

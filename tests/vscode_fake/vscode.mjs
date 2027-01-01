@@ -18,14 +18,15 @@
 // executed), updates, panels (webview panels: title, webview.html and send(message), which
 // plays a message of the page), terminals (their options and sent text; a task is one, with its shellPath and shellArgs), watchers (pattern,
 // fire(kind) and disposed), views (tree views by id: provider, badge, message), output, opened
-// (URIs opened outside), shown (documents shown), bars (status bar items: text, tooltip, visible).
+// (URIs opened outside), shown (documents shown), bars (status bar items: text, tooltip, visible),
+// lenses (code lens providers: selector, provider).
 // globalThis.vscodeFire.config(keys) and .folders() play a change of settings or folders.
 import * as fs from 'node:fs';
 
 const state = () => globalThis.vscodeState ?? (globalThis.vscodeState = {});
 const log = () => globalThis.vscodeLog ?? (globalThis.vscodeLog = {
   clipboard: [], messages: [], dialogs: [], status: [], commands: [], updates: [], panels: [], terminals: [],
-  watchers: [], views: {}, output: [], opened: [], shown: [], bars: [] });
+  watchers: [], views: {}, output: [], opened: [], shown: [], bars: [], lenses: [] });
 const registered = new Map();
 const disposable = { dispose() {} };
 
@@ -63,6 +64,7 @@ export const Uri = {
 };
 export class Position { constructor(line, character) { this.line = line; this.character = character; } }
 export class Range { constructor(start, end) { this.start = start; this.end = end; } }
+export class CodeLens { constructor(range, command) { this.range = range; this.command = command; } }
 export class RelativePattern { constructor(base, pattern) { this.base = base.fsPath ?? base; this.pattern = pattern; } }
 export const ViewColumn = { Active: -1, Beside: -2, One: 1, Two: 2 };
 export const StatusBarAlignment = { Left: 1, Right: 2 };
@@ -103,6 +105,7 @@ export const workspace = {
     const folders = state().folders;
     return folders ? folders.map(p => ({ uri: Uri.file(p), name: p.split('/').pop() })) : undefined;
   },
+  getWorkspaceFolder: u => (workspace.workspaceFolders ?? []).find(f => u.fsPath.startsWith(f.uri.fsPath + '/')),
   findFiles: async () => (state().found ?? []).map(p => Uri.file(p)),
   createFileSystemWatcher: pattern => {
     const on = { change: new EventEmitter(), create: new EventEmitter(), delete: new EventEmitter() };
@@ -122,7 +125,10 @@ export const workspace = {
   openTextDocument: async u => ({ uri: u }),
   fs: { stat: async u => fs.promises.stat(u.fsPath) },
 };
-export const languages = { setTextDocumentLanguage: async d => d };
+export const languages = {
+  setTextDocumentLanguage: async d => d,
+  registerCodeLensProvider: (selector, provider) => { log().lenses.push({ selector, provider }); return disposable; },
+};
 export const window = {
   showInformationMessage: message,
   showWarningMessage: message,

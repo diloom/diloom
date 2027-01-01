@@ -34,7 +34,7 @@ The system SHALL run `diloom estimate --json` in the project's code root (16 MiB
 ### Requirement: CLI failures shown as a message node
 `vscode.units.002` · **confirmed** · Estimate loading
 
-The system SHALL cache and show one message instead of units: that diloom is not installed, opening the first steps when clicked; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.
+The system SHALL cache and show one message instead of units: that the diloom command is to be installed, which a click does; that the units could not be read, with the reason; or, when no unit is declared, that the folders to describe are to be named, opening openspec/config.yaml when clicked.
 
 - Code: `editors/vscode/src/units.ts::UnitsTree.load`, `editors/vscode/src/units.ts::UnitsTree.unitsOf`, `editors/vscode/src/units.ts::UnitsTree.getTreeItem`
 - Tests: `tests/test_vscode_units.py::TheUnitsView.test_what_fails_is_said_in_the_view`
@@ -43,7 +43,7 @@ The system SHALL cache and show one message instead of units: that diloom is not
 #### Scenario: no CLI
 - **GIVEN** diloom is not installed
 - **WHEN** the Specs view opens
-- **THEN** an info node says diloom is not installed and opens the first steps
+- **THEN** an info node offers to install the diloom command
 
 #### Scenario: no unit
 - **GIVEN** a config without units

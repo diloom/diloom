@@ -2,7 +2,7 @@
   "name": "diloom",
   "displayName": "diloom",
   "description": "See what a change does to your product before you commit it: the routes that lost a guard, the rules that moved, the responses that differ. For FastAPI, Flask, Django, Laravel, Next.js and Odoo. No configuration, no model. And functional specs kept in step with the code, when you want them.",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "publisher": "diloom",
   "license": "MIT",
   "homepage": "https://diloom.dev",
@@ -130,6 +130,11 @@
         "command": "diloom.openSpec",
         "title": "Open in spec",
         "icon": "$(go-to-file)",
+        "category": "diloom"
+      },
+      {
+        "command": "diloom.install",
+        "title": "Install the diloom command",
         "category": "diloom"
       },
       {
@@ -278,6 +283,11 @@
           "type": "string",
           "default": "diloom",
           "description": "Command that runs diloom (on PATH, an absolute path, or e.g. `uvx --from diloom[lsp] diloom`)."
+        },
+        "diloom.changesInCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Say above each route, in its code, what your changes do to it: a guard gone, another one, a new route, another response. The comparison is then made as soon as a file is open, without opening the Changes view."
         },
         "diloom.testCommand": {
           "type": "string",
@@ -747,7 +757,7 @@
           {
             "id": "command",
             "title": "Install the diloom command",
-            "description": "The extension shows what this command reads. Run in a terminal:\nuv tool install \"diloom[lsp]\"\n[Open a Terminal](command:workbench.action.terminal.new)\nInstalled elsewhere? [Tell where it is](command:workbench.action.openSettings?%5B%22diloom.path%22%5D).",
+            "description": "The extension shows what this command reads. It runs on your computer.\n[Install It](command:diloom.install)\nOr in a terminal: uv tool install \"diloom[lsp]\"\nInstalled elsewhere? [Tell where it is](command:workbench.action.openSettings?%5B%22diloom.path%22%5D).",
             "media": {
               "markdown": "resources/first-steps/command.md"
             },
@@ -820,7 +830,7 @@
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^4.1.1",
     "ovsx": "^1.5.1",
-    "playwright-core": "^1.65.2",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.4.0"
   },
   "overrides": {

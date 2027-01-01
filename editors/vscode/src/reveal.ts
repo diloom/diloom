@@ -56,7 +56,9 @@ export async function revealAt(code: EditorApi, file: string, line?: number, col
 
 /**
  * True when, within `ms`, the focus leaves `doc` for no text editor (a webview); false once another
- * file, the next opening or the time ends it.
+ * file, the next opening or the time ends it. When the window comes back to the front after the click,
+ * the tab of the webview becomes the active one and VS Code still gives `doc` as the active editor:
+ * the active tab is read too.
  */
 function stolen(code: EditorApi, doc: vscode.TextDocument, ms: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -65,17 +67,25 @@ function stolen(code: EditorApi, doc: vscode.TextDocument, ms: number): Promise<
       if (done) { return; }
       done = true;
       if (endHold === stop) { endHold = undefined; }
-      sub.dispose();
+      subs.forEach(s => s.dispose());
       clearTimeout(timer);
       resolve(taken);
     };
     const stop = () => end(false);
     const check = (e: vscode.TextEditor | undefined) => {
-      if (!e) { end(true); } else if (e.document !== doc) { end(false); }
+      if (!e || onWebview(code)) { end(true); } else if (e.document !== doc) { end(false); }
     };
     endHold = stop;
-    const sub = code.window.onDidChangeActiveTextEditor(check);
+    const tab = () => check(code.window.activeTextEditor);
+    const subs = [code.window.onDidChangeActiveTextEditor(check),
+      code.window.tabGroups.onDidChangeTabGroups(tab), code.window.tabGroups.onDidChangeTabs(tab)];
     const timer = setTimeout(() => end(false), ms);
     check(code.window.activeTextEditor);
   });
+}
+
+/** The active tab is a webview (the only inputs with a viewType and no file). */
+function onWebview(code: EditorApi): boolean {
+  const input = code.window.tabGroups.activeTabGroup.activeTab?.input as { viewType?: string; uri?: unknown } | undefined;
+  return !!input?.viewType && !input.uri;
 }

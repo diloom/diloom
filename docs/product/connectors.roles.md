@@ -10,15 +10,15 @@ Module `connectors` · capability `cap.connectors.roles` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Git alone is enough](#connectorsroles001) `connectors.roles.001` | confirmed | up to date | 1 | anchored |
-| [One tool per role, each on its own](#connectorsroles002) `connectors.roles.002` | confirmed | up to date | 3 | anchored |
-| [The code host is read from the remote](#connectorsroles003) `connectors.roles.003` | confirmed | up to date | 2 | anchored |
+| [Git alone is enough](#connectorsroles001) `connectors.roles.001` | confirmed | up to date | 1 | passed |
+| [One tool per role, each on its own](#connectorsroles002) `connectors.roles.002` | confirmed | up to date | 3 | passed |
+| [The code host is read from the remote](#connectorsroles003) `connectors.roles.003` | confirmed | up to date | 2 | passed |
 | [A missing tool stops only what needs it](#connectorsroles004) `connectors.roles.004` | confirmed | up to date | 2 | passed |
 | [A tool out of reach is named](#connectorsroles005) `connectors.roles.005` | confirmed | up to date | 1 | passed |
 | [The tools of a project are listed and checked](#connectorsroles006) `connectors.roles.006` | confirmed | up to date | 1 | passed |
-| [Tokens come from the environment](#connectorsroles007) `connectors.roles.007` | confirmed | up to date | 1 | anchored |
+| [Tokens come from the environment](#connectorsroles007) `connectors.roles.007` | confirmed | up to date | 1 | passed |
 | [A tool that asks to slow down is waited for](#connectorsroles008) `connectors.roles.008` | confirmed | up to date | 1 | passed |
-| [The repository does not choose who receives a token](#connectorsroles009) `connectors.roles.009` | proposed | up to date | 4 | tested |
+| [The repository does not choose who receives a token](#connectorsroles009) `connectors.roles.009` | proposed | up to date | 4 | passed |
 
 ## Git alone is enough
 <a id="connectorsroles001"></a>
@@ -27,7 +27,7 @@ Module `connectors` · capability `cap.connectors.roles` · status draft
 
 While a project plugs no tool, the system SHALL keep every function that needs only git: specs, graph, checks, validation, drift and render.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -52,7 +52,7 @@ Roles: Developer, Product owner.
 
 The system SHALL let a project plug one tool per role, tracker, code host and documentation, each independently of the others.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -89,7 +89,7 @@ Roles: Developer.
 
 When a project names no code host, the system SHALL take the one its origin remote is on, when that is GitHub, GitLab, Gitea or Bitbucket.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -113,7 +113,7 @@ Roles: System.
 
 When a role has no tool, the system SHALL say what that role would have done is not done, and do the rest.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -138,7 +138,7 @@ Roles: Developer.
 
 If a tool does not answer or refuses, the system SHALL name the tool and its answer, and change nothing in the specs.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -163,7 +163,7 @@ Roles: Developer.
 
 The system SHALL list which tool holds each role of a project and whether it answers, without showing any token.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -187,7 +187,7 @@ Roles: Developer.
 
 The system SHALL read the tokens of the tools from the environment only, never from a file of the repository.
 
-Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -211,7 +211,7 @@ Roles: System.
 
 When a tool (tracker, code host, documentation) answers that too many requests were sent (HTTP 429), the system SHALL wait until the moment the tool gives (Retry-After, or the reset of its rate limit), at most one minute, saying it waits, then send the request once more; and SHALL report the error only if the tool refuses again, naming the limit and when it resets.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 **Scenario — limit of the minute reached**
 - *GIVEN* GitLab answers 429 to the queue, its limit resetting in 20 seconds
@@ -233,7 +233,7 @@ Proof: its tests passed on 2026-12-31.
 
 If the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.
 
-Proof: tests linked, no run recorded on this code.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -264,4 +264,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.roles, connectors.roles.001, connectors.roles.002, connectors.roles.003, connectors.roles.004, connectors.roles.005, connectors.roles.006, connectors.roles.007, connectors.roles.008, connectors.roles.009 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

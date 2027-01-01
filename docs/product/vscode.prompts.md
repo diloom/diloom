@@ -10,14 +10,14 @@ Module `vscode` · capability `cap.vscode.prompts` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Request carries the requirement context](#vscodeprompts001) `vscode.prompts.001` | assumed | up to date | 0 | anchored |
+| [Request carries the requirement context](#vscodeprompts001) `vscode.prompts.001` | assumed | up to date | 0 | played |
 | [Suspect action asks to settle each suspect](#vscodeprompts002) `vscode.prompts.002` | confirmed | up to date | 1 | passed |
-| [Test action asks for a test without changing the code](#vscodeprompts003) `vscode.prompts.003` | assumed | up to date | 0 | anchored |
+| [Test action asks for a test without changing the code](#vscodeprompts003) `vscode.prompts.003` | assumed | up to date | 0 | played |
 | [Confirm action asks to verify the statement against the code](#vscodeprompts004) `vscode.prompts.004` | confirmed | up to date | 1 | passed |
 | [Explain action is read-only](#vscodeprompts005) `vscode.prompts.005` | confirmed | up to date | 1 | passed |
 | [Spec update instruction depends on a known spec location](#vscodeprompts006) `vscode.prompts.006` | confirmed | up to date | 1 | passed |
 | [Drift check request lists every pending request](#vscodeprompts007) `vscode.prompts.007` | confirmed | up to date | 1 | passed |
-| [Requests go to Claude Code or the clipboard](#vscodeprompts008) `vscode.prompts.008` | assumed | up to date | 0 | anchored |
+| [Requests go to Claude Code or the clipboard](#vscodeprompts008) `vscode.prompts.008` | assumed | up to date | 0 | played |
 
 ## Request carries the requirement context
 <a id="vscodeprompts001"></a>
@@ -26,7 +26,7 @@ Module `vscode` · capability `cap.vscode.prompts` · status draft
 
 The system SHALL start every requirement request with its id, title and status (unknown when missing), its spec file and line relative to the code root, its statement ("(none)" when missing), then its contradiction lines, suspect lines, scenarios as "keyword text" steps, linked code with path, lines, symbol and kind, and linked tests, saying "No code is linked to it yet." or "No test verifies it yet." when there are none.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Ask my coding assistant for a test of a requirement.
 
@@ -55,7 +55,7 @@ Roles: Developer, System.
 
 The system SHALL ask, for the suspect action, to check each suspect line against the code, propose for a real defect the smallest fix with a failing-then-passing test and show the plan before editing, explain false alarms, update the requirement block in the spec file then rebuild the graph, and remove only the settled suspect lines.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer.
 
@@ -78,7 +78,7 @@ Roles: Developer.
 
 The system SHALL ask, for the test action, to write and run a test following the scenarios and the existing test conventions, to stop and report instead of changing the code when the requirement is not met, then to update the spec, rebuild the graph and add the test to the requirement's links.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Ask my coding assistant for a test of a requirement.
 
@@ -102,7 +102,7 @@ Roles: Developer.
 
 The system SHALL ask, for the confirm action, to compare the statement and scenarios point by point with the linked code quoting lines, to set the status to confirmed when they match or correct the statement or add a suspect otherwise, to keep a contradictory status with "- Contradiction:" lines when code, tests or docs disagree, then update the spec and rebuild.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -125,7 +125,7 @@ Roles: Developer, Product owner.
 
 The system SHALL ask, for the explain action, to walk through how the linked code meets the requirement (entry point, checks, data written, uncovered cases) without editing anything and without asking to update the spec or rebuild.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, Product owner.
 
@@ -148,7 +148,7 @@ Roles: Developer, Product owner.
 
 The system SHALL ask to update the requirement block in its spec file at its line and then rebuild the graph with the given command when the spec location is known, and only to rebuild the graph otherwise.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: System.
 
@@ -171,7 +171,7 @@ Roles: System.
 
 The system SHALL build a drift check request that states the number of requests and the spec root their paths are relative to, asks to read each request and write only its answer to the given answer path, then to run the collect command and report in a short table which requirements drift and why, pointing to the line to fix for a violation and the proposed amendment for an evolution, without editing code or specs.
 
-Proof: its tests passed on 2026-12-31.
+Proof: its tests passed on 2027-01-01.
 
 Roles: Developer, System.
 
@@ -194,7 +194,7 @@ Roles: Developer, System.
 
 The system SHALL always copy the request to the clipboard, then when the diloom.assistant setting is "claude-code" (the default) and the anthropic.claude-code extension is installed open it in Claude Code and show "diloom: request sent to Claude Code (also in the clipboard)" for 4 seconds, and otherwise, or when opening Claude Code fails, show "diloom: the request is copied: paste it into your coding assistant.".
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Ask my coding assistant for a test of a requirement.
 
@@ -225,4 +225,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.prompts, vscode.prompts.001, vscode.prompts.002, vscode.prompts.003, vscode.prompts.004, vscode.prompts.005, vscode.prompts.006, vscode.prompts.007, vscode.prompts.008 -->
-_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

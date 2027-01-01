@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "b1154e485d28",
+ "version": "91c35604506d",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -33680,8 +33680,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    659,
-    682
+    665,
+    688
    ]
   },
   {
@@ -33695,8 +33695,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    339,
-    349
+    345,
+    355
    ]
   },
   {
@@ -33710,8 +33710,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    543,
-    583
+    549,
+    589
    ]
   },
   {
@@ -33725,8 +33725,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    593,
-    636
+    599,
+    642
    ]
   },
   {
@@ -33740,8 +33740,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    377,
-    413
+    383,
+    419
    ]
   },
   {
@@ -33755,8 +33755,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    501,
-    522
+    507,
+    528
    ]
   },
   {
@@ -33770,8 +33770,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    159,
-    196
+    165,
+    202
    ]
   },
   {
@@ -33785,8 +33785,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    198,
-    250
+    204,
+    256
    ]
   },
   {
@@ -33800,8 +33800,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    271,
-    313
+    277,
+    319
    ]
   },
   {
@@ -33815,8 +33815,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    684,
-    733
+    690,
+    739
    ]
   },
   {
@@ -33830,8 +33830,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    351,
-    368
+    357,
+    374
    ]
   },
   {
@@ -33845,8 +33845,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    135,
-    157
+    141,
+    163
    ]
   },
   {
@@ -33860,8 +33860,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    638,
-    657
+    644,
+    663
    ]
   },
   {
@@ -33875,8 +33875,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    454,
-    471
+    460,
+    477
    ]
   },
   {
@@ -33890,8 +33890,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    473,
-    499
+    479,
+    505
    ]
   },
   {
@@ -33905,8 +33905,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    524,
-    541
+    530,
+    547
    ]
   },
   {
@@ -33920,8 +33920,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    415,
-    452
+    421,
+    458
    ]
   },
   {
@@ -33935,8 +33935,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    315,
-    337
+    321,
+    343
    ]
   },
   {
@@ -33950,8 +33950,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    751,
-    763
+    757,
+    769
    ]
   },
   {

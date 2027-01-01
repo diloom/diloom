@@ -10,6 +10,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 import unittest
 import urllib.parse
 
@@ -88,6 +89,11 @@ class Activated(unittest.TestCase):
         self.shop = self.specs('shop')
 
     def tearDown(self):
+        for _ in range(50):         # a command the editor left running still writes its line in `calls`
+            try:
+                return self.tmp.cleanup()
+            except OSError:
+                time.sleep(.1)
         self.tmp.cleanup()
 
     def dir(self, *parts):

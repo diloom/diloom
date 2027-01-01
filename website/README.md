@@ -11,6 +11,9 @@ npm run dev        # http://localhost:4321
 npm run build      # in dist/; fails on a link that leads nowhere
 ```
 
+The icon of the site is `public/favicon.svg`. `favicon.ico`, `favicon-96x96.png`, `icon-192.png` and `apple-touch-icon.png`
+are drawn from it (`rsvg-convert`, then ImageMagick for the `.ico`): a search engine or a phone does not always take an SVG.
+
 ## The films
 
 `film/film.html` is the film: every frame is a function of the time. Open it with `?play` to watch it, or

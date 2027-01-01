@@ -28,7 +28,12 @@ export default defineConfig({
         './src/styles/logo.css',
         './src/styles/docs.css',
       ],
-      head: [{ tag: 'meta', attrs: { property: 'og:image', content: 'https://diloom.dev/social.png' } }],
+      // the icon in every size a browser, a phone or a search engine asks for
+      head: [{ tag: 'meta', attrs: { property: 'og:image', content: 'https://diloom.dev/social.png' } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } }],
       sidebar: JSON.parse(readFileSync(menu, 'utf8')),
     }),
   ],

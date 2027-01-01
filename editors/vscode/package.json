@@ -817,10 +817,10 @@
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "@types/vscode": "^1.85.0",
+    "@types/vscode": "^1.150.0",
     "@vscode/vsce": "^4.1.1",
     "ovsx": "^1.5.1",
-    "playwright-core": "^1.65.2",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.4.0"
   }
 }

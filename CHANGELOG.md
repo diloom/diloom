@@ -5,6 +5,7 @@
 The command does not change: it stays at 0.1.3.
 
 - VS Code extension: a file opened from the sheet of a requirement stays the active one when the window comes back to the front just after the click. The sheet became the active tab again, and the status bar lost the line
+- VS Code extension: in the Builds view, an action clicked while the view refreshes is no longer lost, and a run that has just ended no longer stays shown as running
 - The VS Code extension installs the diloom command itself, in one click and without a terminal: with uv, pipx or a Python 3.10 or later, after showing what will run
 - The VS Code extension writes above each route, in its code, what your changes do to it: the guard it lost, the one that took its place, a new route, a response that differs. It no longer needs the Changes view to be open; the setting `diloom.changesInCode` turns it off
 

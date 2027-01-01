@@ -35,4 +35,4 @@
 ---
 
 <!-- sources: product.diloom, cap.review.behaviour, cap.review.summary, cap.connectors.setup, cap.agent.local, cap.vscode.builds, cap.vscode.changes, cap.profiles.django, cap.vscode.journeys, cap.review.proofs, cap.profiles.python, cap.vscode.prompts, cap.vscode.panel, cap.vscode.projects, cap.vscode.views, cap.connectors.links, cap.connectors.docs, cap.connectors.agents, cap.connectors.init, cap.vscode.units, cap.connectors.imports, cap.review.suspects, cap.connectors.tickets, cap.connectors.roles, cap.vscode.graph, cap.vscode.extension, cap.review.work -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

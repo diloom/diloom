@@ -25,8 +25,8 @@ shows and asks; `diloom agent` does the work.
 
 The system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.
 
-- Code: `editors/vscode/src/builds.ts::BuildsTree.getChildren`, `editors/vscode/src/builds.ts::BuildsTree.ofProject`, `editors/vscode/src/builds.ts::BuildsTree.getTreeItem`, `editors/vscode/src/builds.ts::BuildsTree.listing`, `editors/vscode/src/runs.ts::projectLines`, `editors/vscode/src/runs.ts::groupLine`
-- Tests: `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`, `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`
+- Code: `editors/vscode/src/builds.ts::BuildsTree.getChildren`, `editors/vscode/src/builds.ts::BuildsTree.ofProject`, `editors/vscode/src/builds.ts::BuildsTree.getTreeItem`, `editors/vscode/src/builds.ts::BuildsTree.listing`, `editors/vscode/src/builds.ts::BuildsTree.refresh`, `editors/vscode/src/runs.ts::projectLines`, `editors/vscode/src/runs.ts::groupLine`
+- Tests: `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`, `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`, `tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end`, `tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked`, `tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened`
 - Roles: `role.developer`
 
 #### Scenario: One waiting, one ready
@@ -38,6 +38,16 @@ The system SHALL show, per spec project, the tickets waiting for a build and the
 - **GIVEN** a project with no tracker
 - **WHEN** the developer opens the Builds view
 - **THEN** it says that no tracker is plugged and how to plug one
+
+#### Scenario: A line clicked while the view refreshes
+- **GIVEN** the Builds view open, its lines being read again
+- **WHEN** the developer clicks an action of a run
+- **THEN** the action is done on that run
+
+#### Scenario: A run ended while the view was read
+- **GIVEN** the Builds view reading a run in progress
+- **WHEN** the run ends before the answer comes
+- **THEN** the view shows the run ended
 
 ### Requirement: A run is started from a ticket and followed
 `vscode.builds.002` · **assumed** · run

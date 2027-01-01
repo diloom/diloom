@@ -87,11 +87,18 @@ function helpers(page, app, project, out, result) {
     text: async (sel) => (await page.locator(sel).allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim()),
     /** Run a command by its title through the command palette. */
     cmd: async (title) => {
-      await page.keyboard.press('Meta+Shift+P');
-      const box = page.locator('.quick-input-widget input');
-      await box.waitFor({ state: 'visible', timeout: 10000 });
-      await box.fill('>' + title);
-      await page.waitForTimeout(600);
+      // the palette does not offer a command of diloom before the extension has started: opened again until it does
+      for (let i = 0; ; i++) {
+        await page.keyboard.press('Meta+Shift+P');
+        const box = page.locator('.quick-input-widget input');
+        await box.waitFor({ state: 'visible', timeout: 10000 });
+        await box.fill('>' + title);
+        await page.waitForTimeout(600);
+        if ((await h.quickItems())[0]?.toLowerCase().includes(title.toLowerCase())) { break; }
+        if (i === 15) { throw new Failure(`the command "${title}" is not offered`); }
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(400);
+      }
       await page.keyboard.press('Enter');
       await page.waitForTimeout(800);
     },

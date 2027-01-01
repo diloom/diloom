@@ -703,4 +703,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019, vscode.extension.020 -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

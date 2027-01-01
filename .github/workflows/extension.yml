@@ -19,10 +19,13 @@ jobs:
   tests:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'extension-')
     uses: ./.github/workflows/tests.yml
+  install:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'extension-')
+    uses: ./.github/workflows/install.yml
   package:
-    needs: tests
+    needs: [tests, install]
     # on a pull request the tests run by themselves (tests.yml): the package alone here
-    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.tests.result == 'success') }}
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.tests.result == 'success' && needs.install.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -42,7 +45,8 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           version=$(node -p "require('./package.json').version")
-          if [ "$TAG" != "extension-$version" ]; then
+          # extension-0.1.4-2: 0.1.4 made again before it went out, as a tag never moves
+          if ! printf '%s' "$TAG" | grep -qxE "extension-${version//./\\.}(-[2-9])?"; then
             echo "::error::the tag is $TAG and package.json says $version: they must match"
             exit 1
           fi

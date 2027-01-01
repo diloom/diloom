@@ -65,7 +65,8 @@ class ReportContent implements vscode.TextDocumentContentProvider {
 export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Disposable {
   private changed = new vscode.EventEmitter<BuildItem | undefined>();
   readonly onDidChangeTreeData = this.changed.event;
-  private cache = new Map<string, Listing | string>();
+  /** What is read, or being read: a refresh forgets it, so that an answer asked before never stands for one asked after. */
+  private cache = new Map<string, Promise<Listing | string>>();
   private active = new Map<string, cp.ChildProcess>();    // by spec root: one run at a time
   private status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   private output = vscode.window.createOutputChannel('diloom agent');
@@ -90,7 +91,23 @@ export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Di
     this.disposables.forEach(d => d.dispose());
   }
 
-  refresh() { this.cache.clear(); this.changed.fire(undefined); }
+  private shown = false;      // the lines were asked since the last redraw: the view is open
+  private refreshes = 0;
+
+  /** The new lines are read first, then the view redrawn: while VS Code waits for the lines of a
+   *  view, it gives nothing to the command of a line clicked, and the click is lost. A hidden view
+   *  reads nothing until it is opened. */
+  async refresh() {
+    const me = ++this.refreshes;
+    this.cache.clear();
+    if (this.shown) {
+      await vscode.window.withProgress({ location: { viewId: 'diloom.builds' } },
+        () => Promise.all(this.model.projects.map(p => this.listing(p))));
+      if (me !== this.refreshes) { return; }      // a later refresh redraws
+    }
+    this.shown = false;
+    this.changed.fire(undefined);
+  }
 
   // -- reading ---------------------------------------------------------------------
 
@@ -108,8 +125,13 @@ export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Di
     });
   }
 
-  private async listing(p: Project): Promise<Listing | string> {
-    if (this.cache.has(p.specRoot)) { return this.cache.get(p.specRoot)!; }
+  private listing(p: Project): Promise<Listing | string> {
+    let got = this.cache.get(p.specRoot);
+    if (!got) { this.cache.set(p.specRoot, got = this.read(p)); }
+    return got;
+  }
+
+  private async read(p: Project): Promise<Listing | string> {
     let got: Listing | string;
     try {
       const status = await this.exec(p, ['status']);
@@ -120,12 +142,12 @@ export class BuildsTree implements vscode.TreeDataProvider<BuildItem>, vscode.Di
     } catch (e) {
       got = (e as Error).message;
     }
-    this.cache.set(p.specRoot, got);
     return got;
   }
 
   async getChildren(item?: BuildItem): Promise<BuildItem[]> {
     const projects = this.model.projects;
+    this.shown = true;
     if (!item) {
       if (projects.length === 1) { return this.ofProject(projects[0]); }
       return projects.map(project => ({ kind: 'project', project }) as BuildItem);

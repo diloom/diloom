@@ -546,4 +546,4 @@ Proof: its tests passed on 2027-01-01.
 ---
 
 <!-- sources: cap.profiles.django, profiles.django.001, profiles.django.002, profiles.django.003, profiles.django.004, profiles.django.005, profiles.django.006, profiles.django.007, profiles.django.008, profiles.django.009, profiles.django.010, profiles.django.011, profiles.django.012, profiles.django.013, profiles.django.014, profiles.django.015, profiles.django.016, profiles.django.017, profiles.django.018, profiles.django.019, profiles.django.020, profiles.django.021 -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -14,7 +14,7 @@ PACKAGE = os.path.join(HERE, '..', 'editors', 'vscode', 'package.json')
 
 DILOOM = r'''#!/bin/sh
 case "$1 $2" in
-  "agent status") cat "%(root)s/status.json";;
+  "agent status") answer=$(cat "%(root)s/status.json"); [ -f "%(root)s/slow" ] && sleep 1; echo "$answer";;
   "agent queue") cat "%(root)s/queue.json";;
   "agent run") { for a in "$@"; do printf '<%%s>' "$a"; done; echo; } >> "%(root)s/runs"
                [ -f "%(root)s/slow" ] && sleep 1
@@ -47,8 +47,7 @@ def run(ref, state):
     return {'ref': ref, 'title': 'Ticket ' + ref, 'state': state, 'files': [], 'commits': []}
 
 
-@unittest.skipUnless(vscode_ts.READY, 'node or the TypeScript of the extension is missing')
-class TheAutomaticMode(unittest.TestCase):
+class WithDiloom(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -86,6 +85,10 @@ class TheAutomaticMode(unittest.TestCase):
         """The refs the automatic mode builds in one check."""
         self.node('await tree.tick(); await settle(); done();', config)
         return [r[2] for r in self.runs()]
+
+
+@unittest.skipUnless(vscode_ts.READY, 'node or the TypeScript of the extension is missing')
+class TheAutomaticMode(WithDiloom):
 
     def test_the_next_ticket_is_taken(self):
         """vscode.builds.005"""
@@ -147,6 +150,42 @@ done({ first, all: intervals, cleared: cleared.length });
         self.assertEqual(self.runs(), [['agent', 'run', '7', '--json', '--minutes', '12', '--command', 'my-agent --fast',
                                         '--repo', self.shop, '--spec-root', self.shop]])
         self.assertIn('diloom: #7 was not built: stopped for the test.', out)
+
+
+@unittest.skipUnless(vscode_ts.READY, 'node or the TypeScript of the extension is missing')
+class TheViewRefreshed(WithDiloom):
+    """vscode.builds.001"""
+
+    LINES = """
+const fs = process.getBuiltinModule('fs');
+const states = async () => { const top = await tree.getChildren(); const runs = top.find(i => i.group === 'runs');
+  return runs ? (await tree.getChildren(runs)).map(i => i.run.state) : []; };
+let redrawn = 0; tree.onDidChangeTreeData(() => { redrawn++; });
+const becomes = state => fs.writeFileSync(%(status)s, JSON.stringify({ runs: [{ ref: '7', title: 'T', state, files: [], commits: [] }] }));
+"""
+
+    def view(self, body):
+        self.given(runs=[run('7', 'running')])
+        open(os.path.join(self.root, 'slow'), 'w').close()       # diloom answers in one second
+        return self.node(self.LINES % {'status': json.dumps(os.path.join(self.root, 'status.json'))} + body)
+
+    def test_an_answer_asked_before_the_end(self):
+        # the run ends while the view reads it running: that answer comes last and is not kept
+        seen = self.view("const before = states(); await tick(400); becomes('ready'); const redraw = tree.refresh();"
+                         "await before; await redraw; done(await states());")
+        self.assertEqual(seen, ['ready'])
+
+    def test_a_line_stays_there_to_be_clicked(self):
+        # VS Code forgets the lines as soon as it is told to redraw: told once the new ones are read
+        seen = self.view("await states(); becomes('ready'); const redraw = tree.refresh(); await tick(300);"
+                         "const during = redrawn; await redraw; const t = Date.now(); const got = await states();"
+                         "done({ during, after: redrawn, got, quick: Date.now() - t < 500 });")
+        self.assertEqual(seen, {'during': 0, 'after': 1, 'got': ['ready'], 'quick': True})
+
+    def test_a_view_never_opened(self):
+        # told at once, and nothing read for nobody
+        seen = self.view("tree.refresh(); done({ redrawn, read: tree.cache.size });")
+        self.assertEqual(seen, {'redrawn': 1, 'read': 0})
 
 
 if __name__ == '__main__':

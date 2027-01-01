@@ -10,17 +10,17 @@ Module `agent` · capability `cap.agent.local` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [The tickets waiting for a build are listed](#agentlocal001) `agent.local.001` | confirmed | up to date | 5 | played |
-| [A run takes the ticket in the developer's name](#agentlocal002) `agent.local.002` | confirmed | up to date | 3 | played |
-| [A run works in a worktree of its own](#agentlocal003) `agent.local.003` | confirmed | up to date | 1 | played |
-| [The assistant runs with the developer's session and limited tools](#agentlocal004) `agent.local.004` | confirmed | up to date | 2 | played |
-| [A run ends ready for review, never pushed](#agentlocal005) `agent.local.005` | confirmed | up to date | 1 | played |
-| [A question stops the run and goes to the ticket](#agentlocal006) `agent.local.006` | confirmed | up to date | 2 | played |
+| [The tickets waiting for a build are listed](#agentlocal001) `agent.local.001` | confirmed | up to date | 5 | passed |
+| [A run takes the ticket in the developer's name](#agentlocal002) `agent.local.002` | confirmed | up to date | 3 | passed |
+| [A run works in a worktree of its own](#agentlocal003) `agent.local.003` | confirmed | up to date | 1 | passed |
+| [The assistant runs with the developer's session and limited tools](#agentlocal004) `agent.local.004` | confirmed | up to date | 2 | passed |
+| [A run ends ready for review, never pushed](#agentlocal005) `agent.local.005` | confirmed | up to date | 1 | passed |
+| [A question stops the run and goes to the ticket](#agentlocal006) `agent.local.006` | confirmed | up to date | 2 | passed |
 | [A run failing or too long says why](#agentlocal007) `agent.local.007` | confirmed | up to date | 2 | passed |
 | [One run at a time per repository](#agentlocal008) `agent.local.008` | confirmed | up to date | 1 | passed |
-| [A run submitted becomes the change request](#agentlocal009) `agent.local.009` | confirmed | up to date | 4 | played |
-| [A run discarded gives the ticket back](#agentlocal010) `agent.local.010` | confirmed | up to date | 3 | played |
-| [The runs are listed for tools](#agentlocal011) `agent.local.011` | confirmed | up to date | 1 | played |
+| [A run submitted becomes the change request](#agentlocal009) `agent.local.009` | confirmed | up to date | 4 | passed |
+| [A run discarded gives the ticket back](#agentlocal010) `agent.local.010` | confirmed | up to date | 3 | passed |
+| [The runs are listed for tools](#agentlocal011) `agent.local.011` | confirmed | up to date | 1 | passed |
 | [Specs apart from the code must be a repository](#agentlocal012) `agent.local.012` | confirmed | up to date | 1 | passed |
 | [The agent signs what it says on the ticket](#agentlocal013) `agent.local.013` | assumed | up to date | 4 | passed |
 | [An answer resumes the run](#agentlocal014) `agent.local.014` | assumed | up to date | 1 | passed |
@@ -85,7 +85,7 @@ Module `agent` · capability `cap.agent.local` · status draft
 
 The system SHALL list the open tickets of the tracker labelled diloom that nobody has taken, with their key, title, kind of work and requirements.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -118,7 +118,7 @@ Roles: Developer.
 
 When a developer starts a run on a ticket, the system SHALL assign the ticket to the account of the developer's token and say on the ticket that their agent is building it.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -148,7 +148,7 @@ Roles: Developer.
 
 The system SHALL run the assistant in a separate worktree, on a branch named after the ticket and started from the base branch of the project, leaving the developer's checkout as it was.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -176,7 +176,7 @@ Roles: Developer.
 
 The system SHALL start the developer's own assistant command, without prompting, allowed to read, edit, commit, run diloom and the test commands the project names, and refused any push.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -205,7 +205,7 @@ Roles: Developer.
 
 When the assistant ends with commits on its branch, the system SHALL mark the run ready for review with its commits, the files changed and the assistant's summary, and SHALL NOT push anything.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -231,7 +231,7 @@ Roles: Developer.
 
 When the assistant ends with a question instead of commits, the system SHALL post the question on the ticket and mark the run waiting for an answer.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -309,7 +309,7 @@ Roles: Developer.
 
 When the developer submits a run ready for review, the system SHALL push its branch and open on the code host a change request that closes the ticket, or that names its key when the tracker is another tool.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -351,7 +351,7 @@ Roles: Developer.
 
 When the developer discards a run, the system SHALL remove its worktree and branch and give the ticket back, unassigned, with a comment saying so.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -382,7 +382,7 @@ Roles: Developer.
 
 The system SHALL answer, in JSON, the runs of a repository with their ticket, state, branch, worktree, commits, summary or question, and change request.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-01.
 
 Journeys: Let the agent build a ticket.
 
@@ -1244,7 +1244,7 @@ Proof: its tests passed on 2027-01-01.
 - code [`withReview`](../../editors/vscode/src/runs.ts#L18-L21)
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
 - test [`TestAgent.test_the_code_closed_seen_by_the_developer`](../../tests/test_agent.py#L1017-L1033)
-- test [`RunWhoseCodeWasClosed.test_the_code_closed_seen_by_the_developer`](../../tests/test_vscode_builds.py#L211-L222)
+- test [`RunWhoseCodeWasClosed.test_the_code_closed_seen_by_the_developer`](../../tests/test_vscode_builds.py#L210-L221)
 
 </details>
 
@@ -1765,4 +1765,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.agent.local, agent.local.001, agent.local.002, agent.local.003, agent.local.004, agent.local.005, agent.local.006, agent.local.007, agent.local.008, agent.local.009, agent.local.010, agent.local.011, agent.local.012, agent.local.013, agent.local.014, agent.local.015, agent.local.016, agent.local.017, agent.local.018, agent.local.019, agent.local.020, agent.local.021, agent.local.022, agent.local.023, agent.local.024, agent.local.027, agent.local.025, agent.local.026, agent.local.028, agent.local.030, agent.local.031, agent.local.032, agent.local.033, agent.local.034, agent.local.035, agent.local.036, agent.local.037, agent.local.038, agent.local.039, agent.local.040, agent.local.041, agent.local.042, agent.local.043, agent.local.044, agent.local.045, agent.local.046, agent.local.047, agent.local.048, agent.local.049, agent.local.050, agent.local.051, agent.local.052, agent.local.053, agent.local.054, agent.local.055, agent.local.056, agent.local.057, agent.local.058, agent.local.059, agent.local.060, agent.local.061, agent.local.062, agent.local.063, agent.local.064, agent.local.065, agent.local.066, agent.local.067, agent.local.068 -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

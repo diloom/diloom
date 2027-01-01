@@ -1,0 +1,41 @@
+# The diloom command installed from the VS Code extension as a user does it, with the real uv, pipx and Python and the
+# diloom of PyPI, on the three systems (tests/try_install.py). Before a version of the extension is published too.
+name: install
+on:
+  pull_request:
+    paths: [editors/vscode/src/**, tests/try_install.py, tests/vscode_ts.py, tests/vscode_fake/**, .github/workflows/install.yml]
+  workflow_call:        # extension.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    name: ${{ matrix.os }}, ${{ matrix.tool }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        tool: [uv, pipx, python]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: cd editors/vscode && npm ci --ignore-scripts --no-audit --no-fund
+      - name: The tool
+        if: matrix.tool != 'python'
+        run: pip install -q ${{ matrix.tool }}
+      - name: Installed from the extension
+        env:
+          PYTHONUTF8: '1'
+        run: python tests/try_install.py ${{ matrix.tool }}

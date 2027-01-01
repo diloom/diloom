@@ -60,7 +60,6 @@ class ViewListsTheTicketsWaitingAndTheRuns(unittest.TestCase):
         # refreshed when a run changes: started, ended, submitted or discarded
         self.assertIn('setTimeout(() => this.refresh(), 1500);', builds)
         self.assertEqual(builds.count('this.refresh();'), 3)
-        self.assertIn('refresh() { this.cache.clear(); this.changed.fire(undefined); }', builds)
         # per spec project: one node per project when there are several
         self.assertIn("projects.map(project => ({ kind: 'project', project }) as BuildItem)", builds)
         empty = runs('runs.projectLines(l)', l={'tickets': [], 'runs': []})

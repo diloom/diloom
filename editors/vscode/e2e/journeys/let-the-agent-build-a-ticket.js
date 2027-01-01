@@ -129,7 +129,8 @@ module.exports = {
     await action(h, '#13 [Shop] Cancel a delivered order', 'Discard');
     await dialog(h, 'Discard');
     await h.until(async () => gh.issues[13].assignees.length === 0, 'the ticket was not given back');
-    h.expect(/discarded/.test(gh.issues[13].comments.slice(-1)[0] || ''), 'the ticket does not say the run was discarded');
+    // the comment comes after the ticket is given back
+    await h.until(async () => /discarded/.test(gh.issues[13].comments.slice(-1)[0] || ''), 'the ticket does not say the run was discarded');
     await h.until(async () => (await h.rows('Builds')).some(r => r.includes('#13 [Shop] Cancel a delivered order') && r.includes('shop.orders.003')),
       'ticket 13 is not waiting again');
   },

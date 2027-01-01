@@ -10,10 +10,10 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [The view lists the tickets waiting and the runs](#vscodebuilds001) `vscode.builds.001` | confirmed | up to date | 2 | played |
-| [A run is started from a ticket and followed](#vscodebuilds002) `vscode.builds.002` | assumed | up to date | 0 | played |
-| [A run is reviewed as a diff](#vscodebuilds003) `vscode.builds.003` | assumed | up to date | 0 | played |
-| [A run is submitted or discarded from the view](#vscodebuilds004) `vscode.builds.004` | assumed | up to date | 0 | played |
+| [The view lists the tickets waiting and the runs](#vscodebuilds001) `vscode.builds.001` | confirmed | up to date | 5 | anchored |
+| [A run is started from a ticket and followed](#vscodebuilds002) `vscode.builds.002` | assumed | up to date | 0 | anchored |
+| [A run is reviewed as a diff](#vscodebuilds003) `vscode.builds.003` | assumed | up to date | 0 | anchored |
+| [A run is submitted or discarded from the view](#vscodebuilds004) `vscode.builds.004` | assumed | up to date | 0 | anchored |
 | [The automatic mode takes the next ticket](#vscodebuilds005) `vscode.builds.005` | confirmed | up to date | 1 | passed |
 | [The agent is set in the editor](#vscodebuilds006) `vscode.builds.006` | confirmed | up to date | 1 | passed |
 | [A submitted run shows its change request](#vscodebuilds007) `vscode.builds.007` | confirmed | up to date | 2 | passed |
@@ -33,7 +33,7 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 
 The system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test; the proof of 2027-01-01 no longer holds: its code and wording changed.
 
 Journeys: Let the agent build a ticket.
 
@@ -49,16 +49,30 @@ Roles: Developer.
 - *WHEN* the developer opens the Builds view
 - *THEN* it says that no tracker is plugged and how to plug one
 
-<details><summary>Code and tests (8)</summary>
+**Scenario — A line clicked while the view refreshes**
+- *GIVEN* the Builds view open, its lines being read again
+- *WHEN* the developer clicks an action of a run
+- *THEN* the action is done on that run
 
-- code [`BuildsTree.getChildren`](../../editors/vscode/src/builds.ts#L127-L142)
-- code [`BuildsTree.ofProject`](../../editors/vscode/src/builds.ts#L144-L146)
-- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L148-L202)
-- code [`BuildsTree.listing`](../../editors/vscode/src/builds.ts#L111-L125)
+**Scenario — A run ended while the view was read**
+- *GIVEN* the Builds view reading a run in progress
+- *WHEN* the run ends before the answer comes
+- *THEN* the view shows the run ended
+
+<details><summary>Code and tests (12)</summary>
+
+- code [`BuildsTree.getChildren`](../../editors/vscode/src/builds.ts#L148-L164)
+- code [`BuildsTree.ofProject`](../../editors/vscode/src/builds.ts#L166-L168)
+- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L170-L224)
+- code [`BuildsTree.listing`](../../editors/vscode/src/builds.ts#L128-L132)
+- code [`BuildsTree.refresh`](../../editors/vscode/src/builds.ts#L100-L110)
 - code [`projectLines`](../../editors/vscode/src/runs.ts#L46-L53)
 - code [`groupLine`](../../editors/vscode/src/runs.ts#L56-L61)
-- test [`ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`](../../tests/test_vscode_builds.py#L44-L68)
-- test [`ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`](../../tests/test_vscode_builds.py#L70-L80)
+- test [`ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`](../../tests/test_vscode_builds.py#L44-L67)
+- test [`ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`](../../tests/test_vscode_builds.py#L69-L79)
+- test [`TheViewRefreshed.test_an_answer_asked_before_the_end`](../../tests/test_vscode_auto.py#L172-L176)
+- test [`TheViewRefreshed.test_a_line_stays_there_to_be_clicked`](../../tests/test_vscode_auto.py#L178-L183)
+- test [`TheViewRefreshed.test_a_view_never_opened`](../../tests/test_vscode_auto.py#L185-L188)
 
 </details>
 
@@ -69,7 +83,7 @@ Roles: Developer.
 
 When the developer asks the agent to build a ticket, the system SHALL start the run in the background, show its progress in the status bar and its output in an output channel, and tell when it ends and how.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Let the agent build a ticket.
 
@@ -83,9 +97,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`BuildsTree.build`](../../editors/vscode/src/builds.ts#L207-L269)
-- code [`BuildsTree.readLog`](../../editors/vscode/src/builds.ts#L273-L285)
-- code [`BuildsTree.follow`](../../editors/vscode/src/builds.ts#L287-L290)
+- code [`BuildsTree.build`](../../editors/vscode/src/builds.ts#L229-L291)
+- code [`BuildsTree.readLog`](../../editors/vscode/src/builds.ts#L295-L307)
+- code [`BuildsTree.follow`](../../editors/vscode/src/builds.ts#L309-L312)
 
 </details>
 
@@ -96,7 +110,7 @@ Roles: Developer.
 
 When the developer reviews a run, the system SHALL show the assistant's summary and offer each changed file as a diff against the base of the run.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Let the agent build a ticket.
 
@@ -109,8 +123,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`BuildsTree.review`](../../editors/vscode/src/builds.ts#L295-L305)
-- code [`BuildsTree.diff`](../../editors/vscode/src/builds.ts#L310-L316)
+- code [`BuildsTree.review`](../../editors/vscode/src/builds.ts#L317-L327)
+- code [`BuildsTree.diff`](../../editors/vscode/src/builds.ts#L332-L338)
 
 </details>
 
@@ -121,7 +135,7 @@ Roles: Developer.
 
 The system SHALL let the developer submit a run ready for review, then open its change request, or discard a run after confirming.
 
-Proof: played in a journey on the current code.
+Proof: code anchored, no test.
 
 Journeys: Let the agent build a ticket.
 
@@ -134,8 +148,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`BuildsTree.submit`](../../editors/vscode/src/builds.ts#L319-L340)
-- code [`BuildsTree.discard`](../../editors/vscode/src/builds.ts#L361-L374)
+- code [`BuildsTree.submit`](../../editors/vscode/src/builds.ts#L341-L362)
+- code [`BuildsTree.discard`](../../editors/vscode/src/builds.ts#L383-L396)
 
 </details>
 
@@ -162,9 +176,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`BuildsTree.tick`](../../editors/vscode/src/builds.ts#L410-L420)
-- code [`BuildsTree.schedule`](../../editors/vscode/src/builds.ts#L402-L406)
-- test [`TheAutomaticMode.test_the_next_ticket_is_taken`](../../tests/test_vscode_auto.py#L90-L130)
+- code [`BuildsTree.tick`](../../editors/vscode/src/builds.ts#L432-L442)
+- code [`BuildsTree.schedule`](../../editors/vscode/src/builds.ts#L424-L428)
+- test [`TheAutomaticMode.test_the_next_ticket_is_taken`](../../tests/test_vscode_auto.py#L93-L133)
 
 </details>
 
@@ -186,9 +200,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`BuildsTree.build`](../../editors/vscode/src/builds.ts#L207-L269)
+- code [`BuildsTree.build`](../../editors/vscode/src/builds.ts#L229-L291)
 - code [`settings`](../../editors/vscode/src/builds.ts#L25-L33)
-- test [`TheAutomaticMode.test_the_agent_is_set_in_the_editor`](../../tests/test_vscode_auto.py#L132-L149)
+- test [`TheAutomaticMode.test_the_agent_is_set_in_the_editor`](../../tests/test_vscode_auto.py#L135-L152)
 
 </details>
 
@@ -210,10 +224,10 @@ Proof: its tests passed on 2027-01-01.
 
 - code [`changeRef`](../../editors/vscode/src/runs.ts#L68-L72)
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
-- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L148-L202)
-- code [`BuildsTree.openChange`](../../editors/vscode/src/builds.ts#L378-L385)
-- test [`SubmittedRunShowsItsChangeRequest.test_submitted_on_gitlab`](../../tests/test_vscode_builds.py#L87-L96)
-- test [`SubmittedRunShowsItsChangeRequest.test_references_by_code_host`](../../tests/test_vscode_builds.py#L98-L104)
+- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L170-L224)
+- code [`BuildsTree.openChange`](../../editors/vscode/src/builds.ts#L400-L407)
+- test [`SubmittedRunShowsItsChangeRequest.test_submitted_on_gitlab`](../../tests/test_vscode_builds.py#L86-L95)
+- test [`SubmittedRunShowsItsChangeRequest.test_references_by_code_host`](../../tests/test_vscode_builds.py#L97-L103)
 
 </details>
 
@@ -235,8 +249,8 @@ Proof: its tests passed on 2027-01-01.
 
 - code [`runReport`](../../editors/vscode/src/runs.ts#L137-L154)
 - code [`ReportContent`](../../editors/vscode/src/builds.ts#L49-L63)
-- code [`BuildsTree.review`](../../editors/vscode/src/builds.ts#L295-L305)
-- test [`ReportOfARunOpensReadOnly.test_closing_the_report`](../../tests/test_vscode_builds.py#L117-L127)
+- code [`BuildsTree.review`](../../editors/vscode/src/builds.ts#L317-L327)
+- test [`ReportOfARunOpensReadOnly.test_closing_the_report`](../../tests/test_vscode_builds.py#L116-L126)
 
 </details>
 
@@ -257,8 +271,8 @@ Proof: its tests passed on 2027-01-01.
 <details><summary>Code and tests (3)</summary>
 
 - code [`diffSides`](../../editors/vscode/src/runs.ts#L128-L133)
-- code [`BuildsTree.diff`](../../editors/vscode/src/builds.ts#L310-L316)
-- test [`SpecChangesOpenAsDiffs.test_a_spec_file_changed`](../../tests/test_vscode_builds.py#L194-L204)
+- code [`BuildsTree.diff`](../../editors/vscode/src/builds.ts#L332-L338)
+- test [`SpecChangesOpenAsDiffs.test_a_spec_file_changed`](../../tests/test_vscode_builds.py#L193-L203)
 
 </details>
 
@@ -280,7 +294,7 @@ Proof: its tests passed on 2027-01-01.
 
 - code [`runReport`](../../editors/vscode/src/runs.ts#L137-L154)
 - code [`changeRef`](../../editors/vscode/src/runs.ts#L68-L72)
-- test [`ReportOfASubmittedRunNamesItsChangeRequest.test_the_report_of_a_submitted_run`](../../tests/test_vscode_builds.py#L137-L141)
+- test [`ReportOfASubmittedRunNamesItsChangeRequest.test_the_report_of_a_submitted_run`](../../tests/test_vscode_builds.py#L136-L140)
 
 </details>
 
@@ -302,7 +316,7 @@ Proof: its tests passed on 2027-01-01.
 
 - code [`runReport`](../../editors/vscode/src/runs.ts#L137-L154)
 - code [`changeRef`](../../editors/vscode/src/runs.ts#L68-L72)
-- test [`ReportNamesTheSpecsChangeRequestToo.test_two_change_requests`](../../tests/test_vscode_builds.py#L148-L157)
+- test [`ReportNamesTheSpecsChangeRequestToo.test_two_change_requests`](../../tests/test_vscode_builds.py#L147-L156)
 
 </details>
 
@@ -323,8 +337,8 @@ Proof: its tests passed on 2027-01-01.
 <details><summary>Code and tests (3)</summary>
 
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
-- code [`BuildsTree.openChange`](../../editors/vscode/src/builds.ts#L378-L385)
-- test [`LineOfARunOnSpecsApartNamesBothChangeRequests.test_two_change_requests_on_the_line`](../../tests/test_vscode_builds.py#L164-L184)
+- code [`BuildsTree.openChange`](../../editors/vscode/src/builds.ts#L400-L407)
+- test [`LineOfARunOnSpecsApartNamesBothChangeRequests.test_two_change_requests_on_the_line`](../../tests/test_vscode_builds.py#L163-L183)
 
 </details>
 
@@ -347,7 +361,7 @@ Proof: its tests passed on 2027-01-01.
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
 - code [`_refuse_conflicts`](../../diloom/agent.py#L1350-L1365)
 - code [`submit`](../../diloom/agent.py#L1634-L1715)
-- test [`RunHeldByItsBaseSaysSoOnItsLine.test_held_by_its_base`](../../tests/test_vscode_builds.py#L230-L240)
+- test [`RunHeldByItsBaseSaysSoOnItsLine.test_held_by_its_base`](../../tests/test_vscode_builds.py#L229-L239)
 
 </details>
 
@@ -367,15 +381,15 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`BuildsTree.mergeBase`](../../editors/vscode/src/builds.ts#L344-L359)
-- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L148-L202)
+- code [`BuildsTree.mergeBase`](../../editors/vscode/src/builds.ts#L366-L381)
+- code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L170-L224)
 - code [`mergedBase`](../../editors/vscode/src/runs.ts#L113-L122)
 - code [`merge_base`](../../diloom/agent.py#L1327-L1347)
 - code [`_merging`](../../diloom/agent.py#L1322-L1324)
 - code [`_merge_base`](../../diloom/agent.py#L1172-L1201)
 - code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
 - code [`main`](../../diloom/agent.py#L2184-L2279)
-- test [`HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict`](../../tests/test_vscode_builds.py#L256-L285)
+- test [`HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict`](../../tests/test_vscode_builds.py#L255-L284)
 - test [`TestAgent.test_resolving_the_conflict`](../../tests/test_agent.py#L1523-L1567)
 
 </details>
@@ -398,9 +412,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`BuildsTree.setAuto`](../../editors/vscode/src/builds.ts#L396-L400)
+- code [`BuildsTree.setAuto`](../../editors/vscode/src/builds.ts#L418-L422)
 - code [`activate`](../../editors/vscode/src/extension.ts#L350-L1033)
-- test [`SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on`](../../tests/test_vscode_builds.py#L295-L307)
+- test [`SwitchTurnsTheAutomaticModeOnAndOff.test_turning_it_on`](../../tests/test_vscode_builds.py#L294-L306)
 
 </details>
 
@@ -408,4 +422,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

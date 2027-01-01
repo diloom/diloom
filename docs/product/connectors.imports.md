@@ -109,4 +109,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.imports, connectors.imports.001, connectors.imports.002, connectors.imports.003 -->
-_Generated from the specification graph (version 174dd35ff9e8, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 57ed03a380d2, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

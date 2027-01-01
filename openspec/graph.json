@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "174dd35ff9e8",
+ "version": "57ed03a380d2",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -38,11 +38,11 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 6,
+    "anchored": 10,
     "stated": 0,
     "tested": 0,
-    "passed": 249,
-    "played": 52
+    "passed": 258,
+    "played": 39
    }
   },
   {
@@ -122,7 +122,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -172,7 +172,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -220,7 +220,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -273,7 +273,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -325,7 +325,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -378,7 +378,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -530,7 +530,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -622,7 +622,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    }
@@ -674,7 +674,7 @@
     "state": "current",
     "changed": []
    },
-   "proof_level": "played",
+   "proof_level": "passed",
    "validation": {
     "product.diloom": "validated"
    },
@@ -11009,7 +11009,7 @@
    "conformance": "up to date",
    "feature": "view",
    "statement": "The system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.",
-   "text": "### Requirement: The view lists the tickets waiting and the runs\n`vscode.builds.001` · **confirmed** · view\n\nThe system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.\n\n- Code: `editors/vscode/src/builds.ts::BuildsTree.getChildren`, `editors/vscode/src/builds.ts::BuildsTree.ofProject`, `editors/vscode/src/builds.ts::BuildsTree.getTreeItem`, `editors/vscode/src/builds.ts::BuildsTree.listing`, `editors/vscode/src/runs.ts::projectLines`, `editors/vscode/src/runs.ts::groupLine`\n- Tests: `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`, `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`\n- Roles: `role.developer`\n\n#### Scenario: One waiting, one ready\n- **GIVEN** a project with one ticket waiting and one run ready for review\n- **WHEN** the developer opens the Builds view\n- **THEN** they see the ticket under Waiting and the run under Runs, marked ready for review\n\n#### Scenario: No tracker\n- **GIVEN** a project with no tracker\n- **WHEN** the developer opens the Builds view\n- **THEN** it says that no tracker is plugged and how to plug one",
+   "text": "### Requirement: The view lists the tickets waiting and the runs\n`vscode.builds.001` · **confirmed** · view\n\nThe system SHALL show, per spec project, the tickets waiting for a build and the runs of the agent with their state, refreshed when a run changes.\n\n- Code: `editors/vscode/src/builds.ts::BuildsTree.getChildren`, `editors/vscode/src/builds.ts::BuildsTree.ofProject`, `editors/vscode/src/builds.ts::BuildsTree.getTreeItem`, `editors/vscode/src/builds.ts::BuildsTree.listing`, `editors/vscode/src/builds.ts::BuildsTree.refresh`, `editors/vscode/src/runs.ts::projectLines`, `editors/vscode/src/runs.ts::groupLine`\n- Tests: `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready`, `tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker`, `tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end`, `tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked`, `tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened`\n- Roles: `role.developer`\n\n#### Scenario: One waiting, one ready\n- **GIVEN** a project with one ticket waiting and one run ready for review\n- **WHEN** the developer opens the Builds view\n- **THEN** they see the ticket under Waiting and the run under Runs, marked ready for review\n\n#### Scenario: No tracker\n- **GIVEN** a project with no tracker\n- **WHEN** the developer opens the Builds view\n- **THEN** it says that no tracker is plugged and how to plug one\n\n#### Scenario: A line clicked while the view refreshes\n- **GIVEN** the Builds view open, its lines being read again\n- **WHEN** the developer clicks an action of a run\n- **THEN** the action is done on that run\n\n#### Scenario: A run ended while the view was read\n- **GIVEN** the Builds view reading a run in progress\n- **WHEN** the run ends before the answer comes\n- **THEN** the view shows the run ended",
    "basis": "inferred",
    "proof": {
     "result": "passed",
@@ -11018,12 +11018,15 @@
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker",
      "tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_one_waiting_one_ready"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code",
+     "wording"
+    ]
    },
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
-    "product.diloom": "validated"
+    "product.diloom": "to_review"
    }
   },
   {
@@ -11069,10 +11072,52 @@
    ]
   },
   {
+   "id": "vscode.builds.001#3",
+   "type": "scenario",
+   "title": "A line clicked while the view refreshes",
+   "source": "openspec/specs/vscode/builds/spec.md:42",
+   "requirement": "vscode.builds.001",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "the Builds view open, its lines being read again"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the developer clicks an action of a run"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the action is done on that run"
+    }
+   ]
+  },
+  {
+   "id": "vscode.builds.001#4",
+   "type": "scenario",
+   "title": "A run ended while the view was read",
+   "source": "openspec/specs/vscode/builds/spec.md:47",
+   "requirement": "vscode.builds.001",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "the Builds view reading a run in progress"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "the run ends before the answer comes"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the view shows the run ended"
+    }
+   ]
+  },
+  {
    "id": "vscode.builds.002",
    "type": "requirement",
    "title": "A run is started from a ticket and followed",
-   "source": "openspec/specs/vscode/builds/spec.md:42",
+   "source": "openspec/specs/vscode/builds/spec.md:52",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "assumed",
@@ -11081,7 +11126,7 @@
    "statement": "When the developer asks the agent to build a ticket, the system SHALL start the run in the background, show its progress in the status bar and its output in an output channel, and tell when it ends and how.",
    "text": "### Requirement: A run is started from a ticket and followed\n`vscode.builds.002` · **assumed** · run\n\nWhen the developer asks the agent to build a ticket, the system SHALL start the run in the background, show its progress in the status bar and its output in an output channel, and tell when it ends and how.\n\n- Code: `editors/vscode/src/builds.ts::BuildsTree.build`, `editors/vscode/src/builds.ts::BuildsTree.readLog`, `editors/vscode/src/builds.ts::BuildsTree.follow`\n- Roles: `role.developer`\n\n#### Scenario: Built in the background\n- **GIVEN** a ticket waiting\n- **WHEN** the developer chooses \"Build with the agent\"\n- **THEN** the status bar says the agent is building it\n- **AND** a notification tells when it is ready for review",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -11090,7 +11135,7 @@
    "id": "vscode.builds.002#1",
    "type": "scenario",
    "title": "Built in the background",
-   "source": "openspec/specs/vscode/builds/spec.md:50",
+   "source": "openspec/specs/vscode/builds/spec.md:60",
    "requirement": "vscode.builds.002",
    "steps": [
     {
@@ -11115,7 +11160,7 @@
    "id": "vscode.builds.003",
    "type": "requirement",
    "title": "A run is reviewed as a diff",
-   "source": "openspec/specs/vscode/builds/spec.md:56",
+   "source": "openspec/specs/vscode/builds/spec.md:66",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "assumed",
@@ -11124,7 +11169,7 @@
    "statement": "When the developer reviews a run, the system SHALL show the assistant's summary and offer each changed file as a diff against the base of the run.",
    "text": "### Requirement: A run is reviewed as a diff\n`vscode.builds.003` · **assumed** · review\n\nWhen the developer reviews a run, the system SHALL show the assistant's summary and offer each changed file as a diff against the base of the run.\n\n- Code: `editors/vscode/src/builds.ts::BuildsTree.review`, `editors/vscode/src/builds.ts::BuildsTree.diff`\n- Roles: `role.developer`\n\n#### Scenario: Two files\n- **GIVEN** a run that changed the code and its test\n- **WHEN** the developer reviews it\n- **THEN** they read the summary and open each of the two files as a diff",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -11133,7 +11178,7 @@
    "id": "vscode.builds.003#1",
    "type": "scenario",
    "title": "Two files",
-   "source": "openspec/specs/vscode/builds/spec.md:64",
+   "source": "openspec/specs/vscode/builds/spec.md:74",
    "requirement": "vscode.builds.003",
    "steps": [
     {
@@ -11154,7 +11199,7 @@
    "id": "vscode.builds.004",
    "type": "requirement",
    "title": "A run is submitted or discarded from the view",
-   "source": "openspec/specs/vscode/builds/spec.md:69",
+   "source": "openspec/specs/vscode/builds/spec.md:79",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "assumed",
@@ -11163,7 +11208,7 @@
    "statement": "The system SHALL let the developer submit a run ready for review, then open its change request, or discard a run after confirming.",
    "text": "### Requirement: A run is submitted or discarded from the view\n`vscode.builds.004` · **assumed** · decide\n\nThe system SHALL let the developer submit a run ready for review, then open its change request, or discard a run after confirming.\n\n- Code: `editors/vscode/src/builds.ts::BuildsTree.submit`, `editors/vscode/src/builds.ts::BuildsTree.discard`\n- Roles: `role.developer`\n\n#### Scenario: Submitted\n- **GIVEN** a run ready for review\n- **WHEN** the developer submits it\n- **THEN** they are told its change request was opened, with a link to it",
    "basis": "inferred",
-   "proof_level": "played",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -11172,7 +11217,7 @@
    "id": "vscode.builds.004#1",
    "type": "scenario",
    "title": "Submitted",
-   "source": "openspec/specs/vscode/builds/spec.md:77",
+   "source": "openspec/specs/vscode/builds/spec.md:87",
    "requirement": "vscode.builds.004",
    "steps": [
     {
@@ -11193,7 +11238,7 @@
    "id": "vscode.builds.005",
    "type": "requirement",
    "title": "The automatic mode takes the next ticket",
-   "source": "openspec/specs/vscode/builds/spec.md:82",
+   "source": "openspec/specs/vscode/builds/spec.md:92",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11220,7 +11265,7 @@
    "id": "vscode.builds.005#1",
    "type": "scenario",
    "title": "An answer came",
-   "source": "openspec/specs/vscode/builds/spec.md:91",
+   "source": "openspec/specs/vscode/builds/spec.md:101",
    "requirement": "vscode.builds.005",
    "steps": [
     {
@@ -11241,7 +11286,7 @@
    "id": "vscode.builds.005#2",
    "type": "scenario",
    "title": "Off by default",
-   "source": "openspec/specs/vscode/builds/spec.md:96",
+   "source": "openspec/specs/vscode/builds/spec.md:106",
    "requirement": "vscode.builds.005",
    "steps": [
     {
@@ -11262,7 +11307,7 @@
    "id": "vscode.builds.006",
    "type": "requirement",
    "title": "The agent is set in the editor",
-   "source": "openspec/specs/vscode/builds/spec.md:101",
+   "source": "openspec/specs/vscode/builds/spec.md:111",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11289,7 +11334,7 @@
    "id": "vscode.builds.006#1",
    "type": "scenario",
    "title": "Another assistant",
-   "source": "openspec/specs/vscode/builds/spec.md:110",
+   "source": "openspec/specs/vscode/builds/spec.md:120",
    "requirement": "vscode.builds.006",
    "steps": [
     {
@@ -11310,7 +11355,7 @@
    "id": "vscode.builds.007",
    "type": "requirement",
    "title": "A submitted run shows its change request",
-   "source": "openspec/specs/vscode/builds/spec.md:115",
+   "source": "openspec/specs/vscode/builds/spec.md:125",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11338,7 +11383,7 @@
    "id": "vscode.builds.007#1",
    "type": "scenario",
    "title": "submitted on GitLab",
-   "source": "openspec/specs/vscode/builds/spec.md:123",
+   "source": "openspec/specs/vscode/builds/spec.md:133",
    "requirement": "vscode.builds.007",
    "steps": [
     {
@@ -11359,7 +11404,7 @@
    "id": "vscode.builds.008",
    "type": "requirement",
    "title": "The report of a run opens read-only",
-   "source": "openspec/specs/vscode/builds/spec.md:128",
+   "source": "openspec/specs/vscode/builds/spec.md:138",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11386,7 +11431,7 @@
    "id": "vscode.builds.008#1",
    "type": "scenario",
    "title": "closing the report",
-   "source": "openspec/specs/vscode/builds/spec.md:136",
+   "source": "openspec/specs/vscode/builds/spec.md:146",
    "requirement": "vscode.builds.008",
    "steps": [
     {
@@ -11407,7 +11452,7 @@
    "id": "vscode.builds.009",
    "type": "requirement",
    "title": "The spec changes of a run open as diffs",
-   "source": "openspec/specs/vscode/builds/spec.md:141",
+   "source": "openspec/specs/vscode/builds/spec.md:151",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11434,7 +11479,7 @@
    "id": "vscode.builds.009#1",
    "type": "scenario",
    "title": "a spec file changed",
-   "source": "openspec/specs/vscode/builds/spec.md:149",
+   "source": "openspec/specs/vscode/builds/spec.md:159",
    "requirement": "vscode.builds.009",
    "steps": [
     {
@@ -11455,7 +11500,7 @@
    "id": "vscode.builds.010",
    "type": "requirement",
    "title": "The report of a submitted run names its change request",
-   "source": "openspec/specs/vscode/builds/spec.md:154",
+   "source": "openspec/specs/vscode/builds/spec.md:164",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11482,7 +11527,7 @@
    "id": "vscode.builds.010#1",
    "type": "scenario",
    "title": "the report of a submitted run",
-   "source": "openspec/specs/vscode/builds/spec.md:162",
+   "source": "openspec/specs/vscode/builds/spec.md:172",
    "requirement": "vscode.builds.010",
    "steps": [
     {
@@ -11503,7 +11548,7 @@
    "id": "vscode.builds.011",
    "type": "requirement",
    "title": "The report names the specs change request too",
-   "source": "openspec/specs/vscode/builds/spec.md:167",
+   "source": "openspec/specs/vscode/builds/spec.md:177",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11530,7 +11575,7 @@
    "id": "vscode.builds.011#1",
    "type": "scenario",
    "title": "two change requests",
-   "source": "openspec/specs/vscode/builds/spec.md:175",
+   "source": "openspec/specs/vscode/builds/spec.md:185",
    "requirement": "vscode.builds.011",
    "steps": [
     {
@@ -11551,7 +11596,7 @@
    "id": "vscode.builds.012",
    "type": "requirement",
    "title": "The line of a run on specs apart names both change requests",
-   "source": "openspec/specs/vscode/builds/spec.md:180",
+   "source": "openspec/specs/vscode/builds/spec.md:190",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11578,7 +11623,7 @@
    "id": "vscode.builds.012#1",
    "type": "scenario",
    "title": "two change requests on the line",
-   "source": "openspec/specs/vscode/builds/spec.md:188",
+   "source": "openspec/specs/vscode/builds/spec.md:198",
    "requirement": "vscode.builds.012",
    "steps": [
     {
@@ -11599,7 +11644,7 @@
    "id": "vscode.builds.013",
    "type": "requirement",
    "title": "A run held by its base says so on its line",
-   "source": "openspec/specs/vscode/builds/spec.md:193",
+   "source": "openspec/specs/vscode/builds/spec.md:203",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11626,7 +11671,7 @@
    "id": "vscode.builds.013#1",
    "type": "scenario",
    "title": "held by its base",
-   "source": "openspec/specs/vscode/builds/spec.md:201",
+   "source": "openspec/specs/vscode/builds/spec.md:211",
    "requirement": "vscode.builds.013",
    "steps": [
     {
@@ -11647,7 +11692,7 @@
    "id": "vscode.builds.014",
    "type": "requirement",
    "title": "A held run merges its base from its line",
-   "source": "openspec/specs/vscode/builds/spec.md:206",
+   "source": "openspec/specs/vscode/builds/spec.md:216",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11675,7 +11720,7 @@
    "id": "vscode.builds.014#1",
    "type": "scenario",
    "title": "resolving the conflict",
-   "source": "openspec/specs/vscode/builds/spec.md:214",
+   "source": "openspec/specs/vscode/builds/spec.md:224",
    "requirement": "vscode.builds.014",
    "steps": [
     {
@@ -11696,7 +11741,7 @@
    "id": "vscode.builds.015",
    "type": "requirement",
    "title": "A switch turns the automatic mode on and off",
-   "source": "openspec/specs/vscode/builds/spec.md:219",
+   "source": "openspec/specs/vscode/builds/spec.md:229",
    "capability": "cap.vscode.builds",
    "module": "vscode",
    "status": "confirmed",
@@ -11720,7 +11765,7 @@
    "id": "vscode.builds.015#1",
    "type": "scenario",
    "title": "turning it on",
-   "source": "openspec/specs/vscode/builds/spec.md:228",
+   "source": "openspec/specs/vscode/builds/spec.md:238",
    "requirement": "vscode.builds.015",
    "steps": [
     {
@@ -24860,8 +24905,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    207,
-    269
+    229,
+    291
    ]
   },
   {
@@ -24875,8 +24920,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    310,
-    316
+    332,
+    338
    ]
   },
   {
@@ -24890,8 +24935,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    361,
-    374
+    383,
+    396
    ]
   },
   {
@@ -24905,8 +24950,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    287,
-    290
+    309,
+    312
    ]
   },
   {
@@ -24920,8 +24965,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    127,
-    142
+    148,
+    164
    ]
   },
   {
@@ -24935,8 +24980,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    148,
-    202
+    170,
+    224
    ]
   },
   {
@@ -24950,8 +24995,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    111,
-    125
+    128,
+    132
    ]
   },
   {
@@ -24965,8 +25010,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    344,
-    359
+    366,
+    381
    ]
   },
   {
@@ -24980,8 +25025,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    144,
-    146
+    166,
+    168
    ]
   },
   {
@@ -24995,8 +25040,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    378,
-    385
+    400,
+    407
    ]
   },
   {
@@ -25010,8 +25055,23 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    273,
-    285
+    295,
+    307
+   ]
+  },
+  {
+   "id": "artifact:editors/vscode/src/builds.ts::BuildsTree.refresh",
+   "type": "artifact",
+   "title": "BuildsTree.refresh",
+   "source": "editors/vscode/src/builds.ts",
+   "kind": "method",
+   "path": "editors/vscode/src/builds.ts",
+   "symbol": "BuildsTree.refresh",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    100,
+    110
    ]
   },
   {
@@ -25025,8 +25085,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    295,
-    305
+    317,
+    327
    ]
   },
   {
@@ -25040,8 +25100,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    402,
-    406
+    424,
+    428
    ]
   },
   {
@@ -25055,8 +25115,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    396,
-    400
+    418,
+    422
    ]
   },
   {
@@ -25070,8 +25130,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    319,
-    340
+    341,
+    362
    ]
   },
   {
@@ -25085,8 +25145,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    410,
-    420
+    432,
+    442
    ]
   },
   {
@@ -33125,8 +33185,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    132,
-    149
+    135,
+    152
    ]
   },
   {
@@ -33140,8 +33200,53 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    90,
-    130
+    93,
+    133
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked",
+   "type": "artifact",
+   "title": "TheViewRefreshed.test_a_line_stays_there_to_be_clicked",
+   "source": "tests/test_vscode_auto.py",
+   "kind": "test",
+   "path": "tests/test_vscode_auto.py",
+   "symbol": "TheViewRefreshed.test_a_line_stays_there_to_be_clicked",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    178,
+    183
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened",
+   "type": "artifact",
+   "title": "TheViewRefreshed.test_a_view_never_opened",
+   "source": "tests/test_vscode_auto.py",
+   "kind": "test",
+   "path": "tests/test_vscode_auto.py",
+   "symbol": "TheViewRefreshed.test_a_view_never_opened",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    185,
+    188
+   ]
+  },
+  {
+   "id": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end",
+   "type": "artifact",
+   "title": "TheViewRefreshed.test_an_answer_asked_before_the_end",
+   "source": "tests/test_vscode_auto.py",
+   "kind": "test",
+   "path": "tests/test_vscode_auto.py",
+   "symbol": "TheViewRefreshed.test_an_answer_asked_before_the_end",
+   "module": "vscode",
+   "resolved": true,
+   "lines": [
+    172,
+    176
    ]
   },
   {
@@ -33155,8 +33260,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    256,
-    285
+    255,
+    284
    ]
   },
   {
@@ -33170,8 +33275,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    164,
-    184
+    163,
+    183
    ]
   },
   {
@@ -33185,8 +33290,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    148,
-    157
+    147,
+    156
    ]
   },
   {
@@ -33200,8 +33305,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    117,
-    127
+    116,
+    126
    ]
   },
   {
@@ -33215,8 +33320,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    137,
-    141
+    136,
+    140
    ]
   },
   {
@@ -33230,8 +33335,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    230,
-    240
+    229,
+    239
    ]
   },
   {
@@ -33245,8 +33350,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    211,
-    222
+    210,
+    221
    ]
   },
   {
@@ -33260,8 +33365,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    194,
-    204
+    193,
+    203
    ]
   },
   {
@@ -33275,8 +33380,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    98,
-    104
+    97,
+    103
    ]
   },
   {
@@ -33290,8 +33395,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    87,
-    96
+    86,
+    95
    ]
   },
   {
@@ -33305,8 +33410,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    295,
-    307
+    294,
+    306
    ]
   },
   {
@@ -33320,8 +33425,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    70,
-    80
+    69,
+    79
    ]
   },
   {
@@ -33336,7 +33441,7 @@
    "resolved": true,
    "lines": [
     44,
-    68
+    67
    ]
   },
   {
@@ -34920,7 +35025,10 @@
      ]
     }
    ],
-   "played_on": "current"
+   "played_on": "other code",
+   "played_changed": [
+    "vscode.builds.001"
+   ]
   },
   {
    "id": "journey.look-after-what-i-change",
@@ -43756,6 +43864,16 @@
    "type": "has_scenario"
   },
   {
+   "from": "vscode.builds.001",
+   "to": "vscode.builds.001#3",
+   "type": "has_scenario"
+  },
+  {
+   "from": "vscode.builds.001",
+   "to": "vscode.builds.001#4",
+   "type": "has_scenario"
+  },
+  {
    "from": "artifact:editors/vscode/src/builds.ts::BuildsTree.getChildren",
    "to": "vscode.builds.001",
    "type": "implements"
@@ -43776,6 +43894,11 @@
    "type": "implements"
   },
   {
+   "from": "artifact:editors/vscode/src/builds.ts::BuildsTree.refresh",
+   "to": "vscode.builds.001",
+   "type": "implements"
+  },
+  {
    "from": "artifact:editors/vscode/src/runs.ts::projectLines",
    "to": "vscode.builds.001",
    "type": "implements"
@@ -43792,6 +43915,21 @@
   },
   {
    "from": "artifact:tests/test_vscode_builds.py::ViewListsTheTicketsWaitingAndTheRuns.test_no_tracker",
+   "to": "vscode.builds.001",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end",
+   "to": "vscode.builds.001",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked",
+   "to": "vscode.builds.001",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened",
    "to": "vscode.builds.001",
    "type": "verifies"
   },
@@ -49881,7 +50019,7 @@
    "by": "Administrator",
    "date": "2026-12-07",
    "note": null,
-   "reworded": false
+   "reworded": true
   },
   {
    "from": "product.diloom",
@@ -54554,6 +54692,9 @@
    "editors/vscode/src/builds.ts::BuildsTree.readLog": [
     "vscode.builds.002"
    ],
+   "editors/vscode/src/builds.ts::BuildsTree.refresh": [
+    "vscode.builds.001"
+   ],
    "editors/vscode/src/builds.ts::BuildsTree.review": [
     "vscode.builds.003",
     "vscode.builds.008"
@@ -56329,6 +56470,15 @@
    ],
    "tests/test_vscode_auto.py::TheAutomaticMode.test_the_next_ticket_is_taken": [
     "vscode.builds.005"
+   ],
+   "tests/test_vscode_auto.py::TheViewRefreshed.test_a_line_stays_there_to_be_clicked": [
+    "vscode.builds.001"
+   ],
+   "tests/test_vscode_auto.py::TheViewRefreshed.test_a_view_never_opened": [
+    "vscode.builds.001"
+   ],
+   "tests/test_vscode_auto.py::TheViewRefreshed.test_an_answer_asked_before_the_end": [
+    "vscode.builds.001"
    ],
    "tests/test_vscode_builds.py::HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict": [
     "vscode.builds.014"

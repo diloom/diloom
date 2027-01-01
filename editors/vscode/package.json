@@ -2,7 +2,7 @@
   "name": "diloom",
   "displayName": "diloom",
   "description": "See what a change does to your product before you commit it: the routes that lost a guard, the rules that moved, the responses that differ. For FastAPI, Flask, Django, Laravel, Next.js and Odoo. No configuration, no model. And functional specs kept in step with the code, when you want them.",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "publisher": "diloom",
   "license": "MIT",
   "homepage": "https://diloom.dev",

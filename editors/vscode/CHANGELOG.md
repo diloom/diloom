@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.1.2
+
+- No change in what the extension does. It goes with the diloom command 0.1.2, which keeps each token with its own tool:
+  update the command too.
+
 ## 0.1.1
 
 - The "…" menu of each view opens the first steps, the documentation, and a report of a problem: an issue on GitHub

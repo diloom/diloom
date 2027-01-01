@@ -19,10 +19,13 @@ jobs:
   tests:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'extension-')
     uses: ./.github/workflows/tests.yml
+  install:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'extension-')
+    uses: ./.github/workflows/install.yml
   package:
-    needs: tests
+    needs: [tests, install]
     # on a pull request the tests run by themselves (tests.yml): the package alone here
-    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.tests.result == 'success') }}
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.tests.result == 'success' && needs.install.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:

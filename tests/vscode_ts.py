@@ -2,6 +2,7 @@
 each .ts compiled by the extension's TypeScript (editors/vscode/node_modules: npm install there)."""
 import json
 import os
+import pathlib
 import shutil
 import subprocess
 
@@ -13,7 +14,7 @@ READY = bool(NODE) and os.path.isdir(TYPESCRIPT)
 
 
 def module(name):
-    return json.dumps('file://' + os.path.abspath(os.path.join(SRC, name + '.ts')))
+    return json.dumps(pathlib.Path(os.path.abspath(os.path.join(SRC, name + '.ts'))).as_uri())
 
 
 def run(body, state=None, imports=(), env=None, cwd=None):
@@ -25,8 +26,8 @@ def run(body, state=None, imports=(), env=None, cwd=None):
     lines += ['const %s = await import(%s);' % (alias, module(name)) for alias, name in imports]
     script = '\n'.join(lines) + '\n' + body
     res = subprocess.run([NODE, '--no-warnings',
-                          '--import', 'file://' + os.path.join(HERE, 'vscode_fake', 'register.mjs'),
-                          '--input-type=module', '-e', script], capture_output=True, text=True,
+                          '--import', pathlib.Path(HERE, 'vscode_fake', 'register.mjs').as_uri(),
+                          '--input-type=module', '-e', script], capture_output=True, text=True, encoding='utf-8',
                          env=dict(os.environ, **(env or {})), cwd=cwd)
     if res.returncode:
         raise AssertionError('node failed:\n%s' % res.stderr[-3000:])

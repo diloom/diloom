@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.2 - 2027-01-01
+
+- Security: a token is no longer sent to an address that only `openspec/config.yaml` gives. It goes to the tool itself, to the server of the `origin` remote, or to an address given in the environment. **If your Jira, Confluence or code host is on another server of your own, set `DILOOM_TRACKER_URL`, `DILOOM_DOCS_URL` or `DILOOM_CODE_HOST_URL`, in CI too.** `gh` is asked for the token of the server called, not the one of github.com
+- The pages written by `diloom render` keep the `<` and `>` of a rule, which a Markdown reader took for a tag
+- How to report a security problem is in `SECURITY.md`, how to contribute in `CONTRIBUTING.md`. The tests run on Python 3.10 to 3.13 and on macOS
+
 ## 0.1.1 - 2026-12-31
 
 - `diloom drift` prints its verdicts as text in a terminal, the drifts first with their reason, instead of a Markdown table. The report file, and the output sent to a file or another command, stay in Markdown

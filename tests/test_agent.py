@@ -299,7 +299,7 @@ class TestAgent(unittest.TestCase):
             fh.write('shop\n')
         env = {'GIT_AUTHOR_NAME': 'Dev', 'GIT_AUTHOR_EMAIL': 'dev@example.com',
                'GIT_COMMITTER_NAME': 'Dev', 'GIT_COMMITTER_EMAIL': 'dev@example.com'}
-        p = mock.patch.dict(os.environ, dict(env, DILOOM_CODE_HOST_TOKEN='tok',
+        p = mock.patch.dict(os.environ, dict(env, DILOOM_CODE_HOST_TOKEN='tok', DILOOM_CODE_HOST_URL=self.gh.url,
                                              DILOOM_AGENT_WORKTREES=os.path.join(self.tmp, 'worktrees'),
                                              FAKE_AGENT='build'))
         p.start()
@@ -697,6 +697,8 @@ class TestAgent(unittest.TestCase):
             fh.write('language: English\nconnectors:\n  code_host: gitlab\n  code_host_url: https://gitlab.example.com\n'
                      '  code_host_repo: team/shop\n')
         os.environ.pop('DILOOM_CODE_HOST_TOKEN')
+        os.environ.pop('DILOOM_CODE_HOST_URL')
+        git(self.repo, 'remote', 'set-url', 'origin', 'git@gitlab.example.com:team/shop.git')
         with mock.patch.object(agent, '_glab_token', return_value='glpat-dev') as glab:
             s = agent.tools(self.repo, self.repo)
         glab.assert_called_with('gitlab.example.com')
@@ -705,6 +707,21 @@ class TestAgent(unittest.TestCase):
         with mock.patch.object(agent, '_glab_token', return_value='glpat-dev') as glab:
             self.assertEqual(agent.tools(self.repo, self.repo)['code_host']['token'], 'given')
         glab.assert_not_called()
+
+    def test_no_token_of_a_cli_for_an_address_the_repository_chose(self):
+        """connectors.roles.009: the token of gh stays here, and gh is asked for the one of the host called."""
+        os.environ.pop('DILOOM_CODE_HOST_TOKEN')
+        os.environ.pop('DILOOM_CODE_HOST_URL')
+        git(self.repo, 'remote', 'set-url', 'origin', 'git@github.com:team/shop.git')
+        with mock.patch.object(agent, '_gh_token', return_value='gho-dev') as gh:
+            with self.assertRaisesRegex(cx.ConnectorError, 'nothing was sent'):
+                agent.cx.tracker(agent.tools(self.repo, self.repo)).waiting()
+            gh.assert_not_called()
+            self.assertEqual(self.gh.calls, [])
+            for address, asked in (('https://api.github.com', 'github.com'), ('https://github.example.com/api/v3', 'github.example.com')):
+                os.environ['DILOOM_CODE_HOST_URL'] = address
+                agent.tools(self.repo, self.repo)
+                gh.assert_called_with(asked)
 
     def test_diloom_is_on_the_path_of_the_assistant(self):
         """Found on the first real run: launched off a terminal, the assistant could not run `diloom`."""

@@ -1,0 +1,36 @@
+# Updates proposed on Mondays, a week after they came out: a version withdrawn in between never reaches us.
+# A pull request accepted is taken over in the repository of development, like the others (CONTRIBUTING.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    cooldown: {default-days: 7}
+    groups:
+      actions: {patterns: ['*']}
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    cooldown: {default-days: 7}
+    open-pull-requests-limit: 2
+  - package-ecosystem: npm
+    directory: /editors/vscode
+    schedule: {interval: weekly, day: monday}
+    cooldown: {default-days: 7}
+    open-pull-requests-limit: 2
+    groups:
+      all: {patterns: ['*'], update-types: [minor, patch]}
+  - package-ecosystem: npm
+    directory: /website
+    schedule: {interval: weekly, day: monday}
+    cooldown: {default-days: 7}
+    open-pull-requests-limit: 2
+    groups:
+      all: {patterns: ['*'], update-types: [minor, patch]}
+  - package-ecosystem: npm
+    directory: /tests/openspec
+    schedule: {interval: weekly, day: monday}
+    cooldown: {default-days: 7}
+    open-pull-requests-limit: 2
+    groups:
+      all: {patterns: ['*'], update-types: [minor, patch]}

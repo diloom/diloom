@@ -143,3 +143,22 @@ When a tool (tracker, code host, documentation) answers that too many requests w
 - **GIVEN** GitLab answers 429 to the queue, its limit resetting in 20 seconds
 - **WHEN** the developer lists the tickets waiting
 - **THEN** diloom says it waits, asks again after 20 seconds and lists the tickets
+
+### Requirement: The repository does not choose who receives a token
+`connectors.roles.009` · **proposed** · tokens
+
+If the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.
+
+- Code: `diloom/connectors.py::refusal`, `diloom/connectors.py::settings`, `diloom/connectors.py::_held`, `diloom/agent.py::tools`
+- Tests: `tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token`, `tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to`, `tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused`, `tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose`
+- Roles: `role.developer`
+
+#### Scenario: A repository names a server of its own
+- **GIVEN** a repository whose origin is on github.com and whose configuration gives another server as the address of GitHub
+- **WHEN** a developer signed in with `gh` lists the tickets waiting
+- **THEN** no request leaves for that server, and the answer says to give the address in the environment to accept it
+
+#### Scenario: A Jira server of the company
+- **GIVEN** a configuration whose tracker is a Jira server of the company, and the same address in `DILOOM_TRACKER_URL`
+- **WHEN** a ticket is read
+- **THEN** the token is sent to that server

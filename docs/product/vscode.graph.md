@@ -268,4 +268,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.vscode.graph, vscode.graph.001, vscode.graph.002, vscode.graph.003, vscode.graph.004, vscode.graph.005, vscode.graph.006, vscode.graph.007, vscode.graph.008 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

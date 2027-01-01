@@ -98,16 +98,16 @@ Roles: Developer.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- code [`GitHubTracker.waiting`](../../diloom/connectors.py#L541-L544)
-- code [`GitLabTracker.waiting`](../../diloom/connectors.py#L619-L622)
-- code [`JiraTracker.waiting`](../../diloom/connectors.py#L691-L695)
-- code [`GiteaTracker.waiting`](../../diloom/connectors.py#L582-L586)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- code [`GitHubTracker.waiting`](../../diloom/connectors.py#L588-L591)
+- code [`GitLabTracker.waiting`](../../diloom/connectors.py#L666-L669)
+- code [`JiraTracker.waiting`](../../diloom/connectors.py#L739-L743)
+- code [`GiteaTracker.waiting`](../../diloom/connectors.py#L629-L633)
 - test [`TestAgent.test_the_tickets_waiting`](../../tests/test_agent.py#L330-L338)
 - test [`TestAgent.test_no_tracker_no_queue`](../../tests/test_agent.py#L350-L354)
-- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2080-L2103)
-- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2105-L2122)
-- test [`TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones`](../../tests/test_connectors.py#L182-L198)
+- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2097-L2120)
+- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2122-L2139)
+- test [`TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones`](../../tests/test_connectors.py#L228-L244)
 
 </details>
 
@@ -131,13 +131,13 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`GitHubTracker.take`](../../diloom/connectors.py#L549-L552)
-- code [`GitLabTracker.take`](../../diloom/connectors.py#L627-L630)
-- code [`JiraTracker.take`](../../diloom/connectors.py#L700-L703)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`GitHubTracker.take`](../../diloom/connectors.py#L596-L599)
+- code [`GitLabTracker.take`](../../diloom/connectors.py#L674-L677)
+- code [`JiraTracker.take`](../../diloom/connectors.py#L748-L751)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
-- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2080-L2103)
-- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2105-L2122)
+- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2097-L2120)
+- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2122-L2139)
 
 </details>
 
@@ -162,9 +162,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`worktree_of`](../../diloom/agent.py#L252-L257)
-- code [`default_base`](../../diloom/agent.py#L206-L227)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`worktree_of`](../../diloom/agent.py#L253-L258)
+- code [`default_base`](../../diloom/agent.py#L207-L228)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
 
 </details>
@@ -190,10 +190,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`command_of`](../../diloom/agent.py#L172-L188)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`run`](../../diloom/agent.py#L601-L613)
-- test [`TestAgent.test_the_assistant_command_and_its_tools`](../../tests/test_agent.py#L719-L737)
+- code [`command_of`](../../diloom/agent.py#L173-L189)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- test [`TestAgent.test_the_assistant_command_and_its_tools`](../../tests/test_agent.py#L736-L754)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
 
 </details>
@@ -219,7 +219,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`finish`](../../diloom/agent.py#L833-L867)
+- code [`finish`](../../diloom/agent.py#L834-L868)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
 
 </details>
@@ -245,11 +245,11 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`GitHubTracker.comment`](../../diloom/connectors.py#L557-L558)
-- code [`JiraTracker.comment`](../../diloom/connectors.py#L708-L709)
-- test [`TestAgent.test_a_question_goes_to_the_ticket`](../../tests/test_agent.py#L739-L747)
-- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2105-L2122)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`GitHubTracker.comment`](../../diloom/connectors.py#L604-L605)
+- code [`JiraTracker.comment`](../../diloom/connectors.py#L756-L757)
+- test [`TestAgent.test_a_question_goes_to_the_ticket`](../../tests/test_agent.py#L756-L764)
+- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2122-L2139)
 
 </details>
 
@@ -271,11 +271,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`_stop`](../../diloom/agent.py#L791-L801)
-- code [`load`](../../diloom/agent.py#L264-L273)
-- test [`TestAgent.test_failing_or_too_long`](../../tests/test_agent.py#L829-L848)
-- test [`TestAgent.test_an_interrupted_run_is_failed`](../../tests/test_agent.py#L1029-L1031)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`_stop`](../../diloom/agent.py#L792-L802)
+- code [`load`](../../diloom/agent.py#L265-L274)
+- test [`TestAgent.test_failing_or_too_long`](../../tests/test_agent.py#L846-L865)
+- test [`TestAgent.test_an_interrupted_run_is_failed`](../../tests/test_agent.py#L1046-L1048)
 
 </details>
 
@@ -297,8 +297,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- test [`TestAgent.test_one_run_at_a_time`](../../tests/test_agent.py#L1018-L1027)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- test [`TestAgent.test_one_run_at_a_time`](../../tests/test_agent.py#L1035-L1044)
 
 </details>
 
@@ -332,15 +332,15 @@ Roles: Developer.
 
 <details><summary>Code and tests (9)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`GitHubHost.open_change`](../../diloom/connectors.py#L274-L277)
-- code [`GitLabHost.open_change`](../../diloom/connectors.py#L369-L372)
-- code [`BitbucketHost.open_change`](../../diloom/connectors.py#L410-L414)
-- code [`NoCodeHost.open_change`](../../diloom/connectors.py#L200-L202)
-- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1033-L1055)
-- test [`TestAgent.test_submitted_with_no_code_host`](../../tests/test_agent.py#L2015-L2021)
-- test [`TestAgent.test_a_jira_ticket_names_its_key`](../../tests/test_agent.py#L2023-L2034)
-- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2080-L2103)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`GitHubHost.open_change`](../../diloom/connectors.py#L318-L321)
+- code [`GitLabHost.open_change`](../../diloom/connectors.py#L415-L418)
+- code [`BitbucketHost.open_change`](../../diloom/connectors.py#L457-L461)
+- code [`NoCodeHost.open_change`](../../diloom/connectors.py#L243-L245)
+- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1050-L1072)
+- test [`TestAgent.test_submitted_with_no_code_host`](../../tests/test_agent.py#L2032-L2038)
+- test [`TestAgent.test_a_jira_ticket_names_its_key`](../../tests/test_agent.py#L2040-L2051)
+- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2097-L2120)
 
 </details>
 
@@ -365,13 +365,13 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`discard`](../../diloom/agent.py#L1753-L1773)
-- code [`GitHubTracker.give_back`](../../diloom/connectors.py#L554-L555)
-- code [`GitLabTracker.give_back`](../../diloom/connectors.py#L632-L633)
-- code [`JiraTracker.give_back`](../../diloom/connectors.py#L705-L706)
-- test [`TestAgent.test_discarded_gives_the_ticket_back`](../../tests/test_agent.py#L2036-L2048)
-- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2080-L2103)
-- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2105-L2122)
+- code [`discard`](../../diloom/agent.py#L1754-L1774)
+- code [`GitHubTracker.give_back`](../../diloom/connectors.py#L601-L602)
+- code [`GitLabTracker.give_back`](../../diloom/connectors.py#L679-L680)
+- code [`JiraTracker.give_back`](../../diloom/connectors.py#L753-L754)
+- test [`TestAgent.test_discarded_gives_the_ticket_back`](../../tests/test_agent.py#L2053-L2065)
+- test [`TestTrackersForTheAgent.test_gitlab`](../../tests/test_agent.py#L2097-L2120)
+- test [`TestTrackersForTheAgent.test_jira`](../../tests/test_agent.py#L2122-L2139)
 
 </details>
 
@@ -395,9 +395,9 @@ Roles: System.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`all_runs`](../../diloom/agent.py#L295-L305)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_the_cli_answers_json`](../../tests/test_agent.py#L2050-L2060)
+- code [`all_runs`](../../diloom/agent.py#L296-L306)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_the_cli_answers_json`](../../tests/test_agent.py#L2067-L2077)
 
 </details>
 
@@ -419,9 +419,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`check_layout`](../../diloom/agent.py#L543-L557)
-- code [`run`](../../diloom/agent.py#L601-L613)
-- test [`TestAgent.test_specs_in_a_plain_folder`](../../tests/test_agent.py#L856-L867)
+- code [`check_layout`](../../diloom/agent.py#L544-L558)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- test [`TestAgent.test_specs_in_a_plain_folder`](../../tests/test_agent.py#L873-L884)
 
 </details>
 
@@ -448,14 +448,14 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`discard`](../../diloom/agent.py#L1753-L1773)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`discard`](../../diloom/agent.py#L1754-L1774)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
-- test [`TestAgent.test_a_question_goes_to_the_ticket`](../../tests/test_agent.py#L739-L747)
-- test [`TestAgent.test_failing_or_too_long`](../../tests/test_agent.py#L829-L848)
-- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1033-L1055)
+- test [`TestAgent.test_a_question_goes_to_the_ticket`](../../tests/test_agent.py#L756-L764)
+- test [`TestAgent.test_failing_or_too_long`](../../tests/test_agent.py#L846-L865)
+- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1050-L1072)
 
 </details>
 
@@ -478,10 +478,10 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`answers`](../../diloom/agent.py#L426-L435)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- test [`TestAgent.test_an_answer_resumes_the_run`](../../tests/test_agent.py#L749-L771)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`answers`](../../diloom/agent.py#L427-L436)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- test [`TestAgent.test_an_answer_resumes_the_run`](../../tests/test_agent.py#L766-L788)
 
 </details>
 
@@ -503,8 +503,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- test [`TestAgent.test_an_answer_resumes_the_run`](../../tests/test_agent.py#L749-L771)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- test [`TestAgent.test_an_answer_resumes_the_run`](../../tests/test_agent.py#L766-L788)
 
 </details>
 
@@ -532,11 +532,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`submits_itself`](../../diloom/agent.py#L164-L169)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_submitted_at_once`](../../tests/test_agent.py#L1193-L1211)
-- test [`TestAgent.test_watch`](../../tests/test_agent.py#L1934-L1956)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`submits_itself`](../../diloom/agent.py#L165-L170)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_submitted_at_once`](../../tests/test_agent.py#L1210-L1228)
+- test [`TestAgent.test_watch`](../../tests/test_agent.py#L1951-L1973)
 
 </details>
 
@@ -558,11 +558,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`watch`](../../diloom/agent.py#L2141-L2176)
-- code [`next_ticket`](../../diloom/agent.py#L2128-L2138)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_watch`](../../tests/test_agent.py#L1934-L1956)
-- test [`TestAgent.test_watch_waits_between_two_looks`](../../tests/test_agent.py#L2009-L2013)
+- code [`watch`](../../diloom/agent.py#L2142-L2177)
+- code [`next_ticket`](../../diloom/agent.py#L2129-L2139)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_watch`](../../tests/test_agent.py#L1951-L1973)
+- test [`TestAgent.test_watch_waits_between_two_looks`](../../tests/test_agent.py#L2026-L2030)
 
 </details>
 
@@ -585,9 +585,9 @@ Roles: Developer, Product owner.
 <details><summary>Code and tests (7)</summary>
 
 - code [`WORK`](../../diloom/agent.py#L47-L73)
-- code [`kind_of`](../../diloom/agent.py#L438-L444)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`_run`](../../diloom/agent.py#L616-L673)
+- code [`kind_of`](../../diloom/agent.py#L439-L445)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`_run`](../../diloom/agent.py#L617-L674)
 - test [`TestAgent.test_a_defect`](../../tests/test_agent.py#L398-L414)
 - test [`TestAgent.test_the_kinds_of_work`](../../tests/test_agent.py#L416-L429)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
@@ -617,9 +617,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`default_base`](../../diloom/agent.py#L206-L227)
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
+- code [`default_base`](../../diloom/agent.py#L207-L228)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
 - test [`TestAgent.test_the_base_branch_of_the_project`](../../tests/test_agent.py#L671-L692)
 
 </details>
@@ -643,11 +643,11 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
-- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1033-L1055)
+- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1050-L1072)
 
 </details>
 
@@ -669,11 +669,11 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`report`](../../diloom/agent.py#L916-L953)
-- code [`report_text`](../../diloom/agent.py#L994-L1010)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
+- code [`report`](../../diloom/agent.py#L917-L954)
+- code [`report_text`](../../diloom/agent.py#L995-L1011)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
-- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1033-L1055)
+- test [`TestAgent.test_submitted_as_a_pull_request_closing_the_ticket`](../../tests/test_agent.py#L1050-L1072)
 
 </details>
 
@@ -695,8 +695,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`sign_commits`](../../diloom/agent.py#L1013-L1033)
-- code [`finish`](../../diloom/agent.py#L833-L867)
+- code [`sign_commits`](../../diloom/agent.py#L1014-L1034)
+- code [`finish`](../../diloom/agent.py#L834-L868)
 - test [`TestAgent.test_a_run_built_ready_for_review`](../../tests/test_agent.py#L356-L396)
 
 </details>
@@ -719,9 +719,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`archive_run`](../../diloom/agent.py#L1776-L1784)
-- code [`discard`](../../diloom/agent.py#L1753-L1773)
-- test [`TestAgent.test_discarded_gives_the_ticket_back`](../../tests/test_agent.py#L2036-L2048)
+- code [`archive_run`](../../diloom/agent.py#L1777-L1785)
+- code [`discard`](../../diloom/agent.py#L1754-L1774)
+- test [`TestAgent.test_discarded_gives_the_ticket_back`](../../tests/test_agent.py#L2053-L2065)
 
 </details>
 
@@ -749,14 +749,14 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`changes_asked`](../../diloom/agent.py#L406-L415)
-- code [`in_review`](../../diloom/agent.py#L418-L423)
-- code [`rework`](../../diloom/agent.py#L702-L734)
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- test [`TestAgent.test_changes_asked_resume_the_run`](../../tests/test_agent.py#L1858-L1895)
-- test [`TestAgent.test_changes_asked_and_nothing_done`](../../tests/test_agent.py#L1923-L1932)
+- code [`changes_asked`](../../diloom/agent.py#L407-L416)
+- code [`in_review`](../../diloom/agent.py#L419-L424)
+- code [`rework`](../../diloom/agent.py#L703-L735)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- test [`TestAgent.test_changes_asked_resume_the_run`](../../tests/test_agent.py#L1875-L1912)
+- test [`TestAgent.test_changes_asked_and_nothing_done`](../../tests/test_agent.py#L1940-L1949)
 
 </details>
 
@@ -784,11 +784,11 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`close_delivered`](../../diloom/agent.py#L391-L403)
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- test [`TestAgent.test_changes_asked_resume_the_run`](../../tests/test_agent.py#L1858-L1895)
-- test [`TestAgent.test_closed_unmerged_leaves_the_ticket_open`](../../tests/test_agent.py#L1914-L1921)
-- test [`TestAgent.test_a_base_the_forge_does_not_link`](../../tests/test_agent.py#L1897-L1912)
+- code [`close_delivered`](../../diloom/agent.py#L392-L404)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- test [`TestAgent.test_changes_asked_resume_the_run`](../../tests/test_agent.py#L1875-L1912)
+- test [`TestAgent.test_closed_unmerged_leaves_the_ticket_open`](../../tests/test_agent.py#L1931-L1938)
+- test [`TestAgent.test_a_base_the_forge_does_not_link`](../../tests/test_agent.py#L1914-L1929)
 
 </details>
 
@@ -811,13 +811,13 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`proposals`](../../diloom/agent.py#L870-L889)
-- code [`post_proposals`](../../diloom/agent.py#L892-L913)
+- code [`proposals`](../../diloom/agent.py#L871-L890)
+- code [`post_proposals`](../../diloom/agent.py#L893-L914)
 - code [`PROPOSALS`](../../diloom/agent.py#L44)
 - code [`KINDS`](../../diloom/agent.py#L45-L46)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`signed`](../../diloom/connectors.py#L826-L832)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`signed`](../../diloom/connectors.py#L874-L880)
 - test [`TestAgent.test_a_rule_nobody_wrote`](../../tests/test_agent.py#L532-L561)
 
 </details>
@@ -840,17 +840,17 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (13)</summary>
 
-- code [`review`](../../diloom/agent.py#L2050-L2121)
-- code [`findings_of`](../../diloom/agent.py#L1913-L1962)
-- code [`findings`](../../diloom/agent.py#L1965-L1975)
-- code [`findings_text`](../../diloom/agent.py#L1978-L1995)
-- code [`review_prompt`](../../diloom/agent.py#L1998-L2022)
-- code [`_review_trees`](../../diloom/agent.py#L2025-L2047)
-- code [`FINDINGS`](../../diloom/agent.py#L1905-L1910)
+- code [`review`](../../diloom/agent.py#L2051-L2122)
+- code [`findings_of`](../../diloom/agent.py#L1914-L1963)
+- code [`findings`](../../diloom/agent.py#L1966-L1976)
+- code [`findings_text`](../../diloom/agent.py#L1979-L1996)
+- code [`review_prompt`](../../diloom/agent.py#L1999-L2023)
+- code [`_review_trees`](../../diloom/agent.py#L2026-L2048)
+- code [`FINDINGS`](../../diloom/agent.py#L1906-L1911)
 - code [`REVIEWING`](../../diloom/agent.py#L76-L77)
-- code [`command_of`](../../diloom/agent.py#L172-L188)
-- code [`post_proposals`](../../diloom/agent.py#L892-L913)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
+- code [`command_of`](../../diloom/agent.py#L173-L189)
+- code [`post_proposals`](../../diloom/agent.py#L893-L914)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
 - test [`TestAgent.test_a_rule_only_the_code_knows`](../../tests/test_agent.py#L595-L629)
 - test [`TestAgent.test_what_a_review_starts_from`](../../tests/test_agent.py#L631-L669)
 
@@ -872,9 +872,9 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`kind_of`](../../diloom/agent.py#L438-L444)
+- code [`kind_of`](../../diloom/agent.py#L439-L445)
 - code [`WORK`](../../diloom/agent.py#L47-L73)
-- code [`_run`](../../diloom/agent.py#L616-L673)
+- code [`_run`](../../diloom/agent.py#L617-L674)
 - test [`TestAgent.test_a_ticket_asks_a_kind_of_work_diloom_does_not_know`](../../tests/test_agent.py#L517-L530)
 
 </details>
@@ -897,13 +897,13 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`spec_errors`](../../diloom/agent.py#L1049-L1060)
-- code [`base_errors`](../../diloom/agent.py#L1063-L1087)
-- code [`_refuse_errors`](../../diloom/agent.py#L1090-L1103)
-- code [`run`](../../diloom/agent.py#L601-L613)
-- test [`TestAgent.test_a_requirement_confirmed_without_a_scenario`](../../tests/test_agent.py#L1213-L1239)
-- test [`TestAgent.test_an_error_already_on_the_base`](../../tests/test_agent.py#L1241-L1262)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`spec_errors`](../../diloom/agent.py#L1050-L1061)
+- code [`base_errors`](../../diloom/agent.py#L1064-L1088)
+- code [`_refuse_errors`](../../diloom/agent.py#L1091-L1104)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- test [`TestAgent.test_a_requirement_confirmed_without_a_scenario`](../../tests/test_agent.py#L1230-L1256)
+- test [`TestAgent.test_an_error_already_on_the_base`](../../tests/test_agent.py#L1258-L1279)
 
 </details>
 
@@ -925,10 +925,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`_refuse_errors`](../../diloom/agent.py#L1090-L1103)
-- code [`EVENTS`](../../diloom/connectors.py#L822-L823)
-- code [`signed`](../../diloom/connectors.py#L826-L832)
-- test [`TestAgent.test_the_specs_of_the_branch_have_errors`](../../tests/test_agent.py#L1822-L1836)
+- code [`_refuse_errors`](../../diloom/agent.py#L1091-L1104)
+- code [`EVENTS`](../../diloom/connectors.py#L870-L871)
+- code [`signed`](../../diloom/connectors.py#L874-L880)
+- test [`TestAgent.test_the_specs_of_the_branch_have_errors`](../../tests/test_agent.py#L1839-L1853)
 
 </details>
 
@@ -948,12 +948,12 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`NoCodeHost.update_change`](../../diloom/connectors.py#L204-L206)
-- code [`GitHubHost.update_change`](../../diloom/connectors.py#L279-L281)
-- code [`GitLabHost.update_change`](../../diloom/connectors.py#L374-L375)
-- code [`BitbucketHost.update_change`](../../diloom/connectors.py#L416-L418)
-- test [`TestAgent.test_a_reworked_run`](../../tests/test_agent.py#L1631-L1659)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`NoCodeHost.update_change`](../../diloom/connectors.py#L247-L249)
+- code [`GitHubHost.update_change`](../../diloom/connectors.py#L323-L325)
+- code [`GitLabHost.update_change`](../../diloom/connectors.py#L420-L421)
+- code [`BitbucketHost.update_change`](../../diloom/connectors.py#L463-L465)
+- test [`TestAgent.test_a_reworked_run`](../../tests/test_agent.py#L1648-L1676)
 
 </details>
 
@@ -973,13 +973,13 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`merge_description`](../../diloom/agent.py#L1373-L1385)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`NoCodeHost.description`](../../diloom/connectors.py#L208-L210)
-- code [`GitHubHost.description`](../../diloom/connectors.py#L283-L285)
-- code [`GitLabHost.description`](../../diloom/connectors.py#L377-L379)
-- code [`BitbucketHost.description`](../../diloom/connectors.py#L420-L421)
-- test [`TestAgent.test_a_reviewer_added_a_note`](../../tests/test_agent.py#L1661-L1684)
+- code [`merge_description`](../../diloom/agent.py#L1374-L1386)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`NoCodeHost.description`](../../diloom/connectors.py#L251-L253)
+- code [`GitHubHost.description`](../../diloom/connectors.py#L327-L329)
+- code [`GitLabHost.description`](../../diloom/connectors.py#L423-L425)
+- code [`BitbucketHost.description`](../../diloom/connectors.py#L467-L468)
+- test [`TestAgent.test_a_reviewer_added_a_note`](../../tests/test_agent.py#L1678-L1701)
 
 </details>
 
@@ -999,9 +999,9 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`merge_description`](../../diloom/agent.py#L1373-L1385)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_reviewer_reads_the_change_request`](../../tests/test_agent.py#L1696-L1714)
+- code [`merge_description`](../../diloom/agent.py#L1374-L1386)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_reviewer_reads_the_change_request`](../../tests/test_agent.py#L1713-L1731)
 
 </details>
 
@@ -1021,20 +1021,20 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (14)</summary>
 
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`ODOO_VERSION`](../../diloom/agent.py#L463-L465)
-- code [`profile_of`](../../diloom/agent.py#L447-L449)
-- code [`_run`](../../diloom/agent.py#L616-L673)
-- code [`resume`](../../diloom/agent.py#L676-L699)
-- code [`rework`](../../diloom/agent.py#L702-L734)
-- code [`upgrades`](../../diloom/agent.py#L1400-L1432)
-- code [`upgrades_text`](../../diloom/agent.py#L1448-L1459)
-- code [`_manifest`](../../diloom/agent.py#L1388-L1393)
-- code [`_version_key`](../../diloom/agent.py#L1396-L1397)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_new_field`](../../tests/test_agent.py#L1732-L1746)
-- test [`TestAgent.test_modules_to_upgrade`](../../tests/test_agent.py#L1748-L1768)
-- test [`TestAgent.test_the_version_asked_of_odoo_projects_only`](../../tests/test_agent.py#L1810-L1820)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`ODOO_VERSION`](../../diloom/agent.py#L464-L466)
+- code [`profile_of`](../../diloom/agent.py#L448-L450)
+- code [`_run`](../../diloom/agent.py#L617-L674)
+- code [`resume`](../../diloom/agent.py#L677-L700)
+- code [`rework`](../../diloom/agent.py#L703-L735)
+- code [`upgrades`](../../diloom/agent.py#L1401-L1433)
+- code [`upgrades_text`](../../diloom/agent.py#L1449-L1460)
+- code [`_manifest`](../../diloom/agent.py#L1389-L1394)
+- code [`_version_key`](../../diloom/agent.py#L1397-L1398)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_new_field`](../../tests/test_agent.py#L1749-L1763)
+- test [`TestAgent.test_modules_to_upgrade`](../../tests/test_agent.py#L1765-L1785)
+- test [`TestAgent.test_the_version_asked_of_odoo_projects_only`](../../tests/test_agent.py#L1827-L1837)
 
 </details>
 
@@ -1054,11 +1054,11 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`upgrades`](../../diloom/agent.py#L1400-L1432)
-- code [`upgrades_text`](../../diloom/agent.py#L1448-L1459)
-- code [`_version_key`](../../diloom/agent.py#L1396-L1397)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_version_forgotten`](../../tests/test_agent.py#L1770-L1782)
+- code [`upgrades`](../../diloom/agent.py#L1401-L1433)
+- code [`upgrades_text`](../../diloom/agent.py#L1449-L1460)
+- code [`_version_key`](../../diloom/agent.py#L1397-L1398)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_version_forgotten`](../../tests/test_agent.py#L1787-L1799)
 
 </details>
 
@@ -1078,10 +1078,10 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`versions_on_base`](../../diloom/agent.py#L1435-L1445)
-- code [`upgrades_text`](../../diloom/agent.py#L1448-L1459)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_two_branches_raise_the_same_module`](../../tests/test_agent.py#L1784-L1808)
+- code [`versions_on_base`](../../diloom/agent.py#L1436-L1446)
+- code [`upgrades_text`](../../diloom/agent.py#L1449-L1460)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_two_branches_raise_the_same_module`](../../tests/test_agent.py#L1801-L1825)
 
 </details>
 
@@ -1103,17 +1103,17 @@ Roles: Developer.
 
 <details><summary>Code and tests (11)</summary>
 
-- code [`run`](../../diloom/agent.py#L601-L613)
-- code [`default_base`](../../diloom/agent.py#L206-L227)
-- code [`command_of`](../../diloom/agent.py#L172-L188)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`sign_commits`](../../diloom/agent.py#L1013-L1033)
-- code [`spec_errors`](../../diloom/agent.py#L1049-L1060)
-- code [`base_errors`](../../diloom/agent.py#L1063-L1087)
-- code [`rework`](../../diloom/agent.py#L702-L734)
-- code [`resume`](../../diloom/agent.py#L676-L699)
-- test [`TestAgent.test_a_specs_repository_of_its_own`](../../tests/test_agent.py#L889-L920)
+- code [`run`](../../diloom/agent.py#L602-L614)
+- code [`default_base`](../../diloom/agent.py#L207-L228)
+- code [`command_of`](../../diloom/agent.py#L173-L189)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`sign_commits`](../../diloom/agent.py#L1014-L1034)
+- code [`spec_errors`](../../diloom/agent.py#L1050-L1061)
+- code [`base_errors`](../../diloom/agent.py#L1064-L1088)
+- code [`rework`](../../diloom/agent.py#L703-L735)
+- code [`resume`](../../diloom/agent.py#L677-L700)
+- test [`TestAgent.test_a_specs_repository_of_its_own`](../../tests/test_agent.py#L906-L937)
 
 </details>
 
@@ -1135,12 +1135,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`specs_host`](../../diloom/agent.py#L1717-L1723)
-- code [`announced`](../../diloom/connectors.py#L835-L847)
-- code [`NoCodeHost.other`](../../diloom/connectors.py#L233-L241)
-- code [`NoTracker.changes`](../../diloom/connectors.py#L495-L505)
-- test [`TestAgent.test_both_changed`](../../tests/test_agent.py#L922-L953)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`specs_host`](../../diloom/agent.py#L1718-L1724)
+- code [`announced`](../../diloom/connectors.py#L883-L895)
+- code [`NoCodeHost.other`](../../diloom/connectors.py#L276-L284)
+- code [`NoTracker.changes`](../../diloom/connectors.py#L542-L552)
+- test [`TestAgent.test_both_changed`](../../tests/test_agent.py#L939-L970)
 
 </details>
 
@@ -1162,13 +1162,13 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`discard`](../../diloom/agent.py#L1753-L1773)
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- code [`specs_open`](../../diloom/agent.py#L358-L364)
-- code [`in_review`](../../diloom/agent.py#L418-L423)
-- code [`close_delivered`](../../diloom/agent.py#L391-L403)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_one_merged_one_open`](../../tests/test_agent.py#L955-L979)
+- code [`discard`](../../diloom/agent.py#L1754-L1774)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- code [`specs_open`](../../diloom/agent.py#L359-L365)
+- code [`in_review`](../../diloom/agent.py#L419-L424)
+- code [`close_delivered`](../../diloom/agent.py#L392-L404)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_one_merged_one_open`](../../tests/test_agent.py#L972-L996)
 
 </details>
 
@@ -1188,16 +1188,16 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- code [`code_closed`](../../diloom/agent.py#L371-L375)
-- code [`tell_code_closed`](../../diloom/agent.py#L378-L388)
-- code [`CODE_CLOSED`](../../diloom/agent.py#L367-L368)
-- code [`NoCodeHost.comment_change`](../../diloom/connectors.py#L212-L214)
-- code [`GitHubHost.comment_change`](../../diloom/connectors.py#L287-L289)
-- code [`GitLabHost.comment_change`](../../diloom/connectors.py#L381-L382)
-- code [`BitbucketHost.comment_change`](../../diloom/connectors.py#L423-L425)
-- test [`TestAgent.test_the_code_closed`](../../tests/test_agent.py#L981-L998)
-- test [`TestTickets.test_a_change_request_commented`](../../tests/test_connectors.py#L261-L275)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- code [`code_closed`](../../diloom/agent.py#L372-L376)
+- code [`tell_code_closed`](../../diloom/agent.py#L379-L389)
+- code [`CODE_CLOSED`](../../diloom/agent.py#L368-L369)
+- code [`NoCodeHost.comment_change`](../../diloom/connectors.py#L255-L257)
+- code [`GitHubHost.comment_change`](../../diloom/connectors.py#L331-L333)
+- code [`GitLabHost.comment_change`](../../diloom/connectors.py#L427-L428)
+- code [`BitbucketHost.comment_change`](../../diloom/connectors.py#L470-L472)
+- test [`TestAgent.test_the_code_closed`](../../tests/test_agent.py#L998-L1015)
+- test [`TestTickets.test_a_change_request_commented`](../../tests/test_connectors.py#L307-L321)
 
 </details>
 
@@ -1217,8 +1217,8 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_held_then_submitted`](../../tests/test_agent.py#L1838-L1856)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_held_then_submitted`](../../tests/test_agent.py#L1855-L1873)
 
 </details>
 
@@ -1238,12 +1238,12 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`queue`](../../diloom/agent.py#L316-L355)
-- code [`code_closed`](../../diloom/agent.py#L371-L375)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
+- code [`queue`](../../diloom/agent.py#L317-L356)
+- code [`code_closed`](../../diloom/agent.py#L372-L376)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
 - code [`withReview`](../../editors/vscode/src/runs.ts#L18-L21)
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
-- test [`TestAgent.test_the_code_closed_seen_by_the_developer`](../../tests/test_agent.py#L1000-L1016)
+- test [`TestAgent.test_the_code_closed_seen_by_the_developer`](../../tests/test_agent.py#L1017-L1033)
 - test [`RunWhoseCodeWasClosed.test_the_code_closed_seen_by_the_developer`](../../tests/test_vscode_builds.py#L211-L222)
 
 </details>
@@ -1264,8 +1264,8 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_read_by_a_program`](../../tests/test_agent.py#L1979-L1992)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_read_by_a_program`](../../tests/test_agent.py#L1996-L2009)
 
 </details>
 
@@ -1285,9 +1285,9 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`watch`](../../diloom/agent.py#L2141-L2176)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_the_tracker_out_of_reach`](../../tests/test_agent.py#L1994-L2007)
+- code [`watch`](../../diloom/agent.py#L2142-L2177)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_the_tracker_out_of_reach`](../../tests/test_agent.py#L2011-L2024)
 
 </details>
 
@@ -1307,16 +1307,16 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`_merge_base`](../../diloom/agent.py#L1171-L1200)
-- code [`_base_ref`](../../diloom/agent.py#L1111-L1118)
-- code [`_played_of_both`](../../diloom/agent.py#L1121-L1134)
-- code [`_refuse_conflicts`](../../diloom/agent.py#L1349-L1364)
-- code [`base_errors`](../../diloom/agent.py#L1063-L1087)
-- code [`upgrades`](../../diloom/agent.py#L1400-L1432)
-- test [`TestAgent.test_the_graph_moved_on_the_base`](../../tests/test_agent.py#L1286-L1321)
-- test [`TestAgent.test_a_conflict_on_another_file`](../../tests/test_agent.py#L1603-L1629)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`_merge_base`](../../diloom/agent.py#L1172-L1201)
+- code [`_base_ref`](../../diloom/agent.py#L1112-L1119)
+- code [`_played_of_both`](../../diloom/agent.py#L1122-L1135)
+- code [`_refuse_conflicts`](../../diloom/agent.py#L1350-L1365)
+- code [`base_errors`](../../diloom/agent.py#L1064-L1088)
+- code [`upgrades`](../../diloom/agent.py#L1401-L1433)
+- test [`TestAgent.test_the_graph_moved_on_the_base`](../../tests/test_agent.py#L1303-L1338)
+- test [`TestAgent.test_a_conflict_on_another_file`](../../tests/test_agent.py#L1620-L1646)
 
 </details>
 
@@ -1336,11 +1336,11 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`_merge_base`](../../diloom/agent.py#L1171-L1200)
-- code [`_render_views`](../../diloom/agent.py#L1152-L1168)
-- code [`_narrative_of_both`](../../diloom/agent.py#L1137-L1149)
-- test [`TestAgent.test_the_views_moved_on_the_base`](../../tests/test_agent.py#L1331-L1376)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`_merge_base`](../../diloom/agent.py#L1172-L1201)
+- code [`_render_views`](../../diloom/agent.py#L1153-L1169)
+- code [`_narrative_of_both`](../../diloom/agent.py#L1138-L1150)
+- test [`TestAgent.test_the_views_moved_on_the_base`](../../tests/test_agent.py#L1348-L1393)
 
 </details>
 
@@ -1360,8 +1360,8 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`_render_views`](../../diloom/agent.py#L1152-L1168)
-- test [`TestAgent.test_a_new_project`](../../tests/test_agent.py#L1482-L1504)
+- code [`_render_views`](../../diloom/agent.py#L1153-L1169)
+- test [`TestAgent.test_a_new_project`](../../tests/test_agent.py#L1499-L1521)
 
 </details>
 
@@ -1381,10 +1381,10 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`_taken_by_hand`](../../diloom/agent.py#L1203-L1214)
-- code [`_generated`](../../diloom/agent.py#L1225-L1230)
-- test [`TestAgent.test_merged_by_hand`](../../tests/test_agent.py#L1390-L1425)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`_taken_by_hand`](../../diloom/agent.py#L1204-L1215)
+- code [`_generated`](../../diloom/agent.py#L1226-L1231)
+- test [`TestAgent.test_merged_by_hand`](../../tests/test_agent.py#L1407-L1442)
 
 </details>
 
@@ -1404,11 +1404,11 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`_render_views`](../../diloom/agent.py#L1152-L1168)
-- code [`_refuse_render`](../../diloom/agent.py#L1233-L1247)
-- code [`_undo_rebuild`](../../diloom/agent.py#L1217-L1222)
-- test [`TestAgent.test_rendering_fails`](../../tests/test_agent.py#L1427-L1453)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`_render_views`](../../diloom/agent.py#L1153-L1169)
+- code [`_refuse_render`](../../diloom/agent.py#L1234-L1248)
+- code [`_undo_rebuild`](../../diloom/agent.py#L1218-L1223)
+- test [`TestAgent.test_rendering_fails`](../../tests/test_agent.py#L1444-L1470)
 
 </details>
 
@@ -1428,9 +1428,9 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`_refuse_render`](../../diloom/agent.py#L1233-L1247)
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- test [`TestAgent.test_views_that_fail_to_render`](../../tests/test_agent.py#L1455-L1480)
+- code [`_refuse_render`](../../diloom/agent.py#L1234-L1248)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- test [`TestAgent.test_views_that_fail_to_render`](../../tests/test_agent.py#L1472-L1497)
 
 </details>
 
@@ -1450,13 +1450,13 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`report`](../../diloom/agent.py#L916-L953)
+- code [`report`](../../diloom/agent.py#L917-L954)
 - code [`TOKENS`](../../diloom/agent.py#L82-L85)
-- code [`_tokens`](../../diloom/agent.py#L956-L963)
-- code [`summed`](../../diloom/agent.py#L966-L977)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`report_text`](../../diloom/agent.py#L994-L1010)
-- test [`TestAgent.test_a_run_resumed_once`](../../tests/test_agent.py#L773-L788)
+- code [`_tokens`](../../diloom/agent.py#L957-L964)
+- code [`summed`](../../diloom/agent.py#L967-L978)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`report_text`](../../diloom/agent.py#L995-L1011)
+- test [`TestAgent.test_a_run_resumed_once`](../../tests/test_agent.py#L790-L805)
 
 </details>
 
@@ -1476,10 +1476,10 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`summed`](../../diloom/agent.py#L966-L977)
-- code [`finish`](../../diloom/agent.py#L833-L867)
-- code [`report_text`](../../diloom/agent.py#L994-L1010)
-- test [`TestAgent.test_a_run_resumed_once_time_and_turns`](../../tests/test_agent.py#L790-L802)
+- code [`summed`](../../diloom/agent.py#L967-L978)
+- code [`finish`](../../diloom/agent.py#L834-L868)
+- code [`report_text`](../../diloom/agent.py#L995-L1011)
+- test [`TestAgent.test_a_run_resumed_once_time_and_turns`](../../tests/test_agent.py#L807-L819)
 
 </details>
 
@@ -1499,13 +1499,13 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`cost_fields`](../../diloom/agent.py#L980-L991)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- code [`_say_failed`](../../diloom/agent.py#L1036-L1046)
-- code [`_refuse_errors`](../../diloom/agent.py#L1090-L1103)
-- code [`_refuse_conflicts`](../../diloom/agent.py#L1349-L1364)
-- code [`_refuse_render`](../../diloom/agent.py#L1233-L1247)
-- test [`TestAgent.test_a_run_built_signs_its_cost`](../../tests/test_agent.py#L804-L827)
+- code [`cost_fields`](../../diloom/agent.py#L981-L992)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- code [`_say_failed`](../../diloom/agent.py#L1037-L1047)
+- code [`_refuse_errors`](../../diloom/agent.py#L1091-L1104)
+- code [`_refuse_conflicts`](../../diloom/agent.py#L1350-L1365)
+- code [`_refuse_render`](../../diloom/agent.py#L1234-L1248)
+- test [`TestAgent.test_a_run_built_signs_its_cost`](../../tests/test_agent.py#L821-L844)
 
 </details>
 
@@ -1525,10 +1525,10 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`_tracked`](../../diloom/agent.py#L1310-L1313)
-- code [`_ignored`](../../diloom/agent.py#L1316-L1318)
-- test [`TestAgent.test_a_project_ignoring_its_graph`](../../tests/test_agent.py#L1552-L1601)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`_tracked`](../../diloom/agent.py#L1311-L1314)
+- code [`_ignored`](../../diloom/agent.py#L1317-L1319)
+- test [`TestAgent.test_a_project_ignoring_its_graph`](../../tests/test_agent.py#L1569-L1618)
 
 </details>
 
@@ -1553,16 +1553,16 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`write_release_notes`](../../diloom/agent.py#L1570-L1593)
-- code [`requirements_of_run`](../../diloom/agent.py#L1466-L1479)
-- code [`requirement_titles`](../../diloom/agent.py#L1482-L1495)
-- code [`release_entry`](../../diloom/agent.py#L1498-L1502)
-- code [`with_entry`](../../diloom/agent.py#L1509-L1532)
-- code [`RELEASE_NOTES`](../../diloom/agent.py#L1462)
-- code [`UNRELEASED`](../../diloom/agent.py#L1463)
-- code [`_ticket_tag`](../../diloom/agent.py#L1505-L1506)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_run_adds_a_requirement`](../../tests/test_agent.py#L1057-L1104)
+- code [`write_release_notes`](../../diloom/agent.py#L1571-L1594)
+- code [`requirements_of_run`](../../diloom/agent.py#L1467-L1480)
+- code [`requirement_titles`](../../diloom/agent.py#L1483-L1496)
+- code [`release_entry`](../../diloom/agent.py#L1499-L1503)
+- code [`with_entry`](../../diloom/agent.py#L1510-L1533)
+- code [`RELEASE_NOTES`](../../diloom/agent.py#L1463)
+- code [`UNRELEASED`](../../diloom/agent.py#L1464)
+- code [`_ticket_tag`](../../diloom/agent.py#L1506-L1507)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_run_adds_a_requirement`](../../tests/test_agent.py#L1074-L1121)
 
 </details>
 
@@ -1582,10 +1582,10 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`release`](../../diloom/agent.py#L1555-L1567)
-- code [`released`](../../diloom/agent.py#L1535-L1552)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
-- test [`TestAgent.test_release_of_a_version`](../../tests/test_agent.py#L1172-L1191)
+- code [`release`](../../diloom/agent.py#L1556-L1568)
+- code [`released`](../../diloom/agent.py#L1536-L1553)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
+- test [`TestAgent.test_release_of_a_version`](../../tests/test_agent.py#L1189-L1208)
 
 </details>
 
@@ -1605,16 +1605,16 @@ Proof: its tests passed on 2026-12-31.
 
 <details><summary>Code and tests (10)</summary>
 
-- code [`written_guides`](../../diloom/agent.py#L1599-L1602)
-- code [`describes`](../../diloom/agent.py#L1605-L1610)
-- code [`guides_of_run`](../../diloom/agent.py#L1613-L1623)
-- code [`guides_text`](../../diloom/agent.py#L1626-L1630)
-- code [`guides_rule`](../../diloom/agent.py#L468-L472)
-- code [`DOCS`](../../diloom/agent.py#L1596)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_written_guide_describes_the_changed_capability`](../../tests/test_agent.py#L1116-L1149)
-- test [`TestAgent.test_a_written_guide_left_out_of_date`](../../tests/test_agent.py#L1151-L1170)
+- code [`written_guides`](../../diloom/agent.py#L1600-L1603)
+- code [`describes`](../../diloom/agent.py#L1606-L1611)
+- code [`guides_of_run`](../../diloom/agent.py#L1614-L1624)
+- code [`guides_text`](../../diloom/agent.py#L1627-L1631)
+- code [`guides_rule`](../../diloom/agent.py#L469-L473)
+- code [`DOCS`](../../diloom/agent.py#L1597)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_written_guide_describes_the_changed_capability`](../../tests/test_agent.py#L1133-L1166)
+- test [`TestAgent.test_a_written_guide_left_out_of_date`](../../tests/test_agent.py#L1168-L1187)
 
 </details>
 
@@ -1729,8 +1729,8 @@ Roles: Developer.
 <details><summary>Code and tests (4)</summary>
 
 - code [`WORK`](../../diloom/agent.py#L47-L73)
-- code [`kind_of`](../../diloom/agent.py#L438-L444)
-- code [`prompt`](../../diloom/agent.py#L475-L540)
+- code [`kind_of`](../../diloom/agent.py#L439-L445)
+- code [`prompt`](../../diloom/agent.py#L476-L541)
 - test [`TestAgent.test_a_scenario_the_code_does_not_meet`](../../tests/test_agent.py#L431-L470)
 
 </details>
@@ -1754,9 +1754,9 @@ Roles: Developer.
 <details><summary>Code and tests (5)</summary>
 
 - code [`WORK`](../../diloom/agent.py#L47-L73)
-- code [`draft`](../../diloom/agent.py#L1824-L1898)
-- code [`draft_prompt`](../../diloom/agent.py#L1791-L1821)
-- code [`EVENTS`](../../diloom/connectors.py#L822-L823)
+- code [`draft`](../../diloom/agent.py#L1825-L1899)
+- code [`draft_prompt`](../../diloom/agent.py#L1792-L1822)
+- code [`EVENTS`](../../diloom/connectors.py#L870-L871)
 - test [`TestAgent.test_a_rewording_drafted_by_the_agent`](../../tests/test_agent.py#L472-L515)
 
 </details>
@@ -1765,4 +1765,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.agent.local, agent.local.001, agent.local.002, agent.local.003, agent.local.004, agent.local.005, agent.local.006, agent.local.007, agent.local.008, agent.local.009, agent.local.010, agent.local.011, agent.local.012, agent.local.013, agent.local.014, agent.local.015, agent.local.016, agent.local.017, agent.local.018, agent.local.019, agent.local.020, agent.local.021, agent.local.022, agent.local.023, agent.local.024, agent.local.027, agent.local.025, agent.local.026, agent.local.028, agent.local.030, agent.local.031, agent.local.032, agent.local.033, agent.local.034, agent.local.035, agent.local.036, agent.local.037, agent.local.038, agent.local.039, agent.local.040, agent.local.041, agent.local.042, agent.local.043, agent.local.044, agent.local.045, agent.local.046, agent.local.047, agent.local.048, agent.local.049, agent.local.050, agent.local.051, agent.local.052, agent.local.053, agent.local.054, agent.local.055, agent.local.056, agent.local.057, agent.local.058, agent.local.059, agent.local.060, agent.local.061, agent.local.062, agent.local.063, agent.local.064, agent.local.065, agent.local.066, agent.local.067, agent.local.068 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

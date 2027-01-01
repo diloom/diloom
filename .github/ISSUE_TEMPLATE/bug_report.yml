@@ -1,0 +1,44 @@
+name: Something does not work
+description: A command or the extension fails, or says something wrong about your code.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove passwords, tokens and private code from what you paste.
+  - type: textarea
+    id: did
+    attributes:
+      label: What you did
+      description: The command, and the code it read when that matters. A few lines that show the problem are ideal.
+      placeholder: diloom diff main
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: The whole output, or a screenshot of the editor.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The answer of `diloom --version`, and the version of the extension if you use it.
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Framework and system
+      placeholder: Django 5.2, macOS 26, Python 3.12
+  - type: input
+    id: assistant
+    attributes:
+      label: Coding assistant and model, if one was involved

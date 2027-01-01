@@ -345,8 +345,8 @@ Proof: its tests passed on 2026-12-31.
 <details><summary>Code and tests (4)</summary>
 
 - code [`runLine`](../../editors/vscode/src/runs.ts#L81-L106)
-- code [`_refuse_conflicts`](../../diloom/agent.py#L1349-L1364)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
+- code [`_refuse_conflicts`](../../diloom/agent.py#L1350-L1365)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
 - test [`RunHeldByItsBaseSaysSoOnItsLine.test_held_by_its_base`](../../tests/test_vscode_builds.py#L230-L240)
 
 </details>
@@ -370,13 +370,13 @@ Proof: its tests passed on 2026-12-31.
 - code [`BuildsTree.mergeBase`](../../editors/vscode/src/builds.ts#L344-L359)
 - code [`BuildsTree.getTreeItem`](../../editors/vscode/src/builds.ts#L148-L202)
 - code [`mergedBase`](../../editors/vscode/src/runs.ts#L113-L122)
-- code [`merge_base`](../../diloom/agent.py#L1326-L1346)
-- code [`_merging`](../../diloom/agent.py#L1321-L1323)
-- code [`_merge_base`](../../diloom/agent.py#L1171-L1200)
-- code [`take_in_base`](../../diloom/agent.py#L1250-L1307)
-- code [`main`](../../diloom/agent.py#L2183-L2278)
+- code [`merge_base`](../../diloom/agent.py#L1327-L1347)
+- code [`_merging`](../../diloom/agent.py#L1322-L1324)
+- code [`_merge_base`](../../diloom/agent.py#L1172-L1201)
+- code [`take_in_base`](../../diloom/agent.py#L1251-L1308)
+- code [`main`](../../diloom/agent.py#L2184-L2279)
 - test [`HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict`](../../tests/test_vscode_builds.py#L256-L285)
-- test [`TestAgent.test_resolving_the_conflict`](../../tests/test_agent.py#L1506-L1550)
+- test [`TestAgent.test_resolving_the_conflict`](../../tests/test_agent.py#L1523-L1567)
 
 </details>
 
@@ -408,4 +408,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

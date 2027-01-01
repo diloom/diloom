@@ -6,6 +6,9 @@ on:
     branches: [main]
   pull_request:
   workflow_call:        # release.yml runs them again before it publishes
+  schedule:
+    - cron: '23 5 * * *'      # a new version of a dependency breaks us before it breaks a user
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -13,8 +16,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:          # the oldest and the newest Python announced, and the one most of us use on both systems
+          - { os: ubuntu-latest, python: '3.10' }
+          - { os: ubuntu-latest, python: '3.12' }
+          - { os: ubuntu-latest, python: '3.13' }
+          - { os: macos-latest, python: '3.12' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -22,7 +34,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.24.0
@@ -41,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: reports
+          name: reports-${{ matrix.os }}-${{ matrix.python }}
           path: reports/
   action:
     # the action the others use (action.yml), tried on the pull request itself
@@ -56,3 +68,27 @@ jobs:
       - uses: ./
         with:
           comment: 'false'
+  windows:
+    # the command installs and reads a repository there. Shown, not required: the whole suite was never run on Windows,
+    # and `diloom agent` stops its assistant with signals Windows does not have
+    runs-on: windows-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -q ".[lsp]"
+      - name: Read this repository
+        shell: bash
+        run: |
+          set -e
+          diloom --version
+          diloom check
+          diloom graph --check --quiet
+          diloom diff HEAD~1 || { git rev-parse -q --verify HEAD~1 && exit 1; echo 'one commit only: nothing to compare'; }

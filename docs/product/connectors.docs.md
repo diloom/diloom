@@ -36,9 +36,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`publish`](../../diloom/docs_publish.py#L173-L195)
-- code [`Confluence.put`](../../diloom/docs_publish.py#L62-L76)
-- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L545-L562)
+- code [`publish`](../../diloom/docs_publish.py#L174-L196)
+- code [`Confluence.put`](../../diloom/docs_publish.py#L63-L77)
+- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L591-L608)
 
 </details>
 
@@ -60,8 +60,8 @@ Roles: Product owner.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`banner`](../../diloom/docs_publish.py#L87-L90)
-- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L545-L562)
+- code [`banner`](../../diloom/docs_publish.py#L88-L91)
+- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L591-L608)
 
 </details>
 
@@ -83,9 +83,9 @@ Roles: System.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`Confluence.put`](../../diloom/docs_publish.py#L62-L76)
-- code [`Confluence.find`](../../diloom/docs_publish.py#L57-L60)
-- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L545-L562)
+- code [`Confluence.put`](../../diloom/docs_publish.py#L63-L77)
+- code [`Confluence.find`](../../diloom/docs_publish.py#L58-L61)
+- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L591-L608)
 
 </details>
 
@@ -107,9 +107,9 @@ Roles: Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`product_page`](../../diloom/docs_publish.py#L101-L135)
-- code [`capability_page`](../../diloom/docs_publish.py#L138-L156)
-- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L545-L562)
+- code [`product_page`](../../diloom/docs_publish.py#L102-L136)
+- code [`capability_page`](../../diloom/docs_publish.py#L139-L157)
+- test [`TestDocs.test_a_page_per_product_and_capability_replaced_next_time`](../../tests/test_connectors.py#L591-L608)
 
 </details>
 
@@ -131,8 +131,8 @@ Roles: System.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`main`](../../diloom/docs_publish.py#L208-L251)
-- test [`TestDocs.test_a_page_imported_becomes_proposed_requirements`](../../tests/test_connectors.py#L568-L584)
+- code [`main`](../../diloom/docs_publish.py#L209-L252)
+- test [`TestDocs.test_a_page_imported_becomes_proposed_requirements`](../../tests/test_connectors.py#L614-L631)
 
 </details>
 
@@ -154,10 +154,10 @@ Roles: Product owner.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`rules_of`](../../diloom/docs_publish.py#L198-L205)
-- code [`main`](../../diloom/docs_publish.py#L208-L251)
-- test [`TestDocs.test_a_page_imported_becomes_proposed_requirements`](../../tests/test_connectors.py#L568-L584)
-- test [`TestDocs.test_the_rules_of_a_page`](../../tests/test_connectors.py#L586-L591)
+- code [`rules_of`](../../diloom/docs_publish.py#L199-L206)
+- code [`main`](../../diloom/docs_publish.py#L209-L252)
+- test [`TestDocs.test_a_page_imported_becomes_proposed_requirements`](../../tests/test_connectors.py#L614-L631)
+- test [`TestDocs.test_the_rules_of_a_page`](../../tests/test_connectors.py#L633-L638)
 
 </details>
 
@@ -179,8 +179,8 @@ Roles: Product owner.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`product_page`](../../diloom/docs_publish.py#L101-L135)
-- test [`TestDocs.test_an_indicator_not_measured_and_a_zero`](../../tests/test_connectors.py#L534-L543)
+- code [`product_page`](../../diloom/docs_publish.py#L102-L136)
+- test [`TestDocs.test_an_indicator_not_measured_and_a_zero`](../../tests/test_connectors.py#L580-L589)
 
 </details>
 
@@ -188,4 +188,4 @@ Roles: Product owner.
 ---
 
 <!-- sources: cap.connectors.docs, connectors.docs.001, connectors.docs.002, connectors.docs.003, connectors.docs.004, connectors.docs.005, connectors.docs.006, connectors.docs.007 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -33,6 +33,7 @@ class Confluence:
         self.s = s
         if not s.get('url'):
             raise cx.ConnectorError('Confluence', 'no Confluence address (docs_url)')
+        cx._held(s)
         if not (s.get('user') and s.get('token')):
             raise cx.ConnectorError('Confluence', 'no Confluence account: DILOOM_DOCS_USER and DILOOM_DOCS_TOKEN')
         url = s['url'].rstrip('/')

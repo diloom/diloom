@@ -245,8 +245,8 @@ Roles: Product owner, Developer.
 
 - code [`says`](../../diloom/proofs.py#L221-L232)
 - code [`counts`](../../diloom/proofs.py#L235-L237)
-- code [`product_page`](../../diloom/docs_publish.py#L101-L135)
-- code [`capability_page`](../../diloom/docs_publish.py#L138-L156)
+- code [`product_page`](../../diloom/docs_publish.py#L102-L136)
+- code [`capability_page`](../../diloom/docs_publish.py#L139-L157)
 - code [`proofSays`](../../editors/vscode/src/graph.ts#L129-L146)
 - code [`proofWeak`](../../editors/vscode/src/graph.ts#L149-L151)
 - test [`ProofsTest.test_how_a_requirement_is_proved_is_said_where_it_is_read`](../../tests/test_proofs.py#L355-L382)
@@ -311,4 +311,4 @@ Roles: Product owner, Developer.
 ---
 
 <!-- sources: cap.review.proofs, review.proofs.001, review.proofs.002, review.proofs.003, review.proofs.004, review.proofs.005, review.proofs.006, review.proofs.007, review.proofs.008, review.proofs.009, review.proofs.010, review.proofs.011 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

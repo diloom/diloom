@@ -123,6 +123,52 @@ class TestRoles(unittest.TestCase):
         rows = cx.describe(s)
         self.assertNotIn('from-env', json.dumps(rows))
 
+    def refused(self, origin, config):
+        env = {'DILOOM_CODE_HOST_TOKEN': 'tok', 'DILOOM_TRACKER_USER': 'ann', 'DILOOM_TRACKER_TOKEN': 'tok',
+               'DILOOM_DOCS_USER': 'ann', 'DILOOM_DOCS_TOKEN': 'tok'}
+        with mock.patch.dict(os.environ, env):
+            s = cx.settings(repo_with(origin, 'connectors:\n' + ''.join('  %s\n' % c for c in config)))
+        for role in ('tracker', 'code_host', 'docs'):
+            self.assertEqual(bool(s[role].get('refused')), s[role]['tool'] != 'none' and not s[role]['token'], role)
+        return {r for r in ('tracker', 'code_host', 'docs') if s[r].get('refused')}
+
+    def test_an_address_chosen_by_the_repository_gets_no_token(self):
+        """roles.009"""
+        origin = 'git@github.com:team/shop.git'
+        for url in ('https://evil.example', 'http://github.com', 'https://github.com.evil.example', 'https://evilgithub.com',
+                    'https://github.com@evil.example', 'https://github.com\\\\@evil.example', 'https://evil.example#@github.com',
+                    'https://evil.example?github.com', 'ftp://github.com', '//github.com'):
+            self.assertEqual(self.refused(origin, ['code_host: github', 'code_host_url: "%s"' % url]),
+                             {'tracker', 'code_host'}, url)
+        self.assertEqual(self.refused(origin, ['tracker: jira', 'tracker_url: https://evil.example', 'docs: confluence',
+                                               'docs_url: https://evilatlassian.net']), {'tracker', 'docs'})
+
+    def test_the_addresses_a_token_may_go_to(self):
+        """roles.009: the tool itself, the server of origin, what the person set."""
+        self.assertEqual(self.refused('git@github.com:team/shop.git', ['code_host_url: https://api.github.com']), set())
+        self.assertEqual(self.refused('git@github.com:team/shop.git', [
+            'tracker: jira', 'tracker_url: https://acme.atlassian.net', 'docs: confluence',
+            'docs_url: https://acme.atlassian.net/wiki']), set())
+        self.assertEqual(self.refused('git@git.acme.com:team/shop.git', [
+            'code_host: gitlab', 'code_host_url: https://git.acme.com/api/v4']), set())
+        self.assertEqual(self.refused('http://gitlab.local/team/shop.git', ['code_host_url: http://gitlab.local']), set())
+        with mock.patch.dict(os.environ, {'DILOOM_TRACKER_URL': 'https://jira.acme.com'}):
+            self.assertEqual(self.refused('git@github.com:team/shop.git', [
+                'tracker: jira', 'docs: confluence', 'docs_url: https://jira.acme.com/wiki']), set())
+
+    def test_nothing_reaches_the_address_refused(self):
+        """roles.009: no request at all, and the answer says what to set."""
+        fake = Fake()
+        self.addCleanup(fake.stop)
+        repo = repo_with('git@github.com:team/shop.git', 'connectors:\n  tracker: jira\n  docs: confluence\n' + ''.join(
+            '  %s_url: %s\n' % (r, fake.url) for r in ('tracker', 'code_host', 'docs')))
+        with mock.patch.dict(os.environ, {'GITHUB_TOKEN': 'tok', 'DILOOM_TRACKER_USER': 'ann', 'DILOOM_TRACKER_TOKEN': 'tok',
+                                          'DILOOM_DOCS_USER': 'ann', 'DILOOM_DOCS_TOKEN': 'tok'}):
+            rows = cx.describe(cx.settings(repo), check=True)
+        for row in rows:
+            self.assertIn('DILOOM_%s_URL' % row['role'].upper(), row['error'])
+        self.assertEqual(fake.calls, [])
+
     def test_no_tracker_says_so(self):
         """roles.004, tickets.008."""
         s = cx.settings(repo_with(None))
@@ -571,7 +617,8 @@ class TestDocs(ToolCase):
             '<p>Intro.</p><ul><li>When an order is placed, the system SHALL show its delivery date.</li></ul>'}}}
         repo = repo_with(None, 'connectors:\n  docs: confluence\n  docs_url: %s\n  docs_space: SPECS\n' % self.fake.url)
         import edit
-        with mock.patch.dict(os.environ, {'DILOOM_DOCS_USER': 'ann@example.com', 'DILOOM_DOCS_TOKEN': 'tok'}), \
+        with mock.patch.dict(os.environ, {'DILOOM_DOCS_USER': 'ann@example.com', 'DILOOM_DOCS_TOKEN': 'tok',
+                                          'DILOOM_DOCS_URL': self.fake.url}), \
                 mock.patch.object(edit, 'main_add', return_value=0) as add, \
                 mock.patch('sys.stdout', new_callable=__import__('io').StringIO) as out:
             code = dp.main(['import-page', '77', '--capability', 'cap.shop.orders', '--repo', repo])

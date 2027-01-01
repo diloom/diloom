@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "47c889f64974",
- "source_date": "2026-12-31",
+ "version": "df5d6453876d",
+ "source_date": "2027-01-01",
  "nodes": [
   {
    "id": "product.diloom",
@@ -38,10 +38,10 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 32,
+    "anchored": 36,
     "stated": 0,
-    "tested": 1,
-    "passed": 246,
+    "tested": 2,
+    "passed": 242,
     "played": 24
    }
   },
@@ -5077,10 +5077,12 @@
     "tests": [
      "tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -5127,10 +5129,12 @@
      "tests/test_connectors.py::TestRoles.test_github_alone",
      "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -5218,10 +5222,12 @@
      "tests/test_connectors.py::TestRoles.test_github_alone",
      "tests/test_connectors.py::TestRoles.test_jira_beside_gitlab"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    },
@@ -5416,10 +5422,12 @@
     "tests": [
      "tests/test_connectors.py::TestRoles.test_the_environment_wins_and_tokens_stay_there"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    },
@@ -5491,6 +5499,62 @@
     {
      "keyword": "THEN",
      "text": "diloom says it waits, asks again after 20 seconds and lists the tickets"
+    }
+   ]
+  },
+  {
+   "id": "connectors.roles.009",
+   "type": "requirement",
+   "title": "The repository does not choose who receives a token",
+   "source": "openspec/specs/connectors/roles/spec.md:147",
+   "capability": "cap.connectors.roles",
+   "module": "connectors",
+   "status": "proposed",
+   "conformance": "up to date",
+   "feature": "tokens",
+   "statement": "If the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.",
+   "text": "### Requirement: The repository does not choose who receives a token\n`connectors.roles.009` · **proposed** · tokens\n\nIf the address of a tool comes from a file of the repository, the system SHALL send a token there only when it is an address of the tool itself or the server of the origin remote, over HTTPS unless the origin remote is itself in plain HTTP; otherwise it SHALL send nothing and say which variable of the environment accepts that address.\n\n- Code: `diloom/connectors.py::refusal`, `diloom/connectors.py::settings`, `diloom/connectors.py::_held`, `diloom/agent.py::tools`\n- Tests: `tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token`, `tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to`, `tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused`, `tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose`\n- Roles: `role.developer`\n\n#### Scenario: A repository names a server of its own\n- **GIVEN** a repository whose origin is on github.com and whose configuration gives another server as the address of GitHub\n- **WHEN** a developer signed in with `gh` lists the tickets waiting\n- **THEN** no request leaves for that server, and the answer says to give the address in the environment to accept it\n\n#### Scenario: A Jira server of the company\n- **GIVEN** a configuration whose tracker is a Jira server of the company, and the same address in `DILOOM_TRACKER_URL`\n- **WHEN** a ticket is read\n- **THEN** the token is sent to that server",
+   "proof_level": "tested"
+  },
+  {
+   "id": "connectors.roles.009#1",
+   "type": "scenario",
+   "title": "A repository names a server of its own",
+   "source": "openspec/specs/connectors/roles/spec.md:156",
+   "requirement": "connectors.roles.009",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a repository whose origin is on github.com and whose configuration gives another server as the address of GitHub"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "a developer signed in with `gh` lists the tickets waiting"
+    },
+    {
+     "keyword": "THEN",
+     "text": "no request leaves for that server, and the answer says to give the address in the environment to accept it"
+    }
+   ]
+  },
+  {
+   "id": "connectors.roles.009#2",
+   "type": "scenario",
+   "title": "A Jira server of the company",
+   "source": "openspec/specs/connectors/roles/spec.md:161",
+   "requirement": "connectors.roles.009",
+   "steps": [
+    {
+     "keyword": "GIVEN",
+     "text": "a configuration whose tracker is a Jira server of the company, and the same address in `DILOOM_TRACKER_URL`"
+    },
+    {
+     "keyword": "WHEN",
+     "text": "a ticket is read"
+    },
+    {
+     "keyword": "THEN",
+     "text": "the token is sent to that server"
     }
    ]
   },
@@ -17939,8 +18003,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    367,
-    368
+    368,
+    369
    ]
   },
   {
@@ -17954,8 +18018,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1596,
-    1596
+    1597,
+    1597
    ]
   },
   {
@@ -17969,8 +18033,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1905,
-    1910
+    1906,
+    1911
    ]
   },
   {
@@ -17999,8 +18063,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    463,
-    465
+    464,
+    466
    ]
   },
   {
@@ -18029,8 +18093,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1462,
-    1462
+    1463,
+    1463
    ]
   },
   {
@@ -18074,8 +18138,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1463,
-    1463
+    1464,
+    1464
    ]
   },
   {
@@ -18104,8 +18168,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1111,
-    1118
+    1112,
+    1119
    ]
   },
   {
@@ -18119,8 +18183,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1225,
-    1230
+    1226,
+    1231
    ]
   },
   {
@@ -18134,8 +18198,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1316,
-    1318
+    1317,
+    1319
    ]
   },
   {
@@ -18149,8 +18213,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1388,
-    1393
+    1389,
+    1394
    ]
   },
   {
@@ -18164,8 +18228,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1171,
-    1200
+    1172,
+    1201
    ]
   },
   {
@@ -18179,8 +18243,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1321,
-    1323
+    1322,
+    1324
    ]
   },
   {
@@ -18194,8 +18258,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1137,
-    1149
+    1138,
+    1150
    ]
   },
   {
@@ -18209,8 +18273,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1121,
-    1134
+    1122,
+    1135
    ]
   },
   {
@@ -18224,8 +18288,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1349,
-    1364
+    1350,
+    1365
    ]
   },
   {
@@ -18239,8 +18303,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1090,
-    1103
+    1091,
+    1104
    ]
   },
   {
@@ -18254,8 +18318,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1233,
-    1247
+    1234,
+    1248
    ]
   },
   {
@@ -18269,8 +18333,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1152,
-    1168
+    1153,
+    1169
    ]
   },
   {
@@ -18284,8 +18348,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2025,
-    2047
+    2026,
+    2048
    ]
   },
   {
@@ -18299,8 +18363,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    616,
-    673
+    617,
+    674
    ]
   },
   {
@@ -18314,8 +18378,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1036,
-    1046
+    1037,
+    1047
    ]
   },
   {
@@ -18329,8 +18393,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    791,
-    801
+    792,
+    802
    ]
   },
   {
@@ -18344,8 +18408,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1203,
-    1214
+    1204,
+    1215
    ]
   },
   {
@@ -18359,8 +18423,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1505,
-    1506
+    1506,
+    1507
    ]
   },
   {
@@ -18374,8 +18438,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    956,
-    963
+    957,
+    964
    ]
   },
   {
@@ -18389,8 +18453,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1310,
-    1313
+    1311,
+    1314
    ]
   },
   {
@@ -18404,8 +18468,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1217,
-    1222
+    1218,
+    1223
    ]
   },
   {
@@ -18419,8 +18483,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1396,
-    1397
+    1397,
+    1398
    ]
   },
   {
@@ -18434,8 +18498,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    295,
-    305
+    296,
+    306
    ]
   },
   {
@@ -18449,8 +18513,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    426,
-    435
+    427,
+    436
    ]
   },
   {
@@ -18464,8 +18528,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1776,
-    1784
+    1777,
+    1785
    ]
   },
   {
@@ -18479,8 +18543,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1063,
-    1087
+    1064,
+    1088
    ]
   },
   {
@@ -18494,8 +18558,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    406,
-    415
+    407,
+    416
    ]
   },
   {
@@ -18509,8 +18573,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    543,
-    557
+    544,
+    558
    ]
   },
   {
@@ -18524,8 +18588,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    391,
-    403
+    392,
+    404
    ]
   },
   {
@@ -18539,8 +18603,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    371,
-    375
+    372,
+    376
    ]
   },
   {
@@ -18554,8 +18618,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    172,
-    188
+    173,
+    189
    ]
   },
   {
@@ -18569,8 +18633,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    980,
-    991
+    981,
+    992
    ]
   },
   {
@@ -18584,8 +18648,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    206,
-    227
+    207,
+    228
    ]
   },
   {
@@ -18599,8 +18663,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1605,
-    1610
+    1606,
+    1611
    ]
   },
   {
@@ -18614,8 +18678,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1753,
-    1773
+    1754,
+    1774
    ]
   },
   {
@@ -18629,8 +18693,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1824,
-    1898
+    1825,
+    1899
    ]
   },
   {
@@ -18644,8 +18708,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1791,
-    1821
+    1792,
+    1822
    ]
   },
   {
@@ -18659,8 +18723,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1965,
-    1975
+    1966,
+    1976
    ]
   },
   {
@@ -18674,8 +18738,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1913,
-    1962
+    1914,
+    1963
    ]
   },
   {
@@ -18689,8 +18753,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1978,
-    1995
+    1979,
+    1996
    ]
   },
   {
@@ -18704,8 +18768,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    833,
-    867
+    834,
+    868
    ]
   },
   {
@@ -18719,8 +18783,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1613,
-    1623
+    1614,
+    1624
    ]
   },
   {
@@ -18734,8 +18798,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    468,
-    472
+    469,
+    473
    ]
   },
   {
@@ -18749,8 +18813,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1626,
-    1630
+    1627,
+    1631
    ]
   },
   {
@@ -18764,8 +18828,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    418,
-    423
+    419,
+    424
    ]
   },
   {
@@ -18779,8 +18843,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    438,
-    444
+    439,
+    445
    ]
   },
   {
@@ -18794,8 +18858,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    264,
-    273
+    265,
+    274
    ]
   },
   {
@@ -18809,8 +18873,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2183,
-    2278
+    2184,
+    2279
    ]
   },
   {
@@ -18824,8 +18888,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1326,
-    1346
+    1327,
+    1347
    ]
   },
   {
@@ -18839,8 +18903,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1373,
-    1385
+    1374,
+    1386
    ]
   },
   {
@@ -18854,8 +18918,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2128,
-    2138
+    2129,
+    2139
    ]
   },
   {
@@ -18869,8 +18933,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    892,
-    913
+    893,
+    914
    ]
   },
   {
@@ -18884,8 +18948,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    447,
-    449
+    448,
+    450
    ]
   },
   {
@@ -18899,8 +18963,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    475,
-    540
+    476,
+    541
    ]
   },
   {
@@ -18914,8 +18978,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    870,
-    889
+    871,
+    890
    ]
   },
   {
@@ -18929,8 +18993,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    316,
-    355
+    317,
+    356
    ]
   },
   {
@@ -18944,8 +19008,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1555,
-    1567
+    1556,
+    1568
    ]
   },
   {
@@ -18959,8 +19023,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1498,
-    1502
+    1499,
+    1503
    ]
   },
   {
@@ -18974,8 +19038,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1535,
-    1552
+    1536,
+    1553
    ]
   },
   {
@@ -18989,8 +19053,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    916,
-    953
+    917,
+    954
    ]
   },
   {
@@ -19004,8 +19068,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    994,
-    1010
+    995,
+    1011
    ]
   },
   {
@@ -19019,8 +19083,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1482,
-    1495
+    1483,
+    1496
    ]
   },
   {
@@ -19034,8 +19098,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1466,
-    1479
+    1467,
+    1480
    ]
   },
   {
@@ -19049,8 +19113,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    676,
-    699
+    677,
+    700
    ]
   },
   {
@@ -19064,8 +19128,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2050,
-    2121
+    2051,
+    2122
    ]
   },
   {
@@ -19079,8 +19143,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1998,
-    2022
+    1999,
+    2023
    ]
   },
   {
@@ -19094,8 +19158,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    702,
-    734
+    703,
+    735
    ]
   },
   {
@@ -19109,8 +19173,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    601,
-    613
+    602,
+    614
    ]
   },
   {
@@ -19124,8 +19188,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1013,
-    1033
+    1014,
+    1034
    ]
   },
   {
@@ -19139,8 +19203,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1049,
-    1060
+    1050,
+    1061
    ]
   },
   {
@@ -19154,8 +19218,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1717,
-    1723
+    1718,
+    1724
    ]
   },
   {
@@ -19169,8 +19233,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    358,
-    364
+    359,
+    365
    ]
   },
   {
@@ -19184,8 +19248,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1633,
-    1714
+    1634,
+    1715
    ]
   },
   {
@@ -19199,8 +19263,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    164,
-    169
+    165,
+    170
    ]
   },
   {
@@ -19214,8 +19278,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    966,
-    977
+    967,
+    978
    ]
   },
   {
@@ -19229,8 +19293,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1250,
-    1307
+    1251,
+    1308
    ]
   },
   {
@@ -19244,8 +19308,23 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    378,
-    388
+    379,
+    389
+   ]
+  },
+  {
+   "id": "artifact:diloom/agent.py::tools",
+   "type": "artifact",
+   "title": "tools",
+   "source": "diloom/agent.py",
+   "kind": "function",
+   "path": "diloom/agent.py",
+   "symbol": "tools",
+   "module": "agent",
+   "resolved": true,
+   "lines": [
+    128,
+    139
    ]
   },
   {
@@ -19259,8 +19338,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1400,
-    1432
+    1401,
+    1433
    ]
   },
   {
@@ -19274,8 +19353,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1448,
-    1459
+    1449,
+    1460
    ]
   },
   {
@@ -19289,8 +19368,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1435,
-    1445
+    1436,
+    1446
    ]
   },
   {
@@ -19304,8 +19383,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2141,
-    2176
+    2142,
+    2177
    ]
   },
   {
@@ -19319,8 +19398,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1509,
-    1532
+    1510,
+    1533
    ]
   },
   {
@@ -19334,8 +19413,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    252,
-    257
+    253,
+    258
    ]
   },
   {
@@ -19349,8 +19428,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1570,
-    1593
+    1571,
+    1594
    ]
   },
   {
@@ -19364,8 +19443,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1599,
-    1602
+    1600,
+    1603
    ]
   },
   {
@@ -20669,8 +20748,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    440,
-    443
+    487,
+    490
    ]
   },
   {
@@ -20684,8 +20763,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    423,
-    425
+    470,
+    472
    ]
   },
   {
@@ -20699,8 +20778,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    420,
-    421
+    467,
+    468
    ]
   },
   {
@@ -20714,8 +20793,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    430,
-    435
+    477,
+    482
    ]
   },
   {
@@ -20729,8 +20808,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    410,
-    414
+    457,
+    461
    ]
   },
   {
@@ -20744,8 +20823,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    416,
-    418
+    463,
+    465
    ]
   },
   {
@@ -20759,8 +20838,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    43,
-    48
+    47,
+    52
    ]
   },
   {
@@ -20774,8 +20853,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    822,
-    823
+    870,
+    871
    ]
   },
   {
@@ -20789,8 +20868,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    291,
-    296
+    335,
+    340
    ]
   },
   {
@@ -20804,8 +20883,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    265,
-    272
+    309,
+    316
    ]
   },
   {
@@ -20819,8 +20898,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    287,
-    289
+    331,
+    333
    ]
   },
   {
@@ -20834,8 +20913,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    283,
-    285
+    327,
+    329
    ]
   },
   {
@@ -20849,8 +20928,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    298,
-    308
+    342,
+    352
    ]
   },
   {
@@ -20864,8 +20943,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    274,
-    277
+    318,
+    321
    ]
   },
   {
@@ -20879,8 +20958,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    279,
-    281
+    323,
+    325
    ]
   },
   {
@@ -20894,8 +20973,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    533,
-    535
+    580,
+    582
    ]
   },
   {
@@ -20909,8 +20988,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    557,
-    558
+    604,
+    605
    ]
   },
   {
@@ -20924,8 +21003,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    554,
-    555
+    601,
+    602
    ]
   },
   {
@@ -20939,8 +21018,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    520,
-    523
+    567,
+    570
    ]
   },
   {
@@ -20954,8 +21033,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    525,
-    531
+    572,
+    578
    ]
   },
   {
@@ -20969,8 +21048,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    549,
-    552
+    596,
+    599
    ]
   },
   {
@@ -20984,8 +21063,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    541,
-    544
+    588,
+    591
    ]
   },
   {
@@ -20999,8 +21078,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    384,
-    387
+    430,
+    433
    ]
   },
   {
@@ -21014,8 +21093,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    365,
-    367
+    411,
+    413
    ]
   },
   {
@@ -21029,8 +21108,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    381,
-    382
+    427,
+    428
    ]
   },
   {
@@ -21044,8 +21123,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    377,
-    379
+    423,
+    425
    ]
   },
   {
@@ -21059,8 +21138,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    389,
-    392
+    435,
+    438
    ]
   },
   {
@@ -21074,8 +21153,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    369,
-    372
+    415,
+    418
    ]
   },
   {
@@ -21089,8 +21168,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    374,
-    375
+    420,
+    421
    ]
   },
   {
@@ -21104,8 +21183,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    611,
-    613
+    658,
+    660
    ]
   },
   {
@@ -21119,8 +21198,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    632,
-    633
+    679,
+    680
    ]
   },
   {
@@ -21134,8 +21213,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    598,
-    600
+    645,
+    647
    ]
   },
   {
@@ -21149,8 +21228,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    602,
-    609
+    649,
+    656
    ]
   },
   {
@@ -21164,8 +21243,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    627,
-    630
+    674,
+    677
    ]
   },
   {
@@ -21179,8 +21258,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    619,
-    622
+    666,
+    669
    ]
   },
   {
@@ -21194,8 +21273,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    329,
-    332
+    374,
+    377
    ]
   },
   {
@@ -21209,8 +21288,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    334,
-    336
+    379,
+    381
    ]
   },
   {
@@ -21224,8 +21303,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    570,
-    580
+    617,
+    627
    ]
   },
   {
@@ -21239,8 +21318,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    582,
-    586
+    629,
+    633
    ]
   },
   {
@@ -21254,8 +21333,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    677,
-    683
+    725,
+    731
    ]
   },
   {
@@ -21269,8 +21348,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    708,
-    709
+    756,
+    757
    ]
   },
   {
@@ -21284,8 +21363,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    705,
-    706
+    753,
+    754
    ]
   },
   {
@@ -21299,8 +21378,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    661,
-    665
+    709,
+    713
    ]
   },
   {
@@ -21314,8 +21393,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    667,
-    675
+    715,
+    723
    ]
   },
   {
@@ -21329,8 +21408,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    700,
-    703
+    748,
+    751
    ]
   },
   {
@@ -21344,8 +21423,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    691,
-    695
+    739,
+    743
    ]
   },
   {
@@ -21359,8 +21438,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    188,
-    241
+    231,
+    284
    ]
   },
   {
@@ -21374,8 +21453,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    212,
-    214
+    255,
+    257
    ]
   },
   {
@@ -21389,8 +21468,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    208,
-    210
+    251,
+    253
    ]
   },
   {
@@ -21404,8 +21483,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    200,
-    202
+    243,
+    245
    ]
   },
   {
@@ -21419,8 +21498,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    233,
-    241
+    276,
+    284
    ]
   },
   {
@@ -21434,8 +21513,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    204,
-    206
+    247,
+    249
    ]
   },
   {
@@ -21449,8 +21528,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    455,
-    508
+    502,
+    555
    ]
   },
   {
@@ -21464,8 +21543,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    464,
-    465
+    511,
+    512
    ]
   },
   {
@@ -21479,8 +21558,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    495,
-    505
+    542,
+    552
    ]
   },
   {
@@ -21494,8 +21573,23 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    507,
-    508
+    554,
+    555
+   ]
+  },
+  {
+   "id": "artifact:diloom/connectors.py::_held",
+   "type": "artifact",
+   "title": "_held",
+   "source": "diloom/connectors.py",
+   "kind": "function",
+   "path": "diloom/connectors.py",
+   "symbol": "_held",
+   "module": "connectors",
+   "resolved": true,
+   "lines": [
+    130,
+    133
    ]
   },
   {
@@ -21509,8 +21603,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    780,
-    803
+    828,
+    851
    ]
   },
   {
@@ -21524,8 +21618,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    835,
-    847
+    883,
+    895
    ]
   },
   {
@@ -21539,8 +21633,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    917,
-    941
+    965,
+    989
    ]
   },
   {
@@ -21554,8 +21648,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    716,
-    717
+    764,
+    765
    ]
   },
   {
@@ -21569,8 +21663,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    883,
-    901
+    931,
+    949
    ]
   },
   {
@@ -21584,8 +21678,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    850,
-    866
+    898,
+    914
    ]
   },
   {
@@ -21599,8 +21693,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    103,
-    130
+    146,
+    173
    ]
   },
   {
@@ -21614,8 +21708,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    944,
-    999
+    992,
+    1047
    ]
   },
   {
@@ -21629,8 +21723,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    133,
-    152
+    176,
+    195
    ]
   },
   {
@@ -21644,8 +21738,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    806,
-    818
+    854,
+    866
    ]
   },
   {
@@ -21659,8 +21753,23 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    904,
-    914
+    952,
+    962
+   ]
+  },
+  {
+   "id": "artifact:diloom/connectors.py::refusal",
+   "type": "artifact",
+   "title": "refusal",
+   "source": "diloom/connectors.py",
+   "kind": "function",
+   "path": "diloom/connectors.py",
+   "symbol": "refusal",
+   "module": "connectors",
+   "resolved": true,
+   "lines": [
+    110,
+    127
    ]
   },
   {
@@ -21674,8 +21783,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    64,
-    90
+    68,
+    101
    ]
   },
   {
@@ -21689,8 +21798,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    826,
-    832
+    874,
+    880
    ]
   },
   {
@@ -21704,8 +21813,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    743,
-    777
+    791,
+    825
    ]
   },
   {
@@ -21719,8 +21828,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    720,
-    721
+    768,
+    769
    ]
   },
   {
@@ -22454,8 +22563,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    57,
-    60
+    58,
+    61
    ]
   },
   {
@@ -22469,8 +22578,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    62,
-    76
+    63,
+    77
    ]
   },
   {
@@ -22484,8 +22593,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    87,
-    90
+    88,
+    91
    ]
   },
   {
@@ -22499,8 +22608,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    138,
-    156
+    139,
+    157
    ]
   },
   {
@@ -22514,8 +22623,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    208,
-    251
+    209,
+    252
    ]
   },
   {
@@ -22529,8 +22638,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    101,
-    135
+    102,
+    136
    ]
   },
   {
@@ -22544,8 +22653,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    173,
-    195
+    174,
+    196
    ]
   },
   {
@@ -22559,8 +22668,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    198,
-    205
+    199,
+    206
    ]
   },
   {
@@ -26984,8 +27093,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1897,
-    1912
+    1914,
+    1929
    ]
   },
   {
@@ -26999,8 +27108,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1603,
-    1629
+    1620,
+    1646
    ]
   },
   {
@@ -27029,8 +27138,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2023,
-    2034
+    2040,
+    2051
    ]
   },
   {
@@ -27044,8 +27153,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1732,
-    1746
+    1749,
+    1763
    ]
   },
   {
@@ -27059,8 +27168,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1482,
-    1504
+    1499,
+    1521
    ]
   },
   {
@@ -27074,8 +27183,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1552,
-    1601
+    1569,
+    1618
    ]
   },
   {
@@ -27089,8 +27198,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    739,
-    747
+    756,
+    764
    ]
   },
   {
@@ -27104,8 +27213,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1213,
-    1239
+    1230,
+    1256
    ]
   },
   {
@@ -27119,8 +27228,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1661,
-    1684
+    1678,
+    1701
    ]
   },
   {
@@ -27134,8 +27243,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1696,
-    1714
+    1713,
+    1731
    ]
   },
   {
@@ -27164,8 +27273,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1631,
-    1659
+    1648,
+    1676
    ]
   },
   {
@@ -27209,8 +27318,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1057,
-    1104
+    1074,
+    1121
    ]
   },
   {
@@ -27239,8 +27348,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    804,
-    827
+    821,
+    844
    ]
   },
   {
@@ -27254,8 +27363,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    773,
-    788
+    790,
+    805
    ]
   },
   {
@@ -27269,8 +27378,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    790,
-    802
+    807,
+    819
    ]
   },
   {
@@ -27299,8 +27408,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    889,
-    920
+    906,
+    937
    ]
   },
   {
@@ -27329,8 +27438,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1770,
-    1782
+    1787,
+    1799
    ]
   },
   {
@@ -27344,8 +27453,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1116,
-    1149
+    1133,
+    1166
    ]
   },
   {
@@ -27359,8 +27468,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1151,
-    1170
+    1168,
+    1187
    ]
   },
   {
@@ -27374,8 +27483,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    749,
-    771
+    766,
+    788
    ]
   },
   {
@@ -27389,8 +27498,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1241,
-    1262
+    1258,
+    1279
    ]
   },
   {
@@ -27404,8 +27513,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1029,
-    1031
+    1046,
+    1048
    ]
   },
   {
@@ -27419,8 +27528,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    922,
-    953
+    939,
+    970
    ]
   },
   {
@@ -27434,8 +27543,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1923,
-    1932
+    1940,
+    1949
    ]
   },
   {
@@ -27449,8 +27558,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1858,
-    1895
+    1875,
+    1912
    ]
   },
   {
@@ -27464,8 +27573,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1914,
-    1921
+    1931,
+    1938
    ]
   },
   {
@@ -27479,8 +27588,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2036,
-    2048
+    2053,
+    2065
    ]
   },
   {
@@ -27494,8 +27603,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    829,
-    848
+    846,
+    865
    ]
   },
   {
@@ -27509,8 +27618,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1838,
-    1856
+    1855,
+    1873
    ]
   },
   {
@@ -27524,8 +27633,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1390,
-    1425
+    1407,
+    1442
    ]
   },
   {
@@ -27539,8 +27648,23 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1748,
-    1768
+    1765,
+    1785
+   ]
+  },
+  {
+   "id": "artifact:tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose",
+   "type": "artifact",
+   "title": "TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose",
+   "source": "tests/test_agent.py",
+   "kind": "test",
+   "path": "tests/test_agent.py",
+   "symbol": "TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose",
+   "module": "agent",
+   "resolved": true,
+   "lines": [
+    711,
+    724
    ]
   },
   {
@@ -27569,8 +27693,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    955,
-    979
+    972,
+    996
    ]
   },
   {
@@ -27584,8 +27708,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1018,
-    1027
+    1035,
+    1044
    ]
   },
   {
@@ -27599,8 +27723,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1979,
-    1992
+    1996,
+    2009
    ]
   },
   {
@@ -27614,8 +27738,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1172,
-    1191
+    1189,
+    1208
    ]
   },
   {
@@ -27629,8 +27753,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1427,
-    1453
+    1444,
+    1470
    ]
   },
   {
@@ -27644,8 +27768,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1506,
-    1550
+    1523,
+    1567
    ]
   },
   {
@@ -27659,8 +27783,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    856,
-    867
+    873,
+    884
    ]
   },
   {
@@ -27674,8 +27798,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1033,
-    1055
+    1050,
+    1072
    ]
   },
   {
@@ -27689,8 +27813,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1193,
-    1211
+    1210,
+    1228
    ]
   },
   {
@@ -27704,8 +27828,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2015,
-    2021
+    2032,
+    2038
    ]
   },
   {
@@ -27719,8 +27843,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    719,
-    737
+    736,
+    754
    ]
   },
   {
@@ -27749,8 +27873,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2050,
-    2060
+    2067,
+    2077
    ]
   },
   {
@@ -27764,8 +27888,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    981,
-    998
+    998,
+    1015
    ]
   },
   {
@@ -27779,8 +27903,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1000,
-    1016
+    1017,
+    1033
    ]
   },
   {
@@ -27794,8 +27918,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1286,
-    1321
+    1303,
+    1338
    ]
   },
   {
@@ -27824,8 +27948,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1822,
-    1836
+    1839,
+    1853
    ]
   },
   {
@@ -27854,8 +27978,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1994,
-    2007
+    2011,
+    2024
    ]
   },
   {
@@ -27869,8 +27993,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1810,
-    1820
+    1827,
+    1837
    ]
   },
   {
@@ -27884,8 +28008,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1331,
-    1376
+    1348,
+    1393
    ]
   },
   {
@@ -27899,8 +28023,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1784,
-    1808
+    1801,
+    1825
    ]
   },
   {
@@ -27914,8 +28038,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1455,
-    1480
+    1472,
+    1497
    ]
   },
   {
@@ -27929,8 +28053,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    1934,
-    1956
+    1951,
+    1973
    ]
   },
   {
@@ -27944,8 +28068,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2009,
-    2013
+    2026,
+    2030
    ]
   },
   {
@@ -27974,8 +28098,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2080,
-    2103
+    2097,
+    2120
    ]
   },
   {
@@ -27989,8 +28113,8 @@
    "module": "agent",
    "resolved": true,
    "lines": [
-    2105,
-    2122
+    2122,
+    2139
    ]
   },
   {
@@ -29969,8 +30093,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    336,
-    343
+    382,
+    389
    ]
   },
   {
@@ -29984,8 +30108,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    345,
-    349
+    391,
+    395
    ]
   },
   {
@@ -29999,8 +30123,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    322,
-    334
+    368,
+    380
    ]
   },
   {
@@ -30014,8 +30138,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    568,
-    584
+    614,
+    631
    ]
   },
   {
@@ -30029,8 +30153,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    545,
-    562
+    591,
+    608
    ]
   },
   {
@@ -30044,8 +30168,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    534,
-    543
+    580,
+    589
    ]
   },
   {
@@ -30059,8 +30183,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    564,
-    566
+    610,
+    612
    ]
   },
   {
@@ -30074,8 +30198,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    586,
-    591
+    633,
+    638
    ]
   },
   {
@@ -30089,8 +30213,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    364,
-    375
+    410,
+    421
    ]
   },
   {
@@ -30104,8 +30228,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    377,
-    387
+    423,
+    433
    ]
   },
   {
@@ -30119,8 +30243,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    389,
-    402
+    435,
+    448
    ]
   },
   {
@@ -30134,8 +30258,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    404,
-    423
+    450,
+    469
    ]
   },
   {
@@ -30149,8 +30273,23 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    457,
-    464
+    503,
+    510
+   ]
+  },
+  {
+   "id": "artifact:tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token",
+   "type": "artifact",
+   "title": "TestRoles.test_an_address_chosen_by_the_repository_gets_no_token",
+   "source": "tests/test_connectors.py",
+   "kind": "test",
+   "path": "tests/test_connectors.py",
+   "symbol": "TestRoles.test_an_address_chosen_by_the_repository_gets_no_token",
+   "module": "connectors",
+   "resolved": true,
+   "lines": [
+    135,
+    144
    ]
   },
   {
@@ -30209,8 +30348,38 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    126,
-    130
+    172,
+    176
+   ]
+  },
+  {
+   "id": "artifact:tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused",
+   "type": "artifact",
+   "title": "TestRoles.test_nothing_reaches_the_address_refused",
+   "source": "tests/test_connectors.py",
+   "kind": "test",
+   "path": "tests/test_connectors.py",
+   "symbol": "TestRoles.test_nothing_reaches_the_address_refused",
+   "module": "connectors",
+   "resolved": true,
+   "lines": [
+    159,
+    170
+   ]
+  },
+  {
+   "id": "artifact:tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to",
+   "type": "artifact",
+   "title": "TestRoles.test_the_addresses_a_token_may_go_to",
+   "source": "tests/test_connectors.py",
+   "kind": "test",
+   "path": "tests/test_connectors.py",
+   "symbol": "TestRoles.test_the_addresses_a_token_may_go_to",
+   "module": "connectors",
+   "resolved": true,
+   "lines": [
+    146,
+    157
    ]
   },
   {
@@ -30239,8 +30408,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    261,
-    275
+    307,
+    321
    ]
   },
   {
@@ -30254,8 +30423,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    244,
-    250
+    290,
+    296
    ]
   },
   {
@@ -30269,8 +30438,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    277,
-    284
+    323,
+    330
    ]
   },
   {
@@ -30284,8 +30453,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    182,
-    198
+    228,
+    244
    ]
   },
   {
@@ -30299,8 +30468,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    167,
-    180
+    213,
+    226
    ]
   },
   {
@@ -30314,8 +30483,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    148,
-    165
+    194,
+    211
    ]
   },
   {
@@ -30329,8 +30498,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    252,
-    259
+    298,
+    305
    ]
   },
   {
@@ -30344,8 +30513,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    231,
-    242
+    277,
+    288
    ]
   },
   {
@@ -30359,8 +30528,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    200,
-    229
+    246,
+    275
    ]
   },
   {
@@ -30374,8 +30543,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    297,
-    308
+    343,
+    354
    ]
   },
   {
@@ -30389,8 +30558,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    286,
-    295
+    332,
+    341
    ]
   },
   {
@@ -38584,6 +38753,66 @@
   {
    "from": "artifact:tests/test_connectors.py::TestRateLimit.test_limit_of_the_minute_reached",
    "to": "connectors.roles.008",
+   "type": "verifies"
+  },
+  {
+   "from": "cap.connectors.roles",
+   "to": "connectors.roles.009",
+   "type": "contains"
+  },
+  {
+   "from": "connectors.roles.009",
+   "to": "role.developer",
+   "type": "concerns"
+  },
+  {
+   "from": "connectors.roles.009",
+   "to": "connectors.roles.009#1",
+   "type": "has_scenario"
+  },
+  {
+   "from": "connectors.roles.009",
+   "to": "connectors.roles.009#2",
+   "type": "has_scenario"
+  },
+  {
+   "from": "artifact:diloom/connectors.py::refusal",
+   "to": "connectors.roles.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:diloom/connectors.py::settings",
+   "to": "connectors.roles.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:diloom/connectors.py::_held",
+   "to": "connectors.roles.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:diloom/agent.py::tools",
+   "to": "connectors.roles.009",
+   "type": "implements"
+  },
+  {
+   "from": "artifact:tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token",
+   "to": "connectors.roles.009",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to",
+   "to": "connectors.roles.009",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused",
+   "to": "connectors.roles.009",
+   "type": "verifies"
+  },
+  {
+   "from": "artifact:tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose",
+   "to": "connectors.roles.009",
    "type": "verifies"
   },
   {
@@ -50649,6 +50878,13 @@
     "suspect": false,
     "contradiction": false
    },
+   "connectors.roles.009": {
+    "title": "The repository does not choose who receives a token",
+    "status": "proposed",
+    "spec": "openspec/specs/connectors/roles/spec.md",
+    "suspect": false,
+    "contradiction": false
+   },
    "connectors.setup.001": {
     "title": "A project ready is said ready",
     "status": "confirmed",
@@ -52481,6 +52717,9 @@
    "diloom/agent.py::tell_code_closed": [
     "agent.local.041"
    ],
+   "diloom/agent.py::tools": [
+    "connectors.roles.009"
+   ],
    "diloom/agent.py::upgrades": [
     "agent.local.035",
     "agent.local.036",
@@ -52956,6 +53195,9 @@
    "diloom/connectors.py::NoTracker.key": [
     "connectors.tickets.006"
    ],
+   "diloom/connectors.py::_held": [
+    "connectors.roles.009"
+   ],
    "diloom/connectors.py::adf_markdown": [
     "connectors.tickets.003"
    ],
@@ -52995,11 +53237,15 @@
    "diloom/connectors.py::read_change": [
     "connectors.tickets.012"
    ],
+   "diloom/connectors.py::refusal": [
+    "connectors.roles.009"
+   ],
    "diloom/connectors.py::settings": [
     "connectors.roles.001",
     "connectors.roles.002",
     "connectors.roles.003",
-    "connectors.roles.007"
+    "connectors.roles.007",
+    "connectors.roles.009"
    ],
    "diloom/connectors.py::signed": [
     "agent.local.025",
@@ -54343,6 +54589,9 @@
    "tests/test_agent.py::TestAgent.test_modules_to_upgrade": [
     "agent.local.035"
    ],
+   "tests/test_agent.py::TestAgent.test_no_token_of_a_cli_for_an_address_the_repository_chose": [
+    "connectors.roles.009"
+   ],
    "tests/test_agent.py::TestAgent.test_no_tracker_no_queue": [
     "agent.local.001"
    ],
@@ -54884,6 +55133,9 @@
    "tests/test_connectors.py::TestRateLimit.test_limit_of_the_minute_reached": [
     "connectors.roles.008"
    ],
+   "tests/test_connectors.py::TestRoles.test_an_address_chosen_by_the_repository_gets_no_token": [
+    "connectors.roles.009"
+   ],
    "tests/test_connectors.py::TestRoles.test_confluence_only_and_git_alone": [
     "connectors.roles.001",
     "connectors.roles.002"
@@ -54899,6 +55151,12 @@
    "tests/test_connectors.py::TestRoles.test_no_tracker_says_so": [
     "connectors.roles.004",
     "connectors.tickets.008"
+   ],
+   "tests/test_connectors.py::TestRoles.test_nothing_reaches_the_address_refused": [
+    "connectors.roles.009"
+   ],
+   "tests/test_connectors.py::TestRoles.test_the_addresses_a_token_may_go_to": [
+    "connectors.roles.009"
    ],
    "tests/test_connectors.py::TestRoles.test_the_environment_wins_and_tokens_stay_there": [
     "connectors.roles.007"

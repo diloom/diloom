@@ -92,14 +92,10 @@ nice: open an issue with the command, what you expected and what you got.
 
 ## Contributing
 
-`tools/ci.sh` runs every check, the same as the pipeline. It needs Node, `pip install ".[lsp,languages]"`,
-`python diloom/cli.py languages --get all` and `npm ci` in `editors/vscode` and in `tests/openspec`.
-`tools/test.sh tests.test_forge` runs one module.
+Tell us where diloom fails on your code: that is what helps most. How to report it, run the checks and propose a
+change: [CONTRIBUTING.md](https://github.com/diloom/diloom/blob/main/CONTRIBUTING.md).
 
-Development happens in another repository, and this one receives each version. Pull requests are read here, then taken
-over there with your name on the commit, so yours may be closed rather than merged once its change is in.
-
-Found a security problem? Please report it privately, from the **Security** tab of the repository.
+Found a security problem? Please report it privately: [SECURITY.md](https://github.com/diloom/diloom/blob/main/SECURITY.md).
 
 ## License
 

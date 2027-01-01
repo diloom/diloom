@@ -69,7 +69,7 @@ module.exports = {
     this.tmp = tmp; this.bare = bare; this.mode = mode;
     return {
       settings: { 'diloom.agent.command': `python3 ${script}`, 'diloom.agent.minutes': 5, 'window.dialogStyle': 'custom' },
-      env: { ...env, DILOOM_CODE_HOST_TOKEN: 'ghp-e2e', DILOOM_AGENT_WORKTREES: path.join(tmp, 'worktrees'),
+      env: { ...env, DILOOM_CODE_HOST_TOKEN: 'ghp-e2e', DILOOM_CODE_HOST_URL: gh.url, DILOOM_AGENT_WORKTREES: path.join(tmp, 'worktrees'),
         FAKE_AGENT_MODE: mode, GITHUB_TOKEN: '', GH_TOKEN: '' },
       cleanup: () => gh.stop(),
     };

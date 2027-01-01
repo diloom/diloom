@@ -56,14 +56,14 @@ Roles: System.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`GitHubTracker.open`](../../diloom/connectors.py#L520-L523)
-- code [`GitLabTracker.open`](../../diloom/connectors.py#L598-L600)
-- code [`JiraTracker.open`](../../diloom/connectors.py#L661-L665)
-- code [`GiteaTracker.open`](../../diloom/connectors.py#L570-L580)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
-- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L167-L180)
-- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L200-L229)
-- test [`TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones`](../../tests/test_connectors.py#L182-L198)
+- code [`GitHubTracker.open`](../../diloom/connectors.py#L567-L570)
+- code [`GitLabTracker.open`](../../diloom/connectors.py#L645-L647)
+- code [`JiraTracker.open`](../../diloom/connectors.py#L709-L713)
+- code [`GiteaTracker.open`](../../diloom/connectors.py#L617-L627)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
+- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L213-L226)
+- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L246-L275)
+- test [`TestTickets.test_gitea_issue_labelled_by_id_and_the_waiting_ones`](../../tests/test_connectors.py#L228-L244)
 
 </details>
 
@@ -90,10 +90,10 @@ Roles: System.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`to_adf`](../../diloom/connectors.py#L743-L777)
-- code [`read_block`](../../diloom/connectors.py#L806-L818)
-- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L200-L229)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
+- code [`to_adf`](../../diloom/connectors.py#L791-L825)
+- code [`read_block`](../../diloom/connectors.py#L854-L866)
+- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L246-L275)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
 
 </details>
 
@@ -120,13 +120,13 @@ Roles: System.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`GitHubTracker.read`](../../diloom/connectors.py#L525-L531)
-- code [`GitLabTracker.read`](../../diloom/connectors.py#L602-L609)
-- code [`JiraTracker.read`](../../diloom/connectors.py#L667-L675)
-- code [`adf_markdown`](../../diloom/connectors.py#L780-L803)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
-- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L167-L180)
-- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L200-L229)
+- code [`GitHubTracker.read`](../../diloom/connectors.py#L572-L578)
+- code [`GitLabTracker.read`](../../diloom/connectors.py#L649-L656)
+- code [`JiraTracker.read`](../../diloom/connectors.py#L715-L723)
+- code [`adf_markdown`](../../diloom/connectors.py#L828-L851)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
+- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L213-L226)
+- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L246-L275)
 
 </details>
 
@@ -148,9 +148,9 @@ Roles: System.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`NoTracker.changes`](../../diloom/connectors.py#L495-L505)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
-- test [`TestTickets.test_jira_and_github_joined_by_the_key`](../../tests/test_connectors.py#L231-L242)
+- code [`NoTracker.changes`](../../diloom/connectors.py#L542-L552)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
+- test [`TestTickets.test_jira_and_github_joined_by_the_key`](../../tests/test_connectors.py#L277-L288)
 
 </details>
 
@@ -172,12 +172,12 @@ Roles: System.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`GitHubHost.closing`](../../diloom/connectors.py#L265-L272)
-- code [`GitLabHost.closing`](../../diloom/connectors.py#L365-L367)
-- code [`GiteaHost.closing`](../../diloom/connectors.py#L334-L336)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
-- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L167-L180)
-- test [`TestTickets.test_a_gitlab_tracker_with_no_code_host`](../../tests/test_connectors.py#L244-L250)
+- code [`GitHubHost.closing`](../../diloom/connectors.py#L309-L316)
+- code [`GitLabHost.closing`](../../diloom/connectors.py#L411-L413)
+- code [`GiteaHost.closing`](../../diloom/connectors.py#L379-L381)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
+- test [`TestTickets.test_github_issue_and_its_closing_pull_request`](../../tests/test_connectors.py#L213-L226)
+- test [`TestTickets.test_a_gitlab_tracker_with_no_code_host`](../../tests/test_connectors.py#L290-L296)
 
 </details>
 
@@ -204,12 +204,12 @@ Roles: System.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`GitHubHost.naming`](../../diloom/connectors.py#L298-L308)
-- code [`GitLabHost.naming`](../../diloom/connectors.py#L389-L392)
-- code [`BitbucketHost.naming`](../../diloom/connectors.py#L430-L435)
-- code [`NoTracker.key`](../../diloom/connectors.py#L507-L508)
-- test [`TestTickets.test_jira_and_github_joined_by_the_key`](../../tests/test_connectors.py#L231-L242)
-- test [`TestTickets.test_jira_and_bitbucket_joined_by_the_key`](../../tests/test_connectors.py#L252-L259)
+- code [`GitHubHost.naming`](../../diloom/connectors.py#L342-L352)
+- code [`GitLabHost.naming`](../../diloom/connectors.py#L435-L438)
+- code [`BitbucketHost.naming`](../../diloom/connectors.py#L477-L482)
+- code [`NoTracker.key`](../../diloom/connectors.py#L554-L555)
+- test [`TestTickets.test_jira_and_github_joined_by_the_key`](../../tests/test_connectors.py#L277-L288)
+- test [`TestTickets.test_jira_and_bitbucket_joined_by_the_key`](../../tests/test_connectors.py#L298-L305)
 
 </details>
 
@@ -231,11 +231,11 @@ Roles: System.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`GitLabTracker.close`](../../diloom/connectors.py#L611-L613)
-- code [`GitHubTracker.close`](../../diloom/connectors.py#L533-L535)
-- code [`JiraTracker.close`](../../diloom/connectors.py#L677-L683)
-- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L148-L165)
-- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L200-L229)
+- code [`GitLabTracker.close`](../../diloom/connectors.py#L658-L660)
+- code [`GitHubTracker.close`](../../diloom/connectors.py#L580-L582)
+- code [`JiraTracker.close`](../../diloom/connectors.py#L725-L731)
+- test [`TestTickets.test_gitlab_issue_open_read_close`](../../tests/test_connectors.py#L194-L211)
+- test [`TestTickets.test_jira_work_item_with_its_block_as_code`](../../tests/test_connectors.py#L246-L275)
 
 </details>
 
@@ -257,9 +257,9 @@ Roles: System.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`main`](../../diloom/connectors.py#L944-L999)
-- test [`TestTickets.test_the_cli_answers_json`](../../tests/test_connectors.py#L297-L308)
-- test [`TestRoles.test_no_tracker_says_so`](../../tests/test_connectors.py#L126-L130)
+- code [`main`](../../diloom/connectors.py#L992-L1047)
+- test [`TestTickets.test_the_cli_answers_json`](../../tests/test_connectors.py#L343-L354)
+- test [`TestRoles.test_no_tracker_says_so`](../../tests/test_connectors.py#L172-L176)
 
 </details>
 
@@ -282,14 +282,14 @@ Roles: System.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`events`](../../diloom/connectors.py#L850-L866)
-- code [`signed`](../../diloom/connectors.py#L826-L832)
-- code [`GitHubTracker.read`](../../diloom/connectors.py#L525-L531)
-- code [`GitLabTracker.read`](../../diloom/connectors.py#L602-L609)
-- code [`JiraTracker.read`](../../diloom/connectors.py#L667-L675)
-- test [`TestEvents.test_events_on_github`](../../tests/test_connectors.py#L364-L375)
-- test [`TestEvents.test_events_on_gitlab`](../../tests/test_connectors.py#L377-L387)
-- test [`TestEvents.test_events_on_jira`](../../tests/test_connectors.py#L389-L402)
+- code [`events`](../../diloom/connectors.py#L898-L914)
+- code [`signed`](../../diloom/connectors.py#L874-L880)
+- code [`GitHubTracker.read`](../../diloom/connectors.py#L572-L578)
+- code [`GitLabTracker.read`](../../diloom/connectors.py#L649-L656)
+- code [`JiraTracker.read`](../../diloom/connectors.py#L715-L723)
+- test [`TestEvents.test_events_on_github`](../../tests/test_connectors.py#L410-L421)
+- test [`TestEvents.test_events_on_gitlab`](../../tests/test_connectors.py#L423-L433)
+- test [`TestEvents.test_events_on_jira`](../../tests/test_connectors.py#L435-L448)
 
 </details>
 
@@ -316,10 +316,10 @@ Roles: System.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`main`](../../diloom/connectors.py#L944-L999)
-- code [`signed`](../../diloom/connectors.py#L826-L832)
-- code [`events`](../../diloom/connectors.py#L850-L866)
-- test [`TestEvents.test_the_cli_comments_a_ticket`](../../tests/test_connectors.py#L404-L423)
+- code [`main`](../../diloom/connectors.py#L992-L1047)
+- code [`signed`](../../diloom/connectors.py#L874-L880)
+- code [`events`](../../diloom/connectors.py#L898-L914)
+- test [`TestEvents.test_the_cli_comments_a_ticket`](../../tests/test_connectors.py#L450-L469)
 
 </details>
 
@@ -341,14 +341,14 @@ Roles: System, Product owner.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`announced`](../../diloom/connectors.py#L835-L847)
-- code [`NoTracker.changes`](../../diloom/connectors.py#L495-L505)
-- code [`GitLabHost.change`](../../diloom/connectors.py#L384-L387)
-- code [`GitHubHost.change`](../../diloom/connectors.py#L291-L296)
-- code [`GiteaHost.change`](../../diloom/connectors.py#L329-L332)
-- code [`BitbucketHost.change`](../../diloom/connectors.py#L440-L443)
-- code [`submit`](../../diloom/agent.py#L1633-L1714)
-- test [`TestAgent.test_a_base_the_forge_does_not_link`](../../tests/test_agent.py#L1897-L1912)
+- code [`announced`](../../diloom/connectors.py#L883-L895)
+- code [`NoTracker.changes`](../../diloom/connectors.py#L542-L552)
+- code [`GitLabHost.change`](../../diloom/connectors.py#L430-L433)
+- code [`GitHubHost.change`](../../diloom/connectors.py#L335-L340)
+- code [`GiteaHost.change`](../../diloom/connectors.py#L374-L377)
+- code [`BitbucketHost.change`](../../diloom/connectors.py#L487-L490)
+- code [`submit`](../../diloom/agent.py#L1634-L1715)
+- test [`TestAgent.test_a_base_the_forge_does_not_link`](../../tests/test_agent.py#L1914-L1929)
 
 </details>
 
@@ -370,11 +370,11 @@ Roles: System.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`change_main`](../../diloom/connectors.py#L917-L941)
-- code [`read_change`](../../diloom/connectors.py#L904-L914)
-- test [`TestChangeRequests.test_the_cockpit_proposes_its_initialisation`](../../tests/test_connectors.py#L322-L334)
-- test [`TestChangeRequests.test_a_change_request_read_by_its_address`](../../tests/test_connectors.py#L336-L343)
-- test [`TestChangeRequests.test_no_code_host_says_so`](../../tests/test_connectors.py#L345-L349)
+- code [`change_main`](../../diloom/connectors.py#L965-L989)
+- code [`read_change`](../../diloom/connectors.py#L952-L962)
+- test [`TestChangeRequests.test_the_cockpit_proposes_its_initialisation`](../../tests/test_connectors.py#L368-L380)
+- test [`TestChangeRequests.test_a_change_request_read_by_its_address`](../../tests/test_connectors.py#L382-L389)
+- test [`TestChangeRequests.test_no_code_host_says_so`](../../tests/test_connectors.py#L391-L395)
 
 </details>
 
@@ -382,4 +382,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.connectors.tickets, connectors.tickets.001, connectors.tickets.002, connectors.tickets.003, connectors.tickets.004, connectors.tickets.005, connectors.tickets.006, connectors.tickets.007, connectors.tickets.008, connectors.tickets.009, connectors.tickets.010, connectors.tickets.011, connectors.tickets.012 -->
-_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -1,0 +1,58 @@
+# The dependencies with a known flaw: refused in a pull request, looked for again each week.
+# The code is read by CodeQL, turned on in Settings > Advanced Security, without a file here.
+name: security
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml, '**/package-lock.json', .github/workflows/security.yml]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: What the command installs
+        run: |
+          python -m venv "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/installed/bin/pip" install -q ".[lsp,languages]"
+          "$RUNNER_TEMP/installed/bin/pip" freeze --exclude diloom > "$RUNNER_TEMP/installed.txt"
+          pipx run pip-audit==2.10.1 --no-deps --disable-pip -r "$RUNNER_TEMP/installed.txt"
+      - name: What the extension ships
+        if: ${{ !cancelled() }}
+        working-directory: editors/vscode
+        run: npm audit --omit=dev --audit-level high
+      - name: What builds the extension and the site (shown, reaches no user)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          code=0
+          for folder in editors/vscode website; do (cd "$folder" && npm audit --audit-level high) || code=1; done
+          exit "$code"

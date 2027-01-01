@@ -38,6 +38,10 @@ LABELS = {'github': 'GitHub', 'gitlab': 'GitLab', 'gitea': 'Gitea', 'bitbucket':
           'jira': 'Jira', 'confluence': 'Confluence', 'none': 'none'}
 TIMEOUT = 30
 MAX_WAIT = 60       # a tool asking to slow down is waited for one minute at most
+# connectors.roles.009: where a token may go even when the address comes from a file of the repository
+OFFICIAL = {'github': ('github.com', 'api.github.com'), 'gitlab': ('gitlab.com',), 'bitbucket': ('api.bitbucket.org',),
+            'jira': ('.atlassian.net',), 'confluence': ('.atlassian.net',)}
+ADDRESS = re.compile(r'(https?)://([A-Za-z0-9.-]+)(?::\d+)?(?:/[^\s\\@]*)?')    # no user, nothing two parsers read differently
 
 
 class ConnectorError(Exception):
@@ -87,7 +91,46 @@ def settings(repo='.', spec_root=None):
     docs = {'tool': docs_tool if docs_tool in DOCS else 'none', 'url': pick('docs_url'),
             'project': pick('docs_space'), 'parent': pick('docs_parent'),
             'user': env('DILOOM_DOCS_USER'), 'token': env('DILOOM_DOCS_TOKEN')}
+    for role, s in (('tracker', tracker), ('code_host', code), ('docs', docs)):
+        if env('DILOOM_%s_URL' % role.upper()):
+            continue        # given by the person, not by the repository
+        s['refused'] = refusal(role, s['tool'], s['url'], repo, host)
+        if s['refused']:
+            s['token'] = None
+            warnings.append(s['refused'])
     return {'tracker': tracker, 'code_host': code, 'docs': docs, 'warnings': warnings}
+
+
+def _address(url):
+    """(scheme, host) of a plain http address, (None, None) of anything else."""
+    found = ADDRESS.fullmatch(url or '')
+    return (found.group(1), found.group(2).lower()) if found else (None, None)
+
+
+def refusal(role, tool, url, repo, host):
+    """Why no token goes to `url`, an address the repository gives; '' when one may.
+
+    Whoever writes openspec/config.yaml would otherwise choose who receives the tokens of
+    those who open the repository (connectors.roles.009)."""
+    if not url or tool == 'none':
+        return ''       # no address given: the one of the tool, or of the origin remote
+    scheme, name = _address(url)
+    chosen = {_address(os.environ.get('DILOOM_%s_URL' % r.upper()))[1] for r in ('tracker', 'code_host', 'docs')}
+    if name and name in chosen:
+        return ''
+    official = any(name == h or (h[0] == '.' and name.endswith(h)) for h in OFFICIAL.get(tool, ())) if name else False
+    origin = bool(name) and name == (host or '').lower()
+    if (official or origin) and (scheme == 'https' or (origin and forge._origin_url(repo).startswith('http://'))):
+        return ''
+    return ('the repository asks to send your %s token to %s, which is neither %s nor the server of its origin remote '
+            'over https: nothing was sent. If you trust this address, give it in your environment, as DILOOM_%s_URL' % (
+                LABELS[tool], ascii(url), LABELS[tool], role.upper()))
+
+
+def _held(s):
+    """Before any token is used: raises when the address of the tool was refused one."""
+    if s.get('refused'):
+        raise ConnectorError(LABELS[s['tool']], s['refused'])
 
 
 def _forge_token(tool):
@@ -252,6 +295,7 @@ class GitHubHost(NoCodeHost):
         return 'https://api.github.com' if host in ('', 'github.com') else 'https://%s/api/v3' % host
 
     def headers(self):
+        _held(self.s)
         if not self.s.get('token'):
             raise ConnectorError(LABELS[self.tool], 'no %s token' % LABELS[self.tool])
         return {'Authorization': 'Bearer ' + self.s['token'], 'Accept': 'application/vnd.github+json'}
@@ -316,6 +360,7 @@ class GiteaHost(GitHubHost):
         return url.rstrip('/') if url else 'https://%s/api/v1' % self.s.get('host')
 
     def headers(self):
+        _held(self.s)
         if not self.s.get('token'):
             raise ConnectorError('Gitea', 'no Gitea token')
         return {'Authorization': 'token ' + self.s['token']}
@@ -352,6 +397,7 @@ class GitLabHost(NoCodeHost):
         return '%s/projects/%s' % (self.api(), urllib.parse.quote(self.s['project'], safe=''))
 
     def headers(self):
+        _held(self.s)
         if not self.s.get('token'):
             raise ConnectorError('GitLab', 'no GitLab token')
         return {'PRIVATE-TOKEN': self.s['token']}
@@ -399,6 +445,7 @@ class BitbucketHost(NoCodeHost):
         return (self.s.get('url') or 'https://api.bitbucket.org/2.0').rstrip('/')
 
     def headers(self):
+        _held(self.s)
         if not self.s.get('token'):
             raise ConnectorError('Bitbucket', 'no Bitbucket token')
         return {'Authorization': 'Bearer ' + self.s['token']}
@@ -645,6 +692,7 @@ class JiraTracker(NoTracker):
         return self.s['url'].rstrip('/') + '/rest/api/3'
 
     def headers(self):
+        _held(self.s)
         if not (self.s.get('token') and self.s.get('user')):
             raise ConnectorError('Jira', 'no Jira account: DILOOM_TRACKER_USER and DILOOM_TRACKER_TOKEN')
         return {'Authorization': _basic(self.s['user'], self.s['token'])}

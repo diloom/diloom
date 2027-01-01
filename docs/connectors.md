@@ -34,6 +34,11 @@ diloom connectors --check        # each tool, and whether it answers
 diloom publish                   # a page per product and per capability
 ```
 
+A token goes only to the tool itself (github.com, gitlab.com, bitbucket.org, `*.atlassian.net`) or to the server of
+your `origin` remote. For any other address, such as a Jira server of your company, each person gives it in their own
+environment (`export DILOOM_TRACKER_URL=https://jira.acme.com`): a repository cannot choose alone who receives your
+tokens.
+
 Every setting has its `DILOOM_<ROLE>_<KEY>` variable (`DILOOM_TRACKER`,
 `DILOOM_CODE_HOST_URL`, `DILOOM_DOCS_SPACE`...). A tool missing or out of reach
 stops only what needs it, and the answer names it. Commands answer JSON for

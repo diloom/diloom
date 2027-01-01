@@ -1,0 +1,9 @@
+# Blank issues stay open: "Report a problem" of the VS Code extension opens one, its versions filled in.
+blank_issues_enabled: true
+contact_links:
+  - name: A question, or help with your project
+    url: https://github.com/diloom/diloom/discussions/categories/q-a
+    about: Not sure it is a bug? Ask here.
+  - name: A security problem
+    url: https://github.com/diloom/diloom/security/advisories/new
+    about: Report it privately, never in an issue.

@@ -105,13 +105,13 @@ def agent_config(spec_root):
         return (sl.load_yaml(fh.read()) or {}).get('agent') or {}
 
 
-def _gh_token():
-    """The developer's GitHub CLI token: only here, on the developer's machine,
+def _gh_token(host):
+    """The developer's GitHub CLI token for `host`: only here, on the developer's machine,
     never in connectors.settings (an application must not pick its server's)."""
     gh = shutil.which('gh')
     if not gh:
         return ''
-    res = subprocess.run([gh, 'auth', 'token'], capture_output=True, text=True)
+    res = subprocess.run([gh, 'auth', 'token', '--hostname', host], capture_output=True, text=True)
     return res.stdout.strip() if res.returncode == 0 else ''
 
 
@@ -128,13 +128,14 @@ def _glab_token(host):
 def tools(repo, spec_root):
     s = cx.settings(repo, spec_root)
     for role in ('tracker', 'code_host'):
-        if s[role].get('token'):
+        if s[role].get('token') or s[role].get('refused'):
             continue
+        url = s[role].get('url') or ''
+        host = urllib.parse.urlparse(url).hostname if url else s[role].get('host')
         if s[role]['tool'] == 'github':
-            s[role]['token'] = _gh_token()
+            s[role]['token'] = _gh_token('github.com' if host in (None, '', 'api.github.com') else host)
         elif s[role]['tool'] == 'gitlab':
-            url = s[role].get('url') or ''
-            s[role]['token'] = _glab_token(urllib.parse.urlparse(url).hostname if url else s[role].get('host'))
+            s[role]['token'] = _glab_token(host)
     return s
 
 

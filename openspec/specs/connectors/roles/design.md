@@ -19,6 +19,11 @@ How the rules of `spec.md` are built. Not rules themselves.
   (`connectors.roles.003`); docs `confluence | none`, by default none.
 - A key ending in `token` in `config.yaml` is ignored, with a warning
   (`connectors.roles.007`).
+- An address read from `config.yaml` receives a token only when `refusal` accepts it
+  (`connectors.roles.009`): the hosts of `OFFICIAL`, the host of the origin remote, or a
+  host given in a `DILOOM_<ROLE>_URL` variable. Otherwise the role keeps its address (for
+  the links), loses its token, and `_held` raises before any request. `gh` is asked for
+  the token of the host called, never for the one of github.com for another server.
 - `diloom connectors [--check] [--json]` (`connectors.roles.006`): one line per
   role, the tool, where, `token set` or not, and with `--check` one light call
   per tool (the repository, the Jira project, the Confluence space).

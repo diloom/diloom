@@ -1,0 +1,20 @@
+name: Something is missing
+description: A framework, a language, or something diloom should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do, and what stopped you, rather than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you have in mind, if anything
+      description: For a framework or a language, the link of a public project that uses it helps a lot.

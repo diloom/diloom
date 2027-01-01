@@ -731,7 +731,7 @@ def main_remove(argv=None):
         print(str(exc).strip("'\""))
         return 1
     for path in paths:
-        print('%s: changed' % os.path.relpath(path, project.spec_root))
+        print('%s: changed' % sl.relpath(path, project.spec_root))
     trailer = {'requirement': 'Diloom-Requirement', 'journey': 'Diloom-Journey', 'product': 'Diloom-Product'}[args.kind]
     _commit(project, args, paths, '%s %s removed' % (args.kind.capitalize(), args.id), [(trailer, args.id)])
     return 0
@@ -782,7 +782,7 @@ def main_add(argv=None):
             print(str(exc).strip("'\""))
             return 1
         new_id = '%s.%s' % (args.kind, os.path.basename(path).rsplit('.', 1)[0])
-        print('%s: %s added' % (os.path.relpath(path, project.spec_root), new_id))
+        print('%s: %s added' % (sl.relpath(path, project.spec_root), new_id))
         _commit(project, args, [path], '%s %s added: %s' % (args.kind.capitalize(), new_id, args.title.strip()),
                 [('Diloom-%s' % args.kind.capitalize(), new_id)])
         return 0
@@ -794,7 +794,7 @@ def main_add(argv=None):
     except (KeyError, ValueError) as exc:
         print(str(exc).strip("'\""))
         return 1
-    rel = os.path.relpath(path, project.spec_root)
+    rel = sl.relpath(path, project.spec_root)
     print('%s: %s added (proposed)' % (rel, rid))
     import extract_specs
     idx = extract_specs.anchor_index(project.code_root, [path])
@@ -931,7 +931,7 @@ def main(argv=None):
             return 1
         subject = 'Product %s: %s changed' % (prod['title'], ', '.join(fields))
         trailers.append(('Diloom-Product', prod['id']))
-    rel = os.path.relpath(path, project.spec_root)
+    rel = sl.relpath(path, project.spec_root)
     print('%s: %s' % (rel, 'changed' if changed else 'unchanged'))
     if args.commit and changed:
         import gitops

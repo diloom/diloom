@@ -67,7 +67,7 @@ def install(root, tools):
         if os.path.isdir(dest) and not os.path.islink(dest):
             shutil.rmtree(dest)
         shutil.copytree(os.path.join(SKILLS, name), dest)
-        written.append(os.path.relpath(dest, root))
+        written.append(sl.relpath(dest, root))
     for tool in reg['tools']:
         if tool['id'] not in tools or not tool.get('link_dir'):
             continue
@@ -81,7 +81,7 @@ def install(root, tools):
                 legacy = os.path.join(link, 'SKILL.md')
                 text = open(legacy, encoding='utf-8').read() if os.path.exists(legacy) else ''
                 if LEGACY_MARK not in text and name != 'diloom':
-                    print('  kept %s (not managed by diloom)' % os.path.relpath(link, root))
+                    print('  kept %s (not managed by diloom)' % sl.relpath(link, root))
                     continue
                 shutil.rmtree(link)          # older single-file diloom skill
             target = os.path.relpath(os.path.join(shared, name), link_root)
@@ -89,7 +89,7 @@ def install(root, tools):
                 shutil.copytree(os.path.join(shared, name), link)
             else:
                 os.symlink(target, link)
-            written.append('%s -> %s' % (os.path.relpath(link, root), target))
+            written.append('%s -> %s' % (sl.relpath(link, root), target))
     os.makedirs(shared, exist_ok=True)
     with open(os.path.join(shared, TARGET), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(tools) + '\n')

@@ -63,7 +63,7 @@ def _php_files(repo, *roots):
     out = []
     for root in roots:
         for path in glob.glob(os.path.join(repo, root, '**', '*.php'), recursive=True):
-            rel = os.path.relpath(path, repo)
+            rel = sl.relpath(path, repo)
             if '/vendor/' not in '/' + rel and '/node_modules/' not in '/' + rel:
                 out.append(rel)
     return sorted(out)
@@ -178,7 +178,7 @@ def find_routes(repo, classes, graph):
     """Route name -> {verb, uri, handler, path, symbol, middleware, requirements}."""
     routes = {}
     for rel in sorted(glob.glob(os.path.join(repo, 'routes', '*.php'))):
-        rel = os.path.relpath(rel, repo)
+        rel = sl.relpath(rel, repo)
         text = _read(repo, rel)
         uses = _uses(text)
         lines = text.splitlines()

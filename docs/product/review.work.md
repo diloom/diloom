@@ -12,8 +12,8 @@ Module `review` · capability `cap.review.work` · status draft
 |---|---|---|---:|---|
 | [The functions changed](#reviewwork001) `review.work.001` | confirmed | up to date | 1 | passed |
 | [The tests to run](#reviewwork002) `review.work.002` | confirmed | up to date | 14 | passed |
-| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 3 | passed |
-| [The requirements to keep true](#reviewwork004) `review.work.004` | confirmed | up to date | 1 | passed |
+| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 3 | anchored |
+| [The requirements to keep true](#reviewwork004) `review.work.004` | confirmed | up to date | 1 | anchored |
 | [The command that runs them](#reviewwork005) `review.work.005` | confirmed | up to date | 3 | passed |
 | [Only asked for the work in progress](#reviewwork006) `review.work.006` | confirmed | up to date | 1 | passed |
 | [What the tests really ran](#reviewwork007) `review.work.007` | confirmed | up to date | 2 | passed |
@@ -112,7 +112,7 @@ Roles: Developer.
 
 The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Look after what I am changing.
 
@@ -140,7 +140,7 @@ Roles: Developer.
 
 Where the project has specs, in the repository or in the folder given, the system SHALL list the requirements written on the functions changed or removed, each with its id, the line of its spec and those functions; without specs it SHALL say nothing of them.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Look after what I am changing.
 
@@ -305,4 +305,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

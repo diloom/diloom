@@ -345,4 +345,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.views, vscode.views.001, vscode.views.002, vscode.views.003, vscode.views.004, vscode.views.005, vscode.views.006, vscode.views.007, vscode.views.008, vscode.views.009, vscode.views.010, vscode.views.011 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

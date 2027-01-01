@@ -176,7 +176,7 @@ def broken_anchors(project, changed, keys_after, head_rev=sl.STAGED, base_rev='H
                     continue
                 hint = ('; renamed to `%s` with the same body: update the anchor' % renamed[ref]
                         if ref in renamed else '')
-                out.append(('error', os.path.relpath(path, project.spec_root),
+                out.append(('error', sl.relpath(path, project.spec_root),
                             '%s cites `%s`, which no longer exists%s' % (req['id'], ref, hint)))
     return out
 
@@ -354,6 +354,8 @@ def install(project, strict=False, push=True, judge=False):
                 'exec diloom %s --repo "$(git rev-parse --show-toplevel)"%s\n') % (MARK, chained, command, spec)
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(body)
+        # a git hook has to run
+        # nosemgrep: insecure-file-permissions
         os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         print('  written %s%s' % (path, ' (previous hook kept and called first)' if chained else ''))
     return 0

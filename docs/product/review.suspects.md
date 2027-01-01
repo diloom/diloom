@@ -10,12 +10,12 @@ Module `review` · capability `cap.review.suspects` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A suspect is triaged](#reviewsuspects001) `review.suspects.001` | confirmed | up to date | 2 | passed |
+| [A suspect is triaged](#reviewsuspects001) `review.suspects.001` | confirmed | up to date | 2 | anchored |
 | [The suspects are listed with their triage](#reviewsuspects002) `review.suspects.002` | confirmed | up to date | 1 | passed |
-| [A reworded suspect is triaged again](#reviewsuspects003) `review.suspects.003` | confirmed | up to date | 1 | passed |
-| [A false suspect is not counted](#reviewsuspects004) `review.suspects.004` | confirmed | up to date | 1 | passed |
+| [A reworded suspect is triaged again](#reviewsuspects003) `review.suspects.003` | confirmed | up to date | 1 | anchored |
+| [A false suspect is not counted](#reviewsuspects004) `review.suspects.004` | confirmed | up to date | 1 | anchored |
 | [What is published leaves out sensitive suspects](#reviewsuspects005) `review.suspects.005` | confirmed | up to date | 1 | passed |
-| [A suspect already tracked shows its ticket](#reviewsuspects006) `review.suspects.006` | confirmed | up to date | 2 | passed |
+| [A suspect already tracked shows its ticket](#reviewsuspects006) `review.suspects.006` | confirmed | up to date | 2 | anchored |
 | [What counts as published](#reviewsuspects007) `review.suspects.007` | confirmed | up to date | 1 | passed |
 | [The severity of a suspect judged false](#reviewsuspects008) `review.suspects.008` | confirmed | up to date | 2 | passed |
 | [Show the former triage of a reworded suspect](#reviewsuspects009) `review.suspects.009` | confirmed | up to date | 1 | passed |
@@ -27,7 +27,7 @@ Module `review` · capability `cap.review.suspects` · status draft
 
 When a developer triages the suspect of a requirement, the system SHALL record beside the specs its verdict (real or false), its severity (user, operator, security, accessibility or cosmetic), the ticket that already tracks it if any, a note, who triaged it and when.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -38,11 +38,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`triage`](../../diloom/review.py#L179-L203)
+- code [`triage`](../../diloom/review.py#L182-L206)
 - code [`write`](../../diloom/review.py#L85-L97)
-- code [`main_triage`](../../diloom/review.py#L319-L353)
-- test [`SuspectsTest.test_a_security_suspect_triaged`](../../tests/test_review.py#L70-L86)
-- test [`SuspectsTest.test_a_real_suspect_needs_its_severity`](../../tests/test_review.py#L88-L93)
+- code [`main_triage`](../../diloom/review.py#L322-L356)
+- test [`SuspectsTest.test_a_security_suspect_triaged`](../../tests/test_review.py#L71-L87)
+- test [`SuspectsTest.test_a_real_suspect_needs_its_severity`](../../tests/test_review.py#L89-L94)
 
 </details>
 
@@ -64,10 +64,10 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`rows`](../../diloom/review.py#L133-L153)
+- code [`rows`](../../diloom/review.py#L136-L156)
 - code [`where`](../../diloom/review.py#L53-L56)
-- code [`main`](../../diloom/review.py#L290-L316)
-- test [`SuspectsTest.test_two_suspects_one_triaged`](../../tests/test_review.py#L95-L112)
+- code [`main`](../../diloom/review.py#L293-L319)
+- test [`SuspectsTest.test_two_suspects_one_triaged`](../../tests/test_review.py#L96-L113)
 
 </details>
 
@@ -78,7 +78,7 @@ Roles: Developer, Product owner.
 
 When the text of a triaged suspect changes, the system SHALL no longer apply its former triage and SHALL list it as to triage.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -90,9 +90,9 @@ Roles: Developer.
 <details><summary>Code and tests (4)</summary>
 
 - code [`fingerprint`](../../diloom/review.py#L48-L50)
-- code [`rows`](../../diloom/review.py#L133-L153)
-- code [`check`](../../diloom/review.py#L206-L226)
-- test [`SuspectsTest.test_the_extraction_rewords_a_suspect`](../../tests/test_review.py#L114-L130)
+- code [`rows`](../../diloom/review.py#L136-L156)
+- code [`check`](../../diloom/review.py#L209-L229)
+- test [`SuspectsTest.test_the_extraction_rewords_a_suspect`](../../tests/test_review.py#L115-L131)
 
 </details>
 
@@ -103,7 +103,7 @@ Roles: Developer.
 
 The system SHALL NOT count a suspect triaged as false among the suspects of the graph and of the views, and SHALL keep it in the spec with its triage.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer, Product owner.
 
@@ -114,9 +114,9 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`split`](../../diloom/review.py#L118-L130)
-- code [`check`](../../diloom/review.py#L206-L226)
-- test [`SuspectsTest.test_suspects_view_after_triage`](../../tests/test_review.py#L132-L143)
+- code [`split`](../../diloom/review.py#L121-L133)
+- code [`check`](../../diloom/review.py#L209-L229)
+- test [`SuspectsTest.test_suspects_view_after_triage`](../../tests/test_review.py#L133-L144)
 
 </details>
 
@@ -138,9 +138,9 @@ Roles: Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`publishable`](../../diloom/review.py#L229-L247)
-- code [`withheld_notice`](../../diloom/review.py#L276-L281)
-- test [`SuspectsTest.test_a_public_site_of_a_project_with_a_security_suspect`](../../tests/test_review.py#L145-L159)
+- code [`publishable`](../../diloom/review.py#L232-L250)
+- code [`withheld_notice`](../../diloom/review.py#L279-L284)
+- test [`SuspectsTest.test_a_public_site_of_a_project_with_a_security_suspect`](../../tests/test_review.py#L146-L160)
 
 </details>
 
@@ -151,7 +151,7 @@ Roles: Product owner.
 
 When a suspect is triaged with the ticket that tracks it, the system SHALL show that ticket as a link beside the suspect wherever the suspect is shown.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer, Product owner.
 
@@ -162,10 +162,10 @@ Roles: Developer, Product owner.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`ticket_url`](../../diloom/review.py#L156-L176)
-- code [`mark`](../../diloom/review.py#L260-L268)
-- test [`SuspectsTest.test_a_suspect_known_to_the_team`](../../tests/test_review.py#L161-L174)
-- test [`SuspectsTest.test_a_ticket_address_on_other_trackers`](../../tests/test_review.py#L237-L253)
+- code [`ticket_url`](../../diloom/review.py#L159-L179)
+- code [`mark`](../../diloom/review.py#L263-L271)
+- test [`SuspectsTest.test_a_suspect_known_to_the_team`](../../tests/test_review.py#L179-L192)
+- test [`SuspectsTest.test_a_ticket_address_on_other_trackers`](../../tests/test_review.py#L255-L271)
 
 </details>
 
@@ -187,9 +187,9 @@ Roles: Product owner.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`publishable`](../../diloom/review.py#L229-L247)
-- code [`withheld_quote`](../../diloom/review.py#L284-L287)
-- test [`SuspectsTest.test_the_pages_of_the_repository`](../../tests/test_review.py#L176-L186)
+- code [`publishable`](../../diloom/review.py#L232-L250)
+- code [`withheld_quote`](../../diloom/review.py#L287-L290)
+- test [`SuspectsTest.test_the_pages_of_the_repository`](../../tests/test_review.py#L194-L204)
 
 </details>
 
@@ -211,9 +211,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`triage`](../../diloom/review.py#L179-L203)
-- test [`SuspectsTest.test_a_false_suspect`](../../tests/test_review.py#L207-L216)
-- test [`SuspectsTest.test_a_real_suspect_needs_its_severity`](../../tests/test_review.py#L88-L93)
+- code [`triage`](../../diloom/review.py#L182-L206)
+- test [`SuspectsTest.test_a_false_suspect`](../../tests/test_review.py#L225-L234)
+- test [`SuspectsTest.test_a_real_suspect_needs_its_severity`](../../tests/test_review.py#L89-L94)
 
 </details>
 
@@ -235,10 +235,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`rows`](../../diloom/review.py#L133-L153)
-- code [`former_label`](../../diloom/review.py#L255-L257)
-- code [`main`](../../diloom/review.py#L290-L316)
-- test [`SuspectsTest.test_a_reworded_suspect`](../../tests/test_review.py#L218-L235)
+- code [`rows`](../../diloom/review.py#L136-L156)
+- code [`former_label`](../../diloom/review.py#L258-L260)
+- code [`main`](../../diloom/review.py#L293-L319)
+- test [`SuspectsTest.test_a_reworded_suspect`](../../tests/test_review.py#L236-L253)
 
 </details>
 
@@ -246,4 +246,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.suspects, review.suspects.001, review.suspects.002, review.suspects.003, review.suspects.004, review.suspects.005, review.suspects.006, review.suspects.007, review.suspects.008, review.suspects.009 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

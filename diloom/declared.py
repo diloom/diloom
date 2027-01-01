@@ -419,7 +419,7 @@ def _validation_facts(project, unit, sym):
 def _schedule_facts(project, unit, rel, free, symbols=()):
     text = _source(project, rel)
     out = []
-    for m in re.finditer(r"(?:Schedule::|\$schedule->)(call|command|job|exec)\((.*?)\)\s*((?:->\w+\([^;]*?\))*)\s*;",
+    for m in re.finditer(r"(?:Schedule::|\$schedule->)(call|command|job|exec)\((.*?)\)\s*((?:->\w+\([^;]*\))?)\s*;",
                          text, re.S):
         what, chain = ' '.join(m.group(2).split()), m.group(3)
         name = re.search(r"->name\(\s*(['\"])(.*?)\1\s*\)", chain)

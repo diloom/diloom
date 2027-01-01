@@ -11,7 +11,7 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
 | [A Django project is recognised](#profilesdjango001) `profiles.django.001` | confirmed | up to date | 1 | passed |
-| [Each Django app is a unit](#profilesdjango002) `profiles.django.002` | confirmed | up to date | 2 | passed |
+| [Each Django app is a unit](#profilesdjango002) `profiles.django.002` | confirmed | up to date | 2 | anchored |
 | [Every route of the API is an entry point](#profilesdjango003) `profiles.django.003` | confirmed | up to date | 3 | passed |
 | [Permissions guard the routes](#profilesdjango004) `profiles.django.004` | confirmed | up to date | 4 | passed |
 | [Rules the models declare are read without a model](#profilesdjango005) `profiles.django.005` | confirmed | up to date | 1 | passed |
@@ -24,10 +24,10 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 | [A route authenticated by its own scheme is not public](#profilesdjango012) `profiles.django.012` | confirmed | up to date | 1 | passed |
 | [A front end is extracted by feature](#profilesdjango013) `profiles.django.013` | confirmed | up to date | 1 | passed |
 | [What counts as a feature folder](#profilesdjango014) `profiles.django.014` | confirmed | up to date | 1 | passed |
-| [Every extracted capability gets a valid key](#profilesdjango015) `profiles.django.015` | confirmed | up to date | 3 | passed |
+| [Every extracted capability gets a valid key](#profilesdjango015) `profiles.django.015` | confirmed | up to date | 3 | anchored |
 | [A capability keeps its key when extracted again](#profilesdjango016) `profiles.django.016` | confirmed | up to date | 1 | passed |
 | [A helper folder stays in its feature](#profilesdjango017) `profiles.django.017` | confirmed | up to date | 1 | passed |
-| [A capability written per file is folded into its feature](#profilesdjango018) `profiles.django.018` | confirmed | up to date | 1 | passed |
+| [A capability written per file is folded into its feature](#profilesdjango018) `profiles.django.018` | confirmed | up to date | 1 | anchored |
 | [A former id leads to the rule that replaced it](#profilesdjango019) `profiles.django.019` | confirmed | up to date | 1 | passed |
 | [Propose the folds after an extraction by feature](#profilesdjango020) `profiles.django.020` | confirmed | up to date | 1 | passed |
 | [A proposed fold folds](#profilesdjango021) `profiles.django.021` | confirmed | up to date | 1 | passed |
@@ -62,7 +62,7 @@ Roles: Developer.
 
 When it initialises a Django project, the system SHALL propose one unit per Django app and one per front-end application, each holding its own tests, and SHALL NOT include migrations, settings, static builds and third-party code.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -387,7 +387,7 @@ Proof: its tests passed on 2026-12-31.
 
 When an extraction request is named after a component written with capitals, the system SHALL write its capability and requirement keys in lower case.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 **Scenario — A component named with capitals**
 - *GIVEN* a front end whose drop button component is extracted alone
@@ -457,7 +457,7 @@ Proof: its tests passed on 2026-12-31.
 
 When the developer folds a capability written for one file into its feature, the system SHALL move its requirements there, renumbered, keep the former ids as replaced, and SHALL NOT lose a validation.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 **Scenario — An icon folded into the interface feature**
 - *GIVEN* a front end with a capability icon written for one file of the ui feature
@@ -546,4 +546,4 @@ Proof: its tests passed on 2026-12-31.
 ---
 
 <!-- sources: cap.profiles.django, profiles.django.001, profiles.django.002, profiles.django.003, profiles.django.004, profiles.django.005, profiles.django.006, profiles.django.007, profiles.django.008, profiles.django.009, profiles.django.010, profiles.django.011, profiles.django.012, profiles.django.013, profiles.django.014, profiles.django.015, profiles.django.016, profiles.django.017, profiles.django.018, profiles.django.019, profiles.django.020, profiles.django.021 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

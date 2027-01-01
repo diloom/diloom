@@ -547,8 +547,8 @@ def check_layout(repo, spec_root):
     specs would have no worktree, and the run could change the developer's own
     copy of them, out of review."""
     top = os.path.realpath(_toplevel(repo))
-    rel = os.path.relpath(os.path.realpath(spec_root), top)
-    if rel != '..' and not rel.startswith('..' + os.sep):
+    rel = sl.relpath(os.path.realpath(spec_root), top)
+    if rel != '..' and not rel.startswith('../'):
         return None
     specs = git(spec_root, 'rev-parse', '--show-toplevel', check=False)
     if not specs:
@@ -580,7 +580,7 @@ def _specs_worktree(spec_root, specs_repo, ref, branch, code_work, start=None):
         git(specs_repo, 'branch', '-D', branch, check=False)
     os.makedirs(os.path.dirname(work), exist_ok=True)
     git(specs_repo, 'worktree', 'add', '-q', '-B' if start else '-b', branch, work, start or base[0])
-    root = os.path.normpath(os.path.join(work, os.path.relpath(os.path.realpath(spec_root), specs_repo)))
+    root = os.path.normpath(os.path.join(work, sl.relpath(os.path.realpath(spec_root), specs_repo)))
     _name_code(root, code_work)
     return {'repo': specs_repo, 'worktree': work, 'root': root, 'branch': branch, 'base': base[1],
             'base_sha': git(work, 'rev-parse', 'HEAD'), 'run_sha': '', 'commits': [], 'files': [], 'change_url': ''}
@@ -750,7 +750,7 @@ def _exclude(work):
 def _assist(repo, spec_root, record, t, text, command, minutes, log):
     """The assistant at work in the worktree of the run, then the run finished."""
     ref, work, specs = record['ref'], record['worktree'], record.get('specs')
-    rel = os.path.relpath(spec_root, _toplevel(repo))
+    rel = sl.relpath(spec_root, _toplevel(repo))
     env = dict(os.environ, DILOOM_AGENT_REF=ref, PATH=_search_path(),
                DILOOM_SPEC_ROOT=specs['root'] if specs else os.path.join(work, rel))
     limit = float(minutes or agent_config(spec_root).get('minutes') or MINUTES) * 60
@@ -1051,7 +1051,7 @@ def spec_errors(repo, spec_root, work, specs=None):
     """agent.local.030: the errors of `diloom check` on the specs of the run's
     worktree, in a process of its own (the checker configures a global project).
     agent.local.038: `specs`, the specs apart of the run, naming the code `work`."""
-    rel = os.path.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
+    rel = sl.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
     specs = specs or os.path.join(work, rel)
     res = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extract_specs.py'),
                           '--repo', work, '--spec-root', specs, 'check'], capture_output=True, text=True)
@@ -1075,7 +1075,7 @@ def base_errors(repo, spec_root, record):
         root = None
         if specs:       # agent.local.038: the specs apart at their own base, naming the code at its base
             git(specs['repo'], 'worktree', 'add', '-q', '--detach', there, specs.get('base_in') or specs['base_sha'])
-            root = os.path.normpath(os.path.join(there, os.path.relpath(specs['root'], specs['worktree'])))
+            root = os.path.normpath(os.path.join(there, sl.relpath(specs['root'], specs['worktree'])))
             _name_code(root, work)
         return spec_errors(repo, spec_root, work, root)
     finally:
@@ -1276,7 +1276,7 @@ def take_in_base(repo, spec_root, record):
         _refuse_conflicts(repo, spec_root, record, conflicts)
     if not merged:
         return False
-    rel = os.path.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
+    rel = sl.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
     root = specs['root'] if specs else os.path.normpath(os.path.join(work, rel))
     graph = os.path.join(root, 'openspec', 'graph.json')
     holder = os.path.realpath(_toplevel(root))
@@ -1574,7 +1574,7 @@ def write_release_notes(repo, spec_root, record):
     merged in (the entries of other runs merged since already there); no commit
     when the notes hold it already. The entry, for the change request."""
     work, specs = record['worktree'], record.get('specs')
-    rel = os.path.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
+    rel = sl.relpath(os.path.realpath(spec_root), os.path.realpath(_toplevel(repo)))
     root = specs['root'] if specs else os.path.normpath(os.path.join(work, rel))
     keys = requirements_of_run(record)
     entry = release_entry(record, requirement_titles(root, keys))
@@ -2041,7 +2041,7 @@ def _review_trees(repo, spec_root, name):
         trees.append((top, work))
     _exclude(trees[0][1])
     top, work = trees[-1]
-    root = os.path.normpath(os.path.join(work, os.path.relpath(os.path.realpath(spec_root),
+    root = os.path.normpath(os.path.join(work, sl.relpath(os.path.realpath(spec_root),
                                                                os.path.realpath(_toplevel(top)))))
     if specs_repo:
         _name_code(root, trees[0][1])

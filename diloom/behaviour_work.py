@@ -759,7 +759,7 @@ def requirements(folder, top, spec_root, rows):
     except (OSError, ValueError):
         return []
     index = graph.get('index') or {}
-    within = os.path.relpath(os.path.realpath(project.code_root), os.path.realpath(top)).replace(os.sep, '/')
+    within = sl.relpath(os.path.realpath(project.code_root), os.path.realpath(top))
     prefix = '' if within == '.' else within + '/'
     if prefix.startswith('../'):
         return []
@@ -943,7 +943,7 @@ def _shown(top, code, reqs, tests, recording=None, unread=None):
     entries = []
     for node, rows, _tests in reqs:
         source, _, at = (node.get('source') or '').rpartition(':')
-        spec = os.path.relpath(os.path.join(os.path.realpath(node['root']), source), os.path.realpath(top)).replace(os.sep, '/')
+        spec = sl.relpath(os.path.join(os.path.realpath(node['root']), source), os.path.realpath(top))
         entries.append(line((node.get('title') or node['id']).replace('`', ''), {'file': spec, 'line': int(at) if at.isdigit() else 1},
                             ', '.join(r['name'].split('.')[-1] for r in rows[:3]) + (' and %d more' % (len(rows) - 3) if rows[3:] else ''),
                             requirement=node['id'], spec=node['root'],

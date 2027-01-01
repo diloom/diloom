@@ -66,7 +66,7 @@ def check_specs(project):
         with open(project.config_path, encoding='utf-8') as fh:
             conf = sl.load_yaml(fh.read()) or {}
     except Exception as exc:        # a YAML error of any kind: say it, do not crash
-        return check('specs', 'fail', '%s does not parse: %s' % (os.path.relpath(project.config_path, project.spec_root),
+        return check('specs', 'fail', '%s does not parse: %s' % (sl.relpath(project.config_path, project.spec_root),
                                                                   str(exc).split('\n')[0]),
                      'fix the YAML of config.yaml')
     if 'profile' not in conf and not project.all_units():
@@ -152,7 +152,7 @@ def mcp_declarations(project, home=None):
         except (OSError, ValueError, AttributeError):
             continue
         if any(_declares(s) for s in servers.values()):
-            found.append(os.path.relpath(path, project.spec_root))
+            found.append(sl.relpath(path, project.spec_root))
     try:
         with open(os.path.join(home, '.claude.json'), encoding='utf-8') as fh:
             conf = json.load(fh) or {}

@@ -3,6 +3,7 @@ beside the specs, the list, a reworded suspect, the counts and what a published
 site leaves out."""
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -157,6 +158,23 @@ class SuspectsTest(unittest.TestCase):
         self.assertNotIn('without any access check', html)
         self.assertNotIn('skipped on import', html)
         self.assertIn('2 suspects were left out of this publication', html)
+
+    def test_an_identifier_runs_nothing_in_the_site(self):
+        """An id of a spec goes into an onclick: encodeURIComponent alone keeps the apostrophe that ends its string."""
+        page = os.path.join(os.path.dirname(render_views.__file__), 'spec_site.html')
+        with open(page, encoding='utf-8') as fh:
+            text = fh.read()
+        self.assertIn("""const enc = s => encodeURIComponent(s).replace(/'/g, "%27");""", text)
+        self.assertEqual(text.count('encodeURIComponent('), 1, 'an id or a search goes through enc')
+        for handler in re.findall(r'onclick="([^"]*)"', text):
+            self.assertNotRegex(handler, r'\$\{(?!enc\(|type\})')
+
+    def test_the_address_of_a_ticket_is_a_web_one(self):
+        """suspects.yml is a file of the repository: a link made from it runs nothing."""
+        import review
+        for url in ('javascript:alert(1)', ' javascript:alert(1)', 'data:text/html,x', 'file:///etc/passwd'):
+            self.assertEqual(review.triage_of({'verdict': 'real', 'ticket': '7', 'url': url}), {'verdict': 'real', 'ticket': '7'})
+        self.assertEqual(review.triage_of({'url': 'HTTPS://x.example/7'}), {'url': 'HTTPS://x.example/7'})
 
     def test_a_suspect_known_to_the_team(self):
         """review.suspects.006"""

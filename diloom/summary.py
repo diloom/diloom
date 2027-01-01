@@ -455,7 +455,7 @@ def _collect(project, pid, cap_ids, text, item):
     delegate.clear(project, STEP)
     _print(data)
     print('proposal written to %s; no spec changed. Review it, then: diloom domains accept %s' % (
-        os.path.relpath(path, project.spec_root), pid))
+        sl.relpath(path, project.spec_root), pid))
     return 0
 
 
@@ -561,7 +561,7 @@ def accept(project, pid):
         _rewrite(os.path.join(project.code_root, c['source']), change)
     os.remove(path)
     print('%d domains in %s, %d capabilities placed, %d technical; now: diloom graph' % (
-        len(data['domains']), os.path.relpath(product_path, project.code_root),
+        len(data['domains']), sl.relpath(product_path, project.code_root),
         sum(1 for v in where.values() if v), len(data.get('technical') or [])))
     return 0
 

@@ -408,7 +408,7 @@ def state(project):
             words = wordings(fh.read(), kept)
         for rid, req in (kept.get('requirements') or {}).items():
             if rid in words:
-                out.append({'id': rid, 'title': req['title'], 'spec': os.path.relpath(path, project.spec_root),
+                out.append({'id': rid, 'title': req['title'], 'spec': sl.relpath(path, project.spec_root),
                             'status': req.get('status'), 'code': req.get('code') or [], 'tests': req.get('tests') or [],
                             'why': to_link(req, words[rid])})
     return out

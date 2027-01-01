@@ -144,7 +144,7 @@ class SpecIndex:
     # -- code side ------------------------------------------------------------
     def rel(self, path):
         try:
-            rel = os.path.relpath(path, self.project.code_root)
+            rel = sl.relpath(path, self.project.code_root)
         except ValueError:
             return None
         return None if rel.startswith('..') else rel.replace(os.sep, '/')
@@ -249,7 +249,7 @@ def build_server(project):
             idx = extract_specs.anchor_index(project.code_root, [path])
             _reqs, errors, warnings = extract_specs.check_spec(project.code_root, path, idx)
         except Exception as exc:  # keep the server alive on a broken file
-            errors, warnings = ['%s:1 %s' % (os.path.relpath(path, project.code_root), exc)], []
+            errors, warnings = ['%s:1 %s' % (sl.relpath(path, project.code_root), exc)], []
         for level, items in ((t.DiagnosticSeverity.Error, errors), (t.DiagnosticSeverity.Warning, warnings)):
             for item in items:
                 m = LOC_RE.match(item)

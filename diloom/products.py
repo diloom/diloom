@@ -103,7 +103,7 @@ def _inventory(project):
     products, owner, problems = [], {}, []
     for path, fm in files(project):
         pid = fm.get('id')
-        rel = os.path.relpath(path, project.spec_root)
+        rel = sl.relpath(path, project.spec_root)
         if not pid:
             problems.append('%s: no id in the front matter' % rel)
             continue

@@ -131,7 +131,9 @@ const inc = (id, t) => (IN[id] || []).filter(e => e.type === t).map(e => e.from)
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = s => String(s).toLowerCase().replace(/\s+/g, "-");
 const badge = (s, cls) => s ? `<span class="badge ${slug(cls || s)}">${esc(s)}</span>` : "";
-const link = (id, label) => `<a href="#/${N[id] ? N[id].type : "node"}/${encodeURIComponent(id)}">${esc(label ?? (N[id] ? N[id].title : id))}</a>`;
+// encodeURIComponent keeps the apostrophe, which would end a string in an onclick and run what follows
+const enc = s => encodeURIComponent(s).replace(/'/g, "%27");
+const link = (id, label) => `<a href="#/${N[id] ? N[id].type : "node"}/${enc(id)}">${esc(label ?? (N[id] ? N[id].title : id))}</a>`;
 const PRODUCTS = byType("product");
 const capsOf = pid => out(pid, "has_capability").map(c => N[c]);
 const productOf = capId => (inc(capId, "has_capability")[0] || null);
@@ -172,16 +174,16 @@ function renderNav(active) {
           a("#/requirements", "All requirements", byType("requirement").length) + `<h2>User guides</h2>`;
   for (const r of byType("role")) {
     const n = inc(r.id, "performed_by").length;
-    if (n) h += a(`#/role/${encodeURIComponent(r.id)}`, esc(r.title), n);
+    if (n) h += a(`#/role/${enc(r.id)}`, esc(r.title), n);
   }
   for (const p of PRODUCTS) {
-    h += `<h2>${esc(p.title)}</h2>` + a(`#/product/${encodeURIComponent(p.id)}`, "Product overview") +
-         a(`#/summary/${encodeURIComponent(p.id)}`, "Summary");
+    h += `<h2>${esc(p.title)}</h2>` + a(`#/product/${enc(p.id)}`, "Product overview") +
+         a(`#/summary/${enc(p.id)}`, "Summary");
     const caps = capsOf(p.id).sort((x, y) => (x.module + x.title).localeCompare(y.module + y.title));
     let module = null;
     for (const c of caps) {
       if (c.module !== module) { module = c.module; h += `<div style="font-size:11.5px;color:var(--muted);margin:8px 10px 2px" class="mono">${esc(module)}</div>`; }
-      h += a(`#/capability/${encodeURIComponent(c.id)}`, esc(c.title), out(c.id, "contains").length);
+      h += a(`#/capability/${enc(c.id)}`, esc(c.title), out(c.id, "contains").length);
     }
   }
   document.getElementById("nav").innerHTML = h;
@@ -207,10 +209,10 @@ function pageOverview() {
   const cards = PRODUCTS.map(p => {
     const s = scopeOf(p.id);
     const first = (p.vision || "").replace(/\s+/g, " ").split(". ")[0];
-    return `<div class="card"><a style="text-decoration:none;color:inherit" href="#/product/${encodeURIComponent(p.id)}">
+    return `<div class="card"><a style="text-decoration:none;color:inherit" href="#/product/${enc(p.id)}">
       <h4>${esc(p.title)}</h4><p>${esc(first)}.</p>
       <p style="margin-top:8px">${s.caps.length} capabilities · ${s.reqs.length} requirements · ${s.journeys.length} journeys</p></a>
-      <p style="margin-top:8px"><a href="#/summary/${encodeURIComponent(p.id)}">Summary →</a></p></div>`;
+      <p style="margin-top:8px"><a href="#/summary/${enc(p.id)}">Summary →</a></p></div>`;
   }).join("");
   return `<h2 class="title">Products</h2>
     <p class="lead">Specifications reverse-engineered from the code, kept in step with it by the drift check.</p>
@@ -227,13 +229,13 @@ function pageProduct(id) {
       <h4>${esc(n.title)}</h4><p>${esc(text || "")}</p></a>`;
   return `<div class="crumbs"><a href="#/">Overview</a> › Product</div>
     <h2 class="title">${esc(p.title)}</h2>${paras}
-    ${statusBadges(s.reqs, "&product=" + encodeURIComponent(id))}
+    ${statusBadges(s.reqs, "&product=" + enc(id))}
     ${(p.objectives || []).length ? `<h3>Objectives</h3><ul>${p.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
-    <h3>Who it is for</h3><div class="grid">${s.roles.map(r => card(r, `#/role/${encodeURIComponent(r.id)}`, r.description)).join("") || '<p class="empty">No role yet.</p>'}</div>
-    <h3>Journeys</h3><div class="grid">${s.journeys.map(j => card(j, `#/journey/${encodeURIComponent(j.id)}`, j.goal)).join("") || '<p class="empty">No journey written yet.</p>'}</div>
-    <h3>What the product does</h3><div class="grid">${s.caps.map(c => card(c, `#/capability/${encodeURIComponent(c.id)}`, c.description)).join("")}</div>
-    <p style="margin-top:18px"><a href="#/summary/${encodeURIComponent(id)}">Summary, domain by domain →</a> ·
-      <a href="#/graph?product=${encodeURIComponent(id)}">Map of this product →</a></p>`;
+    <h3>Who it is for</h3><div class="grid">${s.roles.map(r => card(r, `#/role/${enc(r.id)}`, r.description)).join("") || '<p class="empty">No role yet.</p>'}</div>
+    <h3>Journeys</h3><div class="grid">${s.journeys.map(j => card(j, `#/journey/${enc(j.id)}`, j.goal)).join("") || '<p class="empty">No journey written yet.</p>'}</div>
+    <h3>What the product does</h3><div class="grid">${s.caps.map(c => card(c, `#/capability/${enc(c.id)}`, c.description)).join("")}</div>
+    <p style="margin-top:18px"><a href="#/summary/${enc(id)}">Summary, domain by domain →</a> ·
+      <a href="#/graph?product=${enc(id)}">Map of this product →</a></p>`;
 }
 
 // The summary of a product: its domains in order, then the rest (review.summary.007).
@@ -276,7 +278,7 @@ function journeyBlock(j, compact) {
       const text = DATA.rules[rid];
       if (!text || seen.has(text)) continue;
       seen.add(text);
-      h += `<p class="rule">${esc(text)} <a href="#/requirement/${encodeURIComponent(rid)}" title="${esc(rid)}">→</a></p>`;
+      h += `<p class="rule">${esc(text)} <a href="#/requirement/${enc(rid)}" title="${esc(rid)}">→</a></p>`;
     }
     h += `</li>`;
   });
@@ -306,7 +308,7 @@ function pageJourney(id) {
 // The triage of a suspect, and the ticket that tracks it as a link (review.suspects.006).
 function suspectMark(t) {
   if (!t || !t.verdict) return "";
-  const ticket = t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.ticket ? "#" + t.ticket : "ticket")}</a>`
+  const ticket = /^https?:\/\//i.test(t.url || "") ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.ticket ? "#" + t.ticket : "ticket")}</a>`
                        : t.ticket ? esc("#" + t.ticket) : "";
   return ` <em>(${esc([t.verdict, t.severity].filter(Boolean).join(", "))}${ticket ? " · " + ticket : ""})</em>`;
 }
@@ -316,7 +318,7 @@ function reqTable(ids) {
   return `<table><thead><tr><th>Requirement</th><th>Status</th><th>Conformance</th><th class="num">Tests</th></tr></thead><tbody>` +
     ids.map(rid => {
       const r = N[rid];
-      return `<tr class="row" onclick="location.hash='#/requirement/${encodeURIComponent(rid)}'">
+      return `<tr class="row" onclick="location.hash='#/requirement/${enc(rid)}'">
         <td>${esc(r.title)}<br><span class="mono" style="color:var(--muted)">${esc(rid)}</span>
             ${(r.suspect || []).length || r.suspect_withheld ? badge("suspect") : ""}</td>
         <td>${badge(r.status)}</td><td>${badge(r.conformance)}</td>
@@ -455,7 +457,7 @@ function pageGraph(params) {
   for (const n of roles.concat(journeys, reqs, caps, apart)) {
     const p = pos[n.id], type = (N[n.id] || {}).type || "requirement";
     const label = type === "requirement" ? n.id + "  " + n.title : n.title, max = Math.floor(p.w / 6.6);
-    svg += `<g class="node${type === "requirement" && !reqs.includes(n) ? " apart" : ""}" data-id="${esc(n.id)}" onclick="location.hash='#/${type}/${encodeURIComponent(n.id)}'">
+    svg += `<g class="node${type === "requirement" && !reqs.includes(n) ? " apart" : ""}" data-id="${esc(n.id)}" onclick="location.hash='#/${type}/${enc(n.id)}'">
       <title>${esc(n.id + " — " + n.title)}</title>
       <rect x="${p.x}" y="${p.y}" width="${p.w}" height="22"/>
       <text x="${p.x + 9}" y="${p.y + 15}">${esc(label.length > max ? label.slice(0, max - 2) + "…" : label)}</text></g>`;
@@ -475,7 +477,7 @@ function pageGraph(params) {
       });
     });
   });
-  const tabs = PRODUCTS.map(p => `<a class="chip ${p.id === pid ? "on" : ""}" href="#/graph?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a>`).join("");
+  const tabs = PRODUCTS.map(p => `<a class="chip ${p.id === pid ? "on" : ""}" href="#/graph?product=${enc(p.id)}">${esc(p.title)}</a>`).join("");
   return `<h2 class="title">Map</h2><p class="lead">Who does what, the requirements each journey meets in the order of its steps, and the capabilities holding them. Apart: the requirements no journey meets. Dashed: a role concerned by a capability's requirements that no journey links yet. Hover to follow the links, click to open.</p>
     <div class="filters">${tabs}</div>
     <div class="card" style="overflow-x:auto">${svg}</div>`;
@@ -510,7 +512,7 @@ let timer;
 document.getElementById("search").addEventListener("input", e => {
   clearTimeout(timer);
   const v = e.target.value.trim();
-  timer = setTimeout(() => { location.hash = v ? "#/search?q=" + encodeURIComponent(v) : "#/"; }, 200);
+  timer = setTimeout(() => { location.hash = v ? "#/search?q=" + enc(v) : "#/"; }, 200);
 });
 window.addEventListener("hashchange", route);
 route();

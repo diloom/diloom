@@ -25,6 +25,9 @@ import shlex
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import spec_lib as sl  # noqa: E402
+
 TEMPLATES = os.path.join(HERE, 'templates')
 
 # Laravel folders that are layers, not business domains.
@@ -118,7 +121,7 @@ def applications_below(code_root, depth=3):
             profile = detect_profile(dirpath)
             units = unit_names(profile, dirpath) if profile else []
             if units:
-                out.append((os.path.relpath(dirpath, code_root).replace(os.sep, '/'), profile, units))
+                out.append((sl.relpath(dirpath, code_root), profile, units))
                 dirs[:] = []
         if dirpath.count(os.sep) - top >= depth:
             dirs[:] = []
@@ -204,7 +207,7 @@ def _front_roots(code_root):
         if 'package.json' in files and dirpath != code_root or (
                 dirpath == code_root and 'package.json' in files and glob.glob(os.path.join(dirpath, 'src', '**', '*.vue'),
                                                                                recursive=True)):
-            rel = os.path.relpath(dirpath, code_root)
+            rel = sl.relpath(dirpath, code_root)
             if glob.glob(os.path.join(dirpath, 'src', '**', '*.[vjt]*'), recursive=True):
                 out.append('' if rel == '.' else rel)
             dirs[:] = []
@@ -391,7 +394,6 @@ def propose_odoo(code_root):
 
 def split_big_addons(code_root):
     """`units:` lines cutting each addon above the threshold into parts."""
-    import spec_lib as sl
     import split_odoo
     project = sl.configure(code_root)
     project.profile, project.units = 'odoo', {}      # a config being rewritten is not read
@@ -465,7 +467,6 @@ ARCHIVE_GUIDANCE = ('After the archive, link the requirements to the code: run `
 def complete_config(path, lines, updated):
     """A config.yaml without `profile:` is OpenSpec's: diloom's keys are added at its end, what it holds is
     kept (connectors.init.008). False when it is missing, unreadable or already diloom's."""
-    import spec_lib as sl
     if not os.path.exists(path):
         return False
     with open(path, encoding='utf-8') as fh:
@@ -495,13 +496,12 @@ def complete_config(path, lines, updated):
 
 def openspec_specs(spec_root):
     """The specs already there in OpenSpec's own layout: their folders under openspec/specs/."""
-    import spec_lib as sl
     base = os.path.join(spec_root, 'openspec', 'specs')
     out = []
     for dirpath, dirs, files in os.walk(base):
         dirs.sort()
         if 'spec.md' in files and not sl.read_front_matter(os.path.join(dirpath, 'spec.md')).get('id'):
-            out.append(os.path.relpath(dirpath, base))
+            out.append(sl.relpath(dirpath, base))
     return out
 
 
@@ -553,7 +553,7 @@ def main(argv=None):
              '# then run `diloom estimate` before extracting.',
              'profile: %s' % profile]
     if outside:
-        rel = os.path.relpath(code_root, spec_root)
+        rel = sl.relpath(code_root, spec_root)
         if rel.count('..') > 2:  # far apart: an absolute path reads better
             home = os.path.expanduser('~')
             rel = '~' + code_root[len(home):] if code_root.startswith(home + os.sep) else code_root
@@ -580,7 +580,6 @@ def main(argv=None):
         if split:
             lines += ['# Addons too big for one pass are cut into parts (`diloom split`):',
                       '# what no part claims stays in the addon.', 'units:'] + split
-    import spec_lib as sl
     config = sl.config_path(spec_root)
     if args.force or not complete_config(config, lines, updated):
         write(config, '\n'.join(lines) + '\n', args.force, written, skipped)
@@ -700,11 +699,11 @@ def main(argv=None):
     print('profile: %s · %d unit(s) proposed · specs in %s%s' % (
         profile, len(names), openspec, ' (outside the code)' if outside else ''))
     for p in written:
-        print('  written  %s' % os.path.relpath(p, spec_root))
+        print('  written  %s' % sl.relpath(p, spec_root))
     for p, why in updated:
-        print('  updated  %s (%s)' % (os.path.relpath(p, spec_root), why))
+        print('  updated  %s (%s)' % (sl.relpath(p, spec_root), why))
     for p in skipped:
-        print('  kept     %s (exists; --force to overwrite)' % os.path.relpath(p, spec_root))
+        print('  kept     %s (exists; --force to overwrite)' % sl.relpath(p, spec_root))
     at = '' if code_root == os.getcwd() and not outside else (
         ' --repo %s' % shlex.quote(args.repo) + (' --spec-root %s' % shlex.quote(args.spec_root) if outside else ''))
     if from_openspec:

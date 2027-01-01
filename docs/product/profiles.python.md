@@ -6,8 +6,8 @@ Module `profiles` · capability `cap.profiles.python` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A plain Python project is recognised](#profilespython001) `profiles.python.001` | confirmed | up to date | 1 | passed |
-| [The units of a Python project are its packages](#profilespython002) `profiles.python.002` | confirmed | up to date | 1 | passed |
+| [A plain Python project is recognised](#profilespython001) `profiles.python.001` | confirmed | up to date | 1 | anchored |
+| [The units of a Python project are its packages](#profilespython002) `profiles.python.002` | confirmed | up to date | 1 | anchored |
 | [The code anchors of a Python project](#profilespython003) `profiles.python.003` | confirmed | up to date | 1 | passed |
 | [Tests of a Python project are recognised](#profilespython004) `profiles.python.004` | confirmed | up to date | 1 | passed |
 
@@ -18,7 +18,7 @@ Module `profiles` · capability `cap.profiles.python` · status draft
 
 When a code base holds Python modules and no framework another profile recognises, the system SHALL choose the python profile at init, rather than stop for want of a profile.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -41,7 +41,7 @@ Roles: Developer.
 
 When it initialises a Python project, the system SHALL propose as units its packages and the modules of its source folder, and SHALL leave out its tests, documentation, data and deployment folders.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -117,4 +117,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.profiles.python, profiles.python.001, profiles.python.002, profiles.python.003, profiles.python.004 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

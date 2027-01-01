@@ -76,7 +76,7 @@ class Graph:
 
 
 def rel(repo, path):
-    return os.path.relpath(path, repo)
+    return sl.relpath(path, repo)
 
 
 def load_products(repo, g):
@@ -508,7 +508,7 @@ def load_amendments(repo, g):
                 text = fh.read()
             if '## MODIFIED' in text or '## REMOVED' in text:
                 ids.update(CHANGE_ID_RE.findall(text))
-            key = os.path.relpath(os.path.dirname(spec), os.path.join(change, 'specs')).replace(os.sep, '/')
+            key = sl.relpath(os.path.dirname(spec), os.path.join(change, 'specs'))
             known, section = links.ids_by_title(sl.PROJECT.openspec(), key), ''
             for line in text.split('\n') if known else []:      # a spec of OpenSpec names its requirements by title
                 section = line if line.startswith('## ') else section
@@ -767,7 +767,7 @@ def main(argv=None):
     elif not g.errors:
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(text)
-        print('written', os.path.relpath(path, repo))
+        print('written', sl.relpath(path, repo))
     print('%d error(s), %d warning(s)' % (len(g.errors), len(g.warnings)))
     return 1 if g.errors else 0
 

@@ -23,7 +23,7 @@ Module `vscode` · capability `cap.vscode.builds` · status draft
 | [The report names the specs change request too](#vscodebuilds011) `vscode.builds.011` | confirmed | up to date | 1 | passed |
 | [The line of a run on specs apart names both change requests](#vscodebuilds012) `vscode.builds.012` | confirmed | up to date | 1 | passed |
 | [A run held by its base says so on its line](#vscodebuilds013) `vscode.builds.013` | confirmed | up to date | 1 | passed |
-| [A held run merges its base from its line](#vscodebuilds014) `vscode.builds.014` | confirmed | up to date | 2 | passed |
+| [A held run merges its base from its line](#vscodebuilds014) `vscode.builds.014` | confirmed | up to date | 2 | anchored |
 | [A switch turns the automatic mode on and off](#vscodebuilds015) `vscode.builds.015` | confirmed | up to date | 1 | anchored |
 
 ## The view lists the tickets waiting and the runs
@@ -358,7 +358,7 @@ Proof: its tests passed on 2026-12-31.
 
 The system SHALL offer, on the line of a run that waits for a merge of its base, to merge the base in its worktree and open the files in conflict, so that the developer resolves them and submits the run again.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 **Scenario — resolving the conflict**
 - *GIVEN* a run held because shop/orders.py conflicts with its base
@@ -408,4 +408,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.builds, vscode.builds.001, vscode.builds.002, vscode.builds.003, vscode.builds.004, vscode.builds.005, vscode.builds.006, vscode.builds.007, vscode.builds.008, vscode.builds.009, vscode.builds.010, vscode.builds.011, vscode.builds.012, vscode.builds.013, vscode.builds.014, vscode.builds.015 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

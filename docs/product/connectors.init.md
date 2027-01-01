@@ -10,15 +10,15 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | passed |
-| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | passed |
-| [Nothing to describe, nothing written](#connectorsinit003) `connectors.init.003` | confirmed | up to date | 1 | passed |
+| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | anchored |
+| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | anchored |
+| [Nothing to describe, nothing written](#connectorsinit003) `connectors.init.003` | confirmed | up to date | 1 | anchored |
 | [A small web application has its units](#connectorsinit004) `connectors.init.004` | confirmed | up to date | 1 | passed |
 | [The size of each unit, before extracting it](#connectorsinit005) `connectors.init.005` | confirmed | up to date | 2 | passed |
-| [What to do after init](#connectorsinit006) `connectors.init.006` | confirmed | up to date | 1 | passed |
+| [What to do after init](#connectorsinit006) `connectors.init.006` | confirmed | up to date | 1 | anchored |
 | [A word that is no command](#connectorsinit007) `connectors.init.007` | confirmed | up to date | 2 | passed |
-| [A project already on OpenSpec keeps its configuration](#connectorsinit008) `connectors.init.008` | confirmed | up to date | 2 | passed |
-| [The changes of OpenSpec stay in git](#connectorsinit009) `connectors.init.009` | confirmed | up to date | 1 | passed |
+| [A project already on OpenSpec keeps its configuration](#connectorsinit008) `connectors.init.008` | confirmed | up to date | 2 | anchored |
+| [The changes of OpenSpec stay in git](#connectorsinit009) `connectors.init.009` | confirmed | up to date | 1 | anchored |
 
 ## A dry run says what would be proposed
 <a id="connectorsinit001"></a>
@@ -27,7 +27,7 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 With `--dry-run`, the system SHALL say, without writing anything, the kind of code recognised and the units it would propose, in text or, with `--json`, in JSON (profile, label, units and applications below), and exit with 0 when there are units, else 2.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -40,9 +40,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`look`](../../diloom/init_project.py#L128-L136)
-- code [`said`](../../diloom/init_project.py#L139-L153)
-- code [`main`](../../diloom/init_project.py#L513-L733)
+- code [`look`](../../diloom/init_project.py#L131-L139)
+- code [`said`](../../diloom/init_project.py#L142-L156)
+- code [`main`](../../diloom/init_project.py#L513-L732)
 - test [`TestLookBeforeInit.test_a_dry_run_writes_nothing`](../../tests/test_init_estimate.py#L176-L186)
 
 </details>
@@ -54,7 +54,7 @@ Roles: Developer.
 
 When a folder has no unit of its own, the system SHALL look for applications up to three levels below it, leaving out dependencies, builds, tests, documentation and examples, and SHALL list each with its kind, its units and the command that sets it up, writing nothing.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Journeys: Describe a code base that has no specs.
 
@@ -67,10 +67,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`applications_below`](../../diloom/init_project.py#L110-L125)
-- code [`unit_names`](../../diloom/init_project.py#L103-L107)
-- code [`said`](../../diloom/init_project.py#L139-L153)
-- code [`main`](../../diloom/init_project.py#L513-L733)
+- code [`applications_below`](../../diloom/init_project.py#L113-L128)
+- code [`unit_names`](../../diloom/init_project.py#L106-L110)
+- code [`said`](../../diloom/init_project.py#L142-L156)
+- code [`main`](../../diloom/init_project.py#L513-L732)
 - test [`TestLookBeforeInit.test_applications_side_by_side`](../../tests/test_init_estimate.py#L188-L203)
 
 </details>
@@ -82,7 +82,7 @@ Roles: Developer.
 
 When the system recognises no code in the folder nor below it, or when the folder does not exist, it SHALL say so, with the code it describes, write nothing and exit with 2.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -93,8 +93,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`said`](../../diloom/init_project.py#L139-L153)
-- code [`main`](../../diloom/init_project.py#L513-L733)
+- code [`said`](../../diloom/init_project.py#L142-L156)
+- code [`main`](../../diloom/init_project.py#L513-L732)
 - test [`TestLookBeforeInit.test_nothing_to_describe`](../../tests/test_init_estimate.py#L205-L214)
 
 </details>
@@ -117,7 +117,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`propose_python_web_units`](../../diloom/init_project.py#L214-L255)
+- code [`propose_python_web_units`](../../diloom/init_project.py#L217-L258)
 - test [`TestLookBeforeInit.test_a_small_web_application_without_packages`](../../tests/test_init_estimate.py#L216-L225)
 
 </details>
@@ -155,7 +155,7 @@ Roles: Developer.
 
 Once `openspec/` is written, `diloom init` SHALL list the files written or kept, then the three commands that follow, ready to paste with the folders it was given: the size of the units, the extraction of one, the check of what was written.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -166,7 +166,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`main`](../../diloom/init_project.py#L513-L733)
+- code [`main`](../../diloom/init_project.py#L513-L732)
 - test [`TestInitOdoo.test_what_to_do_after_init_can_be_pasted`](../../tests/test_init_estimate.py#L90-L95)
 
 </details>
@@ -204,7 +204,7 @@ Roles: Developer.
 
 When `openspec/config.yaml` exists without the keys of diloom, `diloom init` SHALL add them at its end, keep everything the file holds, and name the OpenSpec specs already there with the command that takes them in.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -221,9 +221,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`complete_config`](../../diloom/init_project.py#L465-L493)
-- code [`openspec_specs`](../../diloom/init_project.py#L496-L505)
-- code [`main`](../../diloom/init_project.py#L513-L733)
+- code [`complete_config`](../../diloom/init_project.py#L467-L494)
+- code [`openspec_specs`](../../diloom/init_project.py#L497-L505)
+- code [`main`](../../diloom/init_project.py#L513-L732)
 - test [`TestInitOnOpenSpec.test_its_configuration_completed`](../../tests/test_init_estimate.py#L263-L275)
 - test [`TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched`](../../tests/test_init_estimate.py#L283-L288)
 
@@ -236,7 +236,7 @@ Roles: Developer.
 
 The system SHALL never hide from git the changes people write with OpenSpec, and SHALL say when an earlier version did, taking that line out on the next `diloom init`.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -252,7 +252,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`show_changes`](../../diloom/init_project.py#L444-L456)
+- code [`show_changes`](../../diloom/init_project.py#L446-L458)
 - code [`check_specs`](../../diloom/doctor.py#L57-L85)
 - test [`TestInitOnOpenSpec.test_its_changes_stay_in_git`](../../tests/test_init_estimate.py#L290-L312)
 
@@ -262,4 +262,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.init, connectors.init.001, connectors.init.002, connectors.init.003, connectors.init.004, connectors.init.005, connectors.init.006, connectors.init.007, connectors.init.008, connectors.init.009 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

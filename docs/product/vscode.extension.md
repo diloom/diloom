@@ -62,7 +62,7 @@ Roles: Developer, System.
 - code [`cli`](../../editors/vscode/src/extension.ts#L63-L70)
 - code [`cliArgs`](../../editors/vscode/src/extension.ts#L72-L74)
 - code [`commandLine`](../../editors/vscode/src/extension.ts#L84-L86)
-- test [`TheActivationOfTheExtension.test_the_command_is_resolved`](../../tests/test_vscode_extension.py#L132-L154)
+- test [`TheActivationOfTheExtension.test_the_command_is_resolved`](../../tests/test_vscode_extension.py#L134-L156)
 
 </details>
 
@@ -106,7 +106,7 @@ Roles: System.
 - code [`stopClient`](../../editors/vscode/src/extension.ts#L159-L163)
 - code [`stopAll`](../../editors/vscode/src/extension.ts#L165-L170)
 - code [`deactivate`](../../editors/vscode/src/extension.ts#L1001-L1003)
-- test [`TheActivationOfTheExtension.test_one_language_server_per_project`](../../tests/test_vscode_extension.py#L156-L193)
+- test [`TheActivationOfTheExtension.test_one_language_server_per_project`](../../tests/test_vscode_extension.py#L158-L195)
 - test [`TestLsp.test_whether_it_can_start`](../../tests/test_lsp.py#L49-L60)
 
 </details>
@@ -135,7 +135,7 @@ Roles: System.
 <details><summary>Code and tests (2)</summary>
 
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_projects_are_found_again_and_watched`](../../tests/test_vscode_extension.py#L195-L247)
+- test [`TheActivationOfTheExtension.test_projects_are_found_again_and_watched`](../../tests/test_vscode_extension.py#L197-L249)
 
 </details>
 
@@ -175,8 +175,8 @@ Roles: Developer, Product owner.
 - code [`sameCode`](../../editors/vscode/src/setup.ts#L60-L66)
 - code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L231-L242)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_setting_up_specs`](../../tests/test_vscode_extension.py#L268-L310)
-- test [`TheActivationOfTheExtension.test_a_setup_that_fails_says_why`](../../tests/test_vscode_extension.py#L336-L346)
+- test [`TheActivationOfTheExtension.test_setting_up_specs`](../../tests/test_vscode_extension.py#L270-L312)
+- test [`TheActivationOfTheExtension.test_a_setup_that_fails_says_why`](../../tests/test_vscode_extension.py#L338-L348)
 
 </details>
 
@@ -206,7 +206,7 @@ Roles: Developer, Product owner.
 - code [`pickCodeFolder`](../../editors/vscode/src/extension.ts#L231-L242)
 - code [`sameCode`](../../editors/vscode/src/setup.ts#L60-L66)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_linking_a_specs_folder`](../../tests/test_vscode_extension.py#L414-L435)
+- test [`TheActivationOfTheExtension.test_linking_a_specs_folder`](../../tests/test_vscode_extension.py#L416-L437)
 
 </details>
 
@@ -235,7 +235,7 @@ Roles: Developer.
 
 - code [`activeFile`](../../editors/vscode/src/extension.ts#L336-L339)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_the_project_of_a_command`](../../tests/test_vscode_extension.py#L437-L454)
+- test [`TheActivationOfTheExtension.test_the_project_of_a_command`](../../tests/test_vscode_extension.py#L439-L456)
 
 </details>
 
@@ -281,7 +281,7 @@ Roles: Developer, System.
 - code [`runQuiet`](../../editors/vscode/src/extension.ts#L203-L212)
 - code [`reason`](../../editors/vscode/src/say.ts#L35-L41)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly`](../../tests/test_vscode_extension.py#L456-L496)
+- test [`TheActivationOfTheExtension.test_commands_run_in_a_terminal_or_quietly`](../../tests/test_vscode_extension.py#L458-L498)
 
 </details>
 
@@ -322,7 +322,7 @@ Roles: Developer, Product owner.
 
 - code [`kilo`](../../editors/vscode/src/extension.ts#L226-L228)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_extracting_a_unit`](../../tests/test_vscode_extension.py#L506-L549)
+- test [`TheActivationOfTheExtension.test_extracting_a_unit`](../../tests/test_vscode_extension.py#L508-L551)
 
 </details>
 
@@ -380,7 +380,7 @@ Roles: Product owner.
 
 - code [`openSiteAt`](../../editors/vscode/src/extension.ts#L216-L224)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_a_product_map_opens_in_the_site`](../../tests/test_vscode_extension.py#L572-L595)
+- test [`TheActivationOfTheExtension.test_a_product_map_opens_in_the_site`](../../tests/test_vscode_extension.py#L574-L597)
 
 </details>
 
@@ -477,7 +477,7 @@ Roles: Developer.
 - code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L268-L273)
 - code [`checkDrift`](../../editors/vscode/src/extension.ts#L295-L329)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L597-L646)
+- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L599-L648)
 
 </details>
 
@@ -509,7 +509,7 @@ Roles: Developer, System.
 - code [`stagedFingerprint`](../../editors/vscode/src/extension.ts#L268-L273)
 - code [`stagedRequirements`](../../editors/vscode/src/extension.ts#L277-L287)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L597-L646)
+- test [`TheActivationOfTheExtension.test_the_badge_counts_staged_requirements`](../../tests/test_vscode_extension.py#L599-L648)
 
 </details>
 
@@ -541,7 +541,7 @@ Roles: Developer, Product owner.
 - code [`look`](../../editors/vscode/src/setup.ts#L18-L28)
 - code [`application`](../../editors/vscode/src/setup.ts#L37-L57)
 - code [`setUpSpecs`](../../editors/vscode/src/setup.ts#L100-L134)
-- test [`TheActivationOfTheExtension.test_what_is_found_before_anything_is_written`](../../tests/test_vscode_extension.py#L312-L334)
+- test [`TheActivationOfTheExtension.test_what_is_found_before_anything_is_written`](../../tests/test_vscode_extension.py#L314-L336)
 
 </details>
 
@@ -570,8 +570,8 @@ Roles: Developer.
 
 - code [`commandMissing`](../../editors/vscode/src/extension.ts#L93-L109)
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_the_command_is_missing`](../../tests/test_vscode_extension.py#L348-L365)
-- test [`TheActivationOfTheExtension.test_the_first_steps_are_complete`](../../tests/test_vscode_extension.py#L367-L384)
+- test [`TheActivationOfTheExtension.test_the_command_is_missing`](../../tests/test_vscode_extension.py#L350-L367)
+- test [`TheActivationOfTheExtension.test_the_first_steps_are_complete`](../../tests/test_vscode_extension.py#L369-L386)
 
 </details>
 
@@ -601,7 +601,7 @@ Roles: Developer, Product owner.
 <details><summary>Code and tests (2)</summary>
 
 - code [`activate`](../../editors/vscode/src/extension.ts#L341-L999)
-- test [`TheActivationOfTheExtension.test_the_end_of_an_extraction`](../../tests/test_vscode_extension.py#L551-L570)
+- test [`TheActivationOfTheExtension.test_the_end_of_an_extraction`](../../tests/test_vscode_extension.py#L553-L572)
 
 </details>
 
@@ -655,7 +655,7 @@ Roles: Developer, Product owner.
 - code [`openDocs`](../../editors/vscode/src/help.ts#L9-L11)
 - code [`reportProblem`](../../editors/vscode/src/help.ts#L21-L27)
 - code [`commandMissing`](../../editors/vscode/src/extension.ts#L93-L109)
-- test [`TheActivationOfTheExtension.test_the_help`](../../tests/test_vscode_extension.py#L386-L412)
+- test [`TheActivationOfTheExtension.test_the_help`](../../tests/test_vscode_extension.py#L388-L414)
 
 </details>
 
@@ -663,4 +663,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

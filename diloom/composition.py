@@ -253,7 +253,7 @@ def main(argv=None):
         print('no composition: openspec/composition.yml or openspec/compositions/<product>.yml')
         return 0
     for c in comps:
-        print('%s  (%s)' % (c['product'] or '?', os.path.relpath(c['path'], project.spec_root)))
+        print('%s  (%s)' % (c['product'] or '?', sl.relpath(c['path'], project.spec_root)))
         for m in c['modules']:
             src = srcs.get(m['from'].rstrip('/')) if m['from'] else None
             where = 'external' if m['external'] else (m['from'] or 'this repository')

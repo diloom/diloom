@@ -110,9 +110,12 @@ def current(project):
 
 
 def triage_of(entry):
-    """What the graph and the views show of a triage."""
-    return {k: str(entry[k]) for k in ('verdict', 'severity', 'ticket', 'url')
-            if entry.get(k) not in (None, '')}
+    """What the graph and the views show of a triage. Its address becomes a link: a web one, or none."""
+    shown = {k: str(entry[k]) for k in ('verdict', 'severity', 'ticket', 'url')
+             if entry.get(k) not in (None, '')}
+    if not re.match(r'https?://', shown.get('url', ''), re.I):
+        shown.pop('url', None)
+    return shown
 
 
 def split(rid, texts, triaged):
@@ -168,7 +171,7 @@ def ticket_url(project, ticket):
     if t['tool'] not in ('github', 'gitlab', 'gitea') or not t.get('project'):
         return None
     root = re.sub(r'/api(/v\d+)?/?$', '', (t.get('url') or '').rstrip('/'))
-    if not root or 'api.github.com' in root:
+    if not root or re.match(r'^https?://api\.github\.com(/|$)', root):
         host = t.get('host') or {'github': 'github.com', 'gitlab': 'gitlab.com'}.get(t['tool'])
         if not host:
             return None
@@ -207,7 +210,7 @@ def check(project, requirements):
     """(errors, warnings) of openspec/suspects.yml against the graph's
     requirement nodes {id: node}."""
     errors, warnings = [], []
-    rel = os.path.relpath(path_of(project), project.spec_root)
+    rel = sl.relpath(path_of(project), project.spec_root)
     for e in read(project):
         rid = e['requirement']
         if e.get('verdict') not in VERDICTS:
@@ -344,7 +347,7 @@ def main_triage(argv):
         print(exc)
         return 1
     shown = label({'verdict': args.verdict, 'severity': args.severity})
-    print('%s: %s #%d %s' % (os.path.relpath(path, project.spec_root), args.requirement, args.suspect or 1, shown))
+    print('%s: %s #%d %s' % (sl.relpath(path, project.spec_root), args.requirement, args.suspect or 1, shown))
     if args.commit:
         import gitops
         subject = 'Suspect of %s triaged %s' % (args.requirement, shown)

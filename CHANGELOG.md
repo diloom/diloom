@@ -1,6 +1,10 @@
 # Release notes
 
-## Unreleased
+## 0.1.3 - 2027-01-01
+
+- Security: in the HTML site, an identifier of a spec holding an apostrophe could run a script when its box of the map, or its row of the list, was clicked. The address of a ticket in `openspec/suspects.yml` becomes a link only when it is a web one. Build your site again with `diloom render --site`
+- A file written for it can no longer block the reading of the schedules of a Laravel project
+- On Windows, diloom finds the code behind the specs again: paths were written with `\`, so the code of a TypeScript, Vue or Python project was not linked to its requirements, and `diloom check` refused them
 
 ## 0.1.2 - 2027-01-01
 

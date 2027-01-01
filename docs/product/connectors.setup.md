@@ -10,10 +10,10 @@ Module `connectors` · capability `cap.connectors.setup` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A project ready is said ready](#connectorssetup001) `connectors.setup.001` | confirmed | up to date | 2 | passed |
-| [What fails says what to run](#connectorssetup002) `connectors.setup.002` | confirmed | up to date | 3 | passed |
+| [A project ready is said ready](#connectorssetup001) `connectors.setup.001` | confirmed | up to date | 2 | anchored |
+| [What fails says what to run](#connectorssetup002) `connectors.setup.002` | confirmed | up to date | 3 | anchored |
 | [Skills left behind by an upgrade are found](#connectorssetup003) `connectors.setup.003` | confirmed | up to date | 1 | passed |
-| [The MCP server declared for an agent is found](#connectorssetup004) `connectors.setup.004` | confirmed | up to date | 1 | passed |
+| [The MCP server declared for an agent is found](#connectorssetup004) `connectors.setup.004` | confirmed | up to date | 1 | anchored |
 | [Proofs that no longer hold are said](#connectorssetup005) `connectors.setup.005` | confirmed | up to date | 1 | passed |
 
 ## A project ready is said ready
@@ -23,7 +23,7 @@ Module `connectors` · capability `cap.connectors.setup` · status draft
 
 When a developer checks a project, the system SHALL check, without changing anything, the version of Python and the packages diloom reads with, the openspec/ folder and its config.yaml, the packages the profile needs, the skills installed for the coding assistants, the MCP server declared for an agent, the model diloom would call and the graph built in memory, and SHALL say for each one ok, info, warn or fail, in text or in JSON.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -51,7 +51,7 @@ Roles: Developer.
 
 The system SHALL give, for each check that is not ok, the command or the change that fixes it, SHALL NOT check the skills and the graph of a project without an openspec/ folder, and SHALL exit with 1 when one check fails.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -103,7 +103,7 @@ Roles: Developer.
 
 The system SHALL find a declaration starting diloom mcp in the .mcp.json of the project, in the settings of Claude Code for the user or the project, or in the settings of Codex, and SHALL otherwise give the command that declares it, as information.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -154,4 +154,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.setup, connectors.setup.001, connectors.setup.002, connectors.setup.003, connectors.setup.004, connectors.setup.005 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -103,7 +103,7 @@ def evidence(code_root, todo_roles):
                 lines = fh.read().splitlines()
         except OSError:
             continue
-        rel = os.path.relpath(path, code_root)
+        rel = sl.relpath(path, code_root)
         for rid, pat in patterns.items():
             for i, line in enumerate(lines):
                 if len(line) > 400 or not pat.search(line):

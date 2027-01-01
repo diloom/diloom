@@ -507,7 +507,7 @@ def write_amendments(repo, change_id, branch, modified, added, root, links=None)
     # written again by each check: git leaves this folder out, not the changes people write with OpenSpec
     with open(os.path.join(base_dir, '.gitignore'), 'w', encoding='utf-8') as fh:
         fh.write('*\n')
-    return os.path.relpath(base_dir, repo)
+    return sl.relpath(base_dir, repo)
 
 
 # ---------------------------------------------------------------------------

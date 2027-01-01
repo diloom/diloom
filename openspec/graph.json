@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2e1585715321",
+ "version": "9db91cb0b357",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -38,10 +38,10 @@
    ],
    "proof_levels": {
     "none": 8,
-    "anchored": 36,
+    "anchored": 76,
     "stated": 0,
     "tested": 2,
-    "passed": 242,
+    "passed": 202,
     "played": 24
    }
   },
@@ -720,10 +720,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_specs_in_a_plain_folder"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -1582,10 +1584,12 @@
      "tests/test_agent.py::TestAgent.test_a_rule_only_the_code_knows",
      "tests/test_agent.py::TestAgent.test_what_a_review_starts_from"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -1678,10 +1682,12 @@
      "tests/test_agent.py::TestAgent.test_a_requirement_confirmed_without_a_scenario",
      "tests/test_agent.py::TestAgent.test_an_error_already_on_the_base"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2064,10 +2070,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_specs_repository_of_its_own"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2451,10 +2459,12 @@
      "tests/test_agent.py::TestAgent.test_a_conflict_on_another_file",
      "tests/test_agent.py::TestAgent.test_the_graph_moved_on_the_base"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2499,10 +2509,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_the_views_moved_on_the_base"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2595,10 +2607,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_merged_by_hand"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2643,10 +2657,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_rendering_fails"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2691,10 +2707,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_views_that_fail_to_render"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2883,10 +2901,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_project_ignoring_its_graph"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -2931,10 +2951,12 @@
     "tests": [
      "tests/test_agent.py::TestAgent.test_a_run_adds_a_requirement"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -3409,10 +3431,12 @@
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_a_requirement_its_code_tests_and_validation_and_a_product",
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_what_does_this_file_implement"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    },
@@ -3885,10 +3909,12 @@
     "tests": [
      "tests/test_import_specs.py::ImportOpenSpecTest.test_the_specs_of_a_project_taken_in"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.imports.001#1",
@@ -3936,10 +3962,12 @@
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_spec_already_in_diloom_layout",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_a_wrong_unit_refused"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.imports.002#1",
@@ -4008,10 +4036,12 @@
      "tests/test_import_specs.py::ImportOpenSpecTest.test_an_original_kept_when_not_written",
      "tests/test_import_specs.py::ImportOpenSpecTest.test_specs_moved_in_place"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.imports.003#1",
@@ -4097,10 +4127,12 @@
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_a_dry_run_writes_nothing"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.001#1",
@@ -4142,10 +4174,12 @@
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_applications_side_by_side"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.002#1",
@@ -4187,10 +4221,12 @@
     "tests": [
      "tests/test_init_estimate.py::TestLookBeforeInit.test_nothing_to_describe"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.003#1",
@@ -4322,10 +4358,12 @@
     "tests": [
      "tests/test_init_estimate.py::TestInitOdoo.test_what_to_do_after_init_can_be_pasted"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.006#1",
@@ -4414,10 +4452,12 @@
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched",
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_configuration_completed"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.008#1",
@@ -4484,10 +4524,12 @@
     "tests": [
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_changes_stay_in_git"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.init.009#1",
@@ -5010,10 +5052,12 @@
      "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_own_guidance_kept",
      "tests/test_links.py::TestWithOpenSpec.test_the_assistant_told_to_link_after_an_archive"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.links.007#1",
@@ -5598,10 +5642,12 @@
      "tests/test_doctor.py::DoctorTest.test_a_project_ready",
      "tests/test_doctor.py::DoctorTest.test_an_old_python_fails_first"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.setup.001#1",
@@ -5645,10 +5691,12 @@
      "tests/test_doctor.py::DoctorTest.test_a_graph_with_errors",
      "tests/test_doctor.py::DoctorTest.test_a_project_without_specs"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.setup.002#1",
@@ -5735,10 +5783,12 @@
     "tests": [
      "tests/test_doctor.py::DoctorTest.test_the_mcp_server_declared"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "connectors.setup.004#1",
@@ -6698,10 +6748,12 @@
      "tests/test_django.py::TestDjango.test_a_back_end_and_a_front_end",
      "tests/test_django.py::TestDjangoLaSuiteDocs.test_units_of_a_project_with_services_and_load_tests"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7351,10 +7403,12 @@
      "tests/test_django.py::TestDjango.test_a_component_named_with_capitals",
      "tests/test_django.py::TestDjango.test_an_answer_written_under_the_former_id"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7495,10 +7549,12 @@
     "tests": [
      "tests/test_django.py::TestDjango.test_an_icon_folded_into_the_interface_feature"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "to_review"
    }
@@ -7699,10 +7755,12 @@
     "tests": [
      "tests/test_python.py::TestPython.test_a_data_pipeline_initialised"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -7747,10 +7805,12 @@
     "tests": [
      "tests/test_python.py::TestPython.test_units_of_a_pipeline"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -9402,10 +9462,12 @@
     "tests": [
      "tests/test_mcp.py::TestAgentsReadTheSpecs.test_the_requirements_proved_the_least"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "review.proofs.010#1",
@@ -9681,10 +9743,12 @@
      "tests/test_summary.py::TestProposal.test_domains_of_a_large_front_end",
      "tests/test_summary.py::TestProposal.test_more_than_nine_domains_are_refused"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -9779,10 +9843,12 @@
      "tests/test_summary.py::TestSummary.test_a_shared_capability_in_a_domain_another_product_does_not_declare",
      "tests/test_summary.py::TestSummary.test_an_accepted_proposal_keeps_the_domain_of_the_other_product"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10042,10 +10108,12 @@
      "tests/test_review.py::SuspectsTest.test_a_real_suspect_needs_its_severity",
      "tests/test_review.py::SuspectsTest.test_a_security_suspect_triaged"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10138,10 +10206,12 @@
     "tests": [
      "tests/test_review.py::SuspectsTest.test_the_extraction_rewords_a_suspect"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10186,10 +10256,12 @@
     "tests": [
      "tests/test_review.py::SuspectsTest.test_suspects_view_after_triage"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10283,10 +10355,12 @@
      "tests/test_review.py::SuspectsTest.test_a_suspect_known_to_the_team",
      "tests/test_review.py::SuspectsTest.test_a_ticket_address_on_other_trackers"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -10647,10 +10721,12 @@
      "tests/test_behaviour_work.py::WorkTest.test_no_test_found",
      "tests/test_behaviour_work.py::WorkTest.test_odoo"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "review.work.003#1",
@@ -10692,10 +10768,12 @@
     "tests": [
      "tests/test_behaviour_work.py::WorkTest.test_requirements_to_keep_true"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed"
+   "proof_level": "anchored"
   },
   {
    "id": "review.work.004#1",
@@ -11659,10 +11737,12 @@
      "tests/test_agent.py::TestAgent.test_resolving_the_conflict",
      "tests/test_vscode_builds.py::HeldRunMergesItsBaseFromItsLine.test_resolving_the_conflict"
     ],
-    "state": "current",
-    "changed": []
+    "state": "stale",
+    "changed": [
+     "code"
+    ]
    },
-   "proof_level": "passed",
+   "proof_level": "anchored",
    "validation": {
     "product.diloom": "validated"
    }
@@ -23028,8 +23108,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    110,
-    125
+    113,
+    128
    ]
   },
   {
@@ -23043,8 +23123,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    465,
-    493
+    467,
+    494
    ]
   },
   {
@@ -23058,8 +23138,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    128,
-    136
+    131,
+    139
    ]
   },
   {
@@ -23074,7 +23154,7 @@
    "resolved": true,
    "lines": [
     513,
-    733
+    732
    ]
   },
   {
@@ -23088,7 +23168,7 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    496,
+    497,
     505
    ]
   },
@@ -23103,8 +23183,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    214,
-    255
+    217,
+    258
    ]
   },
   {
@@ -23118,8 +23198,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    139,
-    153
+    142,
+    156
    ]
   },
   {
@@ -23133,8 +23213,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    444,
-    456
+    446,
+    458
    ]
   },
   {
@@ -23148,8 +23228,8 @@
    "module": "connectors",
    "resolved": true,
    "lines": [
-    103,
-    107
+    106,
+    110
    ]
   },
   {
@@ -24123,8 +24203,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    206,
-    226
+    209,
+    229
    ]
   },
   {
@@ -24153,8 +24233,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    255,
-    257
+    258,
+    260
    ]
   },
   {
@@ -24168,8 +24248,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    290,
-    316
+    293,
+    319
    ]
   },
   {
@@ -24183,8 +24263,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    319,
-    353
+    322,
+    356
    ]
   },
   {
@@ -24198,8 +24278,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    260,
-    268
+    263,
+    271
    ]
   },
   {
@@ -24213,8 +24293,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    229,
-    247
+    232,
+    250
    ]
   },
   {
@@ -24228,8 +24308,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    133,
-    153
+    136,
+    156
    ]
   },
   {
@@ -24243,8 +24323,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    118,
-    130
+    121,
+    133
    ]
   },
   {
@@ -24258,8 +24338,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    156,
-    176
+    159,
+    179
    ]
   },
   {
@@ -24273,8 +24353,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    179,
-    203
+    182,
+    206
    ]
   },
   {
@@ -24303,8 +24383,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    276,
-    281
+    279,
+    284
    ]
   },
   {
@@ -24318,8 +24398,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    284,
-    287
+    287,
+    290
    ]
   },
   {
@@ -32298,8 +32378,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    207,
-    216
+    225,
+    234
    ]
   },
   {
@@ -32313,8 +32393,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    145,
-    159
+    146,
+    160
    ]
   },
   {
@@ -32328,8 +32408,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    88,
-    93
+    89,
+    94
    ]
   },
   {
@@ -32343,8 +32423,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    218,
-    235
+    236,
+    253
    ]
   },
   {
@@ -32358,8 +32438,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    70,
-    86
+    71,
+    87
    ]
   },
   {
@@ -32373,8 +32453,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    161,
-    174
+    179,
+    192
    ]
   },
   {
@@ -32388,8 +32468,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    237,
-    253
+    255,
+    271
    ]
   },
   {
@@ -32403,8 +32483,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    132,
-    143
+    133,
+    144
    ]
   },
   {
@@ -32418,8 +32498,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    114,
-    130
+    115,
+    131
    ]
   },
   {
@@ -32433,8 +32513,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    176,
-    186
+    194,
+    204
    ]
   },
   {
@@ -32448,8 +32528,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    95,
-    112
+    96,
+    113
    ]
   },
   {
@@ -33153,8 +33233,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    572,
-    595
+    574,
+    597
    ]
   },
   {
@@ -33168,8 +33248,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    336,
-    346
+    338,
+    348
    ]
   },
   {
@@ -33183,8 +33263,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    456,
-    496
+    458,
+    498
    ]
   },
   {
@@ -33198,8 +33278,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    506,
-    549
+    508,
+    551
    ]
   },
   {
@@ -33213,8 +33293,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    414,
-    435
+    416,
+    437
    ]
   },
   {
@@ -33228,8 +33308,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    156,
-    193
+    158,
+    195
    ]
   },
   {
@@ -33243,8 +33323,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    195,
-    247
+    197,
+    249
    ]
   },
   {
@@ -33258,8 +33338,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    268,
-    310
+    270,
+    312
    ]
   },
   {
@@ -33273,8 +33353,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    597,
-    646
+    599,
+    648
    ]
   },
   {
@@ -33288,8 +33368,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    348,
-    365
+    350,
+    367
    ]
   },
   {
@@ -33303,8 +33383,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    132,
-    154
+    134,
+    156
    ]
   },
   {
@@ -33318,8 +33398,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    551,
-    570
+    553,
+    572
    ]
   },
   {
@@ -33333,8 +33413,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    367,
-    384
+    369,
+    386
    ]
   },
   {
@@ -33348,8 +33428,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    386,
-    412
+    388,
+    414
    ]
   },
   {
@@ -33363,8 +33443,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    437,
-    454
+    439,
+    456
    ]
   },
   {
@@ -33378,8 +33458,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    312,
-    334
+    314,
+    336
    ]
   },
   {
@@ -33393,8 +33473,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    664,
-    676
+    666,
+    678
    ]
   },
   {
@@ -34534,6 +34614,8 @@
    ],
    "played_on": "other code",
    "played_changed": [
+    "review.work.003",
+    "review.work.004",
     "vscode.changes.008"
    ]
   },
@@ -56139,6 +56221,8 @@
    "tests/test_python.py::TestPython.test_stated_asks_and_keeps_only_what_the_code_holds",
    "tests/test_python.py::TestPython.test_the_agent_runs_pytest",
    "tests/test_review.py::SuspectsTest.test_a_statement_with_angle_brackets",
+   "tests/test_review.py::SuspectsTest.test_an_identifier_runs_nothing_in_the_site",
+   "tests/test_review.py::SuspectsTest.test_the_address_of_a_ticket_is_a_web_one",
    "tests/test_vscode_builds.py::ReportOfARunOpensReadOnly.test_name_without_slash",
    "tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_no_change_request_yet",
    "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_hold_ends",

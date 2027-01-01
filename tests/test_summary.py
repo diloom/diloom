@@ -267,7 +267,7 @@ class TestSummary(ReviewCase):
         path = render_views.render_site(self.repo, view, {}, {}, os.path.join(self.repo, 'public'))
         with open(path, encoding='utf-8') as fh:
             html = fh.read()
-        self.assertIn('href="#/summary/${encodeURIComponent(p.id)}">Summary', html)
+        self.assertIn('href="#/summary/${enc(p.id)}">Summary', html)
         self.assertIn('summary: pageSummary', html)
         self.assertIn('"summaries": {"product.docs": {"domains": [{"id": "share"', html)
         self.assertIn('"capabilities": ["cap.m.links"]', html)

@@ -13,9 +13,9 @@ Module `review` · capability `cap.review.summary` · status draft
 | [A product declares its domains](#reviewsummary001) `review.summary.001` | confirmed | up to date | 2 | passed |
 | [A technical capability is set apart](#reviewsummary002) `review.summary.002` | confirmed | up to date | 1 | passed |
 | [The summary of a product in one page](#reviewsummary003) `review.summary.003` | confirmed | up to date | 1 | passed |
-| [The assistant proposes the domains](#reviewsummary004) `review.summary.004` | confirmed | up to date | 3 | passed |
+| [The assistant proposes the domains](#reviewsummary004) `review.summary.004` | confirmed | up to date | 3 | anchored |
 | [A technical capability in a domain is reported](#reviewsummary005) `review.summary.005` | confirmed | up to date | 1 | passed |
-| [A capability shared by several products](#reviewsummary006) `review.summary.006` | confirmed | up to date | 3 | passed |
+| [A capability shared by several products](#reviewsummary006) `review.summary.006` | confirmed | up to date | 3 | anchored |
 | [The summary reached from the overview and the site](#reviewsummary007) `review.summary.007` | confirmed | up to date | 1 | passed |
 | [Counts read in the singular for one](#reviewsummary008) `review.summary.008` | confirmed | up to date | 1 | passed |
 | [The map of a product has one definition](#reviewsummary009) `review.summary.009` | confirmed | up to date | 1 | passed |
@@ -100,7 +100,7 @@ Roles: Product owner.
 
 When a developer asks for it, the system SHALL ask the assistant to group the capabilities of a product into at most nine domains and to name the technical ones, SHALL write its answer for review without changing the specs, and SHALL apply it only when the developer accepts it.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -150,7 +150,7 @@ Proof: its tests passed on 2026-12-31.
 
 When a capability serves several products, the system SHALL read its domain against each product, and SHALL let a product place it in its own domain.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 **Scenario — A shared capability**
 - *GIVEN* a capability in a module shared by two products, each placing it in its own domain
@@ -261,4 +261,4 @@ Proof: its tests passed on 2026-12-31.
 ---
 
 <!-- sources: cap.review.summary, review.summary.001, review.summary.002, review.summary.003, review.summary.004, review.summary.005, review.summary.006, review.summary.007, review.summary.008, review.summary.009, review.summary.010 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

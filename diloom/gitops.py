@@ -83,7 +83,7 @@ def commit(root, paths, subject, author=None, trailers=(), body=''):
     import links
     beside = [links.file_of(p) for p in paths if os.path.basename(p) == 'spec.md']      # the links go with their spec
     paths = list(paths) + sorted({p for p in beside if p})
-    rels = [os.path.relpath(os.path.realpath(p), os.path.realpath(top)) for p in paths]
+    rels = [sl.relpath(os.path.realpath(p), os.path.realpath(top)) for p in paths]
     _git(top, 'add', '--', *rels)
     if not _git(top, 'diff', '--cached', '--quiet', '--', *rels, check=False).returncode:
         return 'nothing to commit'
@@ -127,7 +127,7 @@ def history(root, path, lines=None, element=None):
     top = toplevel(os.path.dirname(os.path.abspath(path))) or toplevel(root)
     if not top:
         return []
-    rel = os.path.relpath(os.path.realpath(path), os.path.realpath(top))
+    rel = sl.relpath(os.path.realpath(path), os.path.realpath(top))
     found = {}
     if lines:
         res = _git(top, 'log', '--format=' + FORMAT, '-L', '%d,%d:%s' % (lines[0], lines[1], rel),
@@ -238,7 +238,7 @@ def changes(root, commit, element, path):
     if not top:
         return []
     files = _git(top, 'show', '--name-only', '--format=', commit, check=False).stdout.split()
-    home = os.path.relpath(os.path.realpath(path), os.path.realpath(top))
+    home = sl.relpath(os.path.realpath(path), os.path.realpath(top))
     out = []
     for rel in files:
         if rel != home and '/validations/' not in '/' + rel:
@@ -272,10 +272,10 @@ def main(argv=None):
         for c in commits:
             c['changes'] = changes(project.spec_root, c['commit'], args.element, path)
     if args.json:
-        print(json.dumps({'element': args.element, 'path': os.path.relpath(path, project.spec_root),
+        print(json.dumps({'element': args.element, 'path': sl.relpath(path, project.spec_root),
                           'lines': lines, 'commits': commits}, indent=1, ensure_ascii=False))
         return 0
-    print('%s  (%s%s)' % (args.element, os.path.relpath(path, project.spec_root),
+    print('%s  (%s%s)' % (args.element, sl.relpath(path, project.spec_root),
                           ':%d-%d' % lines if lines else ''))
     if not commits:
         print('  no commit yet%s' % ('' if toplevel(project.spec_root) else ' (not a git repository)'))

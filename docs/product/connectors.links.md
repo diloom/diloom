@@ -16,7 +16,7 @@ Module `connectors` · capability `cap.connectors.links` · status draft
 | [Each part of a change goes where it belongs](#connectorslinks004) `connectors.links.004` | confirmed | up to date | 2 | passed |
 | [Candidates for a requirement not linked yet](#connectorslinks005) `connectors.links.005` | confirmed | up to date | 8 | passed |
 | [Proposed links wait for a person](#connectorslinks006) `connectors.links.006` | confirmed | up to date | 4 | passed |
-| [The assistant told to propose links after an archive](#connectorslinks007) `connectors.links.007` | confirmed | up to date | 2 | passed |
+| [The assistant told to propose links after an archive](#connectorslinks007) `connectors.links.007` | confirmed | up to date | 2 | anchored |
 
 ## The files of OpenSpec are left as they are
 <a id="connectorslinks001"></a>
@@ -231,7 +231,7 @@ Roles: Developer.
 
 When diloom is set up in a project on OpenSpec that gives no guidance to its assistant, the system SHALL add the guidance that makes the assistant propose the links after each archive.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -242,7 +242,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`complete_config`](../../diloom/init_project.py#L465-L493)
+- code [`complete_config`](../../diloom/init_project.py#L467-L494)
 - test [`TestWithOpenSpec.test_the_assistant_told_to_link_after_an_archive`](../../tests/test_links.py#L486-L495)
 - test [`TestInitOnOpenSpec.test_its_own_guidance_kept`](../../tests/test_init_estimate.py#L277-L281)
 
@@ -252,4 +252,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.links, connectors.links.001, connectors.links.002, connectors.links.003, connectors.links.004, connectors.links.005, connectors.links.006, connectors.links.007 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

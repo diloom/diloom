@@ -200,7 +200,7 @@ out({ shown, commands: vscodeLog.commands.map(c => [c[0], c[1]?.specRoot]) });
         csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page).group(1)
         nonce = re.search(r"script-src 'nonce-([^']+)';", csp).group(1)
         self.assertTrue(csp.startswith("default-src 'none'; style-src vscode-webview: 'unsafe-inline';"))
-        self.assertEqual(re.findall(r'<script[^>]*>', page), ['<script nonce="%s">' % nonce])
+        self.assertEqual(re.findall(r'(?i)<script[^>]*>', page), ['<script nonce="%s">' % nonce])
         self.assertIn('vscode.postMessage', page)
         again = self.run_sheet("sheet.show(SPEC, 'sales.orders.006'); await tick(); out(html());")
         self.assertNotIn(nonce, again)   # a nonce per render

@@ -150,7 +150,7 @@ def inventory(project):
                     'journeys': [j for j in journeys if j['product'] == prod['id']]})
     problems = []
     for j in journeys:
-        rel = os.path.relpath(j['path'], project.spec_root)
+        rel = sl.relpath(j['path'], project.spec_root)
         if j['role'] and j['role'] not in known_roles:
             problems.append('%s: role %s is not in roles.yml' % (rel, j['role']))
         for r in j['requirements']:
@@ -420,7 +420,7 @@ def _finish(project, answer, ctx, item, done):
     for e in refused:
         print('  REFUSED ' + e)
     for path in written:
-        print('written %s' % os.path.relpath(path, project.spec_root))
+        print('written %s' % sl.relpath(path, project.spec_root))
     if refused:
         print('%d journey(s) refused: fix them in %s, then: diloom journeys draft %s --collect '
               '(the journeys written are kept)' % (

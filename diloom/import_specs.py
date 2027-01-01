@@ -175,7 +175,7 @@ def convert(text, unit, cap):
 
 def _shown(path, root):
     """A path relative to the spec root when inside it, else absolute."""
-    rel = os.path.relpath(path, root)
+    rel = sl.relpath(path, root)
     return path if rel.startswith('..') else rel
 
 
@@ -219,7 +219,7 @@ def run(project, source, unit, write=False, move=False, force=False):
         else:
             state = 'to overwrite' if exists else 'to write'
         result['capabilities'].append(dict(info, capability='cap.%s.%s' % (unit, cap), source=rel,
-                                           target=os.path.relpath(target, root), state=state))
+                                           target=sl.relpath(target, root), state=state))
     return result
 
 

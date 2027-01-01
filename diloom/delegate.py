@@ -64,13 +64,13 @@ def write_request(project, step, rid, text, ext, task):
     header = ('<!-- diloom request · step %s · task %s -->\n'
               'Answer this request and write ONLY the answer (%s, no prose, no fences) to:\n'
               '`%s`\n\n---\n\n' % (step, task, 'YAML' if ext == 'yml' else 'JSON',
-                                    os.path.relpath(ans, project.spec_root)))
+                                    sl.relpath(ans, project.spec_root)))
     body = sl.redact(text)
     with open(req, 'w', encoding='utf-8') as fh:
         fh.write(header + body)
     _log(step, rid, task, 'request', len(header) + len(body))
-    return {'id': rid, 'step': step, 'request': os.path.relpath(req, project.spec_root),
-            'answer': os.path.relpath(ans, project.spec_root), 'task': task}
+    return {'id': rid, 'step': step, 'request': sl.relpath(req, project.spec_root),
+            'answer': sl.relpath(ans, project.spec_root), 'task': task}
 
 
 def register(project, step, items, collect, note=''):

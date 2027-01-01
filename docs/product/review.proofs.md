@@ -19,7 +19,7 @@ Module `review` · capability `cap.review.proofs` · status draft
 | [The weakest proved requirements are listed](#reviewproofs007) `review.proofs.007` | confirmed | up to date | 1 | passed |
 | [A product measures how strongly its requirements are proved](#reviewproofs008) `review.proofs.008` | confirmed | up to date | 1 | passed |
 | [How a requirement is proved is said where it is read](#reviewproofs009) `review.proofs.009` | confirmed | up to date | 2 | passed |
-| [An agent asks what to test first](#reviewproofs010) `review.proofs.010` | confirmed | up to date | 1 | passed |
+| [An agent asks what to test first](#reviewproofs010) `review.proofs.010` | confirmed | up to date | 1 | anchored |
 | [The requirements without a negative case are listed](#reviewproofs011) `review.proofs.011` | confirmed | up to date | 1 | passed |
 
 ## The fingerprint of the code of a requirement
@@ -261,7 +261,7 @@ Roles: Product owner, Developer.
 
 The system SHALL answer an agent asking for the requirements proved the least with those under a level it gives (tested by default), weakest first, each with its level, how it is proved, its statement and its code, at most a number it may give, with the count of requirements at each level, for the whole project or one capability; and SHALL give the level of each requirement a file implements.
 
-Proof: its tests passed on 2026-12-31.
+Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
 Roles: Developer.
 
@@ -311,4 +311,4 @@ Roles: Product owner, Developer.
 ---
 
 <!-- sources: cap.review.proofs, review.proofs.001, review.proofs.002, review.proofs.003, review.proofs.004, review.proofs.005, review.proofs.006, review.proofs.007, review.proofs.008, review.proofs.009, review.proofs.010, review.proofs.011 -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

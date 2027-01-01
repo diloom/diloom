@@ -374,24 +374,24 @@ def check_spec(repo, spec_path, index):
             errors.append('missing section %s' % heading)
     fm_text = sl.split_front_matter(text)[0]
     if not fm_text:
-        warnings.append('%s: no front matter' % os.path.relpath(spec_path, repo))
+        warnings.append('%s: no front matter' % sl.relpath(spec_path, repo))
     else:
         try:
             fm = sl.load_yaml(fm_text) or {}
             if not isinstance(fm, dict) or not fm.get('id'):
-                errors.append('%s: front matter has no id' % os.path.relpath(spec_path, repo))
+                errors.append('%s: front matter has no id' % sl.relpath(spec_path, repo))
             scope = fm.get('scope') or {} if isinstance(fm, dict) else {}
             for side in ('in', 'out'):
                 for item in (scope.get(side) or []) if isinstance(scope, dict) else []:
                     if not isinstance(item, str):
                         errors.append('%s: scope.%s item %r is not text; quote it '
                                       '(a "key: value" item is read as a mapping)' % (
-                                          os.path.relpath(spec_path, repo), side, item))
+                                          sl.relpath(spec_path, repo), side, item))
         except ImportError:
             pass  # PyYAML absent: build_graph will validate
         except Exception as exc:  # yaml.YAMLError, without importing yaml here
             errors.append('%s: invalid YAML front matter (%s); quote values '
-                          'that contain ": "' % (os.path.relpath(spec_path, repo),
+                          'that contain ": "' % (sl.relpath(spec_path, repo),
                                                  str(exc).split('\n')[0]))
     reqs = sl.parse_spec(spec_path)
     seen = set()
@@ -404,10 +404,10 @@ def check_spec(repo, spec_path, index):
                 params = {str(p['id']): p for p in (sl.load_yaml(fh.read()) or [])
                           if isinstance(p, dict) and p.get('id')}
         except Exception as exc:  # yaml.YAMLError
-            errors.append('%s: invalid YAML (%s)' % (os.path.relpath(params_path, repo),
+            errors.append('%s: invalid YAML (%s)' % (sl.relpath(params_path, repo),
                                                      str(exc).split('\n')[0]))
     for req in reqs:
-        where = '%s:%d' % (os.path.relpath(spec_path, repo), req['start'])
+        where = '%s:%d' % (sl.relpath(spec_path, repo), req['start'])
         if not req['id'] and (kept or not fm_text):
             warnings.append('%s "%s" is not linked to the code: diloom link' % (where, req['title']))
             continue
@@ -420,7 +420,7 @@ def check_spec(repo, spec_path, index):
             errors.append('%s duplicate id %s' % (where, req['id']))
         seen.add(req['id'])
         if req['status'] not in sl.STATUSES:
-            errors.append('%s:%s %s: %s' % (os.path.relpath(spec_path, repo), req.get('id_line', req['start']),
+            errors.append('%s:%s %s: %s' % (sl.relpath(spec_path, repo), req.get('id_line', req['start']),
                                              req['id'], sl.status_problem(req)))
         proposed = req['status'] == sl.PROPOSED
         if not req['scenarios']:
@@ -474,7 +474,7 @@ def cmd_check(args):
     for spec in specs:
         reqs, errors, warnings = check_spec(args.repo, spec, index)
         print('%s: %d requirements, %d errors, %d warnings' % (
-            os.path.relpath(spec, args.repo), len(reqs), len(errors), len(warnings)))
+            sl.relpath(spec, args.repo), len(reqs), len(errors), len(warnings)))
         for msg in errors:
             print('  ERROR ' + msg)
         for msg in warnings:

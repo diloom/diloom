@@ -35,4 +35,4 @@ Access needed: the specs repository (or the application), the spec site.
 ---
 
 <!-- sources: role.product-owner, journey.organise-products, journey.start-a-journey -->
-_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 9db91cb0b357, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

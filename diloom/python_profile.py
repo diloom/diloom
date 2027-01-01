@@ -74,7 +74,7 @@ def detect(code_root):
     """True when the code holds Python modules (profiles.python.001): asked once no
     other profile recognised its framework, so a plain Python project is not refused."""
     for dirpath, _dirs, files in _walk(code_root, depth=4):
-        rel = os.path.relpath(dirpath, code_root).replace(os.sep, '/')
+        rel = sl.relpath(dirpath, code_root)
         if rel != '.' and rel.split('/')[0] in LEFT_OUT:
             continue
         if any(f.endswith('.py') for f in files):
@@ -130,7 +130,7 @@ def propose_units(code_root):
                 unit = next((u for u in units if f in ('test_%s.py' % u, '%s_test.py' % u)
                              or f.startswith('test_%s_' % u) and f.endswith('.py')), None)
                 if unit:
-                    units[unit].append(os.path.relpath(os.path.join(dirpath, f), code_root).replace(os.sep, '/'))
+                    units[unit].append(sl.relpath(os.path.join(dirpath, f), code_root))
     if tests and units:                 # the longest prefix wins: a test named after a unit stays there
         units[next(iter(units))] += tests
     return units, sizes

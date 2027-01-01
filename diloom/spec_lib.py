@@ -50,6 +50,11 @@ ODOO_SPECIAL_METHODS = {'create', 'write', 'unlink', 'copy', 'default_get',
                         'name_get', '_compute_display_name'}
 
 
+def relpath(path, start=os.curdir):
+    """`path` from `start`, always with slashes: specs, units and git write paths this way, and Windows does not."""
+    return os.path.relpath(path, start).replace(os.sep, '/')
+
+
 @dataclass
 class Symbol:
     key: str          # "<repo path>::<name>"
@@ -861,7 +866,7 @@ class Project:
                 continue
             for dirpath, _dirs, files in os.walk(base):
                 for name in files:
-                    rel = os.path.relpath(os.path.join(dirpath, name), self.code_root)
+                    rel = relpath(os.path.join(dirpath, name), self.code_root)
                     if self.profile == 'odoo' and (not odoo_js_kept(rel) if name.endswith('.js')
                                                    else any(p in '/' + rel for p in SKIP_PARTS)):
                         continue
@@ -1371,6 +1376,8 @@ def ask_text(system, user, label='', json_mode=False, task=None):
     user = redact(user)  # code excerpts may carry hard-coded credentials
     conf = llm_config(task)
     if conf['provider'] == 'cmd' and conf['cmd']:
+        # a command of the person, from their environment only
+        # nosemgrep: subprocess-shell-true
         res = subprocess.run(conf['cmd'], shell=True, capture_output=True,
                              text=True, input=system + '\n\n' + user,
                              timeout=conf['timeout'] * 3)

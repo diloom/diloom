@@ -3,7 +3,9 @@ without a model."""
 import os
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'diloom'))
 import declared  # noqa: E402
@@ -234,6 +236,16 @@ class Offer(models.Model):
         self.assertEqual(self.run_once(overwrite=True), (2, 'spec.md'))
         self.assertFalse(os.path.exists(os.path.join(self.root, 'openspec', 'specs', 'm', 'declared',
                                                      'spec.extracted.md')))
+
+
+class TestHostileCode(unittest.TestCase):
+    def test_a_schedule_that_never_ends(self):
+        """A file written to block the reading: each more call doubled the time."""
+        code = "Schedule::job()->0(" + ")->0(" * 2000
+        started = time.time()
+        with mock.patch.object(declared, '_source', return_value=code):
+            self.assertEqual(declared._schedule_facts(None, 'routes', 'routes/console.php', lambda *a: None), [])
+        self.assertLess(time.time() - started, 5)
 
 
 if __name__ == '__main__':

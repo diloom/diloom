@@ -16,7 +16,9 @@ import urllib.parse
 import vscode_ts
 
 DILOOM = r'''#!/bin/sh
-{ for a in "$@"; do printf '<%%s>' "$a"; done; echo; } >> "%(root)s/calls"
+# written at once: two commands may run together
+line=$(for a in "$@"; do printf '<%%s>' "$a"; done)
+printf '%%s\n' "$line" >> "%(root)s/calls"
 spec=; prev=
 for a in "$@"; do [ "$prev" = --spec-root ] && spec="$a"; prev="$a"; done
 case "$1" in

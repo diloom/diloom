@@ -159,7 +159,7 @@ def applications(top):
     import init_project
     out = []
     for dirpath, dirs, files in os.walk(top):
-        rel = os.path.relpath(dirpath, top).replace(os.sep, '/')
+        rel = sl.relpath(dirpath, top)
         rel = '' if rel == '.' else rel
         dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
         if rel.count('/') >= 3:
@@ -186,7 +186,7 @@ def _files(root):
     for dirpath, dirs, files in os.walk(root):
         dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
         for name in sorted(files):
-            yield os.path.relpath(os.path.join(dirpath, name), root).replace(os.sep, '/')
+            yield sl.relpath(os.path.join(dirpath, name), root)
 
 
 def _text(root, rel):

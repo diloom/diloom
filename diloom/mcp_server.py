@@ -119,7 +119,7 @@ class SpecReader:
     def file(self, path):
         view = self.load()
         if os.path.isabs(path):
-            path = os.path.relpath(path, self.project.code_root)
+            path = sl.relpath(path, self.project.code_root)
         path = os.path.normpath(path).replace(os.sep, '/')
         index = view.graph.get('index', {})
         found = {}

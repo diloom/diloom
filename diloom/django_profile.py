@@ -133,7 +133,7 @@ def former_answer(project, item):
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         stem, e = os.path.splitext(name)
         if e == ext and stem != item['id'] and cap_key(stem) == item['id']:
-            former = dict(item, answer=os.path.relpath(os.path.join(folder, name), project.spec_root))
+            former = dict(item, answer=sl.relpath(os.path.join(folder, name), project.spec_root))
             if delegate.answered(project, former):
                 return former
     return None
@@ -229,11 +229,11 @@ def _apps(code_root):
     def find(marker):
         found = []
         for dirpath, dirs, files in _walk(code_root):
-            if _load_test(os.path.relpath(dirpath, code_root)):
+            if _load_test(sl.relpath(dirpath, code_root)):
                 dirs[:] = []
                 continue
             if marker in files and '__init__.py' in files and not _project_package(dirpath, files):
-                found.append(os.path.relpath(dirpath, code_root).replace(os.sep, '/'))
+                found.append(sl.relpath(dirpath, code_root))
                 dirs[:] = []            # an app's sub-packages are the app's
         return found
     return find('apps.py') or find('models.py')
@@ -245,7 +245,7 @@ def _front_roots(code_root):
     framework (or a `start` script running node); load tests left out."""
     fronts, e2e, servers = [], [], []
     for dirpath, dirs, files in _walk(code_root):
-        rel = os.path.relpath(dirpath, code_root).replace(os.sep, '/')
+        rel = sl.relpath(dirpath, code_root)
         if _load_test(rel):
             dirs[:] = []
             continue
@@ -289,7 +289,7 @@ def propose_units(code_root):
                 paths.append(other)
         units[name] = paths
         sizes[name] = sum(1 for p in paths for d, _ds, fs in _walk(os.path.join(code_root, p)) for f in fs
-                          if f.endswith('.py') and not skipped(os.path.relpath(os.path.join(d, f), code_root)))
+                          if f.endswith('.py') and not skipped(sl.relpath(os.path.join(d, f), code_root)))
     fronts, e2e, servers = _front_roots(code_root)
     names = []
     for rel in fronts + servers:
@@ -317,7 +317,7 @@ def propose_roles(code_root):
     found, staff = collections.Counter(), False
     for dirpath, _dirs, files in _walk(code_root):
         for f in files:
-            rel = os.path.relpath(os.path.join(dirpath, f), code_root)
+            rel = sl.relpath(os.path.join(dirpath, f), code_root)
             if not f.endswith('.py') or is_test(rel):
                 continue
             text = _read(os.path.join(dirpath, f))
@@ -601,7 +601,7 @@ class _Code:
                 if name.endswith('.py'):
                     full = os.path.join(dirpath, name)
                     try:
-                        self.trees[os.path.relpath(full, root).replace(os.sep, '/')] = _plain(sl.parse_module(_read(full)))
+                        self.trees[sl.relpath(full, root)] = _plain(sl.parse_module(_read(full)))
                     except (SyntaxError, ValueError):
                         pass
         self.classes, self.functions = collections.defaultdict(list), collections.defaultdict(list)
@@ -1824,8 +1824,8 @@ def main_fold(argv=None):
     for old, new in ids.items():
         print('%s -> %s' % (old, new))
     for path in changed:
-        print('%s: changed' % os.path.relpath(path, project.spec_root))
+        print('%s: changed' % sl.relpath(path, project.spec_root))
     for path in removed:
-        print('%s: removed' % os.path.relpath(path, project.spec_root))
+        print('%s: removed' % sl.relpath(path, project.spec_root))
     print('then: diloom graph')
     return 0

@@ -133,7 +133,7 @@ def check(project, reqs_of_product):
     product id to the set of its requirement ids."""
     problems = []
     for pid, entries in load(project).items():
-        rel = os.path.relpath(path_of(project, pid), project.spec_root)
+        rel = sl.relpath(path_of(project, pid), project.spec_root)
         if pid not in reqs_of_product:
             problems.append('%s: %s is not a product' % (rel, pid))
             continue
@@ -196,7 +196,7 @@ def main(argv=None):
         author = gitops.parse_author(args.author) if args.author else gitops.default_author(project.spec_root)
     by = args.by or (author[0] if author else None)
     path = set_status(project, prod['id'], args.requirements, args.status, by, args.note)
-    print('%s: %s %s' % (os.path.relpath(path, project.spec_root), ', '.join(args.requirements), args.status))
+    print('%s: %s %s' % (sl.relpath(path, project.spec_root), ', '.join(args.requirements), args.status))
     if args.commit:
         import gitops
         subject = '%s %s for %s' % (', '.join(args.requirements), args.status.replace('_', ' '),

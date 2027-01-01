@@ -5,4 +5,4 @@
 ---
 
 <!-- sources: product.diloom -->
-_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

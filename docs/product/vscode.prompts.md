@@ -225,4 +225,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.prompts, vscode.prompts.001, vscode.prompts.002, vscode.prompts.003, vscode.prompts.004, vscode.prompts.005, vscode.prompts.006, vscode.prompts.007, vscode.prompts.008 -->
-_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

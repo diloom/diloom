@@ -498,6 +498,7 @@ done({ messages: L.messages, shown: L.shown, terminals: L.terminals.length });
     EXTRACT = """
 await vscode.commands.executeCommand('diloom.extractUnit'); await tick();
 await until(() => !L.terminals.length || L.messages.length > 1 || L.clipboard.length); await tick();
+await until(() => L.panels.every(p => /shop\\.a\\.\\d+/.test(p.webview.html)));      // the sheet is written after its panel opens
 done({ dialogs: L.dialogs, terms: L.terminals.map(t => [t.name, t.shellArgs[1], t.env ?? null]),
   clipboard: L.clipboard, messages: L.messages, panels: L.panels.map(p => /shop\\.a\\.\\d+/.exec(p.webview.html)?.[0] ?? p.title), commands: L.commands.map(c => c[0]) });
 """

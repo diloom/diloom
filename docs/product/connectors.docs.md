@@ -188,4 +188,4 @@ Roles: Product owner.
 ---
 
 <!-- sources: cap.connectors.docs, connectors.docs.001, connectors.docs.002, connectors.docs.003, connectors.docs.004, connectors.docs.005, connectors.docs.006, connectors.docs.007 -->
-_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

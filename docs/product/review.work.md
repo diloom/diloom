@@ -305,4 +305,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009 -->
-_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

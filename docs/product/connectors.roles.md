@@ -264,4 +264,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.roles, connectors.roles.001, connectors.roles.002, connectors.roles.003, connectors.roles.004, connectors.roles.005, connectors.roles.006, connectors.roles.007, connectors.roles.008, connectors.roles.009 -->
-_Generated from the specification graph (version df5d6453876d, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 2e1585715321, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._

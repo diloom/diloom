@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "df5d6453876d",
+ "version": "2e1585715321",
  "source_date": "2027-01-01",
  "nodes": [
   {
@@ -33153,8 +33153,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    571,
-    594
+    572,
+    595
    ]
   },
   {
@@ -33198,8 +33198,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    505,
-    548
+    506,
+    549
    ]
   },
   {
@@ -33273,8 +33273,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    596,
-    645
+    597,
+    646
    ]
   },
   {
@@ -33318,8 +33318,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    550,
-    569
+    551,
+    570
    ]
   },
   {
@@ -33393,8 +33393,8 @@
    "module": "vscode",
    "resolved": true,
    "lines": [
-    663,
-    675
+    664,
+    676
    ]
   },
   {

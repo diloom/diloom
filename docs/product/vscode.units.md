@@ -185,7 +185,7 @@ Roles: Developer, Product owner.
 
 `vscode.units.007` · assumed · up to date · Node display
 
-The system SHALL label a product node with its title, "<n> unit(s)", "· <k> extracted" when some are extracted and "· vision to write" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the "No product" group is collapsed with a question icon and a tooltip asking to move its units to a product.
+The system SHALL label a product node with its title, "&lt;n> unit(s)", "· &lt;k> extracted" when some are extracted and "· vision to write" when it has no vision (yellow package icon), expanded by default, opening the product page on click; the "No product" group is collapsed with a question icon and a tooltip asking to move its units to a product.
 
 Proof: code anchored, no test.
 
@@ -214,7 +214,7 @@ Roles: Product owner.
 
 `vscode.units.008` · confirmed · up to date · Node display
 
-The system SHALL label a unit with its name and either "<n> requirement(s)", plus "· <s> to review" when some are suspect (green pass icon, context unit-done), "to split, then extract" when it is too big for one pass (yellow warning, unit-split) or "to extract · ~<tokens> tokens" (outline circle, unit-todo); its tooltip gives files, lines, symbols and tests, the tokens an extraction from the editor takes (connectors.init.005), a split hint above 2,000 symbols and a warning that requirements will be "assumed" when the unit has no tests.
+The system SHALL label a unit with its name and either "&lt;n> requirement(s)", plus "· &lt;s> to review" when some are suspect (green pass icon, context unit-done), "to split, then extract" when it is too big for one pass (yellow warning, unit-split) or "to extract · ~&lt;tokens> tokens" (outline circle, unit-todo); its tooltip gives files, lines, symbols and tests, the tokens an extraction from the editor takes (connectors.init.005), a split hint above 2,000 symbols and a warning that requirements will be "assumed" when the unit has no tests.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -245,7 +245,7 @@ Roles: Developer.
 
 `vscode.units.009` · confirmed · up to date · Node display
 
-The system SHALL format counts of at least one million as "<x.y>M", of at least one thousand as rounded "<n>k", and smaller counts as is.
+The system SHALL format counts of at least one million as "&lt;x.y>M", of at least one thousand as rounded "&lt;n>k", and smaller counts as is.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -322,4 +322,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.units, vscode.units.001, vscode.units.002, vscode.units.003, vscode.units.004, vscode.units.005, vscode.units.006, vscode.units.007, vscode.units.008, vscode.units.009, vscode.units.010, vscode.units.011 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

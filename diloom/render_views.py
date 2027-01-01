@@ -157,6 +157,13 @@ class Narrative:
 # Pages
 # ---------------------------------------------------------------------------
 
+def md(text):
+    """Text of the specs, for a Markdown page: outside code, "<" is written so that it never opens an HTML tag.
+    A statement that says "<s> to review" would else strike through the rest of the page."""
+    parts = re.split(r'(`[^`]*`)', str(text or ''))
+    return ''.join(part if i % 2 else part.replace('<', '&lt;') for i, part in enumerate(parts))
+
+
 def footer(graph, sources):
     return ['', '---', '',
             '<!-- sources: %s -->' % ', '.join(sources),
@@ -230,10 +237,10 @@ def render_index(view):
     out = ['# Products', '']
     for p in products:
         caps, journeys, roles = product_scope(view, p)
-        first = ' '.join((p.get('vision') or '').split()).split('. ')[0].rstrip('.')
+        first = md(' '.join((p.get('vision') or '').split()).split('. ')[0].rstrip('.'))
         out.append('- **[%s](overview/%s.md)** — %s. %d capabilities, %d journeys, '
                    '%d roles. %s <!-- %s -->' % (
-                       p['title'], safe_name(p['id']), first, len(caps), len(journeys),
+                       md(p['title']), safe_name(p['id']), first, len(caps), len(journeys),
                        len(roles), summary.index_link(safe_name(p['id'])), p['id']))
     out += footer(graph, [p['id'] for p in products])
     return out
@@ -273,16 +280,16 @@ def render_overview(view, narrative, product):
 
     answer = narrative.ask('overview:%s' % product['id'], SYSTEM_OVERVIEW, payload,
                            validate)
-    out = ['# %s' % product['title'], '']
+    out = ['# %s' % md(product['title']), '']
     if answer:
         for p in answer['paragraphs']:
-            out += ['<!-- sources: %s -->' % ', '.join(p['sources']), p['text'], '']
+            out += ['<!-- sources: %s -->' % ', '.join(p['sources']), md(p['text']), '']
     else:
         out += ['<!-- sources: %s -->' % product['id'],
-                product.get('vision') or '', '']
+                md(product.get('vision')), '']
     out += ['## What the product does', '']
     for c in sorted(caps, key=lambda c: c['title']):
-        out.append('- **%s** — %s <!-- %s -->' % (c['title'], c.get('description', ''),
+        out.append('- **%s** — %s <!-- %s -->' % (md(c['title']), md(c.get('description')),
                                                    c['id']))
     if product.get('proof_levels'):     # review.proofs.009
         import proofs
@@ -291,9 +298,9 @@ def render_overview(view, narrative, product):
     for r in roles:
         jt = [view.title(e['from']) for e in view.inc.get(r['id'], [])
               if e['type'] == 'performed_by']
-        line = '- **%s** — %s' % (r['title'], r.get('description', ''))
+        line = '- **%s** — %s' % (md(r['title']), md(r.get('description')))
         if jt:
-            line += ' Journeys: %s.' % ', '.join(sorted(jt))
+            line += ' Journeys: %s.' % md(', '.join(sorted(jt)))
         out.append(line + ' <!-- %s -->' % r['id'])
     out += footer(graph, [product['id']] + [c['id'] for c in caps])
     return out
@@ -303,23 +310,23 @@ def render_guide(view, role, rules):
     graph = view.graph
     journeys = sorted((e['from'] for e in view.inc.get(role['id'], [])
                        if e['type'] == 'performed_by'), key=view.title)
-    out = ['# Guide — %s' % role['title'], '', role.get('description', ''), '']
+    out = ['# Guide — %s' % md(role['title']), '', md(role.get('description')), '']
     if role.get('access'):
-        out += ['Access needed: %s.' % role['access'], '']
+        out += ['Access needed: %s.' % md(role['access']), '']
     if not journeys:
         out += ['_No journey is described for this role._']
     for jid in journeys:
         j = view.nodes[jid]
-        out += ['## %s' % j['title'], '<!-- %s -->' % jid, '',
-                '**Goal.** %s' % j.get('goal', ''), '']
+        out += ['## %s' % md(j['title']), '<!-- %s -->' % jid, '',
+                '**Goal.** %s' % md(j.get('goal')), '']
         for n, step in enumerate(j['steps'], start=1):
-            out.append('%d. %s' % (n, step['text']))
+            out.append('%d. %s' % (n, md(step['text'])))
             seen = []
             for rid in step['requirements']:
                 text = rules.get(rid)
                 if text and text not in seen:
                     seen.append(text)
-                    out.append('   - %s <!-- %s -->' % (text, rid))
+                    out.append('   - %s <!-- %s -->' % (md(text), rid))
         out.append('')
     out += footer(graph, [role['id']] + journeys)
     return out
@@ -329,13 +336,13 @@ def render_capability(view, cap):
     graph = view.graph
     reqs = [e['to'] for e in view.out.get(cap['id'], []) if e['type'] == 'contains']
     scope = cap.get('scope') or {}
-    out = ['# %s' % cap['title'], '', cap.get('description', ''), '',
+    out = ['# %s' % md(cap['title']), '', md(cap.get('description')), '',
            'Module `%s` · capability `%s` · status %s' % (
                cap.get('module'), cap['id'], cap.get('status', '?')), '']
     if scope.get('in'):
-        out += ['**In scope:** ' + '; '.join(map(str, scope['in'])) + '.', '']
+        out += ['**In scope:** ' + md('; '.join(map(str, scope['in']))) + '.', '']
     if scope.get('out'):
-        out += ['**Out of scope:** ' + '; '.join(map(str, scope['out'])) + '.', '']
+        out += ['**Out of scope:** ' + md('; '.join(map(str, scope['out']))) + '.', '']
     # The pages of docs/ may be read outside the team: they leave out the
     # suspects a published site leaves out, and say how many (review.suspects.007).
     shown = {rid: review.publishable(view.nodes[rid]) for rid in reqs}
@@ -348,42 +355,42 @@ def render_capability(view, cap):
             1 for s in view.out.get(rid, []) if s['type'] == 'has_scenario'
             for e in view.inc.get(s['to'], []) if e['type'] == 'verifies')
         out.append('| [%s](#%s) `%s` | %s | %s | %d | %s |' % (
-            r['title'], rid.replace('.', ''), rid, r.get('status') or '—', r['conformance'], n_tests,
+            md(r['title']), rid.replace('.', ''), rid, r.get('status') or '—', r['conformance'], n_tests,
             r.get('proof_level') or '—'))
     out.append('')
     for rid in reqs:
         r = shown[rid]
-        out += ['## %s' % r['title'], '<a id="%s"></a>' % rid.replace('.', ''), '',
+        out += ['## %s' % md(r['title']), '<a id="%s"></a>' % rid.replace('.', ''), '',
                 '`%s` · %s · %s · %s' % (rid, r.get('status') or '—', r['conformance'],
                                          r.get('feature', '')), '',
-                r.get('statement_filled') or r.get('statement', ''), '']
+                md(r.get('statement_filled') or r.get('statement')), '']
         if r.get('proof_level'):
             out += ['Proof: %s.' % proofs.says(r), '']
         by_product = r.get('statement_by_product') or {}
         if len(by_product) > 1:
-            out += ['- %s: %s' % (view.title(p), s) for p, s in sorted(by_product.items())] + ['']
+            out += ['- %s: %s' % (md(view.title(p)), md(s)) for p, s in sorted(by_product.items())] + ['']
         for p, reason in sorted((r.get('not_applicable') or {}).items()):
-            out += ['> ⊘ **Not applicable in %s:** %s' % (view.title(p), reason), '']
+            out += ['> ⊘ **Not applicable in %s:** %s' % (md(view.title(p)), md(reason)), '']
         for c in r.get('contradiction', []):
-            out += ['> ⛔ **Contradiction:** %s' % c, '']
+            out += ['> ⛔ **Contradiction:** %s' % md(c), '']
         triage = r.get('suspect_triage') or []
         for i, s in enumerate(r.get('suspect', [])):
-            out += ['> ⚠️ **Suspect behaviour:** %s%s' % (s, review.mark(triage[i] if i < len(triage) else {})), '']
+            out += ['> ⚠️ **Suspect behaviour:** %s%s' % (md(s), review.mark(triage[i] if i < len(triage) else {})), '']
         out += review.withheld_quote(r.get('suspect_withheld', 0))
         journeys = sorted({e['from'] for e in view.inc.get(rid, [])
                            if e['type'] == 'encounters'}, key=view.title)
         if journeys:
-            out += ['Journeys: ' + ', '.join(view.title(j) for j in journeys) + '.', '']
+            out += ['Journeys: ' + md(', '.join(view.title(j) for j in journeys)) + '.', '']
         roles = [e['to'] for e in view.out.get(rid, []) if e['type'] == 'concerns']
         if roles:
-            out += ['Roles: ' + ', '.join(view.title(x) for x in roles) + '.', '']
+            out += ['Roles: ' + md(', '.join(view.title(x) for x in roles)) + '.', '']
         for e in view.out.get(rid, []):
             if e['type'] != 'has_scenario':
                 continue
             sc = view.nodes[e['to']]
-            out.append('**Scenario — %s**' % sc['title'])
+            out.append('**Scenario — %s**' % md(sc['title']))
             for step in sc.get('steps', []):
-                out.append('- *%s* %s' % (step['keyword'], step['text']))
+                out.append('- *%s* %s' % (step['keyword'], md(step['text'])))
             out.append('')
         links = []
         for e in view.inc.get(rid, []):

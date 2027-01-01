@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/logo.css';
+import Logo from '../components/Logo.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>This page has drifted: diloom</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ff5a1f" />
+  </head>
+  <body>
+    <main data-state="ko">
+      <Logo tile={false} />
+      <div>
+        <h1>This page has drifted</h1>
+        <p>A link still says it is here, and it is not. That is what diloom is for, on code.</p>
+        <p><a href="/">Home</a> <a href="/docs/">Documentation</a> <a href="https://github.com/diloom/diloom/issues">Tell us which link</a></p>
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  body { margin: 0; background: #ff5a1f; color: #0a0a0a; font: 19px/1.5 'Schibsted Grotesk Variable', system-ui, sans-serif; }
+  main { min-height: 100svh; box-sizing: border-box; padding: 48px clamp(20px, 7vw, 110px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(32px, 7vw, 110px); }
+  main :global(.logo) { width: min(62vw, 380px); --mark: #0a0a0a; --node: #0a0a0a; --tile: #ff5a1f; }
+  main > div { flex: 1 1 320px; min-width: 0; }
+  h1 { margin: 0; font-size: clamp(42px, 7vw, 88px); font-weight: 780; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+  p { max-width: 44ch; margin: 22px 0 0; }
+  a { display: inline-block; margin-right: 20px; padding-block: 8px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    main :global(.l-badge) { animation: fall 1s .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+    @keyframes fall { from { rotate: -100deg; translate: 0 -30px; } }
+  }
+</style>

@@ -245,4 +245,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

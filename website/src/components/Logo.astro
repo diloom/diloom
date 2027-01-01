@@ -1,0 +1,24 @@
+---
+// The logo, its parts apart so that they move: braces (the code), graph (the links), badge (the check).
+// data-state="ko" on it, or on a parent, cuts a link and turns the check into a cross.
+interface Props { tile?: boolean; class?: string }
+const { tile = true, class: name } = Astro.props;
+---
+<svg class:list={['logo', name]} viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+  {tile && <rect class="l-tile" width="128" height="128" rx="28" />}
+  <g class="l-code">
+    <path class="l-brace l-left" pathLength="1" d="M 40 14 C 30 14 35 33 24 36 C 35 39 30 58 40 58" />
+    <path class="l-brace l-right" pathLength="1" d="M 88 14 C 98 14 93 33 104 36 C 93 39 98 58 88 58" />
+  </g>
+  <g class="l-graph">
+    <line class="l-link" pathLength="1" x1="64" y1="36" x2="40" y2="93" />
+    <line class="l-link l-cut" pathLength="1" x1="64" y1="36" x2="89" y2="93" />
+    <line class="l-link" pathLength="1" x1="40" y1="93" x2="89" y2="93" />
+    <circle class="l-node" cx="64" cy="36" r="10" /><circle class="l-node" cx="40" cy="93" r="10" />
+  </g>
+  <g class="l-badge">
+    <circle cx="89" cy="93" r="25" />
+    <path class="l-check" pathLength="1" d="M77.2 93 l8.3 9.7 l16.7 -18.1" />
+    <path class="l-cross" pathLength="1" d="M80 84 l18 18 M98 84 l-18 18" />
+  </g>
+</svg>

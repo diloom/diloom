@@ -205,7 +205,7 @@ Roles: Developer, Product owner.
 
 `vscode.panel.006` · confirmed · up to date · Navigation
 
-The system SHALL when the requirement is opened from a code artifact implementing several requirements, show "<symbol> implements N requirements" with one tab per requirement coloured by status (red contradictory, yellow suspect, green confirmed, grey otherwise), and keep that context when switching to a sibling but drop it for a requirement outside the artifact.
+The system SHALL when the requirement is opened from a code artifact implementing several requirements, show "&lt;symbol> implements N requirements" with one tab per requirement coloured by status (red contradictory, yellow suspect, green confirmed, grey otherwise), and keep that context when switching to a sibling but drop it for a requirement outside the artifact.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -268,7 +268,7 @@ Roles: Developer.
 
 `vscode.panel.008` · assumed · up to date · Panel actions
 
-The system SHALL copy the requirement id to the clipboard when Copy id is clicked and show "Copied <id>" in the status bar for 2 seconds.
+The system SHALL copy the requirement id to the clipboard when Copy id is clicked and show "Copied &lt;id>" in the status bar for 2 seconds.
 
 Proof: code anchored, no test.
 
@@ -355,14 +355,14 @@ Roles: Developer.
 
 `vscode.panel.011` · confirmed · up to date · Safe webview HTML
 
-The system SHALL HTML-escape every graph value (&, <, >, ") before inserting it, allow only backtick code and **bold** markup, and serve the page under a CSP that forbids everything but the webview styles and the single nonce-tagged script that relays clicks as messages.
+The system SHALL HTML-escape every graph value (&, &lt;, >, ") before inserting it, allow only backtick code and **bold** markup, and serve the page under a CSP that forbids everything but the webview styles and the single nonce-tagged script that relays clicks as messages.
 
 Proof: its tests passed on 2026-12-31.
 
 Roles: System.
 
 **Scenario — markup in statement**
-- *GIVEN* a statement contains <script>
+- *GIVEN* a statement contains &lt;script>
 - *WHEN* the sheet is shown
 - *THEN* the text is displayed escaped and not executed
 
@@ -412,4 +412,4 @@ Journeys: Find a requirement and go to its code.
 ---
 
 <!-- sources: cap.vscode.panel, vscode.panel.001, vscode.panel.002, vscode.panel.003, vscode.panel.004, vscode.panel.005, vscode.panel.006, vscode.panel.007, vscode.panel.008, vscode.panel.009, vscode.panel.010, vscode.panel.011, vscode.panel.012 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

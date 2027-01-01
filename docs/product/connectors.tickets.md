@@ -382,4 +382,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.connectors.tickets, connectors.tickets.001, connectors.tickets.002, connectors.tickets.003, connectors.tickets.004, connectors.tickets.005, connectors.tickets.006, connectors.tickets.007, connectors.tickets.008, connectors.tickets.009, connectors.tickets.010, connectors.tickets.011, connectors.tickets.012 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

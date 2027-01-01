@@ -54,4 +54,4 @@ played 24 · passed 246 · tested 1 · anchored 32 · none 8.
 ---
 
 <!-- sources: product.diloom, cap.agent.local, cap.connectors.agents, cap.connectors.docs, cap.connectors.imports, cap.connectors.init, cap.connectors.links, cap.connectors.roles, cap.connectors.setup, cap.connectors.tickets, cap.profiles.django, cap.profiles.python, cap.review.behaviour, cap.review.proofs, cap.review.summary, cap.review.suspects, cap.review.work, cap.vscode.builds, cap.vscode.changes, cap.vscode.extension, cap.vscode.graph, cap.vscode.journeys, cap.vscode.panel, cap.vscode.projects, cap.vscode.prompts, cap.vscode.units, cap.vscode.views -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

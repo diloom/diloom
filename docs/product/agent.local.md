@@ -774,7 +774,7 @@ Roles: Developer, Product owner.
 **Scenario — Merged into development**
 - *GIVEN* a project whose default branch is master and whose agent builds on development
 - *WHEN* the pull request of a run is merged into development and the tickets are listed
-- *THEN* the ticket is closed with "Delivered: <pull request> merged into development"
+- *THEN* the ticket is closed with "Delivered: &lt;pull request> merged into development"
 - *AND* the product owner sees the request delivered
 
 **Scenario — Closed without merge**
@@ -1765,4 +1765,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.agent.local, agent.local.001, agent.local.002, agent.local.003, agent.local.004, agent.local.005, agent.local.006, agent.local.007, agent.local.008, agent.local.009, agent.local.010, agent.local.011, agent.local.012, agent.local.013, agent.local.014, agent.local.015, agent.local.016, agent.local.017, agent.local.018, agent.local.019, agent.local.020, agent.local.021, agent.local.022, agent.local.023, agent.local.024, agent.local.027, agent.local.025, agent.local.026, agent.local.028, agent.local.030, agent.local.031, agent.local.032, agent.local.033, agent.local.034, agent.local.035, agent.local.036, agent.local.037, agent.local.038, agent.local.039, agent.local.040, agent.local.041, agent.local.042, agent.local.043, agent.local.044, agent.local.045, agent.local.046, agent.local.047, agent.local.048, agent.local.049, agent.local.050, agent.local.051, agent.local.052, agent.local.053, agent.local.054, agent.local.055, agent.local.056, agent.local.057, agent.local.058, agent.local.059, agent.local.060, agent.local.061, agent.local.062, agent.local.063, agent.local.064, agent.local.065, agent.local.066, agent.local.067, agent.local.068 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

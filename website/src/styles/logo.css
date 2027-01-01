@@ -1,0 +1,18 @@
+.logo { display: block; overflow: visible; --node: #a1a1aa; --tile: #0a0a0a; --mark: #ff5a1f; }
+.logo * { transform-box: fill-box; transform-origin: center; }
+.l-tile { fill: var(--tile); }
+.l-brace, .l-link, .l-check, .l-cross { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.l-brace { stroke: var(--mark); stroke-width: 9.5; transition: translate .35s cubic-bezier(.3, 1.6, .5, 1); }
+.l-link { stroke: var(--node); stroke-width: 6; stroke-dasharray: 1 1.2; transition: stroke-dashoffset .35s; }
+.l-node { fill: var(--node); }
+.l-badge circle { fill: var(--mark); }
+.l-badge { transition: scale .35s cubic-bezier(.3, 1.8, .5, 1); }
+.l-check, .l-cross { stroke: var(--tile); stroke-width: 9; transition: opacity .15s; }
+.l-cross { opacity: 0; }
+[data-state='ko'] .l-check { opacity: 0; }
+[data-state='ko'] .l-cross { opacity: 1; }
+[data-state='ko'] .l-cut { stroke-dashoffset: .72; }
+a:hover > .logo .l-left { translate: -5px 0; }
+a:hover > .logo .l-right { translate: 5px 0; }
+a:hover > .logo .l-badge { scale: 1.12; }
+@media (prefers-reduced-motion: reduce) { .logo * { transition: none !important; } }

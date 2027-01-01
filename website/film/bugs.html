@@ -1,0 +1,152 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Spot the bug</title>
+<!-- The second film: five real bugs, found while their rules were written down. ?play to watch it, ?short for three of
+     them, ?case=1 to 5 for one alone. The bugs are in src/scripts/bugs.js, shared with the home page. -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#paint { inset: 0; background: #ff5a1f; }
+.pane { border-radius: 26px; background: #1d1d1f; overflow: hidden; }
+.pane > * { position: absolute; }
+.pane .file { font: 500 23px/1 Mono; color: #a1a1aa; }
+.pane .row { font-family: Mono; font-weight: 500; white-space: pre; color: #ededef; font-variant-ligatures: none; }
+.pane .row b { position: relative; font-weight: 700; color: #ff9c78; }
+.pane .row b i { position: absolute; inset: auto -2px -3px; height: 5px; background: #ff5a1f; transform-origin: 0 0; }
+.pane .left { left: 0; bottom: 0; height: 10px; background: #ff5a1f; }
+.why { font-weight: 760; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; color: #0a0a0a; }
+.why span { display: block; }
+.why span + span { font-weight: 560; margin-top: .4em; }
+#spec { background: #fff; color: #0a0a0a; border-radius: 26px; }
+#spec div { position: absolute; white-space: pre; font-family: Mono; font-weight: 500; font-variant-ligatures: none; }
+</style>
+<div id="film"></div>
+<script src="../src/scripts/bugs.js"></script>
+<script src="kit.js"></script>
+<script type="module">
+// the heights are measured below: the fonts first
+await Promise.all(['700 20px Grotesk', '500 20px Mono'].map((f) => document.fonts.load(f)));
+const one = +Q.get('case'), all = one ? [BUGS[one - 1]] : Q.has('short') ? [0, 1, 4].map((i) => BUGS[i]) : BUGS;
+const look = 3.1, LEN = one ? 9 : 7.6, FIRST = one ? 1.9 : 2.7;      // the time to look, one bug, the title
+const close = FIRST + all.length * LEN, T = { close, logo: one ? close : close + 8.4, end: (one ? close : close + 8.4) + 6 };
+const paintBox = el(film, 'div'); paintBox.id = 'paint';
+
+// ---- a sentence whose words rise one after the other
+function words(text, css) {
+  const e = el(film, 'div', { left: px(M), width: px(W - 2 * M), ...css }); e.className = 'cap';
+  e.innerHTML = text.split(' ').map((w) => `<span style="display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em"><span style="display:inline-block">${w}</span></span>`).join(' ');
+  const inner = [...e.children].map((s) => s.firstChild);
+  return { e, seek(t, a, b, step = .05) {
+    show(e, t >= a && t < b ? 1 : 0);
+    inner.forEach((s, i) => { s.style.transform = `translateY(${((1 - ease(lin(t, a + i * step, a + i * step + .45))) - lin(t, b - .2, b)) * 115}%)`; });
+  } };
+}
+const big = wide ? 230 : 236;
+const title = words('Spot the bug.', { fontSize: px(big), letterSpacing: '-.05em' }), sub = words(one ? 'One line breaks the rule.' : `${['', '', '', 'Three', '', 'Five'][all.length]} rules. Each one is broken by a line.`, { fontSize: px(wide ? 64 : 68), fontWeight: 620 });
+const th = title.e.offsetHeight, sh = sub.e.offsetHeight;
+title.e.style.top = px((H - th - sh - 40) / 2); sub.e.style.top = px((H - th - sh - 40) / 2 + th + 40);
+
+// ---- the score: a check for each rule, which turns into a cross
+const scoreY = wide ? 108 : tall ? 220 : 72, step = 78;
+const score = sv(film, 'svg', { width: 10, height: 10, style: `left:${M}px;top:${scoreY}px;overflow:visible` });
+const marks = all.map((_, i) => {
+  const g = sv(score, 'g', { transform: `translate(${i * step + 28} 28)` }), stroke = { fill: 'none', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  return { disc: sv(g, 'circle', { r: 26 }), ok: sv(g, 'path', { ...stroke, d: 'M-10 1 l7 8 l14 -16' }), ko: sv(g, 'path', { ...stroke, d: 'M-9 -9 l18 18 M9 -9 l-18 18' }) };
+});
+const note = el(film, 'div', { font: '560 27px/1 Grotesk', ...(wide ? { right: px(M), top: px(scoreY + 15) } : { left: px(M), bottom: px(tall ? 210 : 48) }) }, 'A real bug. The code is rewritten and shortened.');
+
+// ---- the cases
+const net = sv(film, 'svg', { width: 10, height: 10, style: 'left:0;top:0;overflow:visible' });
+const stroke = { fill: 'none', 'stroke-width': 8, 'stroke-linecap': 'round' };
+const thread = sv(net, 'path', stroke), from = sv(net, 'circle', { r: 13 }), to = sv(net, 'circle', { r: 13 });
+const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const cases = all.map((c, n) => {
+  const LX = wide ? M : 130, lw = wide ? 640 : W - 130 - M;
+  const rule = words(c.rule, { left: px(LX), width: px(lw), fontSize: px(wide ? 70 : tall ? 82 : 66), lineHeight: 1.04 });
+  const PX = wide ? 900 : 130, pw = W - PX - M, pad = wide ? 44 : 36;
+  const size = Math.min(wide ? 33 : 34, (pw - 2 * pad) / (.6 * Math.max(...c.code.map((l) => l.length)))), lh = size * 1.72;
+  const ph = c.code.length * lh + 2 * pad + 56;
+  const why = el(film, 'div', { left: px(LX), width: px(lw), fontSize: px(wide ? 46 : tall ? 58 : 46) }, `<span>${safe(c.why)}</span><span>${safe(c.then)}</span>`); why.className = 'why';
+  const rh = rule.e.offsetHeight, wh = why.offsetHeight;
+  const gap = wide ? 70 : tall ? 64 : 42, top = scoreY + 56, low = tall ? 300 : 90;      // on a phone, one under the other between the score and the note
+  const ry = wide ? (H - rh - wh - gap) / 2 + 30 : top + (H - low - top - rh - ph - wh - 2 * gap) / 2, py = wide ? (H - ph) / 2 + 30 : ry + rh + gap, wy = wide ? ry + rh + gap : py + ph + gap;
+  rule.e.style.top = px(ry); why.style.top = px(wy);
+  const pane = el(film, 'div', { left: px(PX), top: px(py), width: px(pw), height: px(ph) }); pane.className = 'pane';
+  el(pane, 'div', { left: px(pad), top: px(pad - 6) }, c.file).className = 'file';
+  const rows = c.code.map((text, i) => {
+    const d = el(pane, 'div', { left: px(pad), top: px(pad + 44 + i * lh), font: '', fontSize: px(size), lineHeight: px(lh) }); d.className = 'row';
+    d.textContent = text; return d;
+  });
+  // the mark is added on the answer: nothing tells the line before
+  const raw = c.code[c.bug], k = raw.indexOf(c.mark), marked = `${safe(raw.slice(0, k))}<b>${safe(c.mark)}<i></i></b>${safe(raw.slice(k + c.mark.length))}`;
+  const left = el(pane, 'div'); left.className = 'left';
+  const lineY = (i) => py + pad + 44 + (i + .5) * lh, stops = c.code.map((l, i) => i).filter((i) => c.code[i].trim().length > 1);
+  return { c, n, rule, why, pane, rows, raw, marked, left, lineY, stops, PX, A: wide ? [LX + lw + 30, ry + rh / 2] : [LX - 34, ry + 42], low: Math.max(wy + wh, py + ph) };
+});
+window.LOW = cases.map((c) => Math.round(c.low));
+
+// ---- what diloom wrote
+const after = [words('Nobody was looking for them.', { fontSize: px(wide ? 150 : 148) }), words('diloom was writing the rules down.', { fontSize: px(wide ? 92 : 88), top: px(wide ? 130 : tall ? 330 : 130) }), words('It says what looks wrong. You decide.', { fontSize: px(wide ? 92 : 88), top: px(wide ? 130 : tall ? 330 : 130) })];
+after[0].e.style.top = px((H - after[0].e.offsetHeight) / 2);
+const SPEC = wide ? [['### Requirement: Abandoned requests are closed after 60 days', 700], ['`requests.followup.004` · assumed', 500, '#5b5b63'], ['The system SHALL close a request that stayed quiet for 60 days.'], [''], ['- Code: app/Jobs/CloseOldRequests.php#handle', 500, '#5b5b63'], ['- Suspect: `handle` starts with `die()`, so no request', 700, '#c23a08'], ['  is ever closed.', 700, '#c23a08']]
+  : [['### Requirement: Abandoned', 700], ['requests are closed after 60 days', 700], ['`requests.followup.004` · assumed', 500, '#5b5b63'], ['The system SHALL close a request'], ['that stayed quiet for 60 days.'], [''], ['- Suspect: `handle` starts with', 700, '#c23a08'], ['  `die()`, so no request is ever', 700, '#c23a08'], ['  closed.', 700, '#c23a08']];
+const sl = wide ? 66 : 70, spec = el(film, 'div', { left: px(M), width: px(W - 2 * M), top: px(wide ? 330 : tall ? 620 : 400), height: px(SPEC.length * sl + 100) }); spec.id = 'spec';
+const specRows = SPEC.map(([text, weight = 500, color = '#0a0a0a'], i) => el(spec, 'div', { left: px(wide ? 56 : 44), top: px(50 + i * sl), fontSize: px(wide ? 35 : 38), lineHeight: px(sl), fontWeight: weight, color }, text));
+const end = ending('What your product does, written down from its code, and checked at every change.');
+
+function seek(t) {
+  const i = Math.floor((t - FIRST) / LEN), now = t >= FIRST && t < close ? i : -1, u = t - FIRST - i * LEN, told = 1.1 + look, out = LEN - .3;
+  title.seek(t, .1, FIRST, .09); sub.seek(t, .6, FIRST, .06);
+  // the paint: it opens from the line that is wrong, and closes before the next one
+  let r = 0, ox = W / 2, oy = H / 2;
+  if (now >= 0) { const c = cases[now]; ox = c.PX; oy = c.lineY(c.c.bug); r = both(lin(u, told, told + .75)) * Math.hypot(W, H) * (now === cases.length - 1 && one ? 1 : 1 - ease(lin(u, out - .1, LEN))); }
+  if (t >= T.logo - .5) { if (!one) { ox = end.x; oy = end.y; r = both(lin(t, T.logo - .5, T.logo + .4)) * Math.hypot(W, H); } else r = 1.2 * Math.hypot(W, H); }
+  paintBox.style.clipPath = `circle(${r.toFixed(1)}px at ${ox}px ${oy}px)`;
+  const lit = now >= 0 && u > told + .18 && (one || u < out + .12);
+  // the score and the note
+  const here = lin(t, FIRST, FIRST + .3) * (1 - lin(t, close - .3, close));
+  show(score, here); show(note, here); note.style.color = lit ? '#0a0a0a' : '#a1a1aa';
+  marks.forEach(({ disc, ok, ko }, k) => {
+    const bad = k < now || (k === now && u > told), p = k === now ? pop(lin(u, told, told + .4)) : 1;
+    disc.setAttribute('fill', bad ? (lit ? '#0a0a0a' : '#ff5a1f') : 'none'); disc.setAttribute('stroke', lit ? '#0a0a0a' : bad ? '#ff5a1f' : k === now ? '#fff' : '#6a6a72'); disc.setAttribute('stroke-width', 4);
+    ok.setAttribute('stroke', lit ? '#0a0a0a' : k === now ? '#fff' : '#6a6a72'); ko.setAttribute('stroke', lit ? '#fff' : '#0a0a0a');
+    ok.style.display = bad ? 'none' : ''; ko.style.display = bad ? '' : 'none'; ko.style.transform = `scale(${bad ? p : 1})`;
+  });
+  cases.forEach((c, k) => {
+    const on = k === now, { rule, pane, rows, why, left } = c;
+    rule.seek(on ? u : -1, .05, LEN - .05); rule.e.style.color = lit ? '#0a0a0a' : '#fff';
+    const x = pop(lin(u, .35, .9)); show(pane, on ? clamp(x * 2) * (1 - lin(u, out, LEN)) : 0);
+    show(why, on && u > told ? 1 - lin(u, out, LEN) : 0);
+    if (!on) return;
+    pane.style.transform = `translateY(${(1 - x) * 60}px)`; pane.style.background = lit ? '#0a0a0a' : '#1d1d1f';
+    const found = u > told;
+    rows.forEach((d, j) => {
+      const mine = j === c.c.bug; d.style.opacity = lin(u, .55 + j * .05, .8 + j * .05) * (found && !mine ? mix(1, .38, lin(u, told, told + .3)) : 1);
+      if (mine) { if (found) { if (!d.firstElementChild) d.innerHTML = c.marked; d.querySelector('i').style.transform = `scaleX(${ease(lin(u, told + .1, told + .5))})`; } else if (d.firstElementChild) d.textContent = c.raw; }
+    });
+    left.style.width = `${100 * (1 - lin(u, 1.1, told))}%`; show(left, found ? 0 : lin(u, 1, 1.1));
+    [...why.children].forEach((s, j) => { const y = ease(lin(u, told + .5 + j * .75, told + 1 + j * .75)); s.style.opacity = y; s.style.transform = `translateY(${(1 - y) * 30}px)`; });
+  });
+  // the thread looks for its line, one after the other, then holds it
+  show(net, now >= 0 ? lin(u, .8, 1) * (1 - lin(u, out - .1, out + .1)) : 0);
+  if (now >= 0) {
+    const c = cases[now], s = c.stops, pace = look / (s.length + .6), q = clamp((u - 1.1) / look) * look / pace, j = Math.min(s.length - 1, Math.floor(q));
+    const scan = mix(c.lineY(s[Math.max(0, j - 1)]), c.lineY(s[j]), both(lin(q - j, 0, .45)));
+    const y = u < told ? scan : mix(c.lineY(s.at(-1)), c.lineY(c.c.bug), spring(u - told)), [ax, ay] = c.A, g = pop(lin(u, .8, 1.15)), ink = lit ? '#0a0a0a' : '#ff5a1f';
+    if (wide) { const bx = mix(ax, c.PX, g), k = (bx - ax) * .6; thread.setAttribute('d', `M${ax} ${ay}C${ax + k} ${ay} ${bx - k} ${y} ${bx} ${y}`); to.setAttribute('cx', bx); }
+    else { const vx = 62; thread.setAttribute('d', `M${ax} ${ay}H${vx + 16}Q${vx} ${ay} ${vx} ${ay + 16}V${y - 16}Q${vx} ${y} ${vx + 16} ${y}H${c.PX}`); const len = thread.getTotalLength(); thread.style.strokeDasharray = `${len * g} ${len * 2}`; to.setAttribute('cx', c.PX); }
+    to.setAttribute('cy', y); from.setAttribute('cx', ax); from.setAttribute('cy', ay); to.style.opacity = g >= .9 ? 1 : 0;
+    thread.setAttribute('stroke', ink); from.setAttribute('fill', ink); to.setAttribute('fill', lit ? '#fff' : ink);
+    to.setAttribute('stroke', lit ? '#0a0a0a' : 'none'); to.setAttribute('stroke-width', 6);
+  }
+  // what diloom wrote
+  const v = one ? -1 : t - close;
+  after[0].seek(v, .1, 2.3, .07); after[1].seek(v, 2.4, 5.3); after[2].seek(v, 5.4, 8.4);
+  show(spec, lin(v, 2.7, 2.9) * (1 - lin(v, 8.2, 8.6))); spec.style.transform = `translateY(${(1 - pop(lin(v, 2.7, 3.3))) * 80}px)`;
+  specRows.forEach((d, j) => { const at = SPEC[j][2] === '#c23a08' ? 5.0 + j * .08 : 3.1 + j * .16; d.style.opacity = lin(v, at, at + .2); });
+  end.seek(t, T.logo);
+}
+// what is heard, and when (sound.py)
+window.EVENTS = [[.1, 'open'], ...cases.flatMap((c) => { const a = FIRST + c.n * LEN, pace = look / (c.stops.length + .6); return [[a + .8, 'thread', c.n % 3], ...c.stops.map((_, j) => [a + 1.1 + j * pace, 'key']), [a + 1.1 + look, 'cut'], [a + 1.1 + look + .5, 'drift']]; }),
+  ...(one ? [] : [[close + 2.4, 'thread', 0], [close + 5.4, 'thread', 2]]), [T.logo + .15, 'brace'], [T.logo + .75, 'node', 0], [T.logo + 1.05, 'node', 1], [T.logo + 1.75, 'node', 2], [T.logo + 2.1, 'check']];
+run(T, seek);
+</script>

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2eac1a361601",
+ "version": "47c889f64974",
  "source_date": "2026-12-31",
  "nodes": [
   {
@@ -32129,8 +32129,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    188,
-    197
+    207,
+    216
    ]
   },
   {
@@ -32174,8 +32174,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    199,
-    216
+    218,
+    235
    ]
   },
   {
@@ -32219,8 +32219,8 @@
    "module": "review",
    "resolved": true,
    "lines": [
-    218,
-    234
+    237,
+    253
    ]
   },
   {
@@ -55880,6 +55880,7 @@
    "tests/test_python.py::TestPython.test_existing_tests_prove_requirements",
    "tests/test_python.py::TestPython.test_stated_asks_and_keeps_only_what_the_code_holds",
    "tests/test_python.py::TestPython.test_the_agent_runs_pytest",
+   "tests/test_review.py::SuspectsTest.test_a_statement_with_angle_brackets",
    "tests/test_vscode_builds.py::ReportOfARunOpensReadOnly.test_name_without_slash",
    "tests/test_vscode_builds.py::SubmittedRunShowsItsChangeRequest.test_no_change_request_yet",
    "tests/test_vscode_panel.py::WhatTheSheetOpensTakesTheFocus.test_hold_ends",

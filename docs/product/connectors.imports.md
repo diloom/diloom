@@ -4,7 +4,7 @@ A project that already has OpenSpec specs takes them in as diloom capabilities o
 
 Module `connectors` · capability `cap.connectors.imports` · status draft
 
-**In scope:** OpenSpec specs (openspec/specs/<capability>/spec.md) of this project or of another folder; a plan shown before anything is written; the original files removed on request.
+**In scope:** OpenSpec specs (openspec/specs/&lt;capability>/spec.md) of this project or of another folder; a plan shown before anything is written; the original files removed on request.
 
 **Out of scope:** anchoring the imported requirements in the code (the coding assistant, diloom edit); the changes of OpenSpec still open (openspec archive first); other formats: Gherkin, Word, wiki pages (Confluence: diloom import-page).
 
@@ -19,7 +19,7 @@ Module `connectors` · capability `cap.connectors.imports` · status draft
 
 `connectors.imports.001` · confirmed · up to date · openspec
 
-When a developer imports OpenSpec specs into a unit, the system SHALL write each spec.md found under the folder given (or the one file given) to openspec/specs/<unit>/<capability>/spec.md, the capability named after the spec's folder, with a front matter giving its id, title and description, its Purpose and its text kept, each requirement given the id line `<unit>.<capability>.NNN` · **proposed**, its statement and scenarios kept, the steps written GIVEN, WHEN, THEN or AND (BUT read as AND), and an id already written in the source for that capability kept, without calling a model.
+When a developer imports OpenSpec specs into a unit, the system SHALL write each spec.md found under the folder given (or the one file given) to openspec/specs/&lt;unit>/&lt;capability>/spec.md, the capability named after the spec's folder, with a front matter giving its id, title and description, its Purpose and its text kept, each requirement given the id line `<unit>.<capability>.NNN` · **proposed**, its statement and scenarios kept, the steps written GIVEN, WHEN, THEN or AND (BUT read as AND), and an id already written in the source for that capability kept, without calling a model.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -109,4 +109,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.imports, connectors.imports.001, connectors.imports.002, connectors.imports.003 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

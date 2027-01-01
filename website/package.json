@@ -6,7 +6,7 @@
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "dev": "npm run sync && astro dev",
-    "build": "npm run sync && astro build && node scripts/check-links.mjs",
+    "build": "npm run sync && astro build --force && node scripts/check-links.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -185,6 +185,25 @@ class SuspectsTest(unittest.TestCase):
         self.assertNotIn('skipped on import', page)
         self.assertIn('2 suspects were left out of this publication', page)
 
+    def test_a_statement_with_angle_brackets(self):
+        """A "<s>" of a statement, a scenario or a suspect is text on the page, not the HTML tag that strikes through."""
+        path = os.path.join(self.repo, SPEC)
+        with open(path, encoding='utf-8') as fh:
+            text = fh.read()
+        head, first = 'The system SHALL', text.index('The system SHALL')
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text[:first] + 'The system SHALL label a module "<n> requirement(s)" plus "<s> to review", as `<b>` does, and' + text[first + len(head):])
+        self.suspects('the label shows <s> even when it is 0, see `list<int>`.')
+        self.triage('--verdict', 'real', '--severity', 'user')
+        graph, _g = self.graph()
+        view = GraphView(graph)
+        view.forge = 'none'
+        page = '\n'.join(render_views.render_capability(view, view.nodes['cap.m.integrity']))
+        self.assertIn('"&lt;n> requirement(s)" plus "&lt;s> to review", as `<b>` does', page)
+        self.assertIn('the label shows &lt;s> even when it is 0, see `list<int>`.', page)
+        self.assertNotIn('<s>', page)
+        self.assertIn('<details><summary>', page)          # the tags the page writes itself stay
+
     def test_a_false_suspect(self):
         """review.suspects.008"""
         self.suspects(UNTRIAGED)

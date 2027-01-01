@@ -35,7 +35,7 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 
 `vscode.extension.001` · confirmed · up to date · CLI resolution
 
-The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo <code root> and --spec-root <spec root> to every call.
+The system SHALL resolve the command from the diloom.path setting (default `diloom`), taking it whole when it is the path of an existing file (spaces included), else taking its first word as the executable and the following words as a prefix of arguments, look it up as a path when it contains a separator or else in PATH, ~/.local/bin, /opt/homebrew/bin and /usr/local/bin (with .exe/.cmd on Windows), and always pass --repo &lt;code root> and --spec-root &lt;spec root> to every call.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -144,7 +144,7 @@ Roles: System.
 
 `vscode.extension.004` · confirmed · up to date · Project setup
 
-The system SHALL on `diloom.setup`, ask for the code folder (offering to open one if none is), look at it (vscode.extension.015), then ask where the specs are kept, with the code or in a separate folder (default ../_specs/<name>, ~ expanded, refused when it is a file or inside the code); when that folder already holds specs, ask before using them as they are, and once more when they describe another folder; otherwise run `diloom init --ci none` with a 5-minute timeout, logged in the diloom output, and when it fails say why in one line, with the details a click away and no folder left behind; then link a separate folder to the code, show the Specs view and name the unit to start with, the smallest that has at least ten symbols, offering to extract it or to change the units.
+The system SHALL on `diloom.setup`, ask for the code folder (offering to open one if none is), look at it (vscode.extension.015), then ask where the specs are kept, with the code or in a separate folder (default ../_specs/&lt;name>, ~ expanded, refused when it is a file or inside the code); when that folder already holds specs, ask before using them as they are, and once more when they describe another folder; otherwise run `diloom init --ci none` with a 5-minute timeout, logged in the diloom output, and when it fails say why in one line, with the details a click away and no folder left behind; then link a separate folder to the code, show the Specs view and name the unit to start with, the smallest that has at least ten symbols, offering to extract it or to change the units.
 
 Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
@@ -301,7 +301,7 @@ Roles: Developer, Product owner.
 **Scenario — extract now**
 - *GIVEN* a unit of 12 files is picked
 - *WHEN* the user chooses Extract with Claude Code
-- *THEN* a terminal runs bundle <unit> --run with SPEC_LLM_PROVIDER=claude-code
+- *THEN* a terminal runs bundle &lt;unit> --run with SPEC_LLM_PROVIDER=claude-code
 
 **Scenario — delegate**
 - *GIVEN* a unit is picked
@@ -360,7 +360,7 @@ Roles: Product owner.
 
 `vscode.extension.010` · confirmed · up to date · Products and journeys
 
-The system SHALL open public/index.html of the spec root at fragment /graph?product=<id> through a temporary redirect page, and fall back to the open-site command when the site is missing; on `diloom.openSite`, open the site or offer to build it (no model call, also rewrites docs/).
+The system SHALL open public/index.html of the spec root at fragment /graph?product=&lt;id> through a temporary redirect page, and fall back to the open-site command when the site is missing; on `diloom.openSite`, open the site or offer to build it (no model call, also rewrites docs/).
 
 Proof: code anchored, no test; the proof of 2026-12-31 no longer holds: its code changed.
 
@@ -663,4 +663,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

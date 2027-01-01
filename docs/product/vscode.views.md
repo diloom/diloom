@@ -137,7 +137,7 @@ Roles: Developer, Product owner.
 
 `vscode.views.005` · confirmed · up to date · Suspects view
 
-The system SHALL list under each project only the modules holding at least one suspect requirement and under each module those suspect requirements, labelling projects and modules with "<n> to review", in a view named To review that exists only while there is a suspect.
+The system SHALL list under each project only the modules holding at least one suspect requirement and under each module those suspect requirements, labelling projects and modules with "&lt;n> to review", in a view named To review that exists only while there is a suspect.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -197,7 +197,7 @@ Roles: Developer.
 
 `vscode.views.007` · confirmed · up to date · This file view
 
-The system SHALL show the workspace error if any, otherwise "Open a code file." when no file is active, "No specs describe this file: it is outside the code they were written for." when no project owns it, the project's load error when its graph is missing, or "No requirement of <project> is about this file." when nothing is linked.
+The system SHALL show the workspace error if any, otherwise "Open a code file." when no file is active, "No specs describe this file: it is outside the code they were written for." when no project owns it, the project's load error when its graph is missing, or "No requirement of &lt;project> is about this file." when nothing is linked.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -225,7 +225,7 @@ Roles: Developer.
 
 `vscode.views.008` · confirmed · up to date · Specs view
 
-The system SHALL label modules and capabilities with "<n> requirement(s)" plus "· <s> to review" when any, a requirement with its title then its id, mark a requirement red when contradictory, yellow when suspect, green when confirmed and with an empty circle otherwise, and give it a tooltip with title, id, status, conformance, code and test counts, statement, contradiction and suspect lines with "<" and ">" escaped.
+The system SHALL label modules and capabilities with "&lt;n> requirement(s)" plus "· &lt;s> to review" when any, a requirement with its title then its id, mark a requirement red when contradictory, yellow when suspect, green when confirmed and with an empty circle otherwise, and give it a tooltip with title, id, status, conformance, code and test counts, statement, contradiction and suspect lines with "&lt;" and ">" escaped.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -286,7 +286,7 @@ Roles: Developer.
 
 `vscode.views.010` · confirmed · up to date · Status bar
 
-The system SHALL show nothing in a workspace without specs or where none is written yet, "$(warning) diloom" with the error as tooltip when no project could be read, nothing when no file is active, its project has no graph or no requirement is linked to it, and otherwise "$(checklist) <n> requirement(s)" followed by "$(warning) <s>" when some are suspect, focusing the This file view when clicked.
+The system SHALL show nothing in a workspace without specs or where none is written yet, "$(warning) diloom" with the error as tooltip when no project could be read, nothing when no file is active, its project has no graph or no requirement is linked to it, and otherwise "$(checklist) &lt;n> requirement(s)" followed by "$(warning) &lt;s>" when some are suspect, focusing the This file view when clicked.
 
 Proof: played in a journey on the current code.
 
@@ -345,4 +345,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.views, vscode.views.001, vscode.views.002, vscode.views.003, vscode.views.004, vscode.views.005, vscode.views.006, vscode.views.007, vscode.views.008, vscode.views.009, vscode.views.010, vscode.views.011 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

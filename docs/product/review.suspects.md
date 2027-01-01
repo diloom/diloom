@@ -165,7 +165,7 @@ Roles: Developer, Product owner.
 - code [`ticket_url`](../../diloom/review.py#L156-L176)
 - code [`mark`](../../diloom/review.py#L260-L268)
 - test [`SuspectsTest.test_a_suspect_known_to_the_team`](../../tests/test_review.py#L161-L174)
-- test [`SuspectsTest.test_a_ticket_address_on_other_trackers`](../../tests/test_review.py#L218-L234)
+- test [`SuspectsTest.test_a_ticket_address_on_other_trackers`](../../tests/test_review.py#L237-L253)
 
 </details>
 
@@ -212,7 +212,7 @@ Roles: Developer.
 <details><summary>Code and tests (3)</summary>
 
 - code [`triage`](../../diloom/review.py#L179-L203)
-- test [`SuspectsTest.test_a_false_suspect`](../../tests/test_review.py#L188-L197)
+- test [`SuspectsTest.test_a_false_suspect`](../../tests/test_review.py#L207-L216)
 - test [`SuspectsTest.test_a_real_suspect_needs_its_severity`](../../tests/test_review.py#L88-L93)
 
 </details>
@@ -238,7 +238,7 @@ Roles: Developer.
 - code [`rows`](../../diloom/review.py#L133-L153)
 - code [`former_label`](../../diloom/review.py#L255-L257)
 - code [`main`](../../diloom/review.py#L290-L316)
-- test [`SuspectsTest.test_a_reworded_suspect`](../../tests/test_review.py#L199-L216)
+- test [`SuspectsTest.test_a_reworded_suspect`](../../tests/test_review.py#L218-L235)
 
 </details>
 
@@ -246,4 +246,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.suspects, review.suspects.001, review.suspects.002, review.suspects.003, review.suspects.004, review.suspects.005, review.suspects.006, review.suspects.007, review.suspects.008, review.suspects.009 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

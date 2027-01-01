@@ -1,0 +1,9 @@
+/* what the films share */
+@font-face { font-family: Grotesk; font-weight: 400 900; src: url(../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 100 800; src: url(../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2); }
+* { box-sizing: border-box; margin: 0; }
+body { overflow: hidden; background: #0a0a0a; }
+#film { position: relative; overflow: hidden; background: #0a0a0a; color: #fff; font-family: Grotesk; }
+#film > div, #world > * , #film > svg { position: absolute; }
+.cap { font-weight: 780; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+.logo * { transform-box: fill-box; transform-origin: center; }

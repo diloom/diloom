@@ -167,7 +167,7 @@ Roles: Product owner.
 
 `vscode.journeys.006` · assumed · up to date · Product tree
 
-The system SHALL label a product node with its title and "<n> journey(s) · <met>/<requirements> requirements met", adding "· <k> technical" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled "<n> journey(s)" with a question icon and a tooltip asking to set `product:` in the front matter.
+The system SHALL label a product node with its title and "&lt;n> journey(s) · &lt;met>/&lt;requirements> requirements met", adding "· &lt;k> technical" when technical requirements exist; color its package icon yellow when it has requirements and fewer than half are met; make it collapsible only when it has journeys; explain in the tooltip that technical requirements are left out and that units must be extracted first when it has no requirement. The orphan group is labelled "&lt;n> journey(s)" with a question icon and a tooltip asking to set `product:` in the front matter.
 
 Proof: code anchored, no test.
 
@@ -196,7 +196,7 @@ Roles: Product owner.
 
 `vscode.journeys.007` · assumed · up to date · Journey and step nodes
 
-The system SHALL label a journey with its title and "<role or 'no role'> · <n> step(s)", appending "· draft" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.
+The system SHALL label a journey with its title and "&lt;role or 'no role'> · &lt;n> step(s)", appending "· draft" for draft journeys, show its id and goal in a markdown tooltip, and open the journey file at line 1 when clicked.
 
 Proof: code anchored, no test.
 
@@ -225,7 +225,7 @@ Roles: Developer, Product owner.
 
 `vscode.journeys.008` · confirmed · up to date · Journey and step nodes
 
-The system SHALL label each step "<n>. <text>" with "<r> requirement(s)" or "cites none" as description, list the cited requirement ids in the tooltip (or "This step cites no requirement."), and open the journey file at the step's line when clicked.
+The system SHALL label each step "&lt;n>. &lt;text>" with "&lt;r> requirement(s)" or "cites none" as description, list the cited requirement ids in the tooltip (or "This step cites no requirement."), and open the journey file at the step's line when clicked.
 
 Proof: its tests passed on 2026-12-31.
 
@@ -234,7 +234,7 @@ Roles: Developer, Product owner.
 **Scenario — citing step**
 - *GIVEN* a second step citing two requirements
 - *WHEN* the tree shows it
-- *THEN* the label is "2. <text>" and the description "2 requirements"
+- *THEN* the label is "2. &lt;text>" and the description "2 requirements"
 
 **Scenario — no citation**
 - *GIVEN* a step citing nothing
@@ -253,4 +253,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.journeys, vscode.journeys.001, vscode.journeys.002, vscode.journeys.003, vscode.journeys.004, vscode.journeys.005, vscode.journeys.006, vscode.journeys.007, vscode.journeys.008 -->
-_Generated from the specification graph (version 2eac1a361601, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 47c889f64974, sources of 2026-12-31). Do not edit: the next render (`tools/render_views.py`) overwrites it._

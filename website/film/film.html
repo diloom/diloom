@@ -1,0 +1,235 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The film</title>
+<!-- Every frame is a function of the time: seek(t). render.mjs takes the pictures. Open it with ?play to watch it. -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#paint { inset: 0; background: #ff5a1f; }
+#wall { inset: 0; font: 500 25px/42px Mono; white-space: pre; color: #46464c; font-variant-ligatures: none; }
+#wall div { position: absolute; }
+#wall b { font-weight: 500; }
+#world { left: 0; top: 0; transform-origin: 0 0; }
+#pane { background: #0a0a0a; border-radius: 26px; }
+#code { font: 500 27px/44px Mono; white-space: pre; color: #ededef; font-variant-ligatures: none; }
+#code div { position: absolute; }
+.g { color: #ff9c78; }
+.g i, .strike { position: absolute; left: 0; top: 54%; height: 3px; background: #ff5a1f; }
+.card { background: #fff; color: #0a0a0a; border-radius: 24px; padding: 28px 32px; display: grid; align-content: space-between; }
+.card h2 { font-size: 34px; line-height: 1.1; letter-spacing: -.03em; font-weight: 720; }
+.card p { font: 500 21px/1.4 Mono; color: #5b5b63; display: flex; justify-content: space-between; }
+.card p b { font: 720 25px/1.2 Grotesk; color: #0a0a0a; }
+.card.ko { background: #1d1d1f; color: #fff; }
+.card.ko p { color: #a1a1aa; } .card.ko p b { color: #ff9c78; }
+#term { font: 500 30px/50px Mono; white-space: pre; color: #ededef; font-variant-ligatures: none; }
+#term div { position: absolute; }
+#term b { font-weight: 700; }
+</style>
+<div id="film"></div>
+<script src="kit.js"></script>
+<script>
+const T = Q.has('short') ? { rules: .2, nobody: 1.8, pick: 3.4, write: 4.7, all: 8.0, later: 10.6, cut: 12.5, term: 15.3, logo: 21.2, end: 27 }
+  : { rules: .35, nobody: 2.7, pick: 5.1, write: 6.6, all: 11.6, later: 16.6, cut: 19.0, term: 23.2, logo: 30.2, end: 38 };
+
+// ---- 1. a wall of code, with rules in it
+const paintBox = el(film, 'div'); paintBox.id = 'paint';
+const wall = el(film, 'div'); wall.id = 'wall';
+const SRC = `from datetime import date, timedelta
+from .models import Cart, Coupon, Invoice, Order
+
+FREE_DELIVERY = 60
+
+
+def total(cart, coupon=None):
+    amount = sum(i.price * i.quantity for i in cart.items)
+*    if coupon and coupon.expires < date.today():
+*        raise ValueError("This coupon has expired")
+    if coupon:
+        amount -= amount * coupon.rate
+*    return amount if amount >= FREE_DELIVERY else amount + 6
+
+
+def place_order(user, cart):
+*    if not user.verified:
+*        raise PermissionError("Confirm your address first")
+    for item in cart.items:
+*        if item.quantity > item.stock:
+*            raise ValueError("Not enough in stock")
+        item.stock -= item.quantity
+    return Order.create(owner=user, lines=cart.items)
+
+
+def cancel_order(order_id, user):
+    order = Order.get(order_id)
+*    if order is None or order.owner != user:
+*        raise LookupError("No such order")
+    order.status = "cancelled"
+    order.save()
+    return order
+
+
+def refund(order, amount, user):
+*    if not user.is_manager and amount > 200:
+*        raise PermissionError("Ask a manager")
+*    if date.today() - order.paid_on > timedelta(days=30):
+*        raise ValueError("Refunds stop after 30 days")
+    return Invoice.credit(order, amount)
+
+
+def invoices(user):
+*    return Invoice.filter(owner=user, draft=False)
+`.split('\n');
+const cols = wide ? [60, 1010] : [50], lines = [];
+cols.forEach((x, c) => { for (let k = 0; k < 2; k++) SRC.forEach((s, i) => {
+  const n = (i + c * 19) % SRC.length, text = SRC[n], rule = text[0] === '*';
+  const d = el(wall, 'div', { left: px(x), top: px((i + k * SRC.length) * 42 - 60) }); d.textContent = rule ? text.slice(1) : text;
+  lines.push({ d, c, y: (i + k * SRC.length) * 42 - 60, rule, when: .9 + ((n * 7 + c * 5 + k * 3) % 23) / 23 * 3.2 });
+}); });
+
+// ---- 2 to 4. the loom
+const world = el(film, 'div'); world.id = 'world';
+const CODE = ['@app.get("/orders")', 'def list_orders(user):', '*0    return [o for o in ORDERS', '*0            if o["owner"] == user]', '',
+  '@app.post("/orders/{order_id}/cancel")', 'def cancel_order(order_id, user):', '    order = ORDERS.get(order_id)', '*1    if order["owner"] != user:', '*1        raise NotFound("No such order")',
+  '*2    if order["status"] == "shipped":', '*2        raise Conflict("Already shipped")', '    order["status"] = "cancelled"'];
+const RULES = [['A customer sees only their own orders', 'main.main.001'], ['An order of someone else is not found', 'main.main.003'], ['A shipped order cannot be cancelled', 'main.main.002']];
+const G = wide ? { x: 120, y: 300, w: 800, h: 660, cx: 1130, cw: 670, ch: 204, gap: 24, s: 1 }
+  : { x: 116, y: tall ? 500 : 408, w: 888, h: 660, cx: 116, cw: 888, ch: tall ? 176 : 150, gap: 22, s: tall ? 1 : .775 };
+const order = wide ? [0, 1, 2] : [2, 1, 0];      // on a phone the rule of the story is right under the code
+const pane = el(world, 'div', { left: px(G.x), top: px(G.y), width: px(G.w), height: px(G.h) }); pane.id = 'pane';
+const code = el(world, 'div', { left: px(G.x + 44), top: px(G.y + 44), width: px(G.w), height: px(G.h) }); code.id = 'code';
+const rows = CODE.map((s, i) => { const r = s[0] === '*' ? +s[1] : -1, d = el(code, 'div', { top: px(i * 44) }); d.textContent = r < 0 ? s : s.slice(2); if (r >= 0) d.className = 'g'; return { d, r, len: s.length }; });
+const net = sv(world, 'svg', { width: 10, height: 10, style: 'left:0;top:0;overflow:visible' });
+const cards = RULES.map(([name, id], i) => {
+  const y = wide ? G.y + i * (G.ch + G.gap) : G.y + G.h + 34 + order.indexOf(i) * (G.ch + G.gap);
+  const c = el(world, 'div', { left: px(G.cx), top: px(y), width: px(G.cw), height: px(G.ch) }, `<h2></h2><p>${id}<b>compliant</b></p>`);
+  c.className = 'card'; return { c, y, name };
+});
+const lineY = [2, 8, 10].map((n) => G.y + 44 + n * 44 + 44);
+const threads = [0, 1, 2].map((i) => ({ l: sv(net, 'path', { fill: 'none', 'stroke-width': 8, 'stroke-linecap': 'round' }), r: sv(net, 'path', { fill: 'none', 'stroke-width': 8, 'stroke-linecap': 'round' }),
+  p: sv(net, 'circle', { r: 8, fill: '#fff' }), a: sv(net, 'circle', { r: 13, 'stroke-width': 6 }), b: sv(net, 'circle', { r: 13, 'stroke-width': 6 }) }));
+function thread(i, grow, cut, ink, ground, t) {
+  const o = threads[i], y1 = lineY[i], y2 = cards[i].y + G.ch / 2, A = wide ? [G.x + G.w, y1] : [G.x, y1], B = [G.cx, y2];
+  let whole, L, R;
+  if (wide) {
+    const k = (B[0] - A[0]) * .55, C = [A[0] + k, y1], E = [B[0] - k, y2], p = mp(A, C, .5), q = mp(C, E, .5), r = mp(E, B, .5), s = mp(p, q, .5), u = mp(q, r, .5), m = mp(s, u, .5);
+    whole = `M${at(A)}C${at(C)} ${at(E)} ${at(B)}`;
+    L = `M${at(A)}C${at(mp(p, [A[0] + k * .5, A[1]], cut))} ${at(mp(s, [A[0] + k * .5, A[1] + 40], cut))} ${at(mp(m, [A[0] + k * .35, A[1] + 84], cut))}`;
+    R = `M${at(B)}C${at(mp(r, [B[0] - k * .5, B[1]], cut))} ${at(mp(u, [B[0] - k * .5, B[1] + 40], cut))} ${at(mp(m, [B[0] - k * .35, B[1] + 84], cut))}`;
+  } else {
+    const x = G.x - 24 - (2 - i) * 24, mid = (y1 + y2) / 2, g = (y2 - y1) * .3 * cut;
+    L = `M${at(A)}H${x + 16}Q${x} ${y1} ${x} ${y1 + 16}V${mid - g}`; R = `M${at(B)}H${x + 16}Q${x} ${y2} ${x} ${y2 - 16}V${mid + g}`;
+    whole = `M${at(A)}H${x + 16}Q${x} ${y1} ${x} ${y1 + 16}V${y2 - 16}Q${x} ${y2} ${x + 16} ${y2}H${B[0]}`;
+  }
+  const on = grow > 0;
+  for (const k of ['l', 'r', 'p', 'a', 'b']) o[k].style.display = on ? '' : 'none';
+  if (!on) return;
+  o.l.setAttribute('stroke', ink); o.r.setAttribute('stroke', ink);
+  if (cut > 0) { o.l.setAttribute('d', L); o.r.setAttribute('d', R); o.l.style.strokeDasharray = 'none'; o.p.style.display = 'none'; }
+  else {
+    o.l.setAttribute('d', whole); o.r.setAttribute('d', '');
+    const len = o.l.getTotalLength(); o.l.style.strokeDasharray = `${len * grow} ${len * 2}`;
+    const q = o.l.getPointAtLength(len * (((t * .5) + i * .37) % 1)); o.p.setAttribute('cx', q.x); o.p.setAttribute('cy', q.y); if (grow < 1) o.p.style.display = 'none';
+  }
+  [[o.a, A, 1], [o.b, B, grow >= 1 ? 1 : 0]].forEach(([c, p, v]) => { c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('fill', ink); c.setAttribute('stroke', ground); if (!v) c.style.display = 'none'; });
+}
+
+// ---- 5. what diloom says: the real output of the check, wrapped for the format
+const term = el(film, 'div'); term.id = 'term';
+const OUT = wide ? [
+  ['$ diloom drift --staged', '#fff', 1], ['1 drift(s) — the code no longer meets the spec. Fix the code.', '#ff9c78', 1], [''],
+  ['❌ main.main.002      A shipped order cannot be cancelled        <b>drift (violation)</b>', '#fff'],
+  ['   The shipped-status check was removed, so a shipped order', '#c9c9cf'], ['   is now cancelled.', '#c9c9cf'],
+  ['✅ main.declared.001  Routes reserved to members of `signed_in`  compliant', '#a1a1aa'], ['✅ main.main.003      An order of someone else is not found      compliant', '#a1a1aa']]
+  : [['$ diloom drift --staged', '#fff', 1], ['1 drift(s) — the code no longer', '#ff9c78', 1], ['meets the spec. Fix the code.', '#ff9c78', 1], [''],
+  ['❌ main.main.002  <b>drift (violation)</b>', '#fff'], ['   A shipped order cannot be cancelled', '#fff'], [''], ['   The shipped-status check was removed,', '#c9c9cf'], ['   so a shipped order is now cancelled.', '#c9c9cf'], [''],
+  ['✅ main.declared.001  compliant', '#a1a1aa'], ['✅ main.main.003      compliant', '#a1a1aa']];
+const tx = wide ? 120 : M, ty = wide ? 400 : (tall ? 640 : 430), ts = wide ? 1.12 : 1.14;
+Object.assign(term.style, { left: px(tx), top: px(ty), transform: `scale(${ts})`, transformOrigin: '0 0' });
+const outs = OUT.map(([s, color, bold], i) => { const d = el(term, 'div', { top: px(i * 50), color: color || '', fontWeight: bold ? 700 : 500 }); d.innerHTML = s; return { d, s }; });
+
+// ---- 6. the logo
+const end = ending('What your product does, written down from its code, and checked at every change.');
+
+// ---- the sentences over it all
+const size = wide ? 92 : 88, capY = wide ? 116 : tall ? 210 : 84;
+const caps = [
+  ['Your code is full of rules.', T.rules, T.nobody - .1, 'big'], ['Nobody wrote them down.', T.nobody, T.pick, 'big'],
+  ['diloom writes each one as a sentence.', T.write - .4, T.all - .1], ['Tied to the code that applies it.', T.all, T.later - .1],
+  ['Weeks later, someone “simplifies”.', T.later, T.cut + .1], ['The code changed. The rule did not.', T.cut + .5, T.term - .35],
+  ['You know before the commit.', T.term + .1, T.logo - .3]].map(([text, a, b, big]) => {
+  const e = el(film, 'div', { left: px(M), width: px(W - 2 * M), fontSize: px(big ? (wide ? 168 : tall ? 168 : 150) : size) }); e.className = 'cap';
+  // words apart: they rise one after the other
+  e.innerHTML = text.split(' ').map((w) => `<span style="display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em"><span style="display:inline-block">${w}</span></span>`).join(' ');
+  e.style.top = px(big ? 0 : capY); e.big = big; return { e, a, b, w: [...e.children].map((s) => s.firstChild) };
+});
+caps.forEach((c) => { if (c.e.big) c.e.style.top = px((H - c.e.offsetHeight) / 2); });
+const pointer = sv(film, 'svg', { viewBox: '0 0 24 24', width: 62, height: 62, style: 'overflow:visible' });
+sv(pointer, 'path', { d: 'M4 2 L4 20 L9 15.4 L12.4 22.6 L15.6 21.1 L12.3 14 L19 13.8 Z', fill: '#fff', stroke: '#0a0a0a', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+
+function seek(t) {
+  // the wall, then the line that leaves it
+  const away = lin(t, T.pick, T.pick + .9);
+  show(wall, 1 - away);
+  wall.style.transform = `translateY(${-t * 46}px) scale(${1 + ease(away) * .25})`;
+  // darker under the title, so that it reads
+  for (const l of lines) { const off = Math.abs(l.y - t * 46 + 21 - H / 2), half = wide ? 190 : 260; l.d.style.opacity = mix(!wide || l.c === 0 ? .3 : .5, 1, lin(off, half, half + 130)); }
+  for (const l of lines) if (l.rule) l.d.style.color = t > l.when ? `rgba(255,90,31,${mix(1, .75, lin(t, l.when, l.when + .5))})` : '#46464c';
+  // the paint: orange opens from the line, closes on the cut, opens again for the logo
+  const cx = wide ? G.x + 330 : W / 2, cy = (lineY[2]) * G.s + (wide ? 0 : 0), far = Math.hypot(W, H);
+  let r = 0;
+  if (t < T.logo - .4) r = both(lin(t, T.pick, T.pick + 1.1)) * far * (t > T.cut ? 1 - ease(lin(t, T.cut, T.cut + .45)) : 1);
+  else r = both(lin(t, T.logo - .4, T.logo + .5)) * far;
+  const ox = t > T.logo - .5 ? end.x : t > T.cut - .1 ? (wide ? 1050 : W / 2) : cx, oy = t > T.logo - .5 ? end.y : t > T.cut - .1 ? (wide ? 800 : H / 2) : cy;
+  paintBox.style.clipPath = `circle(${r.toFixed(1)}px at ${ox}px ${oy}px)`;
+  // the loom
+  const here = lin(t, T.pick + .15, T.pick + .7) * (1 - lin(t, T.term - .35, T.term));
+  show(world, here);
+  const drift = lin(t, T.write, T.term), dark = t > T.cut;
+  const shake = dark ? Math.exp(-(t - T.cut) * 7) * Math.sin((t - T.cut) * 60) * 14 : 0;
+  const z = G.s * mix(1.035, 1, both(lin(t, T.write + 2.5, T.all + 1)));
+  world.style.transform = `translate(${(W - (wide ? 1920 : 1080) * z) / 2 + shake}px, ${(wide ? (H - 1080 * z) / 2 : 0) - drift * 8}px) scale(${z})`;
+  const grown = pop(lin(t, T.pick + .15, T.pick + .95));
+  pane.style.transform = `scale(${mix(.7, 1, grown)})`; pane.style.background = dark ? '#1d1d1f' : '#0a0a0a';
+  rows.forEach(({ d, r }, i) => {
+    const mine = r === 2, x = mine ? lin(t, T.pick + .2, T.pick + .7) : lin(t, T.all - .5 + i * .05, T.all + i * .05 + .1);
+    d.style.opacity = mine ? x : mix(.28 * lin(t, T.pick + .6, T.pick + 1.2), 1, x);
+    d.style.transform = mine ? `scale(${mix(1.5, 1, ease(x))})` : ''; d.style.transformOrigin = '0 50%';
+    if (mine) {
+      let s = d.querySelector('.strike'); if (!s) { s = document.createElement('i'); s.className = 'strike'; d.append(s); }
+      const k = lin(t, T.cut - .25 + (i - 10) * .1, T.cut + .05 + (i - 10) * .1), lead = i === 10 ? 4 : 8;
+      s.style.left = lead + 'ch'; s.style.width = `calc(${k} * (100% - ${lead}ch))`; d.style.color = dark ? '#7c7c85' : '';
+    }
+  });
+  RULES.forEach(([name], i) => {
+    const mine = i === 2, a = mine ? T.write : T.all + .35 + i * .45;
+    const cutX = mine ? spring(t - T.cut) : 0;
+    thread(i, both(lin(t, a - .15, a + .55)), t > T.cut && mine ? Math.max(.001, cutX) : 0, dark ? (mine ? '#ff5a1f' : '#fff') : '#0a0a0a', dark ? '#0a0a0a' : '#ff5a1f', t);
+    const { c } = cards[i], x = pop(lin(t, a + .4, a + .95)), ko = mine && dark;
+    show(c, clamp(x * 2)); c.className = 'card' + (ko ? ' ko' : '');
+    c.style.transform = `translate(${ko ? cutX * 14 : 0}px, 0) scale(${mix(.8, 1, x)}) rotate(${ko ? cutX * (wide ? 2 : 1.2) : 0}deg)`;
+    const n = mine ? Math.round(name.length * lin(t, a + .8, a + 2.3)) : name.length;
+    c.firstChild.innerHTML = name.slice(0, n) + (mine && n < name.length ? '<span style="border-left:4px solid #ff5a1f;margin-left:3px"></span>' : '');
+    const v = c.querySelector('b'); v.textContent = ko ? 'drift' : 'compliant'; v.style.opacity = mine ? lin(t, a + 2.5, a + 2.8) : 1;
+  });
+  // the hand that removes the check
+  const h = both(lin(t, T.later + .5, T.cut - .45)), hx = mix(W * .8, (G.x + 560) * G.s, h), hy = mix(H + 80, (lineY[2] - 6) * G.s, h);
+  show(pointer, t > T.later && t < T.cut + 1 ? 1 - lin(t, T.cut + .6, T.cut + .9) : 0);
+  pointer.style.left = px(hx + (wide ? 0 : (W - 1080 * G.s) / 2)); pointer.style.top = px(hy); pointer.style.transform = `scale(${t > T.cut - .42 && t < T.cut - .2 ? .8 : 1})`;
+  // the terminal
+  show(term, lin(t, T.term, T.term + .1) * (1 - lin(t, T.logo - .1, T.logo + .3)));
+  outs.forEach(({ d, s }, i) => {
+    if (i === 0) { const n = Math.round(s.length * lin(t, T.term + .4, T.term + 1.5)); d.textContent = s.slice(0, Math.max(2, n)) + (t < T.term + 2.1 ? '▏' : ''); return; }
+    const x = lin(t, T.term + 2.2 + i * .13, T.term + 2.4 + i * .13); d.style.opacity = x; d.style.transform = `translateY(${(1 - ease(x)) * 14}px)`;
+  });
+  end.seek(t, T.logo);
+  // the sentences
+  caps.forEach(({ e, a, b, w }) => {
+    show(e, t >= a && t < b ? 1 : 0);
+    e.style.color = t > T.pick + .5 && t < T.cut + .2 ? '#0a0a0a' : '#fff';
+    w.forEach((s, i) => { const x = ease(lin(t, a + i * .07, a + i * .07 + .5)), y = lin(t, b - .22, b); s.style.transform = `translateY(${(1 - x) * 115 - y * 115}%)`; });
+  });
+}
+// what is heard, and when (sound.py)
+window.EVENTS = [...[...new Set(lines.filter((l) => l.rule).map((l) => l.when.toFixed(2)))].map((s) => [+s, 'glow']), [T.pick, 'open'], [T.write, 'thread', 2], [T.all + .35, 'thread', 0], [T.all + .8, 'thread', 1],
+  [T.cut, 'cut'], ...Array.from({ length: 23 }, (_, i) => [T.term + .4 + i * .048, 'key']), [T.term + 2.2, 'drift'], [T.logo + .15, 'brace'], [T.logo + .75, 'node', 0], [T.logo + 1.05, 'node', 1], [T.logo + 1.75, 'node', 2], [T.logo + 2.1, 'check']];
+run(T, seek);
+</script>

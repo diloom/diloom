@@ -242,9 +242,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`complete_config`](../../diloom/init_project.py#L467-L494)
+- code [`complete_config`](../../diloom/init_project.py#L500-L527)
 - test [`TestWithOpenSpec.test_the_assistant_told_to_link_after_an_archive`](../../tests/test_links.py#L486-L495)
-- test [`TestInitOnOpenSpec.test_its_own_guidance_kept`](../../tests/test_init_estimate.py#L277-L281)
+- test [`TestInitOnOpenSpec.test_its_own_guidance_kept`](../../tests/test_init_estimate.py#L297-L301)
 
 </details>
 
@@ -252,4 +252,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.links, connectors.links.001, connectors.links.002, connectors.links.003, connectors.links.004, connectors.links.005, connectors.links.006, connectors.links.007 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

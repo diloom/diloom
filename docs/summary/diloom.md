@@ -2,9 +2,9 @@
 
 ## In no domain
 
-26 capabilities · 325 requirements, 275 confirmed, 0 suspects remaining.
+27 capabilities · 339 requirements, 289 confirmed, 0 suspects remaining.
 
-- [A change read in behaviours, not in lines](../product/review.behaviour.md) — 20 requirements, 20 confirmed <!-- cap.review.behaviour -->
+- [A change read in behaviours, not in lines](../product/review.behaviour.md) — 24 requirements, 24 confirmed <!-- cap.review.behaviour -->
 - [A product read at a glance, domain by domain](../product/review.summary.md) — 10 requirements, 10 confirmed <!-- cap.review.summary -->
 - [A project ready, checked in one command](../product/connectors.setup.md) — 5 requirements, 5 confirmed <!-- cap.connectors.setup -->
 - [An agent builds a ticket on the developer's machine](../product/agent.local.md) — 67 requirements, 47 confirmed <!-- cap.agent.local -->
@@ -29,10 +29,11 @@
 - [Tools plugged in by role, none required](../product/connectors.roles.md) — 9 requirements, 8 confirmed <!-- cap.connectors.roles -->
 - [Traceability graph reading and indexing](../product/vscode.graph.md) — 8 requirements, 6 confirmed <!-- cap.vscode.graph -->
 - [VS Code extension commands](../product/vscode.extension.md) — 20 requirements, 17 confirmed <!-- cap.vscode.extension -->
+- [What the drift check reads](../product/review.drift.md) — 10 requirements, 10 confirmed <!-- cap.review.drift -->
 - [What the work in progress asks to look after](../product/review.work.md) — 16 requirements, 16 confirmed <!-- cap.review.work -->
 
 
 ---
 
-<!-- sources: product.diloom, cap.review.behaviour, cap.review.summary, cap.connectors.setup, cap.agent.local, cap.vscode.builds, cap.vscode.changes, cap.profiles.django, cap.vscode.journeys, cap.review.proofs, cap.profiles.python, cap.vscode.prompts, cap.vscode.panel, cap.vscode.projects, cap.vscode.views, cap.connectors.links, cap.connectors.docs, cap.connectors.agents, cap.connectors.init, cap.vscode.units, cap.connectors.imports, cap.review.suspects, cap.connectors.tickets, cap.connectors.roles, cap.vscode.graph, cap.vscode.extension, cap.review.work -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: product.diloom, cap.review.behaviour, cap.review.summary, cap.connectors.setup, cap.agent.local, cap.vscode.builds, cap.vscode.changes, cap.profiles.django, cap.vscode.journeys, cap.review.proofs, cap.profiles.python, cap.vscode.prompts, cap.vscode.panel, cap.vscode.projects, cap.vscode.views, cap.connectors.links, cap.connectors.docs, cap.connectors.agents, cap.connectors.init, cap.vscode.units, cap.connectors.imports, cap.review.suspects, cap.connectors.tickets, cap.connectors.roles, cap.vscode.graph, cap.vscode.extension, cap.review.drift, cap.review.work -->
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

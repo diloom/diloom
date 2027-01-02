@@ -30,6 +30,10 @@ Module `review` · capability `cap.review.behaviour` · status draft
 | [Spring is read on trial](#reviewbehaviour018) `review.behaviour.018` | confirmed | up to date | 4 | passed |
 | [Nothing changed is said in three words](#reviewbehaviour019) `review.behaviour.019` | confirmed | up to date | 1 | passed |
 | [An alert that is meant](#reviewbehaviour020) `review.behaviour.020` | confirmed | up to date | 7 | played |
+| [A guard is read where it is called](#reviewbehaviour021) `review.behaviour.021` | confirmed | up to date | 5 | passed |
+| [A guard that lets a visitor in](#reviewbehaviour022) `review.behaviour.022` | confirmed | up to date | 1 | passed |
+| [A name that says nothing of who calls](#reviewbehaviour023) `review.behaviour.023` | confirmed | up to date | 3 | passed |
+| [What runs before every route](#reviewbehaviour024) `review.behaviour.024` | confirmed | up to date | 1 | passed |
 
 ## A change is said in routes and guards
 <a id="reviewbehaviour001"></a>
@@ -53,19 +57,19 @@ Roles: Developer.
 
 <details><summary>Code and tests (13)</summary>
 
-- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
-- code [`routes`](../../diloom/behaviour.py#L1167-L1183)
-- code [`_shown`](../../diloom/behaviour.py#L1268-L1271)
-- code [`grouped`](../../diloom/behaviour.py#L1545-L1556)
-- code [`aligned`](../../diloom/behaviour.py#L1186-L1195)
+- code [`compare_routes`](../../diloom/behaviour.py#L1485-L1589)
+- code [`routes`](../../diloom/behaviour.py#L1319-L1335)
+- code [`_shown`](../../diloom/behaviour.py#L1420-L1423)
+- code [`grouped`](../../diloom/behaviour.py#L1713-L1724)
+- code [`aligned`](../../diloom/behaviour.py#L1338-L1347)
 - test [`BehaviourDiffTest.test_a_guard_replaced`](../../tests/test_behaviour.py#L116-L124)
 - test [`BehaviourDiffTest.test_opened_closed_added_gone_moved`](../../tests/test_behaviour.py#L126-L139)
 - test [`BehaviourDiffTest.test_lines_change_behaviours_do_not`](../../tests/test_behaviour.py#L141-L149)
 - test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L188-L196)
-- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L848-L855)
+- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L968-L975)
 - test [`BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line`](../../tests/test_behaviour.py#L206-L214)
 - test [`BehaviourDiffTest.test_two_services_with_the_same_path`](../../tests/test_behaviour.py#L314-L319)
-- test [`BehaviourOdooTest.test_verbs_that_change`](../../tests/test_behaviour.py#L1091-L1099)
+- test [`BehaviourOdooTest.test_verbs_that_change`](../../tests/test_behaviour.py#L1222-L1230)
 
 </details>
 
@@ -103,16 +107,16 @@ Roles: Developer.
 - code [`guards_of`](../../diloom/behaviour.py#L209-L220)
 - code [`wraps_of`](../../diloom/behaviour.py#L223-L232)
 - code [`checks_inside`](../../diloom/behaviour.py#L303-L313)
-- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
-- code [`mostly_gone`](../../diloom/behaviour.py#L1540-L1542)
-- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
+- code [`compare_routes`](../../diloom/behaviour.py#L1485-L1589)
+- code [`mostly_gone`](../../diloom/behaviour.py#L1708-L1710)
+- code [`headline`](../../diloom/behaviour.py#L1765-L1775)
 - test [`BehaviourDiffTest.test_a_database_session_replaced`](../../tests/test_behaviour.py#L151-L154)
 - test [`BehaviourDiffTest.test_no_guard_found_is_said_only_beside_guards`](../../tests/test_behaviour.py#L156-L167)
 - test [`BehaviourDiffTest.test_a_guard_replaced_by_something_unknown`](../../tests/test_behaviour.py#L303-L312)
 - test [`BehaviourDiffTest.test_routes_that_cannot_be_read_are_said`](../../tests/test_behaviour.py#L333-L337)
 - test [`BehaviourDiffTest.test_a_server_written_again_elsewhere`](../../tests/test_behaviour.py#L328-L331)
-- test [`BehaviourDjangoTest.test_permissions_added_to_the_defaults`](../../tests/test_behaviour.py#L959-L974)
-- test [`BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project`](../../tests/test_behaviour.py#L988-L995)
+- test [`BehaviourDjangoTest.test_permissions_added_to_the_defaults`](../../tests/test_behaviour.py#L1090-L1105)
+- test [`BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project`](../../tests/test_behaviour.py#L1119-L1126)
 
 </details>
 
@@ -134,49 +138,49 @@ Roles: Developer.
 
 <details><summary>Code and tests (48)</summary>
 
-- code [`PythonWeb`](../../diloom/behaviour.py#L390-L797)
-- code [`PythonWeb.rules`](../../diloom/behaviour.py#L621-L655)
-- code [`next_routes`](../../diloom/behaviour.py#L1090-L1141)
-- code [`own_functions`](../../diloom/behaviour.py#L1068-L1075)
-- code [`reached`](../../diloom/behaviour.py#L1078-L1087)
-- code [`laravel_routes`](../../diloom/behaviour.py#L1007-L1049)
-- code [`route_files`](../../diloom/behaviour.py#L934-L955)
-- code [`middleware_groups`](../../diloom/behaviour.py#L958-L972)
-- code [`django_routes`](../../diloom/behaviour.py#L804-L905)
+- code [`PythonWeb`](../../diloom/behaviour.py#L441-L889)
+- code [`PythonWeb.rules`](../../diloom/behaviour.py#L696-L730)
+- code [`next_routes`](../../diloom/behaviour.py#L1236-L1293)
+- code [`own_functions`](../../diloom/behaviour.py#L1162-L1169)
+- code [`reached`](../../diloom/behaviour.py#L1224-L1233)
+- code [`laravel_routes`](../../diloom/behaviour.py#L1100-L1143)
+- code [`route_files`](../../diloom/behaviour.py#L1027-L1048)
+- code [`middleware_groups`](../../diloom/behaviour.py#L1051-L1065)
+- code [`django_routes`](../../diloom/behaviour.py#L896-L998)
 - test [`BehaviourDiffTest.test_a_guard_on_the_router`](../../tests/test_behaviour.py#L169-L186)
 - test [`BehaviourDiffTest.test_a_guard_behind_a_dependency`](../../tests/test_behaviour.py#L198-L204)
 - test [`BehaviourDiffTest.test_flask_resources`](../../tests/test_behaviour.py#L216-L235)
 - test [`BehaviourDiffTest.test_flask_appbuilder`](../../tests/test_behaviour.py#L286-L301)
 - test [`BehaviourDiffTest.test_a_router_written_other_ways`](../../tests/test_behaviour.py#L321-L326)
-- test [`BehaviourLaravelNextTest.test_next_handlers_made_by_a_call`](../../tests/test_behaviour.py#L1248-L1259)
-- test [`BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api`](../../tests/test_behaviour.py#L1261-L1266)
-- test [`BehaviourLaravelNextTest.test_a_group_written_as_an_array`](../../tests/test_behaviour.py#L1301-L1316)
-- test [`BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb`](../../tests/test_behaviour.py#L997-L1010)
-- test [`BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded`](../../tests/test_behaviour.py#L1268-L1281)
-- test [`BehaviourLaravelNextTest.test_the_groups_of_laravel_11`](../../tests/test_behaviour.py#L1283-L1293)
-- test [`BehaviourLaravelNextTest.test_routes_kept_by_a_package`](../../tests/test_behaviour.py#L1295-L1299)
-- test [`BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent`](../../tests/test_behaviour.py#L1012-L1018)
-- test [`BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin`](../../tests/test_behaviour.py#L976-L986)
-- test [`BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project`](../../tests/test_behaviour.py#L1020-L1029)
+- test [`BehaviourLaravelNextTest.test_next_handlers_made_by_a_call`](../../tests/test_behaviour.py#L1379-L1390)
+- test [`BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api`](../../tests/test_behaviour.py#L1392-L1397)
+- test [`BehaviourLaravelNextTest.test_a_group_written_as_an_array`](../../tests/test_behaviour.py#L1432-L1447)
+- test [`BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb`](../../tests/test_behaviour.py#L1128-L1141)
+- test [`BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded`](../../tests/test_behaviour.py#L1399-L1412)
+- test [`BehaviourLaravelNextTest.test_the_groups_of_laravel_11`](../../tests/test_behaviour.py#L1414-L1424)
+- test [`BehaviourLaravelNextTest.test_routes_kept_by_a_package`](../../tests/test_behaviour.py#L1426-L1430)
+- test [`BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent`](../../tests/test_behaviour.py#L1143-L1149)
+- test [`BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin`](../../tests/test_behaviour.py#L1107-L1117)
+- test [`BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project`](../../tests/test_behaviour.py#L1151-L1160)
 - test [`BehaviourDiffTest.test_flask_decorators`](../../tests/test_behaviour.py#L339-L345)
 - test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L188-L196)
 - test [`BehaviourDiffTest.test_flask_url_rules`](../../tests/test_behaviour.py#L258-L284)
 - test [`BehaviourUnsureTest.test_a_shared_dependency_is_followed`](../../tests/test_behaviour.py#L448-L453)
 - test [`BehaviourUnsureTest.test_what_flask_asks_for_before_every_route`](../../tests/test_behaviour.py#L461-L467)
-- test [`BehaviourUnsureTest.test_dependencies_of_the_project_own_class`](../../tests/test_behaviour.py#L553-L560)
-- test [`BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group`](../../tests/test_behaviour.py#L1199-L1203)
+- test [`BehaviourUnsureTest.test_dependencies_of_the_project_own_class`](../../tests/test_behaviour.py#L673-L680)
+- test [`BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group`](../../tests/test_behaviour.py#L1330-L1334)
 - test [`BehaviourDiffTest.test_a_service_is_not_a_guard`](../../tests/test_behaviour.py#L245-L249)
-- test [`BehaviourDjangoTest.test_modules_of_patterns_included_by_name`](../../tests/test_behaviour.py#L857-L867)
+- test [`BehaviourDjangoTest.test_modules_of_patterns_included_by_name`](../../tests/test_behaviour.py#L977-L987)
 - test [`BehaviourDiffTest.test_an_application_beside_its_requirements`](../../tests/test_behaviour.py#L237-L243)
-- test [`BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults`](../../tests/test_behaviour.py#L912-L921)
-- test [`BehaviourDjangoTest.test_the_permissions_of_the_other_actions`](../../tests/test_behaviour.py#L923-L935)
+- test [`BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults`](../../tests/test_behaviour.py#L1043-L1052)
+- test [`BehaviourDjangoTest.test_the_permissions_of_the_other_actions`](../../tests/test_behaviour.py#L1054-L1066)
 - test [`BehaviourUnsureTest.test_a_shared_dependency_named_through_its_module`](../../tests/test_behaviour.py#L455-L459)
-- test [`BehaviourUnsureTest.test_a_comment_is_no_guard`](../../tests/test_behaviour.py#L648-L653)
-- test [`BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class`](../../tests/test_behaviour.py#L872-L878)
-- test [`BehaviourLaravelNextTest.test_a_resource_written_in_several_parts`](../../tests/test_behaviour.py#L1237-L1246)
-- test [`BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside`](../../tests/test_behaviour.py#L1205-L1211)
-- test [`BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant`](../../tests/test_behaviour.py#L578-L589)
-- test [`BehaviourUnsureTest.test_a_next_handler_named_by_a_constant`](../../tests/test_behaviour.py#L604-L616)
+- test [`BehaviourUnsureTest.test_a_comment_is_no_guard`](../../tests/test_behaviour.py#L768-L773)
+- test [`BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class`](../../tests/test_behaviour.py#L992-L998)
+- test [`BehaviourLaravelNextTest.test_a_resource_written_in_several_parts`](../../tests/test_behaviour.py#L1368-L1377)
+- test [`BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside`](../../tests/test_behaviour.py#L1336-L1342)
+- test [`BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant`](../../tests/test_behaviour.py#L698-L709)
+- test [`BehaviourUnsureTest.test_a_next_handler_named_by_a_constant`](../../tests/test_behaviour.py#L724-L736)
 - test [`BehaviourUnsureTest.test_what_flask_asks_for_inside_the_factory`](../../tests/test_behaviour.py#L472-L483)
 - test [`BehaviourUnsureTest.test_what_a_blueprint_asks_for_before_the_whole_application`](../../tests/test_behaviour.py#L485-L495)
 - test [`BehaviourUnsureTest.test_a_next_guard_in_a_function_of_the_same_file`](../../tests/test_behaviour.py#L508-L519)
@@ -202,12 +206,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`rules`](../../diloom/behaviour.py#L1211-L1261)
-- code [`rule_text`](../../diloom/behaviour.py#L1202-L1208)
-- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
-- test [`BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications`](../../tests/test_behaviour.py#L1185-L1197)
-- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L848-L855)
-- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1040-L1053)
+- code [`rules`](../../diloom/behaviour.py#L1363-L1413)
+- code [`rule_text`](../../diloom/behaviour.py#L1354-L1360)
+- code [`compare_rules`](../../diloom/behaviour.py#L1592-L1629)
+- test [`BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications`](../../tests/test_behaviour.py#L1316-L1328)
+- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L968-L975)
+- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1171-L1184)
 
 </details>
 
@@ -229,7 +233,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`compare`](../../diloom/behaviour.py#L1475-L1522)
+- code [`compare`](../../diloom/behaviour.py#L1643-L1690)
 - code [`default_base`](../../diloom/behaviour.py#L143-L152)
 - code [`copy_tree`](../../diloom/behaviour.py#L125-L140)
 - code [`write_tree`](../../diloom/behaviour.py#L110-L122)
@@ -256,9 +260,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`markdown`](../../diloom/behaviour.py#L1803-L1837)
-- code [`code`](../../diloom/behaviour.py#L1779-L1784)
-- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- code [`markdown`](../../diloom/behaviour.py#L1973-L2007)
+- code [`code`](../../diloom/behaviour.py#L1949-L1954)
+- code [`main`](../../diloom/behaviour.py#L2088-L2167)
 - test [`BehaviourDiffTest.test_a_check_that_fails`](../../tests/test_behaviour.py#L360-L366)
 - test [`BehaviourDiffTest.test_text_of_the_code_is_never_markup`](../../tests/test_behaviour.py#L420-L424)
 - test [`BehaviourDiffTest.test_the_comment_on_the_change_request`](../../tests/test_behaviour.py#L404-L418)
@@ -314,9 +318,9 @@ Roles: Developer.
 
 - code [`routes`](../../diloom/behaviour_odoo.py#L139-L184)
 - code [`controllers`](../../diloom/behaviour_odoo.py#L94-L126)
-- test [`BehaviourOdooTest.test_a_route_opened_by_an_extension`](../../tests/test_behaviour.py#L1055-L1069)
-- test [`BehaviourOdooTest.test_an_extension_that_repeats_the_path`](../../tests/test_behaviour.py#L1071-L1081)
-- test [`BehaviourOdooTest.test_a_route_of_odoo_itself_opened`](../../tests/test_behaviour.py#L1083-L1089)
+- test [`BehaviourOdooTest.test_a_route_opened_by_an_extension`](../../tests/test_behaviour.py#L1186-L1200)
+- test [`BehaviourOdooTest.test_an_extension_that_repeats_the_path`](../../tests/test_behaviour.py#L1202-L1212)
+- test [`BehaviourOdooTest.test_a_route_of_odoo_itself_opened`](../../tests/test_behaviour.py#L1214-L1220)
 
 </details>
 
@@ -344,11 +348,11 @@ Roles: Developer.
 
 - code [`widened`](../../diloom/behaviour_odoo.py#L257-L305)
 - code [`rights`](../../diloom/behaviour_odoo.py#L201-L225)
-- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
-- code [`odoo_access`](../../diloom/behaviour.py#L1464-L1472)
-- test [`BehaviourOdooTest.test_more_people_let_in`](../../tests/test_behaviour.py#L1113-L1127)
-- test [`BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider`](../../tests/test_behaviour.py#L1142-L1154)
-- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1040-L1053)
+- code [`compare_rules`](../../diloom/behaviour.py#L1592-L1629)
+- code [`odoo_access`](../../diloom/behaviour.py#L1632-L1640)
+- test [`BehaviourOdooTest.test_more_people_let_in`](../../tests/test_behaviour.py#L1244-L1258)
+- test [`BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider`](../../tests/test_behaviour.py#L1273-L1285)
+- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1171-L1184)
 
 </details>
 
@@ -371,8 +375,8 @@ Roles: Developer.
 
 - code [`renames`](../../diloom/behaviour_odoo.py#L308-L321)
 - code [`rename`](../../diloom/behaviour_odoo.py#L324-L325)
-- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
-- test [`BehaviourOdooTest.test_a_model_renamed`](../../tests/test_behaviour.py#L1156-L1168)
+- code [`compare_rules`](../../diloom/behaviour.py#L1592-L1629)
+- test [`BehaviourOdooTest.test_a_model_renamed`](../../tests/test_behaviour.py#L1287-L1299)
 
 </details>
 
@@ -398,9 +402,9 @@ Roles: Developer.
 - code [`Answers.members`](../../diloom/behaviour_answers.py#L145-L181)
 - code [`compare`](../../diloom/behaviour_answers.py#L425-L444)
 - code [`together`](../../diloom/behaviour_answers.py#L406-L422)
-- test [`BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered`](../../tests/test_behaviour.py#L781-L792)
-- test [`BehaviourAnswersTest.test_models_written_another_way`](../../tests/test_behaviour.py#L794-L804)
-- test [`BehaviourAnswersTest.test_many_fields_are_one_line`](../../tests/test_behaviour.py#L825-L833)
+- test [`BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered`](../../tests/test_behaviour.py#L901-L912)
+- test [`BehaviourAnswersTest.test_models_written_another_way`](../../tests/test_behaviour.py#L914-L924)
+- test [`BehaviourAnswersTest.test_many_fields_are_one_line`](../../tests/test_behaviour.py#L945-L953)
 
 </details>
 
@@ -425,8 +429,8 @@ Roles: Developer.
 - code [`Answers.of`](../../diloom/behaviour_answers.py#L270-L288)
 - code [`Answers.errors`](../../diloom/behaviour_answers.py#L330-L344)
 - code [`differences`](../../diloom/behaviour_answers.py#L351-L364)
-- test [`BehaviourAnswersTest.test_statuses`](../../tests/test_behaviour.py#L806-L814)
-- test [`BehaviourAnswersTest.test_what_is_not_declared_is_not_said`](../../tests/test_behaviour.py#L816-L823)
+- test [`BehaviourAnswersTest.test_statuses`](../../tests/test_behaviour.py#L926-L934)
+- test [`BehaviourAnswersTest.test_what_is_not_declared_is_not_said`](../../tests/test_behaviour.py#L936-L943)
 
 </details>
 
@@ -450,8 +454,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`sections`](../../diloom/behaviour.py#L1843-L1894)
-- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- code [`sections`](../../diloom/behaviour.py#L2013-L2064)
+- code [`main`](../../diloom/behaviour.py#L2088-L2167)
 - test [`BehaviourDiffTest.test_the_same_words_for_a_view`](../../tests/test_behaviour.py#L378-L393)
 - test [`BehaviourDiffTest.test_routes_grouped_for_a_view`](../../tests/test_behaviour.py#L395-L402)
 
@@ -475,16 +479,16 @@ Roles: Developer.
 
 <details><summary>Code and tests (11)</summary>
 
-- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
-- code [`routes`](../../diloom/behaviour.py#L1167-L1183)
+- code [`headline`](../../diloom/behaviour.py#L1765-L1775)
+- code [`routes`](../../diloom/behaviour.py#L1319-L1335)
 - code [`files_at`](../../diloom/behaviour.py#L93-L107)
 - code [`_Code.unreached`](../../diloom/django_profile.py#L618-L628)
-- code [`PythonWeb.declares`](../../diloom/behaviour.py#L610-L619)
-- code [`laravel_routes`](../../diloom/behaviour.py#L1007-L1049)
-- test [`BehaviourDjangoTest.test_patterns_nothing_includes`](../../tests/test_behaviour.py#L937-L944)
-- test [`BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown`](../../tests/test_behaviour.py#L951-L957)
-- test [`BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone`](../../tests/test_behaviour.py#L717-L722)
-- test [`BehaviourDjangoTest.test_patterns_made_by_a_function`](../../tests/test_behaviour.py#L946-L949)
+- code [`PythonWeb.declares`](../../diloom/behaviour.py#L685-L694)
+- code [`laravel_routes`](../../diloom/behaviour.py#L1100-L1143)
+- test [`BehaviourDjangoTest.test_patterns_nothing_includes`](../../tests/test_behaviour.py#L1068-L1075)
+- test [`BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown`](../../tests/test_behaviour.py#L1082-L1088)
+- test [`BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone`](../../tests/test_behaviour.py#L837-L842)
+- test [`BehaviourDjangoTest.test_patterns_made_by_a_function`](../../tests/test_behaviour.py#L1077-L1080)
 - test [`BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project`](../../tests/test_behaviour.py#L251-L256)
 
 </details>
@@ -507,36 +511,36 @@ Roles: Developer.
 
 <details><summary>Code and tests (30)</summary>
 
-- code [`why_unsure`](../../diloom/behaviour.py#L1286-L1323)
-- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
-- code [`hands_over`](../../diloom/behaviour.py#L378-L387)
+- code [`why_unsure`](../../diloom/behaviour.py#L1438-L1477)
+- code [`compare_routes`](../../diloom/behaviour.py#L1485-L1589)
+- code [`hands_over`](../../diloom/behaviour.py#L429-L438)
 - code [`refuses`](../../diloom/behaviour.py#L368-L375)
 - code [`turns_away`](../../diloom/behaviour.py#L324-L349)
 - code [`passes_on`](../../diloom/behaviour.py#L352-L360)
-- code [`laravel_actions`](../../diloom/behaviour.py#L975-L1004)
-- code [`PythonWeb.unread`](../../diloom/behaviour.py#L448-L460)
-- test [`BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed`](../../tests/test_behaviour.py#L568-L570)
+- code [`laravel_actions`](../../diloom/behaviour.py#L1068-L1097)
+- code [`PythonWeb.unread`](../../diloom/behaviour.py#L516-L528)
+- test [`BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed`](../../tests/test_behaviour.py#L688-L690)
 - test [`BehaviourUnsureTest.test_a_next_function_named_after_who_calls`](../../tests/test_behaviour.py#L521-L526)
 - test [`BehaviourUnsureTest.test_a_next_handler_that_calls_something_new`](../../tests/test_behaviour.py#L528-L535)
 - test [`BehaviourUnsureTest.test_a_laravel_route_moved_to_another_file`](../../tests/test_behaviour.py#L537-L543)
-- test [`BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over`](../../tests/test_behaviour.py#L572-L576)
-- test [`BehaviourUnsureTest.test_a_guard_called_by_hand`](../../tests/test_behaviour.py#L655-L657)
-- test [`BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls`](../../tests/test_behaviour.py#L659-L663)
-- test [`BehaviourUnsureTest.test_a_route_one_calls_before_signing_in`](../../tests/test_behaviour.py#L665-L670)
-- test [`BehaviourUnsureTest.test_a_webhook_that_checks_nothing_any_more`](../../tests/test_behaviour.py#L672-L679)
-- test [`BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes`](../../tests/test_behaviour.py#L681-L693)
-- test [`BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently`](../../tests/test_behaviour.py#L695-L702)
-- test [`BehaviourUnsureTest.test_a_next_route_made_by_the_project`](../../tests/test_behaviour.py#L562-L566)
-- test [`BehaviourUnsureTest.test_a_handler_that_authenticates_itself`](../../tests/test_behaviour.py#L628-L630)
-- test [`BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere`](../../tests/test_behaviour.py#L632-L639)
-- test [`BehaviourUnsureTest.test_a_next_route_that_is_gone`](../../tests/test_behaviour.py#L641-L646)
-- test [`BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object`](../../tests/test_behaviour.py#L880-L887)
-- test [`BehaviourDjangoTest.test_another_view_at_the_same_address`](../../tests/test_behaviour.py#L903-L910)
-- test [`BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in`](../../tests/test_behaviour.py#L591-L595)
-- test [`BehaviourUnsureTest.test_a_route_that_says_it_is_gone`](../../tests/test_behaviour.py#L597-L602)
-- test [`BehaviourUnsureTest.test_a_next_route_that_only_redirects`](../../tests/test_behaviour.py#L618-L626)
-- test [`BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over`](../../tests/test_behaviour.py#L889-L901)
-- test [`BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing`](../../tests/test_behaviour.py#L1213-L1228)
+- test [`BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over`](../../tests/test_behaviour.py#L692-L696)
+- test [`BehaviourUnsureTest.test_a_guard_called_by_hand`](../../tests/test_behaviour.py#L775-L777)
+- test [`BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls`](../../tests/test_behaviour.py#L779-L783)
+- test [`BehaviourUnsureTest.test_a_route_one_calls_before_signing_in`](../../tests/test_behaviour.py#L785-L790)
+- test [`BehaviourUnsureTest.test_a_webhook_that_checks_nothing_any_more`](../../tests/test_behaviour.py#L792-L799)
+- test [`BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes`](../../tests/test_behaviour.py#L801-L813)
+- test [`BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently`](../../tests/test_behaviour.py#L815-L822)
+- test [`BehaviourUnsureTest.test_a_next_route_made_by_the_project`](../../tests/test_behaviour.py#L682-L686)
+- test [`BehaviourUnsureTest.test_a_handler_that_authenticates_itself`](../../tests/test_behaviour.py#L748-L750)
+- test [`BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere`](../../tests/test_behaviour.py#L752-L759)
+- test [`BehaviourUnsureTest.test_a_next_route_that_is_gone`](../../tests/test_behaviour.py#L761-L766)
+- test [`BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object`](../../tests/test_behaviour.py#L1000-L1007)
+- test [`BehaviourDjangoTest.test_another_view_at_the_same_address`](../../tests/test_behaviour.py#L1034-L1041)
+- test [`BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in`](../../tests/test_behaviour.py#L711-L715)
+- test [`BehaviourUnsureTest.test_a_route_that_says_it_is_gone`](../../tests/test_behaviour.py#L717-L722)
+- test [`BehaviourUnsureTest.test_a_next_route_that_only_redirects`](../../tests/test_behaviour.py#L738-L746)
+- test [`BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over`](../../tests/test_behaviour.py#L1020-L1032)
+- test [`BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing`](../../tests/test_behaviour.py#L1344-L1359)
 
 </details>
 
@@ -562,7 +566,7 @@ Roles: Developer.
 - code [`Spring.strings`](../../diloom/behaviour_spring.py#L138-L162)
 - code [`routes`](../../diloom/behaviour_spring.py#L469-L475)
 - code [`detect`](../../diloom/behaviour_spring.py#L30-L37)
-- code [`spring_routes`](../../diloom/behaviour.py#L1149-L1154)
+- code [`spring_routes`](../../diloom/behaviour.py#L1301-L1306)
 - test [`SpringTest.test_paths_and_verbs`](../../tests/test_behaviour_spring.py#L53-L56)
 - test [`SpringTest.test_annotations`](../../tests/test_behaviour_spring.py#L58-L76)
 - test [`SpringTest.test_written_on_an_interface_or_a_parent`](../../tests/test_behaviour_spring.py#L78-L85)
@@ -619,8 +623,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`why_unsure`](../../diloom/behaviour.py#L1286-L1323)
-- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
+- code [`why_unsure`](../../diloom/behaviour.py#L1438-L1477)
+- code [`headline`](../../diloom/behaviour.py#L1765-L1775)
 - test [`SpringDiffTest.test_a_guard_gone_is_to_check`](../../tests/test_behaviour_spring.py#L174-L185)
 - test [`SpringDiffTest.test_an_interface_made_by_a_tool`](../../tests/test_behaviour_spring.py#L200-L209)
 - test [`SpringDiffTest.test_without_the_parser`](../../tests/test_behaviour_spring.py#L211-L216)
@@ -646,8 +650,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
-- test [`NothingChanged.test_nothing_else_is_said`](../../tests/test_behaviour.py#L707-L712)
+- code [`headline`](../../diloom/behaviour.py#L1765-L1775)
+- test [`NothingChanged.test_nothing_else_is_said`](../../tests/test_behaviour.py#L827-L832)
 
 </details>
 
@@ -681,23 +685,133 @@ Roles: Developer.
 - code [`withdraw`](../../diloom/accepted.py#L163-L172)
 - code [`parse`](../../diloom/accepted.py#L53-L70)
 - code [`path_of`](../../diloom/accepted.py#L73-L78)
-- code [`accepted_at`](../../diloom/behaviour.py#L1897-L1904)
-- code [`answer`](../../diloom/behaviour.py#L1907-L1915)
-- code [`_accepted_text`](../../diloom/behaviour.py#L1723-L1731)
-- code [`_accepted_markdown`](../../diloom/behaviour.py#L1734-L1742)
-- code [`sections`](../../diloom/behaviour.py#L1843-L1894)
+- code [`accepted_at`](../../diloom/behaviour.py#L2067-L2074)
+- code [`answer`](../../diloom/behaviour.py#L2077-L2085)
+- code [`_accepted_text`](../../diloom/behaviour.py#L1893-L1901)
+- code [`_accepted_markdown`](../../diloom/behaviour.py#L1904-L1912)
+- code [`sections`](../../diloom/behaviour.py#L2013-L2064)
 - test [`AcceptedTest.test_a_route_opened_on_purpose`](../../tests/test_accepted.py#L29-L48)
 - test [`AcceptedTest.test_another_change_is_an_alert_again`](../../tests/test_accepted.py#L50-L56)
 - test [`AcceptedTest.test_what_is_refused`](../../tests/test_accepted.py#L58-L66)
 - test [`AcceptedTest.test_a_file_written_by_hand`](../../tests/test_accepted.py#L68-L77)
 - test [`AcceptedTest.test_a_file_that_leads_out_of_the_repository`](../../tests/test_accepted.py#L79-L85)
 - test [`AcceptedTest.test_a_reason_is_text_in_the_change_request`](../../tests/test_accepted.py#L87-L90)
-- test [`BehaviourOdooTest.test_a_right_widened_on_purpose`](../../tests/test_behaviour.py#L1129-L1140)
+- test [`BehaviourOdooTest.test_a_right_widened_on_purpose`](../../tests/test_behaviour.py#L1260-L1271)
+
+</details>
+
+## A guard is read where it is called
+<a id="reviewbehaviour021"></a>
+
+`review.behaviour.021` · confirmed · up to date · readers
+
+The system SHALL read as the guard of a route the function of the project that its code always calls first, named for asking (`require_operation(caller, ...)`) and plainly turning someone away, and for a Next.js route the guard asked for by a function imported from another file of the project that turns someone away; one that only reads who calls, one of a package, one that gets the token it sends to another service and a check that does not speak of who calls (`ensureTable()`) SHALL NOT be read as one. When a guard read there goes, the route SHALL be listed to check. Of two Django functions of one name, the one of the module the address names SHALL be read.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — The check of every route is moved to one function**
+- *GIVEN* Next.js routes that each asked for the session
+- *WHEN* they all call `authorize(request)` of another file, which answers 401 without a session
+- *THEN* none of them is listed as open, nor to check
+
+<details><summary>Code and tests (10)</summary>
+
+- code [`asks_first`](../../diloom/behaviour.py#L406-L426)
+- code [`asked_elsewhere`](../../diloom/behaviour.py#L1192-L1212)
+- code [`imported`](../../diloom/behaviour.py#L1178-L1189)
+- code [`asks`](../../diloom/behaviour.py#L1215-L1221)
+- code [`_Code.resolve`](../../diloom/django_profile.py#L662-L685)
+- test [`BehaviourUnsureTest.test_a_guard_called_first_in_the_code`](../../tests/test_behaviour.py#L553-L570)
+- test [`BehaviourUnsureTest.test_a_session_that_is_authenticated_is_a_guard`](../../tests/test_behaviour.py#L572-L578)
+- test [`BehaviourUnsureTest.test_a_next_guard_in_a_function_of_another_file`](../../tests/test_behaviour.py#L580-L604)
+- test [`BehaviourUnsureTest.test_a_next_check_that_is_not_about_who_calls`](../../tests/test_behaviour.py#L664-L671)
+- test [`BehaviourDjangoTest.test_two_functions_of_one_name`](../../tests/test_behaviour.py#L1009-L1018)
+
+</details>
+
+## A guard that lets a visitor in
+<a id="reviewbehaviour022"></a>
+
+`review.behaviour.022` · confirmed · up to date · readers
+
+When the guards left on a FastAPI or Flask route all let in the one they do not know, the system SHALL treat the route as one that lost every guard, name what is left and say that it lets a visitor in; the other readings of `review.behaviour.015` SHALL still make it a question. A guard lets a visitor in when it is named so (`get_optional_user`), when it is a function of the project that may return nothing and turns nobody away, or a security scheme made with `auto_error=False`. A route whose guards let a visitor in before as well SHALL NOT be said open.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — Signing in becomes optional**
+- *GIVEN* a route that asks for `get_current_user`, which answers 401 to a visitor
+- *WHEN* it asks for `get_optional_user` instead
+- *THEN* it is listed among the routes that lost every guard, with "get_optional_user, which lets in a visitor it does not know"
+
+<details><summary>Code and tests (5)</summary>
+
+- code [`lets_in`](../../diloom/behaviour.py#L381-L391)
+- code [`PythonWeb.guards`](../../diloom/behaviour.py#L555-L570)
+- code [`PythonWeb.defined`](../../diloom/behaviour.py#L758-L770)
+- code [`compare_routes`](../../diloom/behaviour.py#L1485-L1589)
+- test [`BehaviourUnsureTest.test_a_guard_that_lets_a_visitor_in`](../../tests/test_behaviour.py#L606-L621)
+
+</details>
+
+## A name that says nothing of who calls
+<a id="reviewbehaviour023"></a>
+
+`review.behaviour.023` · confirmed · up to date · readers
+
+The system SHALL NOT take for a guard what only limits how often one calls, the description of the arguments of a route, a Next.js check of a value of the request or a setting of the session (`requireStringField`, `getSessionModelId`), a Laravel middleware that is commented out, nor a function of the project whose name does not speak of who calls and that only turns away with another status than 401, 403 or 404 (`require_registry`, 503). A 404 may hide what belongs to someone else: such a function SHALL stay a guard.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A registry a route needs**
+- *GIVEN* a route that asks for `verify_admin_token`
+- *WHEN* it also asks for `require_registry`, which answers 503 when there is none
+- *THEN* the route is not said to be guarded differently
+
+<details><summary>Code and tests (7)</summary>
+
+- code [`answers_otherwise`](../../diloom/behaviour.py#L394-L400)
+- code [`guards_of`](../../diloom/behaviour.py#L209-L220)
+- code [`asks`](../../diloom/behaviour.py#L1215-L1221)
+- code [`laravel_routes`](../../diloom/behaviour.py#L1100-L1143)
+- test [`BehaviourUnsureTest.test_a_name_that_says_nothing_of_who_calls`](../../tests/test_behaviour.py#L623-L634)
+- test [`BehaviourUnsureTest.test_a_next_value_is_no_guard`](../../tests/test_behaviour.py#L655-L662)
+- test [`BehaviourUnsureTest.test_a_laravel_middleware_in_a_comment`](../../tests/test_behaviour.py#L648-L653)
+
+</details>
+
+## What runs before every route
+<a id="reviewbehaviour024"></a>
+
+`review.behaviour.024` · confirmed · up to date · readers
+
+When a FastAPI or Flask application puts before all its routes a function or a middleware of the project that answers 401 or 403, the system SHALL NOT say of a new route that no guard was found: it SHALL name what runs before it. A route that loses its own guard there SHALL be listed to check.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A new route behind a middleware**
+- *GIVEN* an application with `add_middleware(TokenGate)`, which answers 401 without a token
+- *WHEN* a route is added with no guard of its own
+- *THEN* the line says "no guard of its own (TokenGate runs before every route)"
+
+<details><summary>Code and tests (4)</summary>
+
+- code [`PythonWeb.everywhere`](../../diloom/behaviour.py#L500-L514)
+- code [`compare_routes`](../../diloom/behaviour.py#L1485-L1589)
+- code [`why_unsure`](../../diloom/behaviour.py#L1438-L1477)
+- test [`BehaviourUnsureTest.test_what_runs_before_every_route`](../../tests/test_behaviour.py#L636-L646)
 
 </details>
 
 
 ---
 
-<!-- sources: cap.review.behaviour, review.behaviour.001, review.behaviour.002, review.behaviour.003, review.behaviour.004, review.behaviour.005, review.behaviour.006, review.behaviour.007, review.behaviour.008, review.behaviour.009, review.behaviour.010, review.behaviour.011, review.behaviour.012, review.behaviour.013, review.behaviour.014, review.behaviour.015, review.behaviour.016, review.behaviour.017, review.behaviour.018, review.behaviour.019, review.behaviour.020 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: cap.review.behaviour, review.behaviour.001, review.behaviour.002, review.behaviour.003, review.behaviour.004, review.behaviour.005, review.behaviour.006, review.behaviour.007, review.behaviour.008, review.behaviour.009, review.behaviour.010, review.behaviour.011, review.behaviour.012, review.behaviour.013, review.behaviour.014, review.behaviour.015, review.behaviour.016, review.behaviour.017, review.behaviour.018, review.behaviour.019, review.behaviour.020, review.behaviour.021, review.behaviour.022, review.behaviour.023, review.behaviour.024 -->
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

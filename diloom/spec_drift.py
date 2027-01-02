@@ -15,6 +15,9 @@ Pipeline, for the diff between the merge base and HEAD:
 4. changed symbols with no requirement are sent, per module, to one more
    call that says whether they add an observable behaviour and drafts the
    requirement to add;
+   The model is also asked which of the other requirements the change may
+   reach by a way no call shows (a value kept in the session, a setting, a
+   hook of the framework): 8 at most, then judged like the others;
    Before the model, test results decide what they can (--tests): a
    requirement whose linked test fails has drifted; a confirmed requirement
    whose linked tests all ran and passed, none of them changed by the diff,
@@ -50,6 +53,7 @@ import textwrap
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import drift_reach  # noqa: E402
 import forge  # noqa: E402
 import spec_lib as sl  # noqa: E402
 
@@ -61,9 +65,12 @@ VERDICT_ALIASES = {'compliant': 'compliant', 'drift': 'drift',
 
 # Bumped whenever the judge prompt changes meaning: cached verdicts written
 # under another version are ignored.
-JUDGE_VERSION = 3
+JUDGE_VERSION = 5
+MAX_PICKED = 8          # requirements the model may ask to read beyond those found by the code
+MAX_RULES_TEXT = 150000 # characters of rules given for that choice; beyond, their titles alone
+MAX_BESIDE = 8          # other parts of the same change given to read one with
 
-SYSTEM_JUDGE = """You review an Odoo repository for conformance.
+SYSTEM_JUDGE = """You review a repository for conformance.
 You are given one or more requirements of a validated specification, and a
 change to the code that implements them: the code AFTER the change and the
 diff that produced it (lines starting with - are the code BEFORE). For EACH
@@ -99,7 +106,59 @@ Answer in strict JSON, one entry per requirement id given:
                "lines": ["<path>:L<start>-L<end>", ...],
                "amendment": "<markdown or null>"}]}"""
 
-SYSTEM_UNLINKED = """You review specifications on an Odoo repository.
+SYSTEM_REACHED = SYSTEM_JUDGE + """
+
+The requirements given here are NOT written on the code that changed: they are
+written on code that goes through it. You are given the way from one to the
+other, the code each requirement cites, and the change. Follow the effect of
+the change along that way. Answer "drift" only when you can name a concrete
+situation where the requirement held before and no longer holds after, and
+say it in the justification. When the change does not alter what the cited
+code relies on, or only could under an assumption the code shown does not
+support, answer "compliant"."""
+
+SYSTEM_PICK = """You review a repository for conformance.
+You are given a change to its code and the list of the rules its specification
+states elsewhere: rules no call from the changed code was found to lead to.
+Name the rules this change could make false, by any way a search of calls does
+not see: a value stored here and read there (session, cache, file, database
+column, setting, event), a hook or a convention of the framework, a guard, a
+default, a limit or a format that the code of the rule relies on.
+
+Name a rule only when you can say by which value or mechanism the change
+reaches it. Do not name a rule because it is on the same subject. Most changes
+reach none: an empty list is a good answer. 8 rules at most, the likeliest
+first.
+
+Answer in strict JSON:
+{"rules": [{"id": "<requirement id>",
+            "how": "<the value or mechanism, in one sentence>"}]}"""
+
+# A coding assistant answers once: it opens the code of the rules it names and judges them too.
+SYSTEM_PICK_AND_JUDGE = SYSTEM_PICK.split('Answer in strict JSON')[0] + """For each rule you name, open the code that applies it, in the files of the
+repository, and judge: "drift" only when you can name a concrete situation
+where the rule held before and no longer holds after.
+
+Answer in strict JSON:
+{"rules": [{"id": "<requirement id>",
+            "how": "<the value or mechanism, in one sentence>",
+            "verdict": "compliant|drift|uncertain",
+            "nature": "violation|evolution|null",
+            "justification": "<1 to 3 sentences>",
+            "lines": ["<path>:L<start>-L<end>", ...]}]}"""
+
+SYSTEM_PICKED = SYSTEM_JUDGE + """
+
+The requirements given here are NOT written on the code that changed, and no
+call was found between the two. For each, you are given a possible link,
+which is a guess to check, the code it cites, and the change. Answer "drift"
+only when the code shown supports the link and you can name a concrete
+situation where the requirement held before and no longer holds after, and say
+it in the justification. When the link is not supported by the code shown, or
+the change does not alter what the cited code relies on, answer
+"compliant"."""
+
+SYSTEM_UNLINKED = """You review specifications on a repository.
 You are shown changed symbols (methods, fields, access rights, views...) of
 a module whose specification does NOT cover them. For each one, say
 whether it adds or changes a behaviour observable by a user, an API client
@@ -143,10 +202,19 @@ def resolve_base(repo, head, explicit=None):
     return sl.git(repo, 'merge-base', forge.base_ref(repo), head).strip()
 
 
+def all_outside(repo, base, head):
+    """What to say when every changed file is outside the folder whose specs are read: no requirement was looked at."""
+    folder = sl.folder_in_git(repo)
+    top = sl.git(repo, 'rev-parse', '--show-toplevel', check=False).strip()
+    names = sl.git(top, 'diff', '--name-only', *sl.diff_args(base, head), check=False).splitlines() if folder else []
+    return ('The %d changed file(s) are all outside `%s`, the folder whose specs were read.' % (
+        len(names), folder.rstrip('/'))) if names else ''
+
+
 def file_hunks_with_text(repo, base, head, path, old_path):
     """-U3 hunks of one file, as (new_start, new_len, text)."""
     paths = [old_path, path] if old_path != path else [path]
-    raw = sl.git(repo, 'diff', '--no-color', '-U3', '-M', *sl.diff_args(base, head),
+    raw = sl.git(repo, 'diff', '--no-color', '--relative', '-U3', '-M', *sl.diff_args(base, head),
                  '--', *paths, check=False)
     hunks = []
     current = None
@@ -166,6 +234,10 @@ def snippet(source, sym, context=0):
     if source is None or sym is None:
         return ''
     lines = source.splitlines()
+    kept = (sym.info or {}).get('lines')
+    if kept:                    # the body of a class without its methods, the top level of a file
+        width = len(str(kept[-1]))
+        return '\n'.join('%*d  %s' % (width, n, lines[n - 1]) for n in kept[:300])
     start = max(sym.start - 1 - context, 0)
     end = min(sym.end + context, len(lines))
     width = len(str(end))
@@ -183,6 +255,7 @@ class Change:
         self.key, self.path = key, path
         self.old, self.new = old, new
         self.base_src, self.head_src = base_src, head_src
+        self.said = ''          # what the two sides do not show by themselves
 
     @property
     def status(self):
@@ -206,34 +279,56 @@ class Change:
         return sl.module_of(self.path)
 
 
-def analyse(repo, base, head, modules):
-    diff = sl.git(repo, 'diff', '--no-color', '-U0', '-M', *sl.diff_args(base, head))
+def _followed(path):
+    """Whether the functions of a file out of the units are read too: what they change may reach a requirement."""
+    return path.endswith(('.py', '.php') + drift_reach.SCRIPT) and not path.endswith(('.d.ts', '.min.js')) \
+        and not sl.PROJECT.is_test(path) and not re.search(r'(^|/)(node_modules|vendor|dist|tests?|__tests__|e2e|migrations|alembic)/', path)
+
+
+def analyse(repo, base, head, modules, outside=None):
+    """(changes, spec files, other files) of the units; the changes of the other files of code go to `outside`."""
+    diff = sl.git(repo, 'diff', '--no-color', '--relative', '-U0', '-M', *sl.diff_args(base, head))
     files = sl.parse_diff(diff)
     changes, spec_files, other_files = [], [], []
     for path, meta in sorted(files.items()):
         if path.startswith('openspec/'):
             spec_files.append(path)
             continue
-        if sl.module_of(path) not in modules:
+        out = sl.module_of(path) not in modules
+        if out:
             other_files.append(path)
-            continue
+            if outside is None or not _followed(path):
+                continue
         old_path = meta['old']
         base_src = sl.read_at(repo, base, old_path) if meta['status'] != 'A' else None
         head_src = sl.read_at(repo, head, path) if meta['status'] != 'D' else None
         base_syms = sl.parse_source(old_path, base_src) if base_src else []
         head_syms = sl.parse_source(path, head_src) if head_src else []
-        if not base_syms and not head_syms:
-            other_files.append(path)
+        rest_old = drift_reach.beside(old_path, base_src, base_syms) if base_src else []
+        rest_new = drift_reach.beside(path, head_src, head_syms) if head_src else []
+        if not base_syms and not head_syms and not (rest_old and rest_new):
+            if not out:
+                other_files.append(path)
             continue
+        into = outside if out else changes
         by_name_old = {s.name: s for s in base_syms}
         by_name_new = {s.name: s for s in head_syms}
         touched = {s.name for s in sl.touched_symbols(base_syms, meta['hunks'], 'old')}
         touched |= {s.name for s in sl.touched_symbols(head_syms, meta['hunks'], 'new')}
-        for name in sorted(touched):
+        moved = drift_reach.moved_routes(base_syms, head_syms, by_name_old, by_name_new)
+        for name in sorted(touched - set(moved.values())):
             # Cosmetic changes are kept too: reported, never judged.
-            changes.append(Change('%s::%s' % (path, name), path,
-                                  by_name_old.get(name), by_name_new.get(name),
-                                  base_src, head_src))
+            ch = Change('%s::%s' % (path, name), path, by_name_old.get(name),
+                        by_name_new.get(moved.get(name, name)), base_src, head_src)
+            if name in moved:
+                ch.said = 'The same route before and after: it answers at `%s /%s`. Guards around it before: %s; after: %s.' % (
+                    ch.old.info['verb'].upper(), drift_reach.full_path(ch.new, head_syms).strip('/'),
+                    ', '.join(ch.old.info['middleware']) or 'none', ', '.join(ch.new.info['middleware']) or 'none')
+            into.append(ch)
+        was, now = {s.name: s for s in rest_old}, {s.name: s for s in rest_new}
+        for name in sorted(set(was) & set(now)):        # a class added or removed whole: its functions say it
+            if was[name].norm != now[name].norm:
+                into.append(Change(now[name].key, path, was[name], now[name], base_src, head_src))
     return changes, spec_files, other_files
 
 
@@ -272,11 +367,21 @@ class Judge:
         if not self.enabled:
             return {'verdict': 'uncertain',
                     'justification': 'no model configured (SPEC_LLM_API_KEY in CI, Claude Code login on a laptop)'}
-        self.calls += 1
-        try:
-            return sl.ask_json(system, user, label='judge:%s' % name, task='judge')
-        except sl.LLMUnavailable as exc:
-            return {'verdict': 'uncertain', 'justification': str(exc)}
+        for _again in range(2):
+            self.calls += 1
+            try:
+                return sl.ask_json(system, user, label='judge:%s' % name, task='judge')
+            except sl.LLMUnavailable as exc:
+                return {'verdict': 'uncertain', 'justification': str(exc)}
+            except ValueError:          # JSON cut short, or a quote left open
+                pass
+        return {'verdict': 'uncertain', 'justification': 'the answer of the model could not be read'}
+
+
+def group_hunks(ch, file_hunks):
+    """The parts of the diff that touch a change."""
+    return [text for ns, nl, text in file_hunks.get(ch.path, [])
+            if ch.new is None or (ns <= ch.new.end and ch.new.start <= ns + nl)]
 
 
 def group_prompt(req_ids, texts, changes, file_hunks, intent):
@@ -293,16 +398,141 @@ def group_prompt(req_ids, texts, changes, file_hunks, intent):
               intent or '(none)', '']
     for ch in changes:
         parts.append('## Symbol `%s` — %s' % (ch.key, ch.status))
+        if ch.said:
+            parts.append(ch.said)
         if ch.new is not None:
             parts += ['### AFTER', '```', snippet(ch.head_src, ch.new), '```']
         else:
             parts += ['### BEFORE (removed)', '```', snippet(ch.base_src, ch.old), '```']
-        hunks = [text for ns, nl, text in file_hunks.get(ch.path, [])
-                 if ch.new is None or (ns <= ch.new.end and ch.new.start <= ns + nl)]
+        hunks = group_hunks(ch, file_hunks)
         if hunks and ch.old is not None and ch.new is not None:
             parts += ['### Diff', '```diff', '\n'.join(hunks)[:6000], '```']
         parts.append('')
     return '\n'.join(parts)
+
+
+def reached_prompt(req_ids, texts, ways, changes, cited, file_hunks, intent):
+    """Requirements written on code that goes through the change: the same, with the way and the code they cite."""
+    parts = [group_prompt(req_ids, texts, changes, file_hunks, intent), '## From the change to each requirement', '']
+    parts += ['- %s: %s' % (rid, ' ← '.join('`%s`' % k for k in ways[rid])) for rid in req_ids]
+    parts += ['', '## The code on the way, AFTER the change', '']
+    size = 0
+    for key in dict.fromkeys(k for rid in req_ids for k in reversed(ways[rid][1:])):
+        text = cited.get(key, '')[:6000]
+        if text and size + len(text) < 60000:
+            parts += ['### `%s`' % key, '```', text, '```', '']
+            size += len(text)
+    return '\n'.join(parts)
+
+
+def changed_code(changes, file_hunks, room=40000):
+    parts = []
+    for ch in changes:
+        hunks = group_hunks(ch, file_hunks) if ch.old is not None and ch.new is not None else []
+        code = '\n'.join(hunks) or snippet(ch.head_src, ch.new) or snippet(ch.base_src, ch.old)
+        text = '\n'.join(['### `%s` — %s' % (ch.key, ch.status), '```diff' if hunks else '```', code[:6000], '```', ''])
+        room -= len(text)
+        if room < 0:
+            break
+        parts.append(text)
+    return '\n'.join(parts)
+
+
+def rule_lines(requirements, text_of, seen):
+    """{requirement: its id, its title and its normative sentence in one line}, the title alone when they are too many."""
+    lines = {}
+    for rid, meta in sorted(requirements.items()):
+        if rid in seen:
+            continue
+        body = text_of(rid).split('\n- Code:')[0].split('\n#### ')[0].split('\n')
+        said = ' '.join(' '.join(line for line in body if line.strip() and not line.startswith(('### ', '`'))).split())
+        lines[rid] = '- %s: %s. %s' % (rid, meta['title'], said[:300])
+    if sum(map(len, lines.values())) > MAX_RULES_TEXT:
+        lines = {rid: '- %s: %s' % (rid, requirements[rid]['title']) for rid in lines}
+    return lines
+
+
+def pick(judge, cache, changes, rules, file_hunks, intent):
+    """([{id, how}] of the rules the model thinks the change may reach beyond those the calls lead to, why it could not say)."""
+    if not changes or not rules or not (judge.enabled or judge.delegate):
+        return [], ''
+    key = VerdictCache.key('pick', '\n'.join(rules.values()), changes)
+    answer = cache.data.get(key)        # not counted among the verdicts read again
+    if answer is None:
+        answer = judge.ask('pick', SYSTEM_PICK_AND_JUDGE if judge.delegate else SYSTEM_PICK, '\n'.join(
+            ['## The change', '', 'Stated intent: ' + (intent or '(none)'), '', changed_code(changes, file_hunks),
+             '## The rules', ''] + list(rules.values()))) or {}
+        if not isinstance(answer.get('rules'), list):
+            return [], '' if judge.delegate or judge.answers else answer.get('justification') or 'the answer of the model could not be read'
+        cache.data[key] = answer
+    found = {}
+    for r in answer['rules']:
+        if isinstance(r, dict) and r.get('id') in rules:
+            found.setdefault(r['id'], dict(r, how=str(r.get('how') or '')))
+    return list(found.values())[:MAX_PICKED], ''
+
+
+def picked_prompt(req_ids, texts, links_of, code_of, cited, changes, file_hunks, intent):
+    parts = ['## Requirements to judge', '']
+    for rid in req_ids:
+        parts += [texts[rid], '', 'Possible link, to check: ' + links_of[rid], '']
+    parts += ['## Stated intent (commit messages of the MR)', '', intent or '(none)', '', '## The change', '',
+              changed_code(changes, file_hunks), '## The code the requirements cite, AFTER the change', '']
+    size = 0
+    for key in dict.fromkeys(k for rid in req_ids for k in code_of[rid]):
+        text = cited.get(key, '')[:6000]
+        if text and size + len(text) < 60000:
+            parts += ['### `%s`' % key, '```', text, '```', '']
+            size += len(text)
+    return '\n'.join(parts)
+
+
+def read_with(group, changes, pieces, cited=()):
+    """What a change is not to be read without: [the parts of the same diff that it names or that name it], {key: code}
+    of the classes of its file that it is written on, left as they were. `pieces`: change -> the class bodies of its file."""
+    words = lambda ch: set(re.findall(r'\w+', snippet(ch.head_src, ch.new) or snippet(ch.base_src, ch.old)))      # noqa: E731
+    name = lambda ch: ch.key.rpartition('::')[2]       # noqa: E731
+    keys = {c.key for c in group}
+    said = set().union(*[words(c) for c in group], *[re.findall(r'\w+', text) for text in cited])
+    own = {part for c in group for part in (name(c).split('.')[0], name(c).rpartition('.')[2])} - work_builders()
+    others = [c for c in changes if c.key not in keys and (name(c).rpartition('.')[2] in said or own & words(c))]
+    parents = {}
+    for c in group:
+        for parent in drift_reach.parents(c.head_src, name(c).split('.')[0]):
+            for s in pieces(c):
+                if s.name == parent and s.key not in keys:
+                    parents[s.key] = snippet(c.head_src, s)
+    return others[:MAX_BESIDE], parents
+
+
+def work_builders():
+    """Names every class has: they link nothing."""
+    from behaviour_work import BUILDERS
+    return BUILDERS
+
+
+def beside_prompt(others, parents, file_hunks):
+    parts = []
+    for ch in others:
+        hunks = group_hunks(ch, file_hunks) if ch.old is not None and ch.new is not None else []
+        code = '\n'.join(hunks) or snippet(ch.head_src, ch.new) or snippet(ch.base_src, ch.old)
+        parts += ['## Also in this change: `%s` — %s' % (ch.key, ch.status), '```diff' if hunks else '```', code[:3000], '```', '']
+    for key, code in parents.items():
+        parts += ['## Not changed, for reading: `%s`' % key, '```', code[:3000], '```', '']
+    return '\n' + '\n'.join(parts) if parts else ''
+
+
+def code_at(repo, head, keys):
+    """{key: its code} at a revision."""
+    out, files = {}, {}
+    for key in keys:
+        path, _, name = key.partition('::')
+        if path not in files:
+            source = sl.read_at(repo, head, path)
+            files[path] = source, {s.name: s for s in sl.parse_source(path, source)} if source else {}
+        source, symbols = files[path]
+        out[key] = snippet(source, symbols.get(name))
+    return out
 
 
 class VerdictCache:
@@ -324,10 +554,10 @@ class VerdictCache:
                 self.data = json.load(fh)
 
     @staticmethod
-    def key(rid, text, changes):
+    def key(rid, text, changes, through=()):
         payload = [JUDGE_VERSION, rid, text] + sorted(
             [c.key, c.old.norm if c.old is not None else '',
-             c.new.norm if c.new is not None else ''] for c in changes)
+             c.new.norm if c.new is not None else ''] for c in changes) + list(through)
         return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
 
     def get(self, key):
@@ -358,8 +588,7 @@ def unlinked_prompt(module, changes, file_hunks, intent):
             parts += ['```', snippet(ch.head_src, ch.new)[:4000], '```']
         else:
             parts += ['(removed)', '```', snippet(ch.base_src, ch.old)[:2000], '```']
-        hunks = [text for ns, nl, text in file_hunks.get(ch.path, [])
-                 if ch.new is None or (ns <= ch.new.end and ch.new.start <= ns + nl)]
+        hunks = group_hunks(ch, file_hunks)
         if hunks:
             parts += ['```diff', '\n'.join(hunks)[:3000], '```']
         parts.append('')
@@ -522,8 +751,20 @@ def verdict_text(r):
     return r['verdict'] + (' (tests)' if r['by_tests'] else '') + nature
 
 
+def reached_text(held, unsettled, unread, said='written on code that goes through this change'):
+    """One sentence on the requirements read because their code goes through the change."""
+    total = held + len(unsettled)
+    if not total and not unread:
+        return ''
+    return '%d requirement(s) %s%s%s.' % (
+        total, said, ': %s' % ', '.join(t for t in (held and '%d still hold(s)' % held, unsettled and '%d not settled (%s)' % (
+            len(unsettled), ', '.join(['`%s`' % rid for rid in unsettled[:8]] + ['...'] * (len(unsettled) > 8)))) if t) if total else '',
+        '; %d more not read' % unread if unread else '')
+
+
 def reason_text(r):
-    return ' '.join(r['justification'].split()) + (' (%s)' % ', '.join(r['lines']) if r['lines'] else '')
+    through = '`%s` changed: ' % r['through'][0].partition('::')[2] if r.get('through') else 'no call leads to it: ' if r.get('link') else ''
+    return through + ' '.join(r['justification'].split()) + (' (%s)' % ', '.join(r['lines']) if r['lines'] else '')
 
 
 def terminal_text(headline, results, sections, footer, width=100, color=False):
@@ -612,7 +853,10 @@ def main(argv=None):
     branch = current_branch(repo)
 
     modules = set(links['modules'])
-    changes, spec_files, other_files = analyse(repo, base, head, modules)
+    beyond = []                 # the changes of code out of the units
+    changes, spec_files, other_files = analyse(repo, base, head, modules, beyond)
+    beyond = [c for c in beyond if not c.cosmetic and c.kind != 'class']
+    outside = '' if changes or spec_files or other_files else all_outside(repo, base, head)
     step = 'drift-staged' if args.staged else 'drift'
     if args.collect:
         import delegate
@@ -631,8 +875,8 @@ def main(argv=None):
     behavioural = [c for c in changes if not c.cosmetic and c.kind != 'class']
     cosmetic = [c for c in changes if c.cosmetic]
     file_hunks = {}
-    for path in {c.path for c in behavioural}:
-        first = next(c for c in behavioural if c.path == path)
+    for path in {c.path for c in behavioural + beyond}:
+        first = next(c for c in behavioural + beyond if c.path == path)
         old_path = first.old.path if first.old is not None else path
         file_hunks[path] = file_hunks_with_text(repo, base, head, path, old_path)
 
@@ -641,7 +885,7 @@ def main(argv=None):
     unlinked = []
     test_changes = []
     for ch in behavioural:
-        ids = links['code'].get(ch.key, []) + links['tests'].get(ch.key, [])
+        ids = list(dict.fromkeys(drift_reach.cited_by(links['code'], ch.key) + links['tests'].get(ch.key, [])))
         if ch.kind == 'test':
             test_changes.append((ch, ids))
             for rid in ids:
@@ -653,6 +897,13 @@ def main(argv=None):
         else:
             unlinked.append(ch)
 
+    direct = set(touched_reqs)
+    moving = [c for c in behavioural if c.kind != 'test'] + beyond
+    ways, unread = drift_reach.reached(repo, moving, links['code'], sl.PROJECT.profile, direct)
+    by_key = {c.key: c for c in moving}
+    for rid, way in ways.items():
+        touched_reqs[rid] = [by_key[way[0]]]
+    cited = code_at(repo, head, {k for way in ways.values() for k in way[1:]})
     spec_cache = {}
 
     def req_text(rid):
@@ -662,28 +913,63 @@ def main(argv=None):
             spec_cache[path] = {r['id']: r for r in sl.parse_spec(path)}
         return spec_cache[path].get(rid, {}).get('text', meta['title'])
 
+    chosen, not_chosen = pick(judge, cache, moving, rule_lines(links['requirements'], req_text, touched_reqs), file_hunks, intent)
+    picked = {r['id']: r['how'] for r in chosen}
+    settled = {r['id']: r for r in chosen if args.collect and r.get('verdict') in VERDICT_ALIASES}
+    code_of = {rid: [k for k, ids in links['code'].items() if rid in ids] for rid in picked}
+    picked_code = code_at(repo, head, {k for keys in code_of.values() for k in keys})
+    for rid in picked:
+        touched_reqs[rid] = moving
     texts = {rid: req_text(rid) for rid in touched_reqs}
+    bodies = {}
+
+    def pieces(ch):
+        if ch.path not in bodies:
+            source = ch.head_src or ''
+            bodies[ch.path] = drift_reach.beside(ch.path, source, sl.parse_source(ch.path, source)) if source else []
+        return bodies[ch.path]
+
     decided = by_tests(args.tests, links, touched_reqs)
     cached, groups = {}, {}
+    by_reach = sorted(ways, key=lambda rid: (ways[rid][0], len(ways[rid]), rid))
     for rid, chs in sorted(touched_reqs.items()):
-        if rid in decided:
+        if rid in decided or rid in picked:
             continue
-        key = VerdictCache.key(rid, texts[rid], chs)
+        on_the_way = [cited[k] for k in ways[rid][1:]] if rid in ways else []
+        others, parents = read_with(chs, moving, pieces, on_the_way)
+        key = VerdictCache.key(rid, texts[rid], chs, on_the_way + sorted((c.new or c.old).norm for c in others) + sorted(parents.values()))
         hit = cache.get(key)
         if hit:
             cached[rid] = hit
             continue
-        signature = tuple(sorted(c.key for c in chs))
+        signature = ('reached', by_reach.index(rid) // 10) if rid in ways else tuple(sorted(c.key for c in chs))
         groups.setdefault(signature, {'changes': chs, 'reqs': [], 'keys': {}})
+        groups[signature]['changes'] = list({c.key: c for c in groups[signature]['changes'] + chs}.values())
+        groups[signature].setdefault('others', {}).update({c.key: c for c in others})
+        groups[signature].setdefault('parents', {}).update(parents)
         groups[signature]['reqs'].append(rid)
         groups[signature]['keys'][rid] = key
     jobs = []
-    for signature, group in sorted(groups.items()):
+    for signature, group in sorted(groups.items(), key=str):
+        judged = {c.key for c in group['changes']}
+        aside = beside_prompt([c for k, c in group['others'].items() if k not in judged], group['parents'], file_hunks)
+        if signature[0] == 'reached':
+            group['name'] = 'reached-%s' % hashlib.sha1('|'.join(group['reqs']).encode()).hexdigest()[:10]
+            jobs.append(('grp', signature, group['name'], SYSTEM_REACHED, reached_prompt(
+                group['reqs'], texts, ways, group['changes'], cited, file_hunks, intent) + aside))
+            continue
         name = 'grp-' + hashlib.sha1('|'.join(signature).encode()).hexdigest()[:10]
         group['name'] = name
         jobs.append(('grp', signature, name, SYSTEM_JUDGE,
-                     group_prompt(group['reqs'], texts, group['changes'],
-                                  file_hunks, intent)))
+                     group_prompt(group['reqs'], texts, group['changes'], file_hunks, intent) + aside))
+    keys = {rid: VerdictCache.key(rid, texts[rid], moving, [picked_code[k] for k in code_of[rid]])
+            for rid in picked if rid not in decided and rid not in settled}
+    cached.update({rid: hit for rid, hit in ((rid, cache.get(k)) for rid, k in keys.items()) if hit})
+    reqs = [rid for rid in keys if rid not in cached]
+    if reqs:
+        groups[('picked',)] = {'changes': moving, 'reqs': reqs, 'name': 'picked', 'keys': keys}
+        jobs.append(('grp', ('picked',), 'picked', SYSTEM_PICKED, picked_prompt(
+            reqs, texts, picked, code_of, picked_code, moving, file_hunks, intent)))
     unlinked_by_module = {}
     for ch in unlinked:
         if ch.kind in ('field',) and ch.status == 'modified' and ch.new and \
@@ -702,7 +988,7 @@ def main(argv=None):
         for fut in concurrent.futures.as_completed(futures):
             results[futures[fut]] = fut.result()
 
-    per_req = dict(cached)
+    per_req = dict(cached, **settled)
     per_req.update(decided)
     for signature, group in groups.items():
         answer = results.get(('grp', signature), {}) or {}
@@ -730,7 +1016,20 @@ def main(argv=None):
             'symbols': [c.key for c in touched_reqs[rid]],
             'cached': rid in cached,
             'by_tests': rid in decided,
+            **({'through': ways[rid]} if rid in ways else {'link': picked[rid]} if rid in picked else {}),
         })
+    # the requirements written elsewhere: only what the change breaks is shown one by one
+    far = [r for r in req_results if 'through' in r or 'link' in r]
+    held = [r for r in far if r['verdict'] == 'compliant']
+    shown = [r for r in req_results if r not in far or r['verdict'] == 'drift']
+    elsewhere = ' '.join(text for text in (reached_text(
+        sum(way in r for r in held), [r['id'] for r in far if way in r and r['verdict'] == 'uncertain'], more, said) for way, more, said in (
+            ('through', unread, 'written on code that goes through this change'),
+            ('link', 0, 'that no call leads to, read because the model saw a possible link'))) if text)
+    if not_chosen:
+        elsewhere = (elsewhere + ' The other requirements were not searched for a link: %s.' % not_chosen.rstrip('.')).strip()
+    covered = {way[0].partition('::')[0] for way in ways.values()}
+    uncovered = sorted({c.path for c in beyond} - covered)
     added = []
     for module, chs in sorted(unlinked_by_module.items()):
         res = results.get(('new', module), {})
@@ -761,7 +1060,7 @@ def main(argv=None):
     # Hygiene, limited to the modules this diff touches.
     touched_modules = {c.module for c in changes}
     untested = [rid for rid in links['untested_requirements']
-                if rid.split('.')[0] in touched_modules and rid in touched_reqs]
+                if rid.split('.')[0] in touched_modules and rid in direct]
     new_orphans = [c.key for c in behavioural if c.kind == 'test'
                    and c.status == 'added' and not links['tests'].get(c.key)]
     lost_anchors = [c.key for c in changes if c.status == 'removed'
@@ -769,21 +1068,25 @@ def main(argv=None):
 
     elapsed = time.time() - started
     out = [MARKER, '## Spec drift check', '',
-           'Base `%s` → `%s` · %d changed symbol(s) in specified modules, '
+           'Base `%s` → `%s` · %d changed symbol(s) in specified modules%s, '
            '%d without behavioural effect · %d requirement(s) touched · '
            '%d decided by tests · %d model call(s), %d cached verdict(s) · %.0f s' % (
-               base[:10], head[:10], len(changes), len(cosmetic),
+               base[:10], head[:10], len(changes), ' and %d in other files' % len(beyond) if beyond else '', len(cosmetic),
                len(touched_reqs), len(decided), judge.calls, cache.hits, elapsed), '']
+    if outside:
+        out += [outside, '']
     if drifts:
         todo = 'Fix the code, or accept the amendments proposed in `%s` (`openspec archive`).' % proposal \
             if proposal else 'Fix the code.'
         out += ['**%d drift(s)** — the code no longer meets the spec. %s' % (len(drifts), todo), '']
-    if req_results:
+    if shown:
         out += ['| | Requirement | Verdict | Justification |', '|---|---|---|---|']
-        for r in req_results:
+        for r in shown:
             out.append('| %s | `%s` %s | %s | %s |' % (
                 ICONS[r['verdict']], r['id'], r['title'], verdict_text(r), reason_text(r).replace('|', '\\|')))
         out.append('')
+    if elsewhere:
+        out += [elsewhere, '']
     if journeys_md:
         out += ['### User journeys affected (%d)' % len(journeys), '',
                 journeys_md, '']
@@ -796,6 +1099,10 @@ def main(argv=None):
     if rest:
         out += ['### Changed code with no linked requirement (%d)' % len(rest), '']
         out += ['- `%s` (%s, %s)' % (c.key, c.kind, c.status) for c in rest[:40]]
+        out.append('')
+    if uncovered:
+        out += ['### Changed files no requirement is reached from (%d)' % len(uncovered), '']
+        out += ['- `%s`' % p for p in uncovered[:40]]
         out.append('')
     if lost_anchors:
         out += ['### Removed anchors (%d)' % len(lost_anchors), '',
@@ -852,19 +1159,21 @@ def main(argv=None):
             print('%d request(s) written for the coding assistant; see `diloom next`, then run: %s'
                   % (len(judge.delegated), collect))
         else:
-            print('no model request needed (no behavioural change touches a requirement, or all cached)')
+            print(outside.replace('`', '') or 'no model request needed (no behavioural change touches a requirement, or all cached)')
         return 0
     if args.collect:
         import delegate
         delegate.clear(sl.PROJECT, step)
     if sys.stdout.isatty():
-        unclear = [r for r in req_results if r['verdict'] == 'uncertain']
+        unclear = [r for r in shown if r['verdict'] == 'uncertain']
         if drifts:
             headline = '%d drift(s) — the code no longer meets the spec. %s' % (len(drifts), todo.replace('`', ''))
         elif unclear:
             headline = 'No drift found, %d requirement(s) to check by hand.' % len(unclear)
-        elif req_results:
-            headline = 'No drift: the code still does what the %d requirement(s) say.' % len(req_results)
+        elif shown or held:
+            headline = 'No drift: the code still does what the %d requirement(s) say.' % len(shown + held)
+        elif outside:
+            headline = outside.replace('`', '')
         else:
             headline = 'No requirement is written on the code this change touches.'
         sections = [
@@ -872,14 +1181,15 @@ def main(argv=None):
             ('New behaviour without a requirement%s' % (', proposed in %s' % proposal if proposal else ''),
              ['%s — %s' % (a['symbol'], a['justification']) for a in added]),
             ('Changed code with no linked requirement', [c.key for c in rest]),
+            ('Changed files no requirement is reached from', uncovered),
             ('Removed code that carried a requirement or a linked test',
              ['%s → %s' % (k, ', '.join(links['code'].get(k, []) + links['tests'].get(k, []))) for k in lost_anchors]),
             ('Touched requirements without a linked test', untested),
             ('New tests linked to no requirement', new_orphans)]
-        footer = [deferred or ('' if judge.enabled else 'No model configured: verdicts are "uncertain".'),
+        footer = [elsewhere.replace('`', ''), deferred or ('' if judge.enabled else 'No model configured: verdicts are "uncertain".'),
                   '%d change(s) checked, %d model call(s), %.0f s. Full report: %s' % (
-                      len(behavioural), judge.calls, elapsed, args.report)]
-        print(terminal_text(headline, req_results, [s for s in sections if s[1]], [f for f in footer if f],
+                      len(behavioural) + len(beyond), judge.calls, elapsed, args.report)]
+        print(terminal_text(headline, shown, [s for s in sections if s[1]], [f for f in footer if f],
                             min(shutil.get_terminal_size().columns, 120), 'NO_COLOR' not in os.environ))
     else:
         print(report)

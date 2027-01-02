@@ -99,7 +99,7 @@ def written(project, folder):
 
 def _source(repo, rev, path):
     """A file of the code root at a revision; the code root may be a folder of the repository."""
-    return sl.read_at(repo, rev, './' + path if rev else path)
+    return sl.read_at(repo, rev, path)
 
 
 # ---------------------------------------------------------------------------

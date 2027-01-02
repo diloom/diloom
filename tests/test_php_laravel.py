@@ -63,6 +63,11 @@ class TestPhpLaravel(unittest.TestCase):
         self.assertIn("['auth']", post.info['middleware'])
         self.assertTrue(any(n.startswith('LOCALISEE') for n in routes))
 
+    def test_a_route_name_written_on_its_own_line(self):
+        src = b"<?php\nRoute::get('notices', [NoticeController::class, 'index'])->name(\n    'notices.index',\n);\n"
+        route, = [s for s in php_laravel.parse_php('routes/web.php', src) if s.kind == 'route']
+        self.assertEqual((route.name, route.info['name']), ('GET notices (notices.index)', 'notices.index'))
+
     def test_comment_is_not_behaviour(self):
         a = {s.name: s.norm for s in php_laravel.parse_php('app/Models/A.php', MODEL)}
         b = {s.name: s.norm for s in php_laravel.parse_php(

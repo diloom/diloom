@@ -680,6 +680,8 @@ class _Code:
             if self.node(place, name) is not None:
                 return place, name
         found = self.classes.get(name) or self.functions.get(name)
+        # `views` made by import_module(...): of two functions of that name, the one of a views.py
+        found = sorted(found or [], key=lambda f: bool(rest) and os.path.basename(f) != head + '.py')
         return (found[0], name) if found else (None, name)
 
     # -- settings ---------------------------------------------------------------

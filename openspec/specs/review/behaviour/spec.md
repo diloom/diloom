@@ -324,3 +324,59 @@ When a person accepts an alert of the working copy (a route that lost every guar
 - **GIVEN** a route accepted when its guard was replaced by another
 - **WHEN** that other guard goes too
 - **THEN** the route is an alert again
+
+### Requirement: A guard is read where it is called
+`review.behaviour.021` · **confirmed** · readers
+
+The system SHALL read as the guard of a route the function of the project that its code always calls first, named for asking (`require_operation(caller, ...)`) and plainly turning someone away, and for a Next.js route the guard asked for by a function imported from another file of the project that turns someone away; one that only reads who calls, one of a package, one that gets the token it sends to another service and a check that does not speak of who calls (`ensureTable()`) SHALL NOT be read as one. When a guard read there goes, the route SHALL be listed to check. Of two Django functions of one name, the one of the module the address names SHALL be read.
+
+- Code: `diloom/behaviour.py::asks_first`, `diloom/behaviour.py::asked_elsewhere`, `diloom/behaviour.py::imported`, `diloom/behaviour.py::asks`, `diloom/django_profile.py::_Code.resolve`
+- Tests: `tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_called_first_in_the_code`, `tests/test_behaviour.py::BehaviourUnsureTest.test_a_session_that_is_authenticated_is_a_guard`, `tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_guard_in_a_function_of_another_file`, `tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_check_that_is_not_about_who_calls`, `tests/test_behaviour.py::BehaviourDjangoTest.test_two_functions_of_one_name`
+- Roles: `role.developer`
+
+#### Scenario: The check of every route is moved to one function
+- **GIVEN** Next.js routes that each asked for the session
+- **WHEN** they all call `authorize(request)` of another file, which answers 401 without a session
+- **THEN** none of them is listed as open, nor to check
+
+### Requirement: A guard that lets a visitor in
+`review.behaviour.022` · **confirmed** · readers
+
+When the guards left on a FastAPI or Flask route all let in the one they do not know, the system SHALL treat the route as one that lost every guard, name what is left and say that it lets a visitor in; the other readings of `review.behaviour.015` SHALL still make it a question. A guard lets a visitor in when it is named so (`get_optional_user`), when it is a function of the project that may return nothing and turns nobody away, or a security scheme made with `auto_error=False`. A route whose guards let a visitor in before as well SHALL NOT be said open.
+
+- Code: `diloom/behaviour.py::lets_in`, `diloom/behaviour.py::PythonWeb.guards`, `diloom/behaviour.py::PythonWeb.defined`, `diloom/behaviour.py::compare_routes`
+- Tests: `tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_that_lets_a_visitor_in`
+- Roles: `role.developer`
+
+#### Scenario: Signing in becomes optional
+- **GIVEN** a route that asks for `get_current_user`, which answers 401 to a visitor
+- **WHEN** it asks for `get_optional_user` instead
+- **THEN** it is listed among the routes that lost every guard, with "get_optional_user, which lets in a visitor it does not know"
+
+### Requirement: A name that says nothing of who calls
+`review.behaviour.023` · **confirmed** · readers
+
+The system SHALL NOT take for a guard what only limits how often one calls, the description of the arguments of a route, a Next.js check of a value of the request or a setting of the session (`requireStringField`, `getSessionModelId`), a Laravel middleware that is commented out, nor a function of the project whose name does not speak of who calls and that only turns away with another status than 401, 403 or 404 (`require_registry`, 503). A 404 may hide what belongs to someone else: such a function SHALL stay a guard.
+
+- Code: `diloom/behaviour.py::answers_otherwise`, `diloom/behaviour.py::guards_of`, `diloom/behaviour.py::asks`, `diloom/behaviour.py::laravel_routes`
+- Tests: `tests/test_behaviour.py::BehaviourUnsureTest.test_a_name_that_says_nothing_of_who_calls`, `tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_value_is_no_guard`, `tests/test_behaviour.py::BehaviourUnsureTest.test_a_laravel_middleware_in_a_comment`
+- Roles: `role.developer`
+
+#### Scenario: A registry a route needs
+- **GIVEN** a route that asks for `verify_admin_token`
+- **WHEN** it also asks for `require_registry`, which answers 503 when there is none
+- **THEN** the route is not said to be guarded differently
+
+### Requirement: What runs before every route
+`review.behaviour.024` · **confirmed** · readers
+
+When a FastAPI or Flask application puts before all its routes a function or a middleware of the project that answers 401 or 403, the system SHALL NOT say of a new route that no guard was found: it SHALL name what runs before it. A route that loses its own guard there SHALL be listed to check.
+
+- Code: `diloom/behaviour.py::PythonWeb.everywhere`, `diloom/behaviour.py::compare_routes`, `diloom/behaviour.py::why_unsure`
+- Tests: `tests/test_behaviour.py::BehaviourUnsureTest.test_what_runs_before_every_route`
+- Roles: `role.developer`
+
+#### Scenario: A new route behind a middleware
+- **GIVEN** an application with `add_middleware(TokenGate)`, which answers 401 without a token
+- **WHEN** a route is added with no guard of its own
+- **THEN** the line says "no guard of its own (TokenGate runs before every route)"

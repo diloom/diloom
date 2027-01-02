@@ -53,8 +53,8 @@ FRAMEWORKS = {'fastapi': 'FastAPI/Flask', 'django': 'Django', 'laravel': 'Larave
 # a locale, a rate limit) is not a guard (review.behaviour.002).
 GUARD_RE = re.compile(r'(?i)auth|user|admin|perm|role|\bcan\b|can:|login|logged|signed|verif|token|owner|access'
                       r'|scope|secret|api_?key|sanctum|protect|policy|allow|requir|check|ensure|csrf|member|staff'
-                      r'|clerk|jwt|get(?:Server)?Session|acl|abilit|subscri|licen|current_|deny|forbid|restrict')
-NOT_GUARD_RE = re.compile(r'(?i)^(?:throttle\b|web$|api$|bindings$|get_(?:async_|db_)?(?:session|db)$|get_.*_(?:repo|repository'
+                      r'|clerk|jwt|get(?:Server)?Session|acl|abilit|subscri|licen|(?<!con)current_|deny|forbid|restrict')
+NOT_GUARD_RE = re.compile(r'(?i)^(?:throttle(?:_classes)?\b|no_type_check$|(?:alt_)?arguments\b|web$|api$|bindings$|get_(?:async_|db_)?(?:session|db)$|get_(?!.*authenticated).*_(?:repo|repository'
                           r'|service|settings|config|session|db|manager|strategy|store|client)$|generate_session$|substitutebindings|\w*session_scope\b|.*_factory$'
                           # the documentation of a route, its verbs, its cookies: they name rights without asking for any
                           r'|(?:api_)?(?:response|doc|expect|param)\b|\w+_(?:docs?|schema|responses?)\b|marshal|swag_from|extend_schema|swagger_auto_schema|deprecated\b'
@@ -370,9 +370,60 @@ def refuses(func):
     for n in ast.walk(func):
         name = n.attr if isinstance(n, ast.Attribute) else n.id if isinstance(n, ast.Name) else ''
         if isinstance(n, ast.Constant) and n.value in (401, 403) or re.search(
-                r'(?i)^(?:HTTP_40[13]|permission_?(?:denied|error)|\w*forbidden|\w*unauthori[sz]ed|not_?authenticated)', name):
+                r'(?i)^(?:HTTP_40[13]|permission_?(?:denied|error)|\w*denied$|\w*forbidden|\w*unauthori[sz]ed|not_?authenticated)', name):
             return True
     return False
+
+
+OPTIONAL_RE = re.compile(r'(?i)(?:^|_)(?:optional|maybe)(?:_|$)|_or_(?:none|anonymous|guest)(?:_|$)')
+
+
+def lets_in(name, node):
+    """Whether a dependency named for who calls lets in the one it does not know: `get_optional_user`, a function that
+    may return None and turns nobody away, a scheme made with `auto_error=False`. `node`: what the project defines."""
+    if isinstance(node, ast.Call):
+        return any(k.arg == 'auto_error' and isinstance(k.value, ast.Constant) and k.value.value is False for k in node.keywords)
+    if OPTIONAL_RE.search(name):
+        return True
+    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) or node.returns is None or refuses(node):
+        return False
+    said = ast.unparse(node.returns)
+    return bool(re.match(r'(?:typing\.)?Optional\[', said) or re.search(r'(?:^|\| *)None$', said)) and said != 'None'
+
+
+def answers_otherwise(node):
+    """Whether a function only turns away with a status that is not about who calls: `require_registry`, 503.
+    Not a 404: it may hide what belongs to someone else."""
+    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) or refuses(node):
+        return False
+    raised = [n.exc for n in ast.walk(node) if isinstance(n, ast.Raise) and n.exc is not None]
+    return bool(raised) and all(re.search(r'\b(?:4(?:0[25-9]|[1-9]\d)|5\d\d)\b|HTTP_(?:4(?:0[25-9]|[1-9]\d)|5)', ast.unparse(e)) for e in raised)
+
+
+ASKS_RE = re.compile(r'_*(?:require|check|verify|ensure|assert|enforce|authori[sz]e|authenticate)(?:_|$)')
+
+
+def asks_first(func, find):
+    """The function of the project, named for asking (`require_operation(caller, ...)`), that every call of a handler
+    goes through and that plainly turns someone away: as good as a guard declared. '' when there is none."""
+    args, todo = func.args, list(func.body)
+    calls = [d for d in args.defaults + args.kw_defaults if d is not None]
+    while todo:
+        n = todo.pop(0)
+        if isinstance(n, (ast.With, ast.AsyncWith, ast.Try)):
+            todo = list(n.body) + todo
+        elif isinstance(n, (ast.Expr, ast.Assign, ast.AnnAssign)) and n.value is not None:
+            calls.append(n.value)
+        elif any(isinstance(x, ast.Return) for x in ast.walk(n)):
+            break                   # what comes next is not always reached
+    for n in calls:
+        n = n.value if isinstance(n, ast.Await) else n
+        name = _dotted(n.func) if isinstance(n, ast.Call) else ''
+        last = name.split('.')[-1]
+        node = find(name) if ASKS_RE.match(last) and (STRONG_RE.search(last) or 'caller' in ast.unparse(n)) else None
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node is not func and refuses(node):
+            return last
+    return ''
 
 
 def hands_over(func, find):
@@ -444,6 +495,23 @@ class PythonWeb:
                     hooks.append((rel, n))           # at the top of a file, or inside create_app()
         for rel, func in hooks:
             self.before(rel, func)
+        self.around = sorted({name for rel, tree in self.trees.items() if not sl.PROJECT.is_test(rel) for name in self.everywhere(rel, tree)})
+
+    def everywhere(self, rel, tree):
+        """What the application puts before all its routes and that turns someone away: a middleware (`add_middleware(TokenAuth)`,
+        `@app.middleware("http")`), a function given to `before_request(...)`. Which routes it lets through is in its code."""
+        def asks(node):
+            return isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and refuses(node)
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if any(isinstance(d, ast.Call) and _dotted(d.func).endswith('.middleware') for d in n.decorator_list) and asks(n):
+                    yield n.name
+            elif isinstance(n, ast.Call) and n.args:
+                by = n.func.func if isinstance(n.func, ast.Call) else n.func        # app.middleware("http")(check)
+                if isinstance(by, ast.Attribute) and by.attr in (('middleware',) if by is not n.func else ('add_middleware', 'before_request')):
+                    name = _dotted(n.args[0])
+                    if name and asks(self.view(rel, name)[1]):
+                        yield name.split('.')[-1]
 
     def unread(self, func, aliases):
         """The parameters of a handler given by a name diloom cannot follow and that may well be a guard."""
@@ -484,14 +552,21 @@ class PythonWeb:
                 return file, places[file]
         return next(iter(places.items())) if len(places) == 1 else None
 
-    def guards(self, rel, deps, depth=0):
+    def guards(self, rel, deps, depth=0, soft=None):
         """The guards among dependencies; one that is none itself (`get_flow`) stands for those it
-        depends on in turn."""
+        depends on in turn. `soft` receives those that let in the one they do not know."""
         out = set()
         for dep in deps:
             own = guards_of([dep])
+            name = re.split(r'[^\w.]', dep)[0] if own else ''
+            node = self.defined(rel, name) if name else None
+            if own and not STRONG_RE.search(name) and not WEAK_RE.search(name) and answers_otherwise(node) \
+                    and not hands_over(node, lambda n: self.view(rel, n)[1]):
+                own = []
+            elif own and soft is not None and lets_in(name.split('.')[-1], node):
+                soft.update(own)
             found = None if own or depth > 4 else self.provider(rel, dep)
-            out |= set(self.guards(found[0], found[1], depth + 1)) if found else set(own)
+            out |= set(self.guards(found[0], found[1], depth + 1, soft)) if found else set(own)
         return sorted(out)
 
     def router(self, rel, name, call):
@@ -680,6 +755,20 @@ class PythonWeb:
                     return place, node
         return rel, None
 
+    def defined(self, rel, dotted):
+        """What a name of a file is in the project: the function or class, or the call it is given
+        (`scheme = HTTPBearer(auto_error=False)`); None outside the project."""
+        file, node = self.view(rel, dotted)
+        if node is not None:
+            return node
+        name, full = dotted.split('.')[-1], self.imports.get(rel, {}).get(dotted.split('.')[0])
+        module = (full if '.' in dotted else full.rpartition('.')[0]) if full else ''
+        for place in (rel, self.module(module, rel) if module else None):
+            for n in self.trees[place].body if place in self.trees else ():
+                if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call) and getattr(n.targets[0], 'id', '') == name:
+                    return n.value
+        return None
+
     def resources(self, rel, tree):
         """Class views of Flask-RESTful and flask-restx (`@ns.route("/x") class X(Resource)`,
         `api.add_resource(X, "/x")`) and of Flask-AppBuilder (`@expose("/x")` on a method)."""
@@ -785,16 +874,19 @@ class PythonWeb:
         deps = self.parameters(func, aliases)
         inside, unsure = checks_inside(func), self.unread(func, aliases)
         over, by_hand, away = hands_over(func, lambda name: self.view(rel, name)[1]), called(func), turns_away(func, lambda name: self.view(rel, name)[1])
+        asks = asks_first(func, lambda name: self.view(rel, name)[1])
         for owner, verbs, path, more, call in found:
             answers = self.answers.of(rel, func, call)
             key = self.resolve(rel, owner)
             for prefix, above in (self.mounts(key) if key else [('', [])]):
                 through = above + inherited + more + deps + others
-                guards = self.guards(rel, through)
+                soft = set()
+                guards = self.guards(rel, through, soft=soft) or [asks][:bool(asks)]
                 for verb in verbs:
                     yield {'verb': verb.upper(), 'path': _join(prefix, path), 'file': rel, 'line': func.lineno,
                            'handler': func.name, 'guards': guards, 'wraps': wraps_of(through, guards), 'inside': inside,
-                           'over': over, 'unsure': unsure, 'by_hand': by_hand, 'away': away, 'answers': answers}
+                           'over': over, 'by_code': guards == [asks], 'unsure': unsure, 'by_hand': by_hand, 'away': away, 'answers': answers,
+                           'soft': sorted(soft), 'stands': self.around}
 
 
 # ---------------------------------------------------------------------------
@@ -892,15 +984,16 @@ def django_routes(root):
         redirects = any(_dotted(b).split('.')[-1] == 'RedirectView'
                         for _f, c in code.chain(r['file'], (r['name'] or '').split('.')[0]) for b in c.bases)
         over = next(filter(None, (hands_over(f, lambda name: found(r['file'], name)) for f in views)), '')
+        asks = next(filter(None, (asks_first(f, lambda name: found(r['file'], name)) for f in views)), '')
         bare = [re.split(r'\W', re.sub(r'^(?:\w+\.)+(?=\w+(?:\(|$))', '', d))[0] for d in decorated]
         own = [b if b in django_profile.GUARD_DECORATORS else d for b, d in zip(bare, decorated) if b not in r['guards']]
         for uri in r['uris']:
             for verb in r['verbs']:
                 guards = sorted(set() if r['public'] else {' '.join(g.split()) for g in r['guards']} - {'tuple', 'list', 'None'} | set(guards_of(own))) \
-                    or guards_of(own)
+                    or guards_of(own) or [asks][:bool(asks)]
                 yield {'verb': verb.upper(), 'path': uri, 'file': r['file'], 'line': r['line'], 'handler': r['name'], 'name': r['url_name'],
                        'guards': guards, 'wraps': wraps_of(own + through, guards), 'public': not guards and bool(r['public']),
-                       'inside': inside, 'over': over, 'away': all(turns_away(f, lambda name: found(r['file'], name)) for f in views) if views else redirects,
+                       'inside': inside, 'over': over, 'by_code': guards == [asks], 'away': all(turns_away(f, lambda name: found(r['file'], name)) for f in views) if views else redirects,
                        'passes': next(filter(None, map(passes_on, views)), ''),
                        'object_only': bool(guards) and '{' not in uri and all(looks_at_object(r['file'], g) for g in guards)}
 
@@ -1022,6 +1115,7 @@ def laravel_routes(root):
         text = re.sub(r'\$router->(?=\w+\()', 'Route::', text)      # `function (Router $router) { $router->get(...) }`
         if 'Route::' not in text:
             continue
+        text = _uncommented(text)
         # a package keeps its own: packages/X/src/Routes/admin.php
         symbols = sl.parse_source(rel, text) if rel.startswith('routes/') else php_laravel.route_symbols(rel, text)
         groups, lines = [s for s in symbols if s.kind == 'route_group'], text.split('\n')
@@ -1062,7 +1156,7 @@ def _uncommented(text):
                   lambda m: m.group(1) or '\n' * m.group(0).count('\n'), text, flags=re.S)
 
 
-OWN_FUNCTION = re.compile(r'(?m)^(?:async\s+)?(?:function\s+(\w+)|(?:const|let)\s+(\w+)\s*=\s*(?:async\b\s*)?(?:\(|\w+\s*=>|function\b))')
+OWN_FUNCTION = re.compile(r'(?m)^(?:export\s+(?:default\s+)?)?(?:async\s+)?(?:function\s+(\w+)|(?:const|let)\s+(\w+)\s*=\s*(?:async\b\s*)?(?:\(|\w+\s*=>|function\b))')
 
 
 def own_functions(text):
@@ -1073,6 +1167,58 @@ def own_functions(text):
         if end >= 0:
             out.setdefault(m.group(1) or m.group(2), re.sub(r'\bfunction\s+\w+', 'function', text[m.start():end + 2], count=1))
     return out
+
+
+# `ensureTableExists()`, `assertPromptsAllowed()` look at something else than the caller
+ABOUT_RE = re.compile(r'(?i)origin|csrf|webhook|cron|hmac|internal|secur')
+REFUSAL_RE = re.compile(r"""\b40[13]\b|(?i:unauthori[sz]ed|forbidden|not (?:authenticated|authori[sz]ed|signed in|logged in))|\brequire[A-Z]\w*\s*\(""")
+IMPORTED = re.compile(r'''(?m)^\s*(?:import|export)\s+(?!type\b)([^;'"]*?)\s*\bfrom\s*['"]([^'"]+)['"]''')
+
+
+def imported(text):
+    """{name here: (name there, module)} of what a TypeScript file imports."""
+    out = {}
+    for names, module in IMPORTED.findall(text):
+        alone = re.match(r'(\w+)\s*(?:,|$)', names)
+        if alone:
+            out[alone.group(1)] = 'default', module
+        for part in re.sub(r'^[^{]*\{|\}.*$', '', names, flags=re.S).split(',') if '{' in names else ():
+            m = re.match(r'\s*(?:type\s+)?(\w+)(?:\s+as\s+(\w+))?\s*$', part)
+            if m:
+                out[m.group(2) or m.group(1)] = m.group(1), module
+    return out
+
+
+def asked_elsewhere(body, text, load):
+    """(guards, names looked at): those a handler reaches through the functions it imports from the project.
+    One that turns someone away and asks for a guard stands for that guard; with no guard diloom knows, for itself.
+    One that only reads who calls, without refusing, is no guard. `load(module)` -> text of its file, or ''."""
+    guards, looked = [], set()
+    for name, (there, module) in imported(text).items():
+        if not re.search(r'(?<![\w.])%s\s*\(' % re.escape(name), body) or NEXT_GUARDS.match(name + '('):
+            continue
+        source = load(module)
+        code = own_functions(source).get(there, '') if source else ''
+        if not code:
+            continue
+        code += '\n' + reached(code, own_functions(source))
+        if REFUSAL_RE.search(code):
+            # `getToken()` of the project gets the token it sends to another service, that of next-auth reads the caller's
+            sent = not re.match(r'next-auth', imported(source).get('getToken', ('', ''))[1])
+            known = guards_of([m.group(1) for m in NEXT_GUARDS.finditer(code) if asks(m.group(1)) and not (sent and m.group(1) == 'getToken')])
+            if known or STRONG_RE.search(name):
+                guards += known or [name]
+                looked.add(name)
+    return guards, looked
+
+
+def asks(name):
+    """Whether a name written for a guard in Next.js speaks of who calls."""
+    if re.match(r'require(?:\w*(?:String|Number|Field|Param|Query|Json|Body|Env|Config)\w*)$|getSession(?:Model|Provider|Cookie|MaxAge|Ttl|Config|Options'
+                r'|Name|Key|Secret|Url|Path|Storage|Count|Messages?|History)\w*$', name) and not re.search(r'User|Auth|Admin', name):
+        return False                # a value of the request, a setting of the session
+    return not re.match(r'(?:ensure|assert|check|verify)[A-Z]', name) or bool(
+        STRONG_RE.search(name) or WEAK_RE.search(name) or ABOUT_RE.search(name) or re.match(r'verify\w*(?:Request|State|Password)\b', name))
 
 
 def reached(body, own):
@@ -1098,6 +1244,9 @@ def next_routes(root):
         end = re.sub(r'^[@~]?/', '/', source)
         found = [f for f in files if re.sub(r'(?:/index)?\.[jt]sx?$', '', '/' + f).endswith(end)]
         return _text(root, min(found, key=len)) if found else ''
+
+    def load(rel, module):
+        return again(rel, module) if re.match(r'\.|[@~#]?/', module) else ''        # a package is not the project's
 
     for rel in files:
         if not rel.endswith(('.ts', '.tsx', '.js', '.jsx')) or not re.search(
@@ -1127,10 +1276,13 @@ def next_routes(root):
         own = own_functions(text) if found else {}
         for verb, (line, body) in sorted(found.items()):
             body = _uncommented(body)
-            names = [m.group(1) for m in NEXT_GUARDS.finditer(body + '\n' + reached(body, own))]
+            whole = body + '\n' + reached(body, own)
+            names = [m.group(1) for m in NEXT_GUARDS.finditer(whole) if asks(m.group(1))]
+            there, looked = asked_elsewhere(whole, text, lambda module, rel=rel: load(rel, module)) if not guards_of(names) else ([], set())
+            names += there
             # a function named after who calls and that is not a known guard: a question, never an answer
             unsure = [n for n in re.findall(r'\bawait\s+(\w*(?:Token|Session|User|Auth|Permission|Access)\w*)\s*\(', body)
-                      if n not in names]
+                      if n not in names and n not in looked]
             calls = sorted(set(re.findall(r'(?<![\w.])(?!(?:if|for|while|switch|catch|function|async|return|await|typeof|String|Number|Boolean|Date|'
                                           r'Error|Set|Map|URL|Response|NextResponse|parseInt|fetch|%s)\b)([A-Za-z_]\w*)\s*\(' % verb, body))
                            | set(re.findall(r'^export\s+const\s+[A-Z]+\s*=\s*(?!async\b)(\w+\.\w[\w.]*(?=\s*[(<])|\w+(?=<))', body)))    # route.get({ auth: ... }), handler<Body>({ ... })
@@ -1138,7 +1290,7 @@ def next_routes(root):
             away = not re.search(r'\bawait\b', body) and bool(ends) and all(
                 re.search(r'\b(?:404|405|410|501)\b|\bredirect\(', e) for e in ends)
             yield {'verb': verb, 'path': ts_next.route_of(rel), 'file': rel, 'line': line, 'handler': '', 'away': away,
-                   'guards': guards_of(names), 'wraps': wraps_of(names, guards_of(names)), 'unsure': unsure, 'calls': calls}
+                   'guards': sorted(set(guards_of(names)) | set(there)), 'wraps': wraps_of([n for n in names if n not in there], guards_of(names)), 'unsure': unsure, 'calls': calls, 'by_code': bool(there)}
 
 
 def addons_files(root):
@@ -1274,7 +1426,7 @@ def _shown(r, **more):
 # A guard that says something else than who calls: spam, an address to confirm, a proxy, a plan.
 # STRONG_RE: a name that speaks of the caller; `require_table`, `check_format` do not.
 STRONG_RE = re.compile(r'(?i)auth|user|admin|perm|role|\bcan\b|can:|login|logged|sign|token|owner|access|scope|secret|api_?key|sanctum'
-                       r'|policy|member|staff|clerk|jwt|session|acl|abilit|current_|protect|restrict|forbid|deny|customer|manager')
+                       r'|policy|member|staff|clerk|jwt|session|acl|abilit|(?<!con)current_|protect|restrict|forbid|deny|customer|manager')
 WEAK_RE = re.compile(r'(?i)honeypot|captcha|turnstile|^verified$|verif\w*email|email\w*verif|proxy|subscri|licen|feature')
 # What one calls before being signed in, or without ever being. Not a webhook: a machine calls it, and what nothing
 # checks any more, no signature either, anyone can send.
@@ -1295,6 +1447,8 @@ def why_unsure(before, after):
         return '%s, which it calls, checks' % after['over']
     if after.get('inside'):
         return 'its own code checks'
+    if before.get('by_code'):
+        return '%s was called in its code: does what it now calls ask?' % before['guards'][0]
     if after.get('away') and not before.get('away'):
         return 'it now only refuses or sends elsewhere'
     if after.get('contract'):
@@ -1321,6 +1475,11 @@ def why_unsure(before, after):
     if after.get('trial'):      # until enough real changes were judged
         return 'diloom has read this framework for a short time: check it in the code'
     return ''
+
+
+def _asked(r):
+    """The guards of a route that turn away the one they do not know."""
+    return [g for g in r['guards'] if g not in (r.get('soft') or ())]
 
 
 def compare_routes(old, new, same=None):
@@ -1388,12 +1547,19 @@ def compare_routes(old, new, same=None):
         was, now = old[a].get('wraps') or [], new[b].get('wraps') or []
         stands = [w for w in now if w not in was] if not after else [w for w in was if w not in now] if not before else []
         kind = 'changed' if stands else 'opened' if not after else 'closed' if not before else 'changed'
+        asked = _asked(old[a]), _asked(new[b])
+        if before and not asked[0] and not asked[1]:
+            kind = 'changed'                            # anyone came in already
+        elif after and asked[0] and not asked[1]:
+            kind, now = 'opened', []                    # it still looks at who calls, and lets in the one it does not know
         more = {'unknown': stands} if stands else {}
         if kind == 'opened' and now:
             more['still'] = now
         elif kind == 'changed' and not stands and set(before) - set(after) and set(now) - set(was):
             more['also'] = [w for w in now if w not in was]
         if kind == 'opened':
+            if after:
+                more['lets_in'] = True
             more['why'] = why_unsure(old[a], new[b])
             moved = held.get((old[a]['app'], old[a]['file'], old[a]['handler'])) if old[a]['handler'] != new[b]['handler'] else None
             if not more['why'] and moved and set(before) <= set(moved['guards']):
@@ -1411,8 +1577,10 @@ def compare_routes(old, new, same=None):
     for k in fresh:
         if k not in moved_new:
             r = new[k]
-            unguarded = not r['guards'] and not r.get('wraps') and (r.get('public') is True or r['file'] in guarded_files)
-            out['added'].append(_shown(r, guards=r['guards'], no_guard_found=unguarded))
+            unguarded = not r['guards'] and not r.get('wraps') and not r.get('stands') and (r.get('public') is True or r['file'] in guarded_files)
+            over = {'checks_inside': True} if r.get('over') else {}
+            out['added'].append(_shown(r, guards=r['guards'], no_guard_found=unguarded, **over,
+                                       **({'through': r['stands']} if r.get('stands') and not r['guards'] else {})))
     for k in gone:
         if k not in moved_old:
             out['removed'].append(_shown(old[k], guards=old[k]['guards']))
@@ -1583,9 +1751,11 @@ def _change(kind, r, quote):
             return 'also asks for %s' % side(cut(r['after']))
         still = next((' (%s goes through %s)' % (word, ', '.join(map(quote, r[k])))
                       for k, word in (('still', 'still'), ('also', 'now')) if r.get(k)), '')
-        said = '%s → %s%s' % (side(cut(r['before'])), side(cut(r['after'])), still)
+        said = '%s → %s%s%s' % (side(cut(r['before'])), side(cut(r['after'])), ', which lets in a visitor it does not know' if r.get('lets_in') else '', still)
         return '%s: %s' % (said, r['why']) if r.get('why') else said
     if kind == 'added':
+        if r.get('through'):
+            return 'no guard of its own (%s runs before every route)' % ', '.join(map(quote, r['through']))
         return 'no guard found' if r['no_guard_found'] else ', '.join(quote(g) for g in r['guards'])
     if kind == 'moved':
         return 'was %s' % quote(r['was'])

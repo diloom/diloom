@@ -100,14 +100,14 @@ Roles: Developer.
 
 <details><summary>Code and tests (11)</summary>
 
-- code [`_Routes.flatten`](../../diloom/django_profile.py#L983-L996)
-- code [`_Routes.viewset`](../../diloom/django_profile.py#L1014-L1080)
-- code [`_Routes.view`](../../diloom/django_profile.py#L1082-L1111)
+- code [`_Routes.flatten`](../../diloom/django_profile.py#L985-L998)
+- code [`_Routes.viewset`](../../diloom/django_profile.py#L1016-L1082)
+- code [`_Routes.view`](../../diloom/django_profile.py#L1084-L1113)
 - code [`_UrlConf.pattern`](../../diloom/django_profile.py#L520-L531)
 - code [`_UrlConf.statement`](../../diloom/django_profile.py#L395-L419)
-- code [`_Code._settings`](../../diloom/django_profile.py#L686-L717)
-- code [`_settings_statements`](../../diloom/django_profile.py#L735-L755)
-- code [`parse_python`](../../diloom/django_profile.py#L1195-L1231)
+- code [`_Code._settings`](../../diloom/django_profile.py#L688-L719)
+- code [`_settings_statements`](../../diloom/django_profile.py#L737-L757)
+- code [`parse_python`](../../diloom/django_profile.py#L1197-L1233)
 - test [`TestDjango.test_an_extra_action_of_a_view_set`](../../tests/test_django.py#L412-L439)
 - test [`TestDjangoLaSuiteDocs.test_settings_declared_in_configuration_classes`](../../tests/test_django.py#L1498-L1509)
 - test [`TestDjangoLaSuiteDocs.test_a_root_url_configuration_extended_under_conditions`](../../tests/test_django.py#L1512-L1532)
@@ -137,9 +137,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L878-L917)
-- code [`_overrides`](../../diloom/django_profile.py#L804-L827)
-- code [`_func_perms`](../../diloom/django_profile.py#L920-L937)
+- code [`_guards`](../../diloom/django_profile.py#L880-L919)
+- code [`_overrides`](../../diloom/django_profile.py#L806-L829)
+- code [`_func_perms`](../../diloom/django_profile.py#L922-L939)
 - test [`TestDjango.test_an_action_open_to_anyone`](../../tests/test_django.py#L442-L457)
 - test [`TestDjango.test_a_view_set_with_no_permission_of_its_own`](../../tests/test_django.py#L983-L990)
 - test [`TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded`](../../tests/test_django.py#L1535-L1546)
@@ -165,8 +165,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`declared_facts`](../../diloom/django_profile.py#L1359-L1392)
-- code [`declared_rules`](../../diloom/django_profile.py#L1274-L1356)
+- code [`declared_facts`](../../diloom/django_profile.py#L1361-L1394)
+- code [`declared_rules`](../../diloom/django_profile.py#L1276-L1358)
 - test [`TestDjango.test_a_constraint_on_a_document`](../../tests/test_django.py#L460-L481)
 
 </details>
@@ -189,8 +189,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`request_paths`](../../diloom/django_profile.py#L1414-L1428)
-- code [`route_path`](../../diloom/django_profile.py#L1408-L1411)
+- code [`request_paths`](../../diloom/django_profile.py#L1416-L1430)
+- code [`route_path`](../../diloom/django_profile.py#L1410-L1413)
 - test [`TestDjango.test_sharing_a_document`](../../tests/test_django.py#L484-L495)
 
 </details>
@@ -213,9 +213,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`exercises`](../../diloom/django_profile.py#L1451-L1491)
-- code [`_test_urls`](../../diloom/django_profile.py#L1179-L1192)
-- code [`graph_exercises`](../../diloom/django_profile.py#L1494-L1502)
+- code [`exercises`](../../diloom/django_profile.py#L1453-L1493)
+- code [`_test_urls`](../../diloom/django_profile.py#L1181-L1194)
+- code [`graph_exercises`](../../diloom/django_profile.py#L1496-L1504)
 - test [`TestDjango.test_a_back_end_test_and_a_browser_test`](../../tests/test_django.py#L498-L513)
 
 </details>
@@ -238,7 +238,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`resource_groups`](../../diloom/django_profile.py#L1509-L1554)
+- code [`resource_groups`](../../diloom/django_profile.py#L1511-L1556)
 - test [`TestDjango.test_the_sharing_of_a_document`](../../tests/test_django.py#L516-L563)
 
 </details>
@@ -261,7 +261,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L878-L917)
+- code [`_guards`](../../diloom/django_profile.py#L880-L919)
 - test [`TestDjango.test_a_preview_open_to_anyone`](../../tests/test_django.py#L958-L966)
 - test [`TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded`](../../tests/test_django.py#L1535-L1546)
 
@@ -283,7 +283,7 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L878-L917)
+- code [`_guards`](../../diloom/django_profile.py#L880-L919)
 - test [`TestDjango.test_reading_open_writing_guarded`](../../tests/test_django.py#L993-L1007)
 
 </details>
@@ -304,9 +304,9 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L878-L917)
-- code [`_grants_everyone`](../../diloom/django_profile.py#L837-L855)
-- code [`_says_yes`](../../diloom/django_profile.py#L830-L834)
+- code [`_guards`](../../diloom/django_profile.py#L880-L919)
+- code [`_grants_everyone`](../../diloom/django_profile.py#L839-L857)
+- code [`_says_yes`](../../diloom/django_profile.py#L832-L836)
 - test [`TestDjango.test_a_permission_that_always_says_yes`](../../tests/test_django.py#L1010-L1044)
 
 </details>
@@ -327,10 +327,10 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L878-L917)
-- code [`_demanding_authentications`](../../diloom/django_profile.py#L858-L875)
-- code [`_Routes.viewset`](../../diloom/django_profile.py#L1014-L1080)
-- code [`_func_perms`](../../diloom/django_profile.py#L920-L937)
+- code [`_guards`](../../diloom/django_profile.py#L880-L919)
+- code [`_demanding_authentications`](../../diloom/django_profile.py#L860-L877)
+- code [`_Routes.viewset`](../../diloom/django_profile.py#L1016-L1082)
+- code [`_func_perms`](../../diloom/django_profile.py#L922-L939)
 - test [`TestDjango.test_a_route_for_another_server`](../../tests/test_django.py#L1047-L1082)
 
 </details>
@@ -351,8 +351,8 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
-- code [`feature_of`](../../diloom/django_profile.py#L1571-L1585)
+- code [`feature_groups`](../../diloom/django_profile.py#L1613-L1640)
+- code [`feature_of`](../../diloom/django_profile.py#L1573-L1587)
 - test [`TestDjango.test_the_sharing_of_a_front_end_document`](../../tests/test_django.py#L566-L602)
 
 </details>
@@ -373,9 +373,9 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`feature_of`](../../diloom/django_profile.py#L1571-L1585)
-- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
-- code [`ROLE_DIRS`](../../diloom/django_profile.py#L1565-L1568)
+- code [`feature_of`](../../diloom/django_profile.py#L1573-L1587)
+- code [`feature_groups`](../../diloom/django_profile.py#L1613-L1640)
+- code [`ROLE_DIRS`](../../diloom/django_profile.py#L1567-L1570)
 - test [`TestDjango.test_a_feature_holding_others`](../../tests/test_django.py#L605-L637)
 
 </details>
@@ -422,7 +422,7 @@ Proof: its tests passed on 2027-01-02.
 <details><summary>Code and tests (3)</summary>
 
 - code [`written_caps`](../../diloom/django_profile.py#L142-L170)
-- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
+- code [`feature_groups`](../../diloom/django_profile.py#L1613-L1640)
 - test [`TestDjango.test_extracting_the_front_end_again`](../../tests/test_django.py#L729-L766)
 
 </details>
@@ -443,9 +443,9 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
-- code [`_parents`](../../diloom/django_profile.py#L1603-L1608)
-- code [`_feature_names`](../../diloom/django_profile.py#L1588-L1600)
+- code [`feature_groups`](../../diloom/django_profile.py#L1613-L1640)
+- code [`_parents`](../../diloom/django_profile.py#L1605-L1610)
+- code [`_feature_names`](../../diloom/django_profile.py#L1590-L1602)
 - test [`TestDjango.test_block_mappings_of_the_export`](../../tests/test_django.py#L769-L791)
 
 </details>
@@ -466,13 +466,13 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`fold`](../../diloom/django_profile.py#L1725-L1804)
-- code [`feature_cap`](../../diloom/django_profile.py#L1645-L1652)
-- code [`main_fold`](../../diloom/django_profile.py#L1807-L1834)
-- code [`_moved_block`](../../diloom/django_profile.py#L1669-L1683)
-- code [`_append_requirements`](../../diloom/django_profile.py#L1686-L1701)
-- code [`_renamed`](../../diloom/django_profile.py#L1704-L1717)
-- code [`_write`](../../diloom/django_profile.py#L1720-L1722)
+- code [`fold`](../../diloom/django_profile.py#L1727-L1806)
+- code [`feature_cap`](../../diloom/django_profile.py#L1647-L1654)
+- code [`main_fold`](../../diloom/django_profile.py#L1809-L1836)
+- code [`_moved_block`](../../diloom/django_profile.py#L1671-L1685)
+- code [`_append_requirements`](../../diloom/django_profile.py#L1688-L1703)
+- code [`_renamed`](../../diloom/django_profile.py#L1706-L1719)
+- code [`_write`](../../diloom/django_profile.py#L1722-L1724)
 - test [`TestDjango.test_an_icon_folded_into_the_interface_feature`](../../tests/test_django.py#L794-L847)
 
 </details>
@@ -514,8 +514,8 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`fold_proposals`](../../diloom/django_profile.py#L1655-L1666)
-- code [`feature_cap`](../../diloom/django_profile.py#L1645-L1652)
+- code [`fold_proposals`](../../diloom/django_profile.py#L1657-L1668)
+- code [`feature_cap`](../../diloom/django_profile.py#L1647-L1654)
 - test [`TestDjango.test_folds_proposed_after_an_extraction`](../../tests/test_django.py#L899-L916)
 
 </details>
@@ -536,8 +536,8 @@ Proof: its tests passed on 2027-01-02.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`fold`](../../diloom/django_profile.py#L1725-L1804)
-- code [`fold_proposals`](../../diloom/django_profile.py#L1655-L1666)
+- code [`fold`](../../diloom/django_profile.py#L1727-L1806)
+- code [`fold_proposals`](../../diloom/django_profile.py#L1657-L1668)
 - test [`TestDjango.test_an_analytics_capability_proposed_for_a_fold`](../../tests/test_django.py#L919-L955)
 
 </details>
@@ -546,4 +546,4 @@ Proof: its tests passed on 2027-01-02.
 ---
 
 <!-- sources: cap.profiles.django, profiles.django.001, profiles.django.002, profiles.django.003, profiles.django.004, profiles.django.005, profiles.django.006, profiles.django.007, profiles.django.008, profiles.django.009, profiles.django.010, profiles.django.011, profiles.django.012, profiles.django.013, profiles.django.014, profiles.django.015, profiles.django.016, profiles.django.017, profiles.django.018, profiles.django.019, profiles.django.020, profiles.django.021 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

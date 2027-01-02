@@ -212,7 +212,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- code [`main`](../../diloom/behaviour.py#L2088-L2167)
 - code [`text`](../../diloom/behaviour_work.py#L1213-L1228)
 - test [`WorkTest.test_only_when_asked`](../../tests/test_behaviour_work.py#L581-L597)
 
@@ -492,4 +492,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009, review.work.010, review.work.011, review.work.012, review.work.013, review.work.014, review.work.015, review.work.016 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

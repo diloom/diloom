@@ -47,8 +47,8 @@ On an alert, two more buttons: **Ask my assistant to look at it** hands it the r
 code and the version before, and asks it to explain before it edits; **It is meant** asks you why, and keeps your answer in
 `.diloom-accepted.yml`, to commit. The alert then moves to *Accepted, with a reason*, for you, your team and the change request.
 
-**This comparison is experimental.** In the last blind measure, on public projects it had never read, 26 of its
-41 alerts of a route that lost every guard were right (63 %), 9 debatable and 6 wrong: take them as questions for the
+**This comparison is experimental.** In the last two blind measures, on public projects it had never read, 34 of its
+55 alerts of a route that lost every guard were right (62 %), 11 debatable and 10 wrong: take them as questions for the
 reviewer, not as verdicts.
 What a handler checks inside its own code is not read. When diloom cannot read a route, it says so.
 [How it was measured](https://github.com/diloom/diloom/blob/main/docs/diff.md#does-it-cry-wolf).

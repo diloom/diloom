@@ -13,20 +13,20 @@ Module `vscode` · capability `cap.vscode.extension` · status draft
 | [Resolve the diloom command](#vscodeextension001) `vscode.extension.001` | confirmed | up to date | 1 | played |
 | [Start one language server per spec project](#vscodeextension002) `vscode.extension.002` | confirmed | up to date | 2 | passed |
 | [Refresh projects and react to file changes](#vscodeextension003) `vscode.extension.003` | confirmed | up to date | 1 | passed |
-| [Set up specs for the open code folder](#vscodeextension004) `vscode.extension.004` | confirmed | up to date | 2 | played |
+| [Set up specs for the open code folder](#vscodeextension004) `vscode.extension.004` | confirmed | up to date | 2 | passed |
 | [Link an existing specs folder](#vscodeextension005) `vscode.extension.005` | confirmed | up to date | 1 | passed |
 | [Pick the project of a command](#vscodeextension006) `vscode.extension.006` | confirmed | up to date | 1 | passed |
-| [Run CLI commands in a terminal or quietly](#vscodeextension007) `vscode.extension.007` | confirmed | up to date | 1 | played |
-| [Extract a unit or propose to split it](#vscodeextension008) `vscode.extension.008` | confirmed | up to date | 1 | played |
+| [Run CLI commands in a terminal or quietly](#vscodeextension007) `vscode.extension.007` | confirmed | up to date | 1 | passed |
+| [Extract a unit or propose to split it](#vscodeextension008) `vscode.extension.008` | confirmed | up to date | 1 | passed |
 | [Create a product and move units to it](#vscodeextension009) `vscode.extension.009` | assumed | up to date | 0 | played |
 | [Open a product map in the site](#vscodeextension010) `vscode.extension.010` | confirmed | up to date | 1 | passed |
 | [Draft and create journeys](#vscodeextension011) `vscode.extension.011` | assumed | up to date | 0 | played |
 | [Find and open requirements](#vscodeextension012) `vscode.extension.012` | assumed | up to date | 0 | played |
 | [Check drift of staged changes](#vscodeextension013) `vscode.extension.013` | confirmed | up to date | 1 | passed |
 | [Badge staged changes touching requirements](#vscodeextension014) `vscode.extension.014` | confirmed | up to date | 1 | passed |
-| [Say what a folder holds before writing anything](#vscodeextension015) `vscode.extension.015` | confirmed | up to date | 1 | played |
+| [Say what a folder holds before writing anything](#vscodeextension015) `vscode.extension.015` | confirmed | up to date | 1 | passed |
 | [First steps, from the command to a requirement read](#vscodeextension016) `vscode.extension.016` | confirmed | up to date | 3 | played |
-| [The end of an extraction is told, with what to do next](#vscodeextension017) `vscode.extension.017` | confirmed | up to date | 1 | played |
+| [The end of an extraction is told, with what to do next](#vscodeextension017) `vscode.extension.017` | confirmed | up to date | 1 | passed |
 | [Messages in one voice](#vscodeextension018) `vscode.extension.018` | confirmed | up to date | 2 | played |
 | [Help a click away](#vscodeextension019) `vscode.extension.019` | confirmed | up to date | 1 | passed |
 | [The command installed from the editor](#vscodeextension020) `vscode.extension.020` | confirmed | up to date | 2 | played |
@@ -150,7 +150,7 @@ Roles: System.
 
 The system SHALL on `diloom.setup`, ask for the code folder (offering to open one if none is), look at it (vscode.extension.015), then ask where the specs are kept, with the code or in a separate folder (default ../_specs/&lt;name>, ~ expanded, refused when it is a file or inside the code); when that folder already holds specs, ask before using them as they are, and once more when they describe another folder; otherwise run `diloom init --ci none` with a 5-minute timeout, logged in the diloom output, and when it fails say why in one line, with the details a click away and no folder left behind; then link a separate folder to the code, show the Specs view and name the unit to start with, the smallest that has at least ten symbols, offering to extract it or to change the units.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -250,7 +250,7 @@ Roles: Developer.
 
 The system SHALL run visible commands as a task named after the title and project, in the code root, through /bin/sh -c (cmd.exe /d /s /c on Windows), whose terminal stays open with what was printed once the command is over, each argument quoted so that the shell reads nothing in it (paths, unit, product or journey ids), chaining a follow-up command with &&, and say when it stopped on an error; run quiet commands with a 2-minute timeout and report the last line of the error output, else the first line printed, as the reason; next, precommit, rebuild (graph) and build site (graph then render --site public --no-llm) run in a terminal, and a site just built is offered to be opened.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -296,7 +296,7 @@ Roles: Developer, System.
 
 The system SHALL on `diloom.extractUnit`, take the clicked unit or let the user pick among units without requirements and not too big (showing lines and estimated tokens), say so when none is left; for a unit too big for one pass, open openspec/config.yaml and ask to split it there (laravel/nextjs profiles) or offer `diloom split <unit> --write`, then to check the parts; otherwise show a modal with files, lines, token estimate and the warning that code is sent to the provider of the model, then either run `bundle --run` with SPEC_LLM_PROVIDER=claude-code, offered only when Claude Code is installed, or run `bundle --delegate` and, once the requests are written, hand the assistant the request to answer them.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -524,7 +524,7 @@ Roles: Developer, System.
 
 The system SHALL, before asking where the specs are kept, look at the code folder with `diloom init --dry-run --json` and show what was found; when the folder holds several applications and none of its own, ask which one to describe, leaving out those that already have specs; when it holds no code diloom can describe, say so, with what it describes, and write nothing; with a diloom too old to answer, go on without it.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -589,7 +589,7 @@ Roles: Developer.
 
 The system SHALL, when an extraction run from the editor is over, rebuild the graph and say how many requirements were written and how many have something to check, offering to read them, the first to check first; say that it stopped before its end and offer to run it again; say that nothing was written; or, when the graph refuses what was written, say the first reason and offer to see the errors or to hand them to the assistant.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -712,4 +712,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.extension, vscode.extension.001, vscode.extension.002, vscode.extension.003, vscode.extension.004, vscode.extension.005, vscode.extension.006, vscode.extension.007, vscode.extension.008, vscode.extension.009, vscode.extension.010, vscode.extension.011, vscode.extension.012, vscode.extension.013, vscode.extension.014, vscode.extension.015, vscode.extension.016, vscode.extension.017, vscode.extension.018, vscode.extension.019, vscode.extension.020 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

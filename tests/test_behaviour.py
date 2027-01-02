@@ -550,6 +550,126 @@ class BehaviourUnsureTest(Repo):
         self.assertEqual([(r['verb'], r['path'], r['before']) for r in self.diff()['routes']['opened']],
                          [('GET', '/admin', ['auth']), ('PATCH', '/admin/tax', ['auth'])])
 
+    def test_a_guard_called_first_in_the_code(self):
+        """review.behaviour.021: `require_operation(caller, ...)`, whose refusal is made by a function of its own"""
+        rights = ('from fastapi import HTTPException\ndef _denied(what):\n    return HTTPException(403, what)\n'
+                  'def require_operation(caller, what):\n    if not caller.may(what):\n        raise _denied(what)\n')
+        route = ('from fastapi import APIRouter, Depends\nfrom ..rights import require_operation\nfrom ..deps import get_admin_user\nrouter = APIRouter()\n'
+                 '@router.post("/clean"%s)\nasync def clean(ctx):\n    """Clean."""\n    caller = await load(ctx)\n%s    return sweep(ctx)\n')
+        self.commit({'app/rights.py': rights, 'app/routers/orders.py': route % (', dependencies=[Depends(get_admin_user)]', '')})
+        self.commit({'app/routers/orders.py': route % ('', '    require_operation(caller, "clean")\n')})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], routes['unsure'], [(r['before'], r['after']) for r in routes['changed']]),
+                         ([], [], [(['get_admin_user'], ['require_operation'])]))
+        self.commit({'app/routers/orders.py': route % ('', '')})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], [r['why'] for r in routes['unsure']]),
+                         ([], ['require_operation was called in its code: does what it now calls ask?']))
+        self.commit({'app/routers/orders.py': route % (', dependencies=[Depends(get_admin_user)]', '')})
+        self.commit({'app/routers/orders.py': route % ('', '    if not ctx:\n        return None\n    require_operation(caller, "clean")\n')})
+        self.assertEqual(self.diff()['routes']['changed'], [])        # not always reached
+
+    def test_a_session_that_is_authenticated_is_a_guard(self):
+        """review.behaviour.021: unlike the session of a database"""
+        self.commit({'app/routers/orders.py': ORDERS.replace('get_admin_user', 'get_current_authenticated_session')})
+        routes = self.diff()['routes']
+        self.assertEqual(routes['opened'] + routes['unsure'], [])
+        self.commit({'app/routers/orders.py': ORDERS.replace('get_admin_user', 'get_current_session_db')})
+        self.assertEqual([r['after'] for r in self.diff()['routes']['opened']], [[]])
+
+    def test_a_next_guard_in_a_function_of_another_file(self):
+        """review.behaviour.021: read where the import names it, when it turns someone away"""
+        route = 'import { %s } from "%s";\nexport async function GET(req: Request) {\n  const who = await %s(req);\n  return ok(who);\n}\n'
+        lib = ('export async function who(req: Request) {\n  const s = await getSession();\n%s  return s;\n}\n')
+        refuses = '  if (!s) return deny(401, "Not authenticated");\n'
+        files = {'web/package.json': '{"dependencies": {"next": "15"}}', 'web/app/api/pay/route.ts': route % ('getSession', '@/lib/session', 'getSession')}
+        self.commit(files)
+        self.commit({'web/app/api/pay/route.ts': route % ('who as authorize', '@/lib/who', 'authorize'), 'web/lib/who.ts': lib % refuses})
+        routes = self.diff()['routes']
+        self.assertEqual(routes['opened'] + routes['unsure'] + routes['changed'], [])
+        self.commit({'web/lib/who.ts': lib % ''})           # it only reads who calls now
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], [r['why'] for r in routes['unsure']]), ([], ['getSession was called in its code: does what it now calls ask?']))
+        self.commit({'web/app/api/pay/route.ts': route % ('load', '@/lib/who', 'load')})
+        self.commit({'web/lib/who.ts': 'export async function load(r) {\n  const t = await getToken();\n  const a = await fetch(API, t);\n'
+                                       '  if (a.status === 401) return again();\n  return a;\n}\n'})       # its own token, for another service
+        self.assertEqual(sum(self.diff()['routes'][k] != [] for k in ('opened', 'unsure', 'changed', 'closed')), 0)
+        self.commit({'web/app/api/pay/route.ts': files['web/app/api/pay/route.ts']})
+        self.commit({'web/app/api/pay/route.ts': route % ('getAuthed', './authed', 'getAuthed'),
+                     'web/app/api/pay/authed.ts': 'export async function getAuthed() {\n  if (!store.valid) throw new Error("Not authenticated");\n  return store;\n}\n'})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['unsure'], [(r['before'], r['after']) for r in routes['changed']]), ([], [(['getSession'], ['getAuthed'])]))
+        self.commit({'web/app/api/pay/route.ts': files['web/app/api/pay/route.ts']})
+        self.commit({'web/app/api/pay/route.ts': route % ('mayPay', 'some-package', 'mayPay')})
+        self.assertEqual(len(self.diff()['routes']['unsure']), 1)        # a package is not read
+
+    def test_a_guard_that_lets_a_visitor_in(self):
+        """review.behaviour.022: signing in becomes optional: the route is open, though something still looks at who calls"""
+        deps = ('from fastapi import HTTPException, Depends\nfrom fastapi.security import APIKeyHeader\napi_key_header = APIKeyHeader(name="k", auto_error=False)\n'
+                'def get_admin_user(t):\n    raise HTTPException(401)\ndef get_optional_user(t):\n    return None\n'
+                'def get_current_user(t) -> User | None:\n    return find(t)\ndef principal(key=Depends(api_key_header)):\n    return key\n')
+        for name in ('get_optional_user', 'get_current_user', 'principal'):
+            self.commit({'app/deps.py': deps, 'app/routers/orders.py': ORDERS})
+            self.commit({'app/routers/orders.py': ORDERS.replace('get_admin_user', name)})
+            result = self.diff()
+            opened = result['routes']['opened']
+            self.assertEqual([(r['before'], r['after']) for r in opened], [(['get_admin_user'], ['api_key_header' if name == 'principal' else name])], name)
+            self.assertIn('which lets in a visitor it does not know', behaviour.text(result))
+        self.commit({'app/routers/orders.py': ORDERS.replace('get_admin_user', 'get_optional_user')})
+        self.commit({'app/routers/orders.py': ORDERS.replace('get_admin_user', 'get_current_user')})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], len(routes['changed'])), ([], 1))       # anyone came in already
+
+    def test_a_name_that_says_nothing_of_who_calls(self):
+        """review.behaviour.023: `require_registry` that answers 503, a throttle, `concurrent_`; a 404 may hide what belongs to another"""
+        deps = ('from fastapi import HTTPException\ndef require_registry(r):\n    raise HTTPException(status_code=503)\n'
+                'def require_trainer(r):\n    raise HTTPException(status_code=403)\ndef require_own_node(r):\n    raise HTTPException(404)\n'
+                'def get_concurrent_case(r):\n    return r\n')
+        self.commit({'app/deps.py': deps})
+        for name, seen in (('require_registry', []), ('get_concurrent_case', []), ('require_trainer', [['get_admin_user', 'require_trainer']]),
+                           ('require_own_node', [['get_admin_user', 'require_own_node']])):
+            self.commit({'app/routers/orders.py': ORDERS + '# %s\n' % name})
+            self.commit({'app/routers/orders.py': 'from ..deps import %s\n' % name + ORDERS.replace(
+                'Depends(get_admin_user)', 'Depends(get_admin_user), more=Depends(%s)' % name)})
+            self.assertEqual([r['after'] for r in self.diff()['routes']['changed']], seen, name)
+
+    def test_what_runs_before_every_route(self):
+        """review.behaviour.024: a middleware of the project that turns someone away is named, and nothing is said unguarded"""
+        main = ('from fastapi import FastAPI\nfrom .gate import TokenGate\nfrom .routers import orders\napp = FastAPI()\n%sapp.include_router(orders.router)\n')
+        gate = 'class TokenGate:\n    async def dispatch(self, request, call_next):\n        return Response(status_code=%s)\n'
+        more = ORDERS + '\n@router.get("/news")\ndef news():\n    return 1\n'
+        for status, unguarded in ((401, False), (429, True)):
+            self.commit({'app/main.py': main % 'app.add_middleware(TokenGate)\n', 'app/gate.py': gate % status, 'app/routers/orders.py': ORDERS})
+            self.commit({'app/routers/orders.py': more})
+            result = self.diff()
+            self.assertEqual([r['no_guard_found'] for r in result['routes']['added']], [unguarded])
+            self.assertEqual('TokenGate runs before every route' in behaviour.text(result), not unguarded)
+
+    def test_a_laravel_middleware_in_a_comment(self):
+        """review.behaviour.023: what is commented out guards nothing"""
+        text = "<?php\nRoute::middleware([\n    'auth',\n%s])->get('/pay', [P::class, 'pay']);\n"
+        self.commit({'composer.json': '{"require": {"laravel/framework": "^12"}}', 'artisan': '', 'routes/web.php': text % "    // 'verify.signature',\n"})
+        self.commit({'routes/web.php': text % ''})
+        self.assertEqual(behaviour.total(self.diff()), 0)
+
+    def test_a_next_value_is_no_guard(self):
+        """review.behaviour.023: a field of the request, a setting of the session"""
+        route = 'export async function POST(req: Request) {\n  const s = await getSession();\n%s  return ok(req);\n}\n'
+        self.commit({'web/package.json': '{"dependencies": {"next": "15"}}', 'web/app/api/pay/route.ts': route % ''})
+        self.commit({'web/app/api/pay/route.ts': route % '  requireStringField(req, "x");\n  getSessionModelId(s);\n  verifyCode(s);\n'})
+        self.assertEqual(self.diff()['routes']['changed'], [])
+        self.commit({'web/app/api/pay/route.ts': route % '  requireAdmin(s);\n'})
+        self.assertEqual([r['after'] for r in self.diff()['routes']['changed']], [['getSession', 'requireAdmin']])
+
+    def test_a_next_check_that_is_not_about_who_calls(self):
+        """review.behaviour.021: `ensureTable()` gone opens nothing"""
+        route = 'export async function GET(req: Request) {\n  await %s();\n  return ok(req);\n}\n'
+        self.commit({'web/package.json': '{"dependencies": {"next": "15"}}', 'web/app/api/pay/route.ts': route % 'ensureTable',
+                     'web/app/api/buy/route.ts': route % 'checkWebhook'})
+        self.commit({'web/app/api/pay/route.ts': route % 'load', 'web/app/api/buy/route.ts': route % 'load'})
+        routes = self.diff()['routes']
+        self.assertEqual([r['path'] for r in routes['opened'] + routes['unsure']], ['/api/buy'])
+
     def test_dependencies_of_the_project_own_class(self):
         """review.behaviour.003: `dependencies=[PreAuthDependency()]` on a router of the project's own class."""
         self.commit({'app/routers/orders.py': ORDERS.replace('router = APIRouter()', 'router = APIRouterPro(dependencies=[PreAuthDependency()])')})
@@ -885,6 +1005,17 @@ class BehaviourDjangoTest(Repo):
         self.commit({'shop/views.py': views.replace('IsAdminUser', 'AllowAny')})
         self.assertEqual([r['why'] for r in self.diff()['routes']['unsure']],
                          ['IsOwner only looked at the object, and there is none here'])
+
+    def test_two_functions_of_one_name(self):
+        """review.behaviour.021: `views = importlib.import_module(...)`, and an `export` of the same name in forms.py"""
+        view = 'from django.contrib.auth.decorators import login_required\n%sdef export(request):\n    return 1\n'
+        self.commit({'shop/urls.py': 'import importlib\nfrom django.urls import path\nviews = importlib.import_module("{}.views".format(NAME))\n'
+                                     'urlpatterns = [path("export/", views.export)]\n', 'shop/views.py': view % '@login_required\n'})
+        self.commit({'shop/forms.py': 'def export(request, rows):\n    return rows\n'})
+        routes = self.diff()['routes']
+        self.assertEqual(routes['opened'] + routes['unsure'], [])
+        self.commit({'shop/views.py': view % ''})
+        self.assertEqual([r['before'] for r in self.diff()['routes']['opened']], [['login_required']])
 
     def test_a_view_that_redirects_or_hands_over(self):
         """review.behaviour.015: a `RedirectView`, and a view that gives its request to what a call returns."""

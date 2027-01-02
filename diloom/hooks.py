@@ -39,7 +39,7 @@ def staged_changes(repo, rev_range=None):
     """{new path: (status, old path)} of the index against HEAD, or of a range."""
     out = {}
     args = ['diff', rev_range] if rev_range else ['diff', '--cached']
-    raw = sl.git(repo, *args, '--name-status', '-M', check=False)
+    raw = sl.git(repo, *args, '--relative', '--name-status', '-M', check=False)
     for line in raw.splitlines():
         parts = line.split('\t')
         if len(parts) < 2:
@@ -217,7 +217,7 @@ def freshness(project, specs):
                                               '--check', '--no-llm'])
         if rc:
             out.append(('warn', 'docs/', 'views not regenerated: run `diloom render`, then stage docs/'))
-    unstaged = sl.git(repo, 'diff', '--name-only', '--', 'openspec/graph.json', 'openspec/narrative.json',
+    unstaged = sl.git(repo, 'diff', '--relative', '--name-only', '--', 'openspec/graph.json', 'openspec/narrative.json',
                       'docs', check=False).split()
     if unstaged:
         out.append(('warn', unstaged[0], 'regenerated but not staged (%d file(s)): `git add %s`' % (
@@ -331,6 +331,7 @@ def install(project, strict=False, push=True, judge=False):
     if not os.path.isabs(hooks_dir):
         hooks_dir = os.path.join(repo, hooks_dir)
     os.makedirs(hooks_dir, exist_ok=True)
+    here = ('$(git rev-parse --show-toplevel)/' + sl.folder_in_git(repo)).rstrip('/')
     spec = '' if project.spec_root == project.code_root else ' --spec-root "%s"' % project.spec_root
     flags = (' --strict' if strict else '') + (' --judge' if judge else '')
     scripts = {'pre-commit': 'precommit' + flags, 'pre-push': 'prepush' + (' --strict' if strict else '')}
@@ -338,7 +339,7 @@ def install(project, strict=False, push=True, judge=False):
         scripts.pop('pre-push')
     for hook, command in scripts.items():
         path = os.path.join(hooks_dir, hook)
-        chained = ''
+        chained, others = '', []
         if os.path.exists(path):
             with open(path, encoding='utf-8', errors='replace') as fh:
                 existing = fh.read()
@@ -348,10 +349,17 @@ def install(project, strict=False, push=True, judge=False):
             else:
                 m = re.search(r'^"\$\(dirname "\$0"\)/%s\.pre-diloom".*$' % re.escape(hook), existing, re.M)
                 chained = (m.group(0) + '\n') if m else ''
+                # the other applications of the repository, each with its specs, keep their check
+                top = sl.git(repo, 'rev-parse', '--show-toplevel').strip()
+                for line in re.findall(r'^(?:exec )?(diloom %s .*?)(?: \|\| exit \$\?)?$' % command.split()[0], existing, re.M):
+                    at = re.search(r'--repo "(\$\(git rev-parse --show-toplevel\)([^"]*))"', line)
+                    if at and at.group(1) != here and ('--spec-root' in line or os.path.isdir(top + at.group(2) + '/openspec')):
+                        others.append(line)
         body = ('#!/bin/sh\n%s\n%s'
                 '[ -n "$DILOOM_SKIP" ] && exit 0\n'
                 'command -v diloom >/dev/null 2>&1 || { echo "diloom not installed: spec checks skipped"; exit 0; }\n'
-                'exec diloom %s --repo "$(git rev-parse --show-toplevel)"%s\n') % (MARK, chained, command, spec)
+                '%s') % (MARK, chained, ''.join('%s || exit $?\n' % line for line in sorted(
+                    others + ['diloom %s --repo "%s"%s' % (command, here, spec)])))
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(body)
         # a git hook has to run
@@ -373,6 +381,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if os.environ.get('DILOOM_SKIP'):
         return 0
+    # git starts a hook at the top of the repository and names its index from there; it is read from the folder too
+    for name in ('GIT_INDEX_FILE', 'GIT_DIR'):
+        if os.environ.get(name):
+            os.environ[name] = os.path.abspath(os.environ[name])
+    if os.environ.get('GIT_DIR') and not os.environ.get('GIT_WORK_TREE') and args.command != 'hooks':
+        os.environ['GIT_WORK_TREE'] = os.getcwd()
     project = sl.configure(os.path.abspath(args.repo), args.spec_root)
     if args.command == 'precommit':
         return precommit(project, args.strict, args.judge)

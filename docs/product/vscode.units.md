@@ -20,7 +20,7 @@ Module `vscode` · capability `cap.vscode.units` · status draft
 | [Unit node shows extraction state and size](#vscodeunits008) `vscode.units.008` | confirmed | up to date | 1 | played |
 | [Sizes shown in compact k / M notation](#vscodeunits009) `vscode.units.009` | confirmed | up to date | 1 | passed |
 | [A unit opens on its specs](#vscodeunits010) `vscode.units.010` | confirmed | up to date | 1 | passed |
-| [Nothing written yet, the view says what to do](#vscodeunits011) `vscode.units.011` | confirmed | up to date | 1 | played |
+| [Nothing written yet, the view says what to do](#vscodeunits011) `vscode.units.011` | confirmed | up to date | 1 | passed |
 
 ## Estimate loaded once per spec root and shared by concurrent callers
 <a id="vscodeunits001"></a>
@@ -299,7 +299,7 @@ Roles: Developer, Product owner.
 
 The system SHALL, as long as no requirement is written in any project, say above the list that extracting a unit writes its requirements and that they are then to be checked.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -322,4 +322,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.units, vscode.units.001, vscode.units.002, vscode.units.003, vscode.units.004, vscode.units.005, vscode.units.006, vscode.units.007, vscode.units.008, vscode.units.009, vscode.units.010, vscode.units.011 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -254,11 +254,16 @@ def _method_kind(role, mname, visibility, body_calls, attrs, is_test):
     return 'method'
 
 
+def _route_name(args):
+    """The name given by `->name('orders.index')`, or by `->name(` on a line, the name on the next one, then a comma."""
+    return ' '.join(args.strip()[1:-1].split()).rstrip(',').strip(" '\"")
+
+
 def _schedule_symbol(path, src, node, calls):
     """One `Schedule::call|command|job(...)->...;` statement of routes/console.php,
     keyed by its name, else by what it runs (line numbers would move)."""
     what = next(((nm, args) for nm, args, _n in calls if nm in ('call', 'command', 'job', 'exec')), ('', ''))
-    name = next((args.strip("()'\" ") for nm, args, _n in calls if nm == 'name'), '')
+    name = next((_route_name(args) for nm, args, _n in calls if nm == 'name'), '')
     label = name or ' '.join(what[1].strip('()').split())[:80]
     key = 'schedule %s' % label
     return Symbol('%s::%s' % (path, key), path, key, 'schedule', node.start_point[0] + 1,
@@ -334,7 +339,7 @@ def _route_symbols(path, src, root):
             else:
                 verb = first if first not in ROUTE_MODIFIERS else next(
                     (nm for nm in names if nm in HTTP_VERBS), None)
-            route_name = next((args.strip("()'\"") for nm, args, _n in calls if nm == 'name'), '')
+            route_name = next((_route_name(args) for nm, args, _n in calls if nm == 'name'), '')
             if 'group' in names and verb is None:
                 key = 'group:%d' % child.start_point[0]
                 out.append(Symbol('%s::%s' % (path, key), path, key, 'route_group',

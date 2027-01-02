@@ -18,6 +18,23 @@ Three places to ask it, from the closest to the widest:
 A **violation** means the code broke the rule: fix the code. An **evolution** means the rule changed on purpose:
 diloom proposes the new wording, and you accept it into the spec.
 
+Three kinds of requirements are judged:
+
+- those written on the code that changed;
+- those written on code that goes through it, up to three calls away: changing a helper of another file can break a rule
+  written on the function that calls it, and the drift then names the helper;
+- those no call leads to, when the model sees a link: a value kept in the session and read elsewhere, a setting, a hook
+  of the framework. It names eight at most, and each is then judged with the code it cites. This takes one more call of
+  the model for each change.
+
+The requirements of the last two kinds that still hold are counted in one line, and the changed files from which no
+requirement is reached through a call are named.
+
+How far to trust it, measured on applications diloom had never read: a rule broken in the function it is written on was
+seen 12 times out of 12. A rule broken from elsewhere was seen 16 times out of 32, and in 5 more cases the same change
+was reported on another rule. One harmless change out of 34 raised a false alarm, whose cause is corrected. So a rule
+broken from a distance can still go unseen: keep the tests.
+
 A terminal shows the verdicts as text. The full report is Markdown, in `spec-drift-report.md`; it is also what the
 command prints when its output goes to a file or another command.
 
@@ -38,6 +55,9 @@ When spec sources are staged (`openspec/specs`, `journeys`, `products`, `roles.y
 pre-commit also checks that `openspec/graph.json` and `docs/` were rebuilt and
 staged (`diloom graph && diloom render`). The render only calls the model
 for capabilities whose text changed (narrative cached by input hash).
+
+When the application is in a folder of its repository (`backend/`), run the command there: the hooks check that
+folder, and the other applications of the repository keep their check.
 
 Advisory by default; `--strict` blocks on broken anchors, failing checks and drift.
 Skip once with `DILOOM_SKIP=1` or `git commit --no-verify`. `diloom drift

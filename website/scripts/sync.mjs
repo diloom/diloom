@@ -9,6 +9,7 @@ const repo = path.dirname(site);
 const docs = path.join(repo, 'docs');
 const out = path.join(site, 'src/content/docs');
 const code = 'https://github.com/diloom/diloom';
+const home = 'https://diloom.dev';
 
 const pages = readdirSync(docs, { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => f.split(path.sep).join('/')).sort();
 const address = (page) => page === 'README.md' ? 'docs'
@@ -47,17 +48,24 @@ for (const page of pages) {
   writeFileSync(file, `---\n${Object.entries(front).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n${body}`);
 }
 
-const menu = [];
+const menu = [], told = [];
 const map = readFileSync(path.join(docs, 'README.md'), 'utf8').split('## The whole map')[1]?.split(/^## /m)[0];
 if (!map) throw new Error('docs/README.md has no "The whole map": the menu is read there');
 for (const line of map.split('\n')) {
-  const group = line.match(/^\*\*(.+)\*\*$/), item = line.match(/^- \[(.+?)\]\((.+?\.md)\)/);
+  const group = line.match(/^\*\*(.+)\*\*$/), item = line.match(/^- \[(.+?)\]\((.+?\.md)\)(?:: (.+))?/);
   if (group) menu.push({ label: group[1], items: [] });
   if (item) menu.at(-1).items.push({ label: plain(item[1]), slug: address(item[2]) });
+  if (item) told.push({ group: menu.at(-1).label, page: item[2], about: item[3] && plain(item[3]) });
 }
 const listed = new Set(menu.flatMap((g) => g.items.map((i) => i.slug)));
 const forgotten = pages.filter((p) => !p.includes('/') && !['README.md', 'overview.md'].includes(p) && !listed.has(address(p)));
 if (forgotten.length) throw new Error(`not in "The whole map" of docs/README.md: ${forgotten.join(', ')}`);
+
+// for the assistants that read a site rather than look at it: llms.txt (https://llmstxt.org) says what diloom is and where
+// each page is
+const groups = [...Map.groupBy(told, (t) => t.group)].map(([name, list]) => `## ${name}\n\n`
+  + list.map((t) => `- [${titles[t.page]}](${home}/${address(t.page)}/)${t.about ? ': ' + t.about : ''}\n`).join(''));
+writeFileSync(path.join(site, 'public/llms.txt'), [readFileSync(path.join(site, 'src/llms.md'), 'utf8').trim() + '\n', ...groups].join('\n'));
 
 const item = (page, label) => ({ label: label ?? titles[page], slug: address(page) });
 const modules = Map.groupBy(pages.filter((p) => p.startsWith('product/')), (p) => p.slice(8).split('.')[0]);

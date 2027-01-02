@@ -3,14 +3,14 @@
 <!-- sources: product.diloom, role.developer, role.product-owner -->
 diloom keeps the functional specifications of an existing code base under version control, next to the code they describe. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.
 
-<!-- sources: cap.connectors.init, cap.connectors.links, cap.vscode.panel, cap.vscode.changes, cap.review.behaviour, cap.review.work -->
-diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed. A person who finds an alert intended says why, and the reason is kept with the code for the team to read.
+<!-- sources: cap.connectors.init, cap.connectors.links, cap.vscode.panel, cap.vscode.changes, cap.review.behaviour, cap.review.work, cap.review.drift -->
+diloom recognises the code of a project, at the top of its repository or in a folder of it, and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product and the tests that exercise the changed functions, before the change is committed. It reads again the requirements written on the changed code and on the code that goes through it.
 
 <!-- sources: role.product-owner, journey.organise-products, cap.review.summary, journey.start-a-journey -->
 A product owner groups units into products and writes user journeys, without reading the code. Each product is summarised by business domain on one page, and the steps of a journey cite the requirements they meet.
 
 <!-- sources: cap.connectors.roles, cap.connectors.tickets, cap.agent.local, cap.vscode.builds -->
-A team may connect a tracker, a code host or a documentation tool, or none at all, and diloom works either way. A build requested on the tracker can be carried out by the developer's own coding assistant, and the developer reviews the result before submitting it or discarding it.
+A team may connect a tracker, a code host or a documentation tool, or none at all. A build requested on the tracker can be carried out by the developer's own coding assistant, and the developer reviews the result before submitting it.
 
 ## What the product does
 
@@ -39,11 +39,12 @@ A team may connect a tracker, a code host or a documentation tool, or none at al
 - **Tools plugged in by role, none required** — A project plugs at most one tool per role (tracker, code host, documentation); diloom works with none of them, and a tool missing or out of reach only stops what needs it. <!-- cap.connectors.roles -->
 - **Traceability graph reading and indexing** — Loads openspec/graph.json and indexes its nodes and edges so the extension can navigate between requirements, code, tests, scenarios, journeys and roles. <!-- cap.vscode.graph -->
 - **VS Code extension commands** — The diloom VS Code extension discovers spec projects, starts one language server per project and exposes commands to set up, link, extract, check drift, manage products and journeys, and build the site. <!-- cap.vscode.extension -->
+- **What the drift check reads** — Which requirements a change makes the drift check read again: those written on the code that changed, those written on code that goes through it, and those of an application in a folder of its repository. <!-- cap.review.drift -->
 - **What the work in progress asks to look after** — `diloom diff --work` adds, for the developer who is changing code: the functions changed, the requirements written on them, the tests that exercise them, those no test was found for, and the command that runs the tests. <!-- cap.review.work -->
 
 ## How its requirements are proved
 
-played 70 · passed 247 · none 8.
+played 62 · passed 269 · none 8.
 
 ## Who it is for
 
@@ -53,5 +54,5 @@ played 70 · passed 247 · none 8.
 
 ---
 
-<!-- sources: product.diloom, cap.agent.local, cap.connectors.agents, cap.connectors.docs, cap.connectors.imports, cap.connectors.init, cap.connectors.links, cap.connectors.roles, cap.connectors.setup, cap.connectors.tickets, cap.profiles.django, cap.profiles.python, cap.review.behaviour, cap.review.proofs, cap.review.summary, cap.review.suspects, cap.review.work, cap.vscode.builds, cap.vscode.changes, cap.vscode.extension, cap.vscode.graph, cap.vscode.journeys, cap.vscode.panel, cap.vscode.projects, cap.vscode.prompts, cap.vscode.units, cap.vscode.views -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: product.diloom, cap.agent.local, cap.connectors.agents, cap.connectors.docs, cap.connectors.imports, cap.connectors.init, cap.connectors.links, cap.connectors.roles, cap.connectors.setup, cap.connectors.tickets, cap.profiles.django, cap.profiles.python, cap.review.behaviour, cap.review.drift, cap.review.proofs, cap.review.summary, cap.review.suspects, cap.review.work, cap.vscode.builds, cap.vscode.changes, cap.vscode.extension, cap.vscode.graph, cap.vscode.journeys, cap.vscode.panel, cap.vscode.projects, cap.vscode.prompts, cap.vscode.units, cap.vscode.views -->
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

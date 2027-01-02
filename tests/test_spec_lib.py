@@ -203,6 +203,14 @@ class TestRedact(unittest.TestCase):
         self.assertIn("env('MASTER_PASSWORD')", out)
         self.assertIn("'a@b.fr'", out)
 
+    def test_a_model_is_told_what_the_mask_is(self):
+        import spec_lib
+        sent = spec_lib.redact_for_model("return ['token' => 'required|string'];")
+        self.assertIn("'token' => '***'", sent)
+        self.assertIn('was masked before this was sent', sent)
+        self.assertEqual(spec_lib.redact_for_model(sent), sent)
+        self.assertEqual(spec_lib.redact_for_model('return 1'), 'return 1')
+
 
 class TestOdooJavaScript(unittest.TestCase):
     """The odoo profile reads the components of a module (static/src) and their tests

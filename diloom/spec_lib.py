@@ -667,6 +667,12 @@ def git(repo, *args, check=True):
     return res.stdout
 
 
+def folder_in_git(root):
+    """Where a folder is in its git repository: 'backend/', '' at the top or outside git. The paths of diloom are those
+    of the folder, the ones git prints are those of the repository unless asked (`--relative`, `REV:./path`)."""
+    return git(root, 'rev-parse', '--show-prefix', check=False).strip()
+
+
 STAGED = ':staged'   # pseudo-revision: the git index (what `git commit` would record)
 
 
@@ -679,9 +685,9 @@ def diff_args(base, head):
 
 def read_at(repo, rev, path):
     """File content at a revision, None when absent. rev=None → worktree,
-    rev=STAGED → the index."""
+    rev=STAGED → the index. The path is the one in `repo`, which may be a folder of the git repository."""
     if rev == STAGED:
-        res = subprocess.run(['git', '-C', repo, 'show', ':%s' % path], capture_output=True)
+        res = subprocess.run(['git', '-C', repo, 'show', ':./%s' % path], capture_output=True)
         return None if res.returncode else res.stdout.decode('utf-8', errors='replace')
     if rev is None:
         full = os.path.join(repo, path)
@@ -689,7 +695,7 @@ def read_at(repo, rev, path):
             return None
         with open(full, encoding='utf-8', errors='replace') as fh:
             return fh.read()
-    res = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (rev, path)],
+    res = subprocess.run(['git', '-C', repo, 'show', '%s:./%s' % (rev, path)],
                          capture_output=True)
     if res.returncode:
         return None
@@ -1385,7 +1391,7 @@ def _ask_claude_code(conf, system, user, label):
 
 def ask_text(system, user, label='', json_mode=False, task=None):
     """One model call returning the answer text, whatever the provider."""
-    user = redact(user)  # code excerpts may carry hard-coded credentials
+    user = redact_for_model(user)  # code excerpts may carry hard-coded credentials
     conf = llm_config(task)
     if conf['provider'] == 'cmd' and conf['cmd']:
         # a command of the person, from their environment only
@@ -1434,6 +1440,16 @@ def ask_json(system, user, label='', task=None):
 SECRET_RE = re.compile(
     r"""((?:pass|passwd|password|pwd|secret|token|api_?key|private_?key|client_?secret)"""
     r"""['"]?\s*(?:=>|=|:)\s*)(['"])([^'"\s]{4,})\2""", re.I)
+
+
+MASKED = ("\n\nNote: a literal shown as '***' was masked before this was sent, as it may be a secret. The code holds another "
+          "value there: '***' is no error and no change.")
+
+
+def redact_for_model(text):
+    """`redact`, with a line that says what the mask is: a model took it for the code."""
+    out = redact(text)
+    return out if out == text or out.endswith(MASKED) else out + MASKED
 
 
 def redact(text):

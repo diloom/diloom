@@ -10,8 +10,8 @@ import '../scripts/bugs.js';
 
 const github = 'https://github.com/diloom/diloom';
 const market = 'https://marketplace.visualstudio.com/items?itemName=diloom.diloom';
-const title = 'diloom: what your product does, written down from its code';
-const description = 'diloom writes the rules of your code base as short requirements, each linked to its code and its tests, and tells you which ones a change breaks.';
+const title = 'diloom: know which business rules a change breaks';
+const description = 'Know which business rules a change breaks, before you commit. diloom writes down the rules your code already applies, links each one to its code, and checks them at every change.';
 
 // the shop of docs/getting-started.md; the numbers are those of its requirements
 const rules = [
@@ -92,9 +92,9 @@ const bare = (line: string) => /^[>!]/.test(line) ? line.slice(2) : line;
       <section class="hero">
         <div class="wrap">
           <div class="pitch">
-            <h1>What your product does, written down from its code</h1>
+            <h1>Know which business rules a change breaks, before you commit</h1>
             <div>
-              <p>Your code base has hundreds of rules nobody wrote down. diloom writes them as short requirements, links each one to its code and its tests, and tells you which ones a change breaks.</p>
+              <p>diloom writes down the rules your code already applies, links each one to its code, and checks them at every change.</p>
               <p class="actions"><a class="button" href="/docs/getting-started/">Get started</a>
                 <button type="button" class="copy" data-copy='uv tool install --python ">=3.10" "diloom[lsp]"'><code>uv tool install --python "&gt;=3.10" "diloom[lsp]"</code><span class="copied" role="status"></span></button></p>
             </div>
@@ -209,7 +209,7 @@ const bare = (line: string) => /^[>!]/.test(line) ? line.slice(2) : line;
             <h2>No specs yet? See what your change does, and what no test checks</h2>
             <p><code>diloom diff</code> says which routes appeared or went, who may call them, and which declared rules moved. With <code>--work</code>, it also lists the functions you changed that no test was found for, those a route needs first. Nothing to set up, and no model.</p>
             <p>An alert is meant? Accept it once, with the reason: it stays listed for your team, and is an alert again if the route loses another guard. In VS Code, you do it from the line of the alert, or hand the alert to your coding assistant. <a href="/docs/editors/#answer-an-alert">Answer an alert</a></p>
-            <p>It is experimental: in the last blind measure, 26 alerts out of 41 were right (63%). Take it as questions for the reviewer. <a href="/docs/diff/">How it was measured</a></p>
+            <p>It is experimental: in the last two blind measures, 34 alerts out of 55 were right (62%). Take it as questions for the reviewer. <a href="/docs/diff/">How it was measured</a></p>
           </div>
           <pre tabindex="0"><code><i>$ uvx diloom diff main</i>
 206 files changed:

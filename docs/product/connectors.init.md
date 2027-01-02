@@ -10,8 +10,8 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | played |
-| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | played |
+| [A dry run says what would be proposed](#connectorsinit001) `connectors.init.001` | confirmed | up to date | 1 | passed |
+| [Applications side by side are named](#connectorsinit002) `connectors.init.002` | confirmed | up to date | 1 | passed |
 | [Nothing to describe, nothing written](#connectorsinit003) `connectors.init.003` | confirmed | up to date | 1 | passed |
 | [A small web application has its units](#connectorsinit004) `connectors.init.004` | confirmed | up to date | 1 | passed |
 | [The size of each unit, before extracting it](#connectorsinit005) `connectors.init.005` | confirmed | up to date | 2 | passed |
@@ -27,7 +27,7 @@ Module `connectors` · capability `cap.connectors.init` · status draft
 
 With `--dry-run`, the system SHALL say, without writing anything, the kind of code recognised and the units it would propose, in text or, with `--json`, in JSON (profile, label, units and applications below), and exit with 0 when there are units, else 2.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -42,8 +42,8 @@ Roles: Developer.
 
 - code [`look`](../../diloom/init_project.py#L131-L139)
 - code [`said`](../../diloom/init_project.py#L142-L156)
-- code [`main`](../../diloom/init_project.py#L513-L732)
-- test [`TestLookBeforeInit.test_a_dry_run_writes_nothing`](../../tests/test_init_estimate.py#L176-L186)
+- code [`main`](../../diloom/init_project.py#L546-L769)
+- test [`TestLookBeforeInit.test_a_dry_run_writes_nothing`](../../tests/test_init_estimate.py#L196-L206)
 
 </details>
 
@@ -54,7 +54,7 @@ Roles: Developer.
 
 When a folder has no unit of its own, the system SHALL look for applications up to three levels below it, leaving out dependencies, builds, tests, documentation and examples, and SHALL list each with its kind, its units and the command that sets it up, writing nothing.
 
-Proof: played in a journey on the current code.
+Proof: its tests passed on 2027-01-02.
 
 Journeys: Describe a code base that has no specs.
 
@@ -70,8 +70,8 @@ Roles: Developer.
 - code [`applications_below`](../../diloom/init_project.py#L113-L128)
 - code [`unit_names`](../../diloom/init_project.py#L106-L110)
 - code [`said`](../../diloom/init_project.py#L142-L156)
-- code [`main`](../../diloom/init_project.py#L513-L732)
-- test [`TestLookBeforeInit.test_applications_side_by_side`](../../tests/test_init_estimate.py#L188-L203)
+- code [`main`](../../diloom/init_project.py#L546-L769)
+- test [`TestLookBeforeInit.test_applications_side_by_side`](../../tests/test_init_estimate.py#L208-L223)
 
 </details>
 
@@ -94,8 +94,8 @@ Roles: Developer.
 <details><summary>Code and tests (3)</summary>
 
 - code [`said`](../../diloom/init_project.py#L142-L156)
-- code [`main`](../../diloom/init_project.py#L513-L732)
-- test [`TestLookBeforeInit.test_nothing_to_describe`](../../tests/test_init_estimate.py#L205-L214)
+- code [`main`](../../diloom/init_project.py#L546-L769)
+- test [`TestLookBeforeInit.test_nothing_to_describe`](../../tests/test_init_estimate.py#L225-L234)
 
 </details>
 
@@ -118,7 +118,7 @@ Roles: Developer.
 <details><summary>Code and tests (2)</summary>
 
 - code [`propose_python_web_units`](../../diloom/init_project.py#L217-L258)
-- test [`TestLookBeforeInit.test_a_small_web_application_without_packages`](../../tests/test_init_estimate.py#L216-L225)
+- test [`TestLookBeforeInit.test_a_small_web_application_without_packages`](../../tests/test_init_estimate.py#L236-L245)
 
 </details>
 
@@ -166,7 +166,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`main`](../../diloom/init_project.py#L513-L732)
+- code [`main`](../../diloom/init_project.py#L546-L769)
 - test [`TestInitOdoo.test_what_to_do_after_init_can_be_pasted`](../../tests/test_init_estimate.py#L90-L95)
 
 </details>
@@ -192,8 +192,8 @@ Roles: Developer.
 - code [`main`](../../diloom/cli.py#L94-L157)
 - code [`nearest`](../../diloom/cli.py#L86-L91)
 - code [`version`](../../diloom/cli.py#L77-L83)
-- test [`TestTheCommand.test_a_word_that_is_no_command`](../../tests/test_init_estimate.py#L147-L154)
-- test [`TestTheCommand.test_its_version`](../../tests/test_init_estimate.py#L141-L145)
+- test [`TestTheCommand.test_a_word_that_is_no_command`](../../tests/test_init_estimate.py#L167-L174)
+- test [`TestTheCommand.test_its_version`](../../tests/test_init_estimate.py#L161-L165)
 
 </details>
 
@@ -221,11 +221,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`complete_config`](../../diloom/init_project.py#L467-L494)
-- code [`openspec_specs`](../../diloom/init_project.py#L497-L505)
-- code [`main`](../../diloom/init_project.py#L513-L732)
-- test [`TestInitOnOpenSpec.test_its_configuration_completed`](../../tests/test_init_estimate.py#L263-L275)
-- test [`TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched`](../../tests/test_init_estimate.py#L283-L288)
+- code [`complete_config`](../../diloom/init_project.py#L500-L527)
+- code [`openspec_specs`](../../diloom/init_project.py#L530-L538)
+- code [`main`](../../diloom/init_project.py#L546-L769)
+- test [`TestInitOnOpenSpec.test_its_configuration_completed`](../../tests/test_init_estimate.py#L283-L295)
+- test [`TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched`](../../tests/test_init_estimate.py#L303-L308)
 
 </details>
 
@@ -252,9 +252,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`show_changes`](../../diloom/init_project.py#L446-L458)
+- code [`show_changes`](../../diloom/init_project.py#L479-L491)
 - code [`check_specs`](../../diloom/doctor.py#L57-L85)
-- test [`TestInitOnOpenSpec.test_its_changes_stay_in_git`](../../tests/test_init_estimate.py#L290-L312)
+- test [`TestInitOnOpenSpec.test_its_changes_stay_in_git`](../../tests/test_init_estimate.py#L310-L332)
 
 </details>
 
@@ -262,4 +262,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.init, connectors.init.001, connectors.init.002, connectors.init.003, connectors.init.004, connectors.init.005, connectors.init.006, connectors.init.007, connectors.init.008, connectors.init.009 -->
-_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 29fd5dfc8ff3, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

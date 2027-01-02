@@ -65,7 +65,7 @@ def write_request(project, step, rid, text, ext, task):
               'Answer this request and write ONLY the answer (%s, no prose, no fences) to:\n'
               '`%s`\n\n---\n\n' % (step, task, 'YAML' if ext == 'yml' else 'JSON',
                                     sl.relpath(ans, project.spec_root)))
-    body = sl.redact(text)
+    body = sl.redact_for_model(text)
     with open(req, 'w', encoding='utf-8') as fh:
         fh.write(header + body)
     _log(step, rid, task, 'request', len(header) + len(body))

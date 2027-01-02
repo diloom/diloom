@@ -4,3 +4,5 @@ src/sidebar.json
 .astro/
 # the one of the repository leaves out every public/
 !public/
+# but not what scripts/sync.mjs writes there
+public/llms.txt

@@ -431,19 +431,19 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_a_dry_run_writes_nothing"]
-  code: "8737c5276ff5"
+  code: "d56f71ec8b86"
   wording: "aa6f98c04d98"
 - requirement: connectors.init.002
   result: passed
   date: 2027-01-02
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_applications_side_by_side"]
-  code: "08ea358eb135"
+  code: "2739d15fef1f"
   wording: "9c112963dfd5"
 - requirement: connectors.init.003
   result: passed
   date: 2027-01-02
   tests: ["tests/test_init_estimate.py::TestLookBeforeInit.test_nothing_to_describe"]
-  code: "3d15e768e51a"
+  code: "347a039adbf4"
   wording: "1183cce1af02"
 - requirement: connectors.init.004
   result: passed
@@ -461,7 +461,7 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_init_estimate.py::TestInitOdoo.test_what_to_do_after_init_can_be_pasted"]
-  code: "0364e0012772"
+  code: "5b85f5a74d06"
   wording: "27a691f001fd"
 - requirement: connectors.init.007
   result: passed
@@ -473,7 +473,7 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_init_estimate.py::TestInitOnOpenSpec.test_a_configuration_of_diloom_untouched", "tests/test_init_estimate.py::TestInitOnOpenSpec.test_its_configuration_completed"]
-  code: "2ac7925b160c"
+  code: "df3a4985cb1e"
   wording: "c3c3736e015c"
 - requirement: connectors.init.009
   result: passed
@@ -833,19 +833,19 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_replaced", "tests/test_behaviour.py::BehaviourDiffTest.test_lines_change_behaviours_do_not", "tests/test_behaviour.py::BehaviourDiffTest.test_opened_closed_added_gone_moved", "tests/test_behaviour.py::BehaviourDiffTest.test_two_services_with_the_same_path", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped", "tests/test_behaviour.py::BehaviourOdooTest.test_verbs_that_change"]
-  code: "06b205179eef"
+  code: "e67e95c3effe"
   wording: "7e27bc27b54c"
 - requirement: review.behaviour.002
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_database_session_replaced", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_replaced_by_something_unknown", "tests/test_behaviour.py::BehaviourDiffTest.test_a_server_written_again_elsewhere", "tests/test_behaviour.py::BehaviourDiffTest.test_no_guard_found_is_said_only_beside_guards", "tests/test_behaviour.py::BehaviourDiffTest.test_routes_that_cannot_be_read_are_said", "tests/test_behaviour.py::BehaviourDjangoTest.test_permissions_added_to_the_defaults", "tests/test_behaviour.py::BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project"]
-  code: "a9806a7666f1"
+  code: "753e1252995c"
   wording: "012c2939e160"
 - requirement: review.behaviour.003
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_a_file_moved_and_an_application_mounted", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_behind_a_dependency", "tests/test_behaviour.py::BehaviourDiffTest.test_a_guard_on_the_router", "tests/test_behaviour.py::BehaviourDiffTest.test_a_router_written_other_ways", "tests/test_behaviour.py::BehaviourDiffTest.test_a_service_is_not_a_guard", "tests/test_behaviour.py::BehaviourDiffTest.test_an_application_beside_its_requirements", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_appbuilder", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_decorators", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_resources", "tests/test_behaviour.py::BehaviourDiffTest.test_flask_url_rules", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults", "tests/test_behaviour.py::BehaviourDjangoTest.test_modules_of_patterns_included_by_name", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb", "tests/test_behaviour.py::BehaviourDjangoTest.test_the_permissions_of_the_other_actions", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_group_written_as_an_array", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_a_resource_written_in_several_parts", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_next_handlers_made_by_a_call", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_routes_kept_by_a_package", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_the_groups_of_laravel_11", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_comment_is_no_guard", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_guard_in_a_function_of_the_same_file", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_handler_named_by_a_constant", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_shared_dependency_is_followed", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_shared_dependency_named_through_its_module", "tests/test_behaviour.py::BehaviourUnsureTest.test_dependencies_of_the_project_own_class", "tests/test_behaviour.py::BehaviourUnsureTest.test_laravel_routes_in_the_list_of_a_group", "tests/test_behaviour.py::BehaviourUnsureTest.test_routers_included_in_a_loop", "tests/test_behaviour.py::BehaviourUnsureTest.test_what_a_blueprint_asks_for_before_the_whole_application", "tests/test_behaviour.py::BehaviourUnsureTest.test_what_flask_asks_for_before_every_route", "tests/test_behaviour.py::BehaviourUnsureTest.test_what_flask_asks_for_inside_the_factory"]
-  code: "20524c371248"
+  code: "f8310204edb4"
   wording: "3ec980292673"
 - requirement: review.behaviour.004
   result: passed
@@ -911,13 +911,13 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour.py::BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_made_by_a_function", "tests/test_behaviour.py::BehaviourDjangoTest.test_patterns_nothing_includes", "tests/test_behaviour.py::BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown", "tests/test_behaviour.py::BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone"]
-  code: "e33050a710e5"
+  code: "3245abdb6ce3"
   wording: "1e89c0a6852f"
 - requirement: review.behaviour.015
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour.py::BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object", "tests/test_behaviour.py::BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over", "tests/test_behaviour.py::BehaviourDjangoTest.test_another_view_at_the_same_address", "tests/test_behaviour.py::BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_called_by_hand", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_authenticates_itself", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_laravel_route_moved_to_another_file", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_function_named_after_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_handler_that_calls_something_new", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_made_by_the_project", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_that_is_gone", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_route_that_only_redirects", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_one_calls_before_signing_in", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_route_that_says_it_is_gone", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_webhook_that_checks_nothing_any_more", "tests/test_behaviour.py::BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently", "tests/test_behaviour.py::BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes"]
-  code: "80431d6b1c62"
+  code: "e7625573c266"
   wording: "f453565cff1b"
 - requirement: review.behaviour.016
   result: passed
@@ -935,7 +935,7 @@
   result: passed
   date: 2027-01-02
   tests: ["tests/test_behaviour_spring.py::SpringDiffTest.test_a_guard_gone_is_to_check", "tests/test_behaviour_spring.py::SpringDiffTest.test_an_interface_made_by_a_tool", "tests/test_behaviour_spring.py::SpringDiffTest.test_what_may_still_guard_it", "tests/test_behaviour_spring.py::SpringDiffTest.test_without_the_parser"]
-  code: "d635d8f34f5c"
+  code: "98fb909cb549"
   wording: "db5736a0a154"
 - requirement: review.behaviour.019
   result: passed
@@ -949,6 +949,90 @@
   tests: ["tests/test_accepted.py::AcceptedTest.test_a_file_that_leads_out_of_the_repository", "tests/test_accepted.py::AcceptedTest.test_a_file_written_by_hand", "tests/test_accepted.py::AcceptedTest.test_a_reason_is_text_in_the_change_request", "tests/test_accepted.py::AcceptedTest.test_a_route_opened_on_purpose", "tests/test_accepted.py::AcceptedTest.test_another_change_is_an_alert_again", "tests/test_accepted.py::AcceptedTest.test_what_is_refused", "tests/test_behaviour.py::BehaviourOdooTest.test_a_right_widened_on_purpose"]
   code: "4a08481a5131"
   wording: "6e797d2224e0"
+- requirement: review.behaviour.021
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_behaviour.py::BehaviourDjangoTest.test_two_functions_of_one_name", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_called_first_in_the_code", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_check_that_is_not_about_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_guard_in_a_function_of_another_file", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_session_that_is_authenticated_is_a_guard"]
+  code: "cdf35f745e90"
+  wording: "a73b9e54becf"
+- requirement: review.behaviour.022
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_behaviour.py::BehaviourUnsureTest.test_a_guard_that_lets_a_visitor_in"]
+  code: "73aed82bd5a5"
+  wording: "2bb3b0ea76d5"
+- requirement: review.behaviour.023
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_behaviour.py::BehaviourUnsureTest.test_a_laravel_middleware_in_a_comment", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_name_that_says_nothing_of_who_calls", "tests/test_behaviour.py::BehaviourUnsureTest.test_a_next_value_is_no_guard"]
+  code: "137defa93ef7"
+  wording: "d86cf24323ee"
+- requirement: review.behaviour.024
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_behaviour.py::BehaviourUnsureTest.test_what_runs_before_every_route"]
+  code: "a75ade7397c7"
+  wording: "19fe5500f39b"
+- requirement: review.drift.001
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_specs_in_a_subfolder.py::TestDrift.test_a_file_removed", "tests/test_specs_in_a_subfolder.py::TestDrift.test_a_staged_change_and_a_commit_reach_their_requirement", "tests/test_specs_in_a_subfolder.py::TestDrift.test_what_the_judge_reads_shows_the_lines_taken_out"]
+  code: "d528e803e804"
+  wording: "ee2260881f92"
+- requirement: review.drift.002
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_specs_in_a_subfolder.py::TestDrift.test_a_change_outside_the_folder_is_said"]
+  code: "02af5ec4e1c0"
+  wording: "3e4d1aac1ec1"
+- requirement: review.drift.003
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_specs_in_a_subfolder.py::TestHooks.test_a_commit_is_checked_in_the_folder", "tests/test_specs_in_a_subfolder.py::TestHooks.test_each_application_keeps_its_check", "tests/test_specs_in_a_subfolder.py::TestHooks.test_the_hook_of_an_earlier_diloom_is_replaced"]
+  code: "08f0b000a387"
+  wording: "ea683ba74b05"
+- requirement: review.drift.004
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_specs_in_a_subfolder.py::TestContinuousIntegration.test_a_github_workflow_is_written_where_github_reads_it", "tests/test_specs_in_a_subfolder.py::TestContinuousIntegration.test_a_gitlab_job_runs_in_the_folder", "tests/test_specs_in_a_subfolder.py::TestContinuousIntegration.test_at_the_top_the_files_are_the_ones_of_before"]
+  code: "4adeafb65291"
+  wording: "878eb27bb090"
+- requirement: review.drift.005
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestCallers.test_a_class_held_by_the_body_of_another_reaches_its_functions", "tests/test_drift_reach.py::TestCallers.test_a_helper_of_another_file_reaches_the_rule_of_its_caller", "tests/test_drift_reach.py::TestCallers.test_a_method_that_replaces_the_one_of_its_parent", "tests/test_drift_reach.py::TestCallers.test_the_nearest_are_read_first_and_the_others_counted", "tests/test_drift_reach.py::TestCallers.test_the_single_instance_of_a_class_is_followed"]
+  code: "80338b41c9d9"
+  wording: "68d890624537"
+- requirement: review.drift.006
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestCallers.test_a_function_nobody_calls_reaches_nothing_and_its_file_is_said", "tests/test_drift_reach.py::TestCallers.test_a_rule_that_holds_is_counted_not_listed", "tests/test_drift_reach.py::TestCallers.test_a_rule_that_is_not_settled_is_named"]
+  code: "e635f2404c13"
+  wording: "15af57cccc21"
+- requirement: review.drift.007
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestClasses.test_a_rule_written_on_a_class_is_read_again_when_a_member_changes", "tests/test_drift_reach.py::TestClasses.test_an_attribute_of_a_class_reaches_the_rules_of_its_functions", "tests/test_drift_reach.py::TestClasses.test_comments_docstrings_imports_and_layout_change_nothing"]
+  code: "102be4473b62"
+  wording: "3933123a76ba"
+- requirement: review.drift.008
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestMovedRoutes.test_a_route_moved_into_a_group_of_its_prefix_is_the_same_route", "tests/test_drift_reach.py::TestMovedRoutes.test_moved_under_another_prefix_it_is_gone"]
+  code: "26fc22594ced"
+  wording: "d260212a93e1"
+- requirement: review.drift.009
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestWhatTheJudgeReads.test_the_class_a_class_is_written_on", "tests/test_drift_reach.py::TestWhatTheJudgeReads.test_the_other_parts_of_the_same_change"]
+  code: "15536be6f59c"
+  wording: "e16a7b7bcae3"
+- requirement: review.drift.010
+  result: passed
+  date: 2027-01-02
+  tests: ["tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_a_coding_assistant_names_and_judges_in_one_answer", "tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_a_link_that_does_not_hold_is_one_line", "tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_a_model_that_does_not_answer_is_said", "tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_a_rule_the_model_names_is_judged_with_the_code_it_cites", "tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_the_same_change_asks_nothing_again", "tests/test_drift_reach.py::TestRulesNoCallLeadsTo.test_unknown_rules_are_left_out_and_the_others_counted"]
+  code: "dcab56c8284c"
+  wording: "c02d24e2fd81"
 - requirement: review.proofs.001
   result: passed
   date: 2027-01-02

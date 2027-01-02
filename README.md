@@ -2,11 +2,11 @@
 
 # diloom
 
-**What your product does, written down from its code, and checked at every change.**
+**Know which business rules a change breaks, before you commit.**
 
-Your code base has hundreds of rules nobody wrote down. diloom writes them as short requirements anyone can read, each
-one linked to the code that applies it and the tests that prove it. When you or your coding assistant change that code,
-diloom tells you which rules the change touches, and whether they still hold.
+Your code base has hundreds of rules nobody wrote down. diloom writes down the rules your code already applies, as short
+requirements anyone can read, links each one to its code and its tests, and checks them at every change, yours or the one
+of your coding assistant.
 
 - **Starts from the code you have.** No specs to write first: they are extracted, then corrected by people.
 - **Every rule points at its code.** A link that breaks is an error, not a surprise.
@@ -82,7 +82,7 @@ uvx diloom diff --work     # also the functions changed that no test was found f
 ```
 
 Says what a change does to the routes of an application, who may call them and the rules it declares, and what no test
-checks, with nothing to set up and no model. An alert that is meant is accepted once, with its reason. It still cries wolf too often: in the last blind measure, 26 alerts out of 41 were right (63 %).
+checks, with nothing to set up and no model. An alert that is meant is accepted once, with its reason. It still cries wolf too often: in the last two blind measures, 34 alerts out of 55 were right (62 %).
 Take it as questions for the reviewer. [How it works, and how it was measured](https://github.com/diloom/diloom/blob/main/docs/diff.md).
 
 ## What state is it in?

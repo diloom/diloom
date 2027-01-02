@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diloom"
-version = "0.1.4"
-description = "Versioned functional specifications reverse-engineered from code, kept in step with it in CI"
+version = "0.1.5"
+description = "Know which business rules a change breaks, before you commit: the rules of your code written down, linked to it, checked at every change"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

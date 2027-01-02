@@ -280,6 +280,17 @@ def snake(name):
     return re.sub(r'[^a-z0-9_]', '_', s).strip('_')
 
 
+def once_each(text):
+    """roles.yml with each role once, the first kept: the code may name its roles `admin`, `user` or `system`, as diloom does."""
+    seen, out = set(), []
+    for block in filter(None, re.split(r'(?m)^(?=- id: |# )', text)):
+        rid = block.split('\n', 1)[0] if block.startswith('- id: ') else None
+        if rid is None or rid not in seen:
+            out.append(block if block.endswith('\n') else block + '\n')
+        seen.add(rid)
+    return ''.join(out).rstrip('\n')
+
+
 def kebab(name):
     return snake(name).replace('_', '-')
 
@@ -437,6 +448,28 @@ def write(path, text, force, written, skipped):
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(text)
     written.append(path)
+
+
+def ci_file(name, folder):
+    """A template of CI, for an application in a folder of its repository (`backend/`): its commands run there, and what
+    the CI keeps is looked for there. `folder` is '' when the application is the repository."""
+    with open(os.path.join(TEMPLATES, name), encoding='utf-8') as fh:
+        text = fh.read()
+    if not folder:
+        return text
+    out, slug = [], re.sub(r'[^A-Za-z0-9_-]+', '-', folder.strip('/'))
+    for line in text.split('\n'):
+        line = re.sub(r'(?<![\w./-])(public/index\.html|spec-drift-report\.md|spec-drift\.json|openspec/changes/)(?=[,\]]|$)', folder + r'\1', line) \
+            if 'diloom ' not in line else line
+        line = re.sub(r'(path: |paths: \[)\.spec-drift-cache', r'\1%s.spec-drift-cache' % folder, line)
+        line = re.sub(r'^(  |)(spec-drift):$', r'\1\2-%s:' % slug, line)
+        line = re.sub(r'(name: |key: |keys: )spec-drift\b', r'\1spec-drift-%s' % slug, line)
+        out.append(line)
+        if line == '    continue-on-error: true':
+            out += ['    defaults:', '      run:', '        working-directory: %s' % folder.rstrip('/')]
+        elif re.match(r'\s+(?:script):$', line):
+            out.append(re.match(r'\s+', line).group(0) + '%s- cd %s' % ('  ', folder.rstrip('/')))
+    return '\n'.join(out)
 
 
 IGNORED = ('# Generated, regenerable\nspecs/*/_facts.json\nspecs/*/_prompt.md\nspecs/*/_entries.*\nspecs/*/_skeleton.md\n'
@@ -653,7 +686,7 @@ def main(argv=None):
             rid = 'role.' + kebab(group.split('.')[-1].replace('group_', ''))
             roles += ['- id: %s' % rid, '  title: TODO', '  description: TODO (group used in %d ACL rows)' % n,
                       '  access: "group %s"' % group, '  odoo_groups: [%s]' % group]
-    write(os.path.join(openspec, 'roles.yml'), '\n'.join(roles) + '\n', args.force, written, skipped)
+    write(os.path.join(openspec, 'roles.yml'), once_each('\n'.join(roles)) + '\n', args.force, written, skipped)
 
     # -- product ------------------------------------------------------------
     product = ['---', 'id: product.%s' % slug, 'type: product',
@@ -675,18 +708,22 @@ def main(argv=None):
     if ci is None:
         import forge
         ci = 'none' if outside else forge.detect(code_root)   # 'none' for an unknown host
+    folder = '' if outside else sl.folder_in_git(code_root)
     if ci == 'gitlab':
         write(os.path.join(openspec, 'ci', 'gitlab-spec-drift.yml'),
-              open(os.path.join(TEMPLATES, 'gitlab-ci.yml'), encoding='utf-8').read(),
+              ci_file('gitlab-ci.yml', folder),
               args.force, written, skipped)
     elif ci in ('github', 'gitea'):
         # Gitea / Forgejo Actions run the GitHub workflow syntax from .gitea/workflows.
-        write(os.path.join(code_root, '.github' if ci == 'github' else '.gitea', 'workflows', 'spec-drift.yml'),
-              open(os.path.join(TEMPLATES, 'github-workflow.yml'), encoding='utf-8').read(),
+        # the forge reads them at the top of the repository only, one file for each application
+        top = os.path.normpath(os.path.join(code_root, *['..'] * folder.count('/')))
+        name = 'spec-drift%s.yml' % (re.sub(r'[^A-Za-z0-9_-]+', '-', '-' + folder.strip('/')) if folder else '')
+        write(os.path.join(top, '.github' if ci == 'github' else '.gitea', 'workflows', name),
+              ci_file('github-workflow.yml', folder),
               args.force, written, skipped)
     elif ci == 'bitbucket':
         write(os.path.join(openspec, 'ci', 'bitbucket-spec-drift.yml'),
-              open(os.path.join(TEMPLATES, 'bitbucket-pipelines.yml'), encoding='utf-8').read(),
+              ci_file('bitbucket-pipelines.yml', folder),
               args.force, written, skipped)
 
     # -- skills for the coding assistants (they answer the delegated requests) --
@@ -726,8 +763,8 @@ Next:
 To adjust when you want: the units in openspec/config.yaml, and the TODO lines of
 roles.yml (or `diloom roles describe --run`) and products/%s.md.%s''' % (
         at, at, at, slug,
-        {'gitlab': '\nCI: include openspec/ci/gitlab-spec-drift.yml in .gitlab-ci.yml.',
-         'bitbucket': '\nCI: copy the step of openspec/ci/bitbucket-spec-drift.yml into bitbucket-pipelines.yml.'
+        {'gitlab': '\nCI: include %sopenspec/ci/gitlab-spec-drift.yml in .gitlab-ci.yml.' % folder,
+         'bitbucket': '\nCI: copy the step of %sopenspec/ci/bitbucket-spec-drift.yml into bitbucket-pipelines.yml.' % folder
          }.get(ci, '')))
     return 0
 

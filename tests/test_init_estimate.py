@@ -136,6 +136,26 @@ class TestInitLaravel(unittest.TestCase):
 
 
 
+class TestRolesOnceEach(unittest.TestCase):
+
+    def test_a_role_of_the_code_named_as_one_of_diloom(self):
+        text = '# Roles\n- id: role.user\n  title: Signed-in user\n- id: role.admin\n  title: admin\n# Areas: x (1)\n' \
+               '- id: role.admin\n  title: Administrator'
+        self.assertEqual(init_project.once_each(text),
+                         '# Roles\n- id: role.user\n  title: Signed-in user\n- id: role.admin\n  title: admin\n# Areas: x (1)')
+
+    def test_a_laravel_application_with_an_admin_role(self):
+        with tempfile.TemporaryDirectory() as root:
+            put(root, 'composer.json', '{"require": {"laravel/framework": "^11"}}')
+            put(root, 'artisan', '')
+            put(root, 'app/Models/User.php', '<?php\nclass User {}\n')
+            put(root, 'routes/web.php', "<?php\nRoute::get('/a', [A::class, 'b'])->middleware('role:admin');\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                init_project.main(['--repo', root, '--ci', 'none'])
+            with open(os.path.join(root, 'openspec', 'roles.yml'), encoding='utf-8') as fh:
+                self.assertEqual(fh.read().count('- id: role.admin\n'), 1)
+
+
 class TestTheCommand(unittest.TestCase):
 
     def test_its_version(self):

@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'diloom',
-      description: 'What your product does, written down from its code, and checked at every change.',
+      description: 'Know which business rules a change breaks, before you commit.',
       components: { SiteTitle: './src/components/SiteTitle.astro' },
       disable404Route: true,      // src/pages/404.astro
       // code is black everywhere, as on the home page

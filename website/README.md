@@ -5,6 +5,8 @@ by part are in `src/scripts/home.ts`, and the page is whole without it. The docu
 [docs/](../docs), and its menu is "The whole map" of [docs/README.md](../docs/README.md): change them there.
 `scripts/sync.mjs` turns them into pages of the site; what it writes is not in git.
 
+It also writes `llms.txt`, for the assistants that read the site: what diloom is, from `src/llms.md`, then the pages of the menu.
+
 ```sh
 npm ci
 npm run dev        # http://localhost:4321

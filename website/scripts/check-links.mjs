@@ -1,4 +1,4 @@
-// Every link between the pages of dist/ leads to a page, and to a heading that exists.
+// Every link between the pages of dist/ leads to a page, and to a heading that exists; those of llms.txt to a page.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,10 @@ for (const page of pages) {
     if (!existsSync(path.join(dist, file))) bad.add(`${page}: ${href}`);
     else if (hash && !ids.get(file)?.has(decodeURIComponent(hash))) bad.add(`${page}: ${href} (no such heading)`);
   }
+}
+for (const [, to] of read('llms.txt').matchAll(/\]\(https:\/\/diloom\.dev\/([^)#]*)\)/g)) {
+  count++;
+  if (!existsSync(path.join(dist, to, 'index.html'))) bad.add(`llms.txt: /${to}`);
 }
 console.log(`${count} links between ${pages.length} pages, ${bad.size} broken`);
 if (bad.size) { console.error([...bad].join('\n')); process.exit(1); }

@@ -1,5 +1,22 @@
 # Release notes
 
+## 0.1.5 - 2027-01-02
+
+- `diloom diff` says that a route lost its guard when signing in becomes optional there (`get_current_user` replaced by `get_optional_user`): it was only said to be guarded differently
+- `diloom diff` no longer takes for a guard a throttle, the description of arguments, a check that answers 503, a field of the request or a setting of the session in Next.js, or a Laravel middleware that is commented out. "Guarded differently" said so in about one line out of five
+- `diloom diff` names the middleware, or the function of Flask, that runs before every route, instead of saying of a new route that no guard was found
+- `diloom drift` checks an application that is in a folder of its repository (`backend/`, with its `openspec/`). It found no change there and looked green, whatever the change. When every changed file is outside the folder, it says so
+- `diloom drift` reads again the requirements written on code that goes through the change, up to three calls away, and not only those written on the function that changed: a helper that answers otherwise, in another file or out of the units, is followed to the rules that rest on it. What drifts is listed with the change it comes from; the rest is one line
+- `diloom drift` also asks the model which other requirements a change may reach by a way no call shows (a value kept in the session, a setting, a hook of the framework), eight at most, and judges them with the code they cite. One more call of the model for each new change
+- `diloom drift` no longer says that a rule is gone when it is written like a secret (`'token' => 'required|string'`): the value is still masked before it is sent, and the model is told so
+- `diloom drift` reads what a class holds outside of its functions (`ordering`, `permission_classes`, `Meta`), and the requirements written on a whole class. Neither was read
+- `diloom drift` no longer says that a Laravel route is gone when it moves into a `Route::prefix()` group and keeps its path
+- `diloom drift` names the changed files from which it reaches no requirement, and no longer stops on an answer of the model that it cannot read: it asks once more
+- `diloom drift` shows the model the other parts of the same change that a changed function uses, and the class it is written on: a value moved into a constant was left "uncertain"
+- The git hooks check the folder they were installed for, and several applications of a repository each keep their check. Run `diloom hooks install` again in an application that is not at the top of its repository
+- `diloom init` in a folder of a repository writes the GitHub or Gitea workflow at the top, where it is read, and the CI job runs in the folder
+- A Laravel application with a role named `admin`, or a route name written on its own line (`->name(` then the name), can be extracted: the graph was refused, for a role written twice or a requirement without its code
+
 ## 0.1.4 - 2027-01-02
 
 - `diloom diff`: a webhook that lost its guard, with nothing that checks in its place, is said to have lost it. It was only listed to check
@@ -11,6 +28,9 @@
 - `diloom diff --work` no longer takes for a test of a function one that only holds the same word: in another language, in the name of a file or of a route, for a type, or for the method of another class
 - After an update, files are read again by the new version: what the version before had kept of them was still shown
 - `diloom diff` reads the Laravel routes written in the list of a group (`->group(fn () => [Route::get(...), ...])`)
+- `diloom diff` follows a guard moved into a function of another file in Next.js (`await authorize(req)`), and reads the one a FastAPI, Flask or Django route calls first in its own code (`require_operation(caller, ...)`). These routes were listed to check, or said open
+- `diloom diff` no longer asks about a Next.js check that does not speak of who calls (`ensureTable()`), no longer takes an authenticated session for the one of a database, and reads the right one of two Django functions of the same name
+- A twelfth blind measure of `diloom diff`: 8 alerts out of 14 were right, too few to conclude. The causes of the 4 wrong ones are corrected. The comparison stays experimental
 - "No test found" begins with the functions that answer a route, then those a route goes through, and names the route. Migrations, test data, methods only declared and constructors that only keep their arguments are no longer in it
 - `diloom diff --work` reads each file once and leaves out the scripts a bundler wrote: a project with a large file of tests or a built script in git took minutes, and the Changes view gave up
 

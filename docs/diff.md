@@ -1,6 +1,6 @@
 # What a change does: `diloom diff`
 
-> **Experimental.** In the last blind measure, 26 alerts out of 41 were right (63 %). Read it as questions for the
+> **Experimental.** In the last two blind measures, 34 alerts out of 55 were right (62 %). Read it as questions for the
 > reviewer. The [full measure](#does-it-cry-wolf) is below, wrong alerts included.
 
 It needs no specs and no setup: it compares two versions of an application and says what moved in its behaviour.
@@ -68,7 +68,7 @@ Run them:
 
 ## Does it cry wolf?
 
-Still too often: in the last round, 26 alerts out of 41 were right (63 %), and 6 were wrong. Measured on 26 and 27 December 2026 on
+Still too often: in the last two rounds, 34 alerts out of 55 were right (62 %), and 10 were wrong. Measured from 26 December 2026 to 2 January 2027 on
 projects it had never read, each release against the one before, the code frozen before each round, every route said to have lost
 every guard checked by hand:
 
@@ -82,11 +82,13 @@ every guard checked by hand:
 | Ninth, drawn at random | 1 714 | 9 198 | 19 | 5 | 5 | 4 |
 | Tenth, what was left of the same draw | 741 | 3 821 | 4 | 0 | 1 | 1 |
 | **Eleventh, a new draw, smaller or older projects** | 3 106 | 15 762 | **26** | 9 | **6** | 4 |
+| **Twelfth, found by their dependencies** | 2 525 | 9 901 | **8** | 2 | **4** | 3 |
 
 From the fifth round on, it affirms only when nothing suggests another reading. The other cases are listed apart, under "Guard gone,
 to check", with the reason: the handler checks itself, a dependency it cannot follow, the same guard gone from many routes at once.
 The causes of the wrong lines were fixed after each round, the last one included; each row was measured before the fixes it led to.
-In the tenth, six more alerts are left out: our script had compared a release with an older one, so the guard had been added, not
+The twelfth gave 14 alerts, fewer than the 20 we had asked for beforehand to conclude: alone, it proves nothing. Three more are left out of
+it, a release compared with one of an older line. In the tenth, six more alerts are left out: our script had compared a release with an older one, so the guard had been added, not
 removed.
 
 Debatable: the guard did go, and the route no longer does anything worth guarding, or the check was made elsewhere.

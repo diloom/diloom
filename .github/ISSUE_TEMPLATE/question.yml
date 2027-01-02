@@ -1,0 +1,19 @@
+name: A question
+description: Help with your project, or something the documentation does not say. Not sure it is a bug? Ask here.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: The answer may already be in [Troubleshooting and questions](https://diloom.dev/docs/troubleshooting/). Remove passwords, tokens and private code from what you paste.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you are trying to do, and what you tried. One sentence is enough.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Framework, system and version of diloom, if it matters
+      placeholder: Laravel 12, Windows 11, diloom 0.1.4

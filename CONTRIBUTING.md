@@ -6,7 +6,8 @@ The most useful thing you can send is where diloom fails on your code:
 [open an issue](https://github.com/diloom/diloom/issues/new/choose) with the command, what you expected and what you
 got. In the VS Code extension, **Report a problem** in the "…" menu of a view opens one with the versions filled in.
 
-A question, or an idea to talk over first: [Discussions](https://github.com/diloom/diloom/discussions).
+A question, or an idea to talk over first: [an issue too](https://github.com/diloom/diloom/issues/new/choose), with the
+form "A question" or "Something is missing".
 A security problem: privately, as [SECURITY.md](https://github.com/diloom/diloom/blob/main/SECURITY.md) says.
 
 ## Change the code

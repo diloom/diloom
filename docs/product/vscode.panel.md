@@ -10,18 +10,18 @@ Module `vscode` · capability `cap.vscode.panel` · status draft
 
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
-| [Single requirement panel beside the editor](#vscodepanel001) `vscode.panel.001` | assumed | up to date | 0 | anchored |
+| [Single requirement panel beside the editor](#vscodepanel001) `vscode.panel.001` | assumed | up to date | 0 | played |
 | [Navigation history with Back](#vscodepanel002) `vscode.panel.002` | confirmed | up to date | 1 | passed |
 | [Re-render on graph change and when entry is missing](#vscodepanel003) `vscode.panel.003` | confirmed | up to date | 1 | passed |
 | [Requirement sheet content](#vscodepanel004) `vscode.panel.004` | assumed | up to date | 0 | played |
-| [Linked code, tests, journeys and roles](#vscodepanel005) `vscode.panel.005` | assumed | up to date | 0 | anchored |
+| [Linked code, tests, journeys and roles](#vscodepanel005) `vscode.panel.005` | assumed | up to date | 0 | played |
 | [Sibling requirement tabs for an artifact context](#vscodepanel006) `vscode.panel.006` | confirmed | up to date | 1 | passed |
-| [Open linked locations in the editor](#vscodepanel007) `vscode.panel.007` | assumed | up to date | 0 | anchored |
-| [Copy requirement id](#vscodepanel008) `vscode.panel.008` | assumed | up to date | 0 | anchored |
+| [Open linked locations in the editor](#vscodepanel007) `vscode.panel.007` | assumed | up to date | 0 | played |
+| [Copy requirement id](#vscodepanel008) `vscode.panel.008` | assumed | up to date | 0 | played |
 | [Ask the assistant about the requirement](#vscodepanel009) `vscode.panel.009` | assumed | up to date | 0 | played |
 | [Uncommitted changes notice and drift check](#vscodepanel010) `vscode.panel.010` | confirmed | up to date | 1 | passed |
 | [Safe webview HTML](#vscodepanel011) `vscode.panel.011` | confirmed | up to date | 1 | passed |
-| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 4 | passed |
+| [What the sheet opens takes the focus](#vscodepanel012) `vscode.panel.012` | confirmed | up to date | 4 | played |
 
 ## Single requirement panel beside the editor
 <a id="vscodepanel001"></a>
@@ -30,7 +30,7 @@ Module `vscode` · capability `cap.vscode.panel` · status draft
 
 The system SHALL open one webview panel titled with the requirement id beside the active editor without taking focus, reuse and reveal it for later requirements, and forget its history when the user closes it.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -65,7 +65,7 @@ Roles: Developer, Product owner.
 
 The system SHALL record each distinct requirement shown (with its spec root and artifact context) in a history capped at 50 entries, show a Back button when there is more than one entry, and return to the previous entry on Back.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -100,7 +100,7 @@ Roles: Developer, Product owner.
 
 The system SHALL re-render the sheet whenever the model changes, keep only the latest of concurrent renders, and show the project or model error ("No graph loaded." by default) when no graph is loaded, or a notice when the requirement is no longer in the graph.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System, Developer.
 
@@ -171,7 +171,7 @@ Roles: Developer, Product owner.
 
 The system SHALL list the linked code and tests with symbol, kind, path:line, the count of other requirements sharing the artifact and a modified badge for changed files, warn "No test verifies this requirement." when there are no tests, and list the journeys (with role and step text) and roles that concern the requirement.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -207,7 +207,7 @@ Roles: Developer, Product owner.
 
 The system SHALL when the requirement is opened from a code artifact implementing several requirements, show "&lt;symbol> implements N requirements" with one tab per requirement coloured by status (red contradictory, yellow suspect, green confirmed, grey otherwise), and keep that context when switching to a sibling but drop it for a requirement outside the artifact.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -237,7 +237,7 @@ Roles: Developer.
 
 The system SHALL open the spec source of the requirement (Open in spec) and any linked code, test, scenario, capability, journey or role at its file and line in the first editor column, rendering elements without a location as plain text.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -270,7 +270,7 @@ Roles: Developer.
 
 The system SHALL copy the requirement id to the clipboard when Copy id is clicked and show "Copied &lt;id>" in the status bar for 2 seconds.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -326,7 +326,7 @@ Roles: Developer.
 
 The system SHALL when linked code or test files have uncommitted changes, show how many and which, mark them modified, and offer a "Check drift of staged changes" button that runs diloom.driftStaged for the current project; treat a failure to read changes as no change.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -357,7 +357,7 @@ Roles: Developer.
 
 The system SHALL HTML-escape every graph value (&, &lt;, >, ") before inserting it, allow only backtick code and **bold** markup, and serve the page under a CSP that forbids everything but the webview styles and the single nonce-tagged script that relays clicks as messages.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -387,7 +387,7 @@ Roles: System.
 
 When the developer opens a file from the requirement sheet (its spec, its code, its tests), the system SHALL give the focus to the editor of that file, its cursor on the line opened, every time, so that they can type there at once.
 
-Proof: its tests passed on 2027-01-01.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -418,4 +418,4 @@ Journeys: Find a requirement and go to its code.
 ---
 
 <!-- sources: cap.vscode.panel, vscode.panel.001, vscode.panel.002, vscode.panel.003, vscode.panel.004, vscode.panel.005, vscode.panel.006, vscode.panel.007, vscode.panel.008, vscode.panel.009, vscode.panel.010, vscode.panel.011, vscode.panel.012 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -38,7 +38,7 @@ const steps = [
     code: ['$ diloom drift --staged', '! 1 drift(s) — the code no longer meets the spec.', '', '! ❌ main.main.002  drift (violation)', '   A shipped order cannot be cancelled', '> ✅ main.main.003  compliant'] },
 ];
 const readers = [
-  { who: 'You write the code', text: 'See the rules of a function where you edit it, and which ones your change breaks.', link: 'Getting started', href: '/docs/getting-started/' },
+  { who: 'You write the code', text: 'See the rules of a function where you edit it, which ones your change breaks, and what no test checks.', link: 'In your editor', href: '/docs/editors/' },
   { who: 'You lead a team', text: 'Put the check on each merge request: advisory first, then blocking.', link: 'Set up a project', href: '/docs/team-setup/' },
   { who: 'You own the product', text: 'Read what it really does, in sentences, and say when a sentence is wrong.', link: 'Writing requirements', href: '/docs/writing-requirements/' },
   { who: 'You already use OpenSpec', text: 'Keep your specs as they are. diloom adds the links to the code, beside them.', link: 'diloom and OpenSpec', href: '/docs/openspec/' },
@@ -206,8 +206,9 @@ const bare = (line: string) => /^[>!]/.test(line) ? line.slice(2) : line;
       <section class="diff">
         <div class="wrap">
           <div>
-            <h2>No specs yet? See what a change does</h2>
-            <p><code>diloom diff</code> says which routes appeared or went, who may call them, and which declared rules moved. Nothing to set up, and no model.</p>
+            <h2>No specs yet? See what your change does, and what no test checks</h2>
+            <p><code>diloom diff</code> says which routes appeared or went, who may call them, and which declared rules moved. With <code>--work</code>, it also lists the functions you changed that no test was found for, those a route needs first. Nothing to set up, and no model.</p>
+            <p>An alert is meant? Accept it once, with the reason: it stays listed for your team, and is an alert again if the route loses another guard. In VS Code, you do it from the line of the alert, or hand the alert to your coding assistant. <a href="/docs/editors/#answer-an-alert">Answer an alert</a></p>
             <p>It is experimental: in the last blind measure, 26 alerts out of 41 were right (63%). Take it as questions for the reviewer. <a href="/docs/diff/">How it was measured</a></p>
           </div>
           <pre tabindex="0"><code><i>$ uvx diloom diff main</i>
@@ -217,7 +218,16 @@ const bare = (line: string) => /^[>!]/.test(line) ? line.slice(2) : line;
 <b>Lost every guard</b>
 GET  …/projects/&#123;project_id&#125;/anchor/
      IsAuthenticated → no guard
-     …/space/views/project.py:57</code></pre>
+     …/space/views/project.py:57
+
+<i>$ uvx diloom diff --work</i>
+3 functions changed, 2 with no test found,
+1 of them behind a route.
+
+<b>No test found (2)</b>
+_rate  (used by POST /orders)
+       app/prices.py:4
+label  app/prices.py:12</code></pre>
         </div>
       </section>
 

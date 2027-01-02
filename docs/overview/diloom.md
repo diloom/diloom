@@ -1,10 +1,10 @@
 # diloom
 
 <!-- sources: product.diloom, role.developer, role.product-owner -->
-diloom keeps the functional specifications of an existing code base under version control. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.
+diloom keeps the functional specifications of an existing code base under version control, next to the code they describe. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.
 
-<!-- sources: journey.open-diloom-for-the-first-time, cap.connectors.init, cap.connectors.links, cap.vscode.panel, cap.vscode.changes, cap.review.behaviour, cap.review.work -->
-The editor installs the command diloom needs. diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.
+<!-- sources: cap.connectors.init, cap.connectors.links, cap.vscode.panel, cap.vscode.changes, cap.review.behaviour, cap.review.work -->
+diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed. A person who finds an alert intended says why, and the reason is kept with the code for the team to read.
 
 <!-- sources: role.product-owner, journey.organise-products, cap.review.summary, journey.start-a-journey -->
 A product owner groups units into products and writes user journeys, without reading the code. Each product is summarised by business domain on one page, and the steps of a journey cite the requirements they meet.
@@ -43,7 +43,7 @@ A team may connect a tracker, a code host or a documentation tool, or none at al
 
 ## How its requirements are proved
 
-played 46 · passed 252 · anchored 9 · none 8.
+played 70 · passed 247 · none 8.
 
 ## Who it is for
 
@@ -54,4 +54,4 @@ played 46 · passed 252 · anchored 9 · none 8.
 ---
 
 <!-- sources: product.diloom, cap.agent.local, cap.connectors.agents, cap.connectors.docs, cap.connectors.imports, cap.connectors.init, cap.connectors.links, cap.connectors.roles, cap.connectors.setup, cap.connectors.tickets, cap.profiles.django, cap.profiles.python, cap.review.behaviour, cap.review.proofs, cap.review.summary, cap.review.suspects, cap.review.work, cap.vscode.builds, cap.vscode.changes, cap.vscode.extension, cap.vscode.graph, cap.vscode.journeys, cap.vscode.panel, cap.vscode.projects, cap.vscode.prompts, cap.vscode.units, cap.vscode.views -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

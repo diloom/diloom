@@ -29,7 +29,7 @@ Module `review` · capability `cap.review.proofs` · status draft
 
 The system SHALL compute for each requirement a fingerprint of the source of its Code anchors, spaces ignored, an anchor that no longer resolves counted as absent, so that the fingerprint changes when that code changes and only then.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -53,7 +53,7 @@ Roles: Developer.
 
 When a journey is played, the system SHALL give the runner the fingerprints of the requirements the journey meets, and the graph SHALL say that a journey was played on other code when one of them has changed since, or when it meets a requirement it did not meet then, and SHALL NOT count such a journey as passed in the indicators. A run recorded without fingerprints SHALL be read as it is.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -80,7 +80,7 @@ Roles: Developer, Product owner.
 
 When test results are given (JUnit XML or a log the framework pack reads), the system SHALL record in openspec/proofs.yml, for each requirement whose tests all appear in them, whether they passed or one failed, with the tests, the date and the fingerprints of its code and wording, and SHALL leave a requirement some of whose tests did not run as it is.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -107,7 +107,7 @@ Roles: Developer.
 
 When diloom prove links tests to a requirement, the system SHALL record them in openspec/proofs.yml as linked, not run, with the date and the fingerprints of the code and wording they were chosen for.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -130,7 +130,7 @@ Roles: Developer.
 
 When the code or the wording of a requirement has changed since its recorded proof, the graph SHALL mark the proof stale, say what changed and when the proof was made, and SHALL count the requirement in the stale measure of the indicators; a current failed run SHALL be said as well. An entry for a requirement that does not exist SHALL be a warning.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -160,7 +160,7 @@ Roles: Developer, Product owner.
 
 The system SHALL give each requirement in the graph the level of its strongest proof that still holds, from the weakest: none (no anchor that resolves), anchored, stated (a Stated fragment still in its code), tested (linked tests whose proof is neither stale nor a failed run), passed (its tests passed in a run recorded on the current code and wording) and played (a journey meeting it passed on the current code); a proof that no longer holds SHALL NOT count.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -185,7 +185,7 @@ Roles: Developer, Product owner.
 
 The system SHALL count the requirements of the graph by level and SHALL list, weakest first, those under a level the developer gives, in text or in JSON, and SHALL give the level and the recorded proof of a requirement to an agent asking for it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -209,7 +209,7 @@ Roles: Developer.
 
 The graph SHALL give each product the number of its requirements at each level, and the proved measure of its indicators SHALL be the share of its requirements whose level is tested or above, unmeasured when the product has no requirement.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner.
 
@@ -232,7 +232,7 @@ Roles: Product owner.
 
 The system SHALL say how each requirement is proved, in words, its level first, then a proof that no longer holds and what changed, or a run that failed: on the published capability page, in the generated views, in the hover of the editor and on the requirement sheet and tooltip of the VS Code extension, marking there a stale or failed proof; and SHALL give on the published page and the overview of a product the number of its requirements at each level.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner, Developer.
 
@@ -261,7 +261,7 @@ Roles: Product owner, Developer.
 
 The system SHALL answer an agent asking for the requirements proved the least with those under a level it gives (tested by default), weakest first, each with its level, how it is proved, its statement and its code, at most a number it may give, with the count of requirements at each level, for the whole project or one capability; and SHALL give the level of each requirement a file implements.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -285,7 +285,7 @@ Roles: Developer.
 
 The system SHALL, on `diloom query cases`, list the requirements, not proposed, that have scenarios none of which describes a refusal, an error or what does not happen (a word of refusal, failure or negation in the title of a scenario or in its WHEN and THEN steps, an AND or BUT continuing the step before it), with how many requirements with scenarios were read, for the whole project or one capability, as text or JSON; the list is information for whoever writes the scenarios: the graph raises no warning for it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner, Developer.
 
@@ -311,4 +311,4 @@ Roles: Product owner, Developer.
 ---
 
 <!-- sources: cap.review.proofs, review.proofs.001, review.proofs.002, review.proofs.003, review.proofs.004, review.proofs.005, review.proofs.006, review.proofs.007, review.proofs.008, review.proofs.009, review.proofs.010, review.proofs.011 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

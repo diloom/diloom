@@ -4,7 +4,7 @@
 //                             (update writes there too)
 //   folders: [path, ...]      workspace folders
 //   found: [path, ...]        what workspace.findFiles answers
-//   extensions: [id, ...]     installed extensions
+//   extensions: [id, ...]     installed extensions; 'vscode.git' has its API, without a repository at first
 //   failCommands: true        executeCommand of a command not registered throws
 //   active: path              the file of the active text editor
 //   answers: [...]            what the user answers, in order, to the dialogs that offer a
@@ -20,7 +20,8 @@
 // fire(kind) and disposed), views (tree views by id: provider, badge, message), output, opened
 // (URIs opened outside), shown (documents shown), bars (status bar items: text, tooltip, visible),
 // lenses (code lens providers: selector, provider).
-// globalThis.vscodeFire.config(keys) and .folders() play a change of settings or folders.
+// globalThis.vscodeFire.config(keys) and .folders() play a change of settings or folders; .repository(head) a
+// repository that git opens, and gives the function that moves its head.
 import * as fs from 'node:fs';
 
 const state = () => globalThis.vscodeState ?? (globalThis.vscodeState = {});
@@ -37,9 +38,16 @@ export class EventEmitter {
 }
 const configChanged = new EventEmitter();
 const foldersChanged = new EventEmitter();
+const repositoryOpened = new EventEmitter();
 globalThis.vscodeFire = {
   config: keys => configChanged.fire({ affectsConfiguration: k => keys.includes(k) }),
   folders: () => foldersChanged.fire({}),
+  repository: HEAD => {
+    const changed = new EventEmitter();
+    const repo = { state: { HEAD, onDidChange: changed.event } };
+    repositoryOpened.fire(repo);
+    return to => { repo.state.HEAD = to; changed.fire(); };
+  },
 };
 
 export class Disposable { constructor(f) { this.dispose = f ?? (() => {}); } }
@@ -210,7 +218,8 @@ export const commands = {
     if (state().failCommands) { throw new Error('command failed'); }
   },
 };
-export const extensions = { getExtension: id => ((state().extensions ?? []).includes(id) ? { id } : undefined) };
+export const extensions = { getExtension: id => ((state().extensions ?? []).includes(id)
+  ? { id, isActive: true, exports: { getAPI: () => ({ repositories: [], onDidOpenRepository: repositoryOpened.event }) } } : undefined) };
 export const version = '1.99.0';
 export const env = {
   appName: 'Cursor',

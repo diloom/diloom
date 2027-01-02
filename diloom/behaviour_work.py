@@ -5,7 +5,9 @@ specs), the tests that exercise them, the ones no test was found for, and the co
 those tests. Read from the code by names and routes, without a model: a test found calls the
 function or asks for its route; "no test found" is a question, not a verdict (cap.review.work).
 """
+import ast
 import collections
+import functools
 import json
 import os
 import re
@@ -22,13 +24,28 @@ import coverage_data            # noqa: E402
 import languages                # noqa: E402
 import spec_lib as sl           # noqa: E402
 
-CALLABLE = {'function', 'method', 'compute', 'onchange', 'constraint', 'route', 'console_script', 'component', 'hook'}
+# What a script finds without an import: a component of the same name is another one.
+GLOBALS = {'Error', 'Event', 'Map', 'Set', 'Date', 'Image', 'Option', 'Text', 'Request', 'Response', 'Notification', 'Symbol',
+           'Selection', 'Range', 'Comment', 'Document', 'Location', 'History', 'Plugin', 'Proxy', 'Audio', 'File', 'Headers'}
+CALLABLE = {'function', 'method', 'compute', 'onchange', 'constraint', 'route', 'console_script', 'component', 'hook',
+            'action', 'server_action', 'page', 'middleware', 'job', 'authorization', 'scope', 'livewire_action'}
 PASSING = CALLABLE | {'constant', 'variable'}       # a table of functions passes on to them
 SUFFIXES = {'.py': 'python', '.php': 'laravel', '.ts': 'nextjs', '.tsx': 'nextjs', '.js': 'nextjs', '.jsx': 'nextjs',
-            '.mjs': 'nextjs'}
+            '.mjs': 'nextjs', '.cjs': 'nextjs', '.mts': 'nextjs', '.cts': 'nextjs'}
 CODE = ['*' + ext for ext in behaviour.READ]
+API = re.compile(r'^/api(?=/\w)')
+SCRIPT = re.compile(r'\.[cm]?[jt]sx?$')
+NAMED_TEST = re.compile(r'\.(?:test|spec)\.[cm]?[jt]sx?$')
+# a fixture is given to a test, or to another fixture, by its name among the arguments
+GIVEN = r'''\bdef\s+\w+\([^)]*\b%s\b|\busefixtures\([^)]*['"]%s['"]'''
 SEVERAL_WORDS = re.compile(r'[a-z0-9]_\w|[a-z][A-Z]')
 BUILDERS = {'__init__', '__new__', 'constructor', '__construct'}
+READS = {'GET', 'HEAD', 'OPTIONS', 'ANY', 'PAGE'}
+RESOURCES = {'index': ('GET', ''), 'create': ('GET', '/create'), 'store': ('POST', ''), 'show': ('GET', '/{id}'),
+             'edit': ('GET', '/{id}/edit'), 'update': ('PUT', '/{id}'), 'destroy': ('DELETE', '/{id}')}
+MIGRATION = re.compile(r'(^|/)(migrations|alembic)/')
+TEST_DATA = re.compile(r'(^|/)(factories|seeders|seeds|fixtures)/')
+APART = re.compile(r'(^|/)(scripts?|tools?|bin|examples?|docs?|benchmarks?|\.\w+)/')
 VERBS = {'get', 'post', 'put', 'patch', 'delete', 'head', 'options'}
 SPECIAL = sl.ODOO_SPECIAL_METHODS | {'search', 'read', 'browse'}
 MAX_FUNCTIONS = 400             # beyond, a change is not read function by function
@@ -50,7 +67,7 @@ SKIP = behaviour.SKIP - {'tests', 'test', '__tests__', 'e2e'}      # `diloom dif
 
 
 def _read_here(path):
-    return (path.endswith(behaviour.READ) or bool(languages.of(path))) and not path.endswith(('.d.ts', '.min.js')) and not SKIP & set(path.split('/')[:-1])
+    return (path.endswith(behaviour.READ) or bool(languages.of(path))) and not path.endswith(('.d.ts', '.d.mts', '.d.cts', '.min.js')) and not SKIP & set(path.split('/')[:-1])
 
 
 def changed_files(top, base):
@@ -74,11 +91,22 @@ def _helps_tests(path):
     return path.endswith('conftest.py') or bool({'tests', '__tests__', 'e2e'} & set(path.split('/')[:-1]))
 
 
+def _built(path, source):
+    """Whether a script was written by a bundler: a few lines of thousands of characters."""
+    return bool(SCRIPT.search(path)) and len(source) > 300 * (source.count('\n') + 1) and max(map(len, source.split('\n'))) > 5000
+
+
+def _family(path):
+    """The files that can call one another."""
+    return 'script' if SCRIPT.search(path) or path.endswith('.vue') else os.path.splitext(path)[1]
+
+
 class Reader:
     """The symbols of the files of a repository, each read as the application it belongs to."""
 
     def __init__(self, top, apps):
         self.top, self.apps, self.projects = top, sorted(apps, key=lambda a: -len(a[0])), {}
+        self.parsed = {}
         self.unread = collections.OrderedDict()     # language without its parser here -> its files changed
 
     def of(self, path):
@@ -100,7 +128,7 @@ class Reader:
             return False
         rel = path[len(folder) + 1:] if folder else path
         if profile == 'odoo':
-            return '/tests/' in rel and rel.endswith('.py')
+            return rel.endswith('.py') and ('/tests/' in rel or _is_python_test(rel))
         return self._project(profile, folder).tests_here(rel) or _is_python_test(rel)
 
     def _project(self, profile, folder):
@@ -115,6 +143,13 @@ class Reader:
         return self.projects[key]
 
     def symbols(self, path, source):
+        """Those of a text of a file, read once: the changes, the tests and the callers ask for the same files."""
+        key = (path, hash(source))
+        if key not in self.parsed:
+            self.parsed[key] = [] if _built(path, source or '') else self._symbols(path, source)
+        return self.parsed[key]
+
+    def _symbols(self, path, source):
         if languages.of(path):
             return languages.parse(path, source or '')
         profile, folder = self.of(path)
@@ -192,7 +227,7 @@ def uri_re(uri):
 
 def _asks(text, pattern, verb):
     for m in pattern.finditer(text):
-        call = re.search(r'''\.(\w+)\(\s*[fbr]?['"`][^'"`\n]*$''', text[max(0, m.start() - 200):m.start()])
+        call = re.search(r'''(?:\.|->|::)(\w+)\(\s*[fbr]?['"`][^'"`\n]*$''', text[max(0, m.start() - 200):m.start()])
         said = re.sub(r'Json$|_json$', '', call.group(1)).lower() if call else ''
         if not verb or said not in VERBS or said == verb.lower():
             return True
@@ -202,6 +237,11 @@ def _asks(text, pattern, verb):
 def searched(row):
     """The name a test writes: the class when what changed is how it is built."""
     owner, _, name = row['name'].rpartition('.')
+    if row['file'].endswith('.php'):        # Laravel calls these: the code names their class, or the scope without its prefix
+        if name == '__invoke' or name in ('handle', 'authorize') and row['kind'] in ('job', 'authorization', 'middleware'):
+            return owner
+        if row['kind'] == 'scope' and name.startswith('scope') and name[5:]:
+            return name[5].lower() + name[6:]
     builders = BUILDERS if row.get('profile') not in languages.LANGUAGES else {'initialize', 'init', 'new'}
     return owner.split('.')[-1] if name in builders and owner else name
 
@@ -227,10 +267,14 @@ def _row(symbol, path, profile, owners):
 class Sources:
     """The code and the tests of the repository that may name some functions, read as they are asked."""
 
-    def __init__(self, top, reader):
-        self.top, self.reader = top, reader
+    def __init__(self, top, reader, served=None):
+        self.top, self.reader, self.served = top, reader, served or Served(())
         self.defined, self.tests, self.code, self.spelled = {}, {}, {}, {}
         self.known = set()      # words already looked for in the tests
+        self.helpers, self.aids = {}, collections.defaultdict(list)     # file of helpers -> them; test file -> those files
+        self.typed = {}         # file -> {variable: the class it is declared of}
+        self.taken = {}         # file -> [(module, names)] it imports
+        self.sure = {}          # function -> those that call it, without a doubt
         self.said = {}          # word -> the files of code that write it
         self.words = {}         # file of code -> the words it writes
         self.globs = CODE + languages.globs()
@@ -252,8 +296,9 @@ class Sources:
         self._definitions_there(rows)
         words = set(names)
         for r in rows:
-            for uri in uris(r) or self._extended(r):
+            for uri, _verb in self._asked_at(r):
                 words |= set(sorted(re.findall(r'[\w-]{2,}', re.sub(r'[{<\[][^}>\]]*[}>\]]', '', uri)), key=len)[-1:])
+            words |= {s['name'] for s in self.served.of(r) if s.get('name')}
             if searched(r) == 'main':
                 words.add(os.path.basename(r['file']))
         words = sorted(w for w in words - self.known if w)
@@ -261,6 +306,8 @@ class Sources:
         if not words:
             return
         for path in self._naming(words):
+            if self._is_helper(path):
+                self._helping(path, words)
             if path in self.tests or len(self.tests) >= MAX_TEST_FILES:
                 continue
             inside = path.endswith('.rs')           # Rust writes tests in the file they test
@@ -270,6 +317,56 @@ class Sources:
                     continue
                 self.tests[path] = (source, None)
                 self._inheriting(path, source)
+
+    def _is_helper(self, path):
+        """A file of fixtures or functions that tests use, without a test of its own."""
+        name = os.path.basename(path)
+        return path.endswith('conftest.py') or bool((path.endswith('.py') or SCRIPT.search(path)) and _helps_tests(path)
+                                                    and not _is_python_test(path) and not NAMED_TEST.search(name))
+
+    def _helpers(self, path):
+        """[(name, text, whether it is a fixture)] of a file of helpers; a fixture every test has is named ''."""
+        if path not in self.helpers:
+            source = sl.read_at(self.top, None, path) or ''
+            if path.endswith('.py'):
+                lines, out = source.split('\n'), []
+                for s in self.reader.symbols(path, source):
+                    if s.kind != 'class' and '.' not in s.name and isinstance(s.info, dict):
+                        made = [d for d in s.info.get('decorators') or [] if d['name'].split('.')[-1] == 'fixture']
+                        auto = any('autouse=True' in a.replace(' ', '') for d in made for a in d['args'])
+                        out.append(('' if auto else s.name, '\n'.join(lines[s.start - 1:s.end]), bool(made)))
+            else:
+                import ts_next
+                out = [(name, said, False) for name, said, _first, _last in ts_next.beside_tests(path, source)]
+            self.helpers[path] = out
+        return self.helpers[path]
+
+    def _helping(self, path, words):
+        """The tests that go through a helper of this file which writes one of these words."""
+        found, text = set(), {}
+        for _depth in range(3):
+            looked = re.compile(r'(?<![\w])(?:%s)(?![\w])' % '|'.join(map(re.escape, set(words) | found)))
+            text = {name for name, said, _made in self._helpers(path) if looked.search(said.split('\n', 1)[-1] if name in found else said)}
+            if text <= found:
+                break
+            found |= text
+        folder = os.path.dirname(path)
+        names = sorted(n for n in found if len(n) > 2)
+        users = self._naming(names, '-w') if names else []
+        if '' in found:
+            users = _split(behaviour.git(self.top, 'ls-files', '-z', '-c', '-o', '--exclude-standard', '--', folder or '.'))
+        for user in users:
+            if user != path and self.reader.is_test(user) and (not path.endswith('conftest.py') or not folder or user.startswith(folder + '/')):
+                if user not in self.tests:
+                    if len(self.tests) >= MAX_TEST_FILES:
+                        break
+                    self.tests[user] = (sl.read_at(self.top, None, user) or '', None)
+                if path not in self.aids[user]:
+                    self.aids[user].append(path)
+                    self.tests[user] = self.tests[user][0], None
+                    self.whole.pop(user, None)
+                    for key in [k for k in self.spelled if k[1] == user]:
+                        del self.spelled[key]
 
     def _inheriting(self, path, source):
         """The tests that inherit from the classes of a file (`tests/common.py`): what it writes, they do."""
@@ -288,9 +385,12 @@ class Sources:
 
     def _bases(self, path, names, depth=4):
         """[(name, text)] of the methods of the classes a test file imports to inherit from."""
-        source, out = sl.read_at(self.top, None, path) or '', []
-        for module, what in re.findall(r'^from\s+([\w.]+)\s+import\s+(\([^)]*\)|[^\n]*)', source, re.M):
-            taken = names & set(re.findall(r'\w+', what))
+        if path not in self.taken:
+            self.taken[path] = [(module, set(re.findall(r'\w+', what))) for module, what in re.findall(
+                r'^from\s+([\w.]+)\s+import\s+(\([^)]*\)|[^\n]*)', sl.read_at(self.top, None, path) or '', re.M)]
+        out = []
+        for module, what in self.taken[path]:
+            taken = names & what
             at = self._module(path, module) if taken else None
             if not at or at == path:
                 continue
@@ -333,7 +433,7 @@ class Sources:
         names = sorted(n for n in names if re.fullmatch(r'\w+', n) and n not in self.defined)
         if not names:
             return
-        raw = self._git_grep('-h', '-o', '-E', r'(def|function|class|const) +(%s)\b' % '|'.join(names), '--', *CODE)
+        raw = self._git_grep('-h', '-o', '-w', '-E', '(def|function|class|const|type|interface|enum|trait) +(%s)' % '|'.join(names), '--', *CODE)     # no \\b on macOS
         count = collections.Counter(line.split()[-1] for line in raw.decode(errors='replace').split('\n') if line.split())
         self.defined.update({n: count[n] for n in names})
 
@@ -352,7 +452,10 @@ class Sources:
         esc, owner = re.escape(name), row['name'].rpartition('.')[0].split('.')[-1]
         if languages.of(path) or row['profile'] in languages.LANGUAGES:
             return self._call_there(row, path, source, name, owner) if languages.of(path) == row['profile'] else None
-        mention = self._written(name)
+        if _family(path) != _family(row['file']) and row['profile'] != 'odoo':      # one asks the other by its route only
+            return None
+        dot = r'(?:->|::)' if row['file'].endswith('.php') else r'\.'
+        mention = self._written(name) + r'(?<!==.[\'"]%s)' % esc       # a value it is compared with is no call
         if name not in source and name != 'main':
             return None
         if row['kind'] not in CALLABLE:
@@ -362,29 +465,34 @@ class Sources:
         stem = _stem(row['file'])
         method = bool(owner) and searched(row) != owner
         here = path == row['file']
+        known = self.defined.get(name) == 1 and name not in sl.GENERIC_CALLS and not (SCRIPT.search(row['file']) and name in GLOBALS)
         if name == 'main' and not method and not here:
             script = os.path.basename(row['file'])
             alias = '|'.join(map(re.escape, _aliases(source, stem)))
             return re.compile(r'(?<![\w-])%s|-m[\'", ]+[\w.]*\b%s\b|\b(?:%s)\.main\b' % (re.escape(script), re.escape(stem), alias)), ''
-        if self.defined.get(name) == 1 and name not in sl.GENERIC_CALLS:
+        if known:
             if SEVERAL_WORDS.search(name.strip('_')):      # said on purpose
                 return re.compile(mention), ''
-            return re.compile(r'''(?:\.|->|::)%s\b|(?<![\w'"/.-])%s\s*\(|[<@]%s\b|[(,=\[:]\s*%s\s*[,)\]}\n]'''
+            if method and not SCRIPT.search(path):          # `for url in pages` is not `storage.url`
+                return re.compile(dot + r'''%s\b(?!['"`])''' % esc), ''
+            if path.endswith('.php') and row['kind'] == 'function':     # `Auth::guard()` is not `guard()`
+                return re.compile(r'''(?<![\w'"/.>:$-])%s\s*\(''' % esc), ''
+            return re.compile(dot + r'''%s\b(?!['"`])|(?<![\w'"/.-])%s\s*\(|[<@]%s\b|[(,=\[:]\s*%s\s*[,)\]}\n]'''
                               % (esc, esc, esc, esc)), ''
         if method:
             if here:
-                return re.compile(r'(?:\.|->|::)%s\b' % esc), owner
-            return (re.compile(r'(?:\.|->|::)%s\b' % esc), owner) if re.search(r'\b%s\b' % re.escape(owner), source) else None
+                return re.compile(dot + r'%s\b' % esc), owner
+            return (re.compile(dot + r'%s\b' % esc), owner) if re.search(r'\b%s\b' % re.escape(owner), source) else None
         bare = r'''(?<![\w'"/.-])%s(?![\w'"]|\s*=[^=])''' % esc
         if here:
             return re.compile(bare), ''
         place = '(?:%s)' % '|'.join(re.escape(s) for s in {stem, os.path.basename(os.path.dirname(row['file']))} if s)
-        if re.search(r'''from\s+[\w.]*%s\s+import\s+(?:\([^)]*|[^\n]*)\b%s\b|\b%s\b[^;'"]*\bfrom\s*['"][^'"]*%s|use function [\w\\]*%s\b'''
-                     % (place, esc, esc, place, esc), source):
+        if re.search(r'''from\s+[\w.]*%s\s+import\s+(?:\([^)]*|[^\n]*)\b%s\b|\b%s\b[^;'"]*\bfrom\s*['"][^'"]*(?<![\w-])%s(?:\.\w+)?['"]|\b%s\b[^;'"]*=[^;'"]*\b(?:import|require)\(\s*['"][^'"]*(?<![\w-])%s(?:\.\w+)?['"]|use function [\w\\]*%s\b'''
+                     % (place, esc, esc, place, esc, place, esc), source):
             return re.compile(bare), ''
         alias = _aliases(source, stem)
         if any(re.search(r'\b%s\b' % re.escape(a), source) for a in alias):
-            return re.compile(r'\b(?:%s)(?:\.|->|::)%s\b' % ('|'.join(map(re.escape, alias)), esc)), ''
+            return re.compile(r'\b(?:%s)%s%s\b' % ('|'.join(map(re.escape, alias)), dot, esc)), ''
         return None
 
     def _call_there(self, row, path, source, name, owner):
@@ -459,11 +567,22 @@ class Sources:
             if s.kind == 'class' and path.endswith('.py'):
                 names = set(re.findall(r'\w+', ' '.join(s.info.get('bases') or [])))
                 above[s.name] = (names, self._bases(path, names))
+        aids = [h[:2] if h[0] else ('beforeEach', h[1]) for p in self.aids.get(path, ()) for h in self._helpers(p)]
+        fixtures = {h[0] for p in self.aids.get(path, ()) for h in self._helpers(p) if h[2] and h[0]}
+        script, beside = bool(SCRIPT.search(path)), []
+        if script:
+            import ts_next
+            beside = ts_next.beside_tests(path, source)
+            if ts_next.TEST_FILE.search(path) and not any(s.kind == 'test' for s in symbols):       # its asserts run with the file
+                name = os.path.basename(path)
+                symbols = [sl.Symbol('%s::%s' % (path, name), path, name, 'test', 1, len(lines), {}, '')]
         for t in (s for s in symbols if s.kind == 'test'):
-            owner, text, todo = t.name.rpartition('.')[0], body(t), []
+            owner, text, todo = '' if script else t.name.rpartition('.')[0], body(t), []
+            todo += [(name or 'beforeEach', said) for name, said, first, last in beside if first <= t.start and t.end <= last]
             for s, said in helpers:
                 if s.name.rpartition('.')[0] in ('', owner):
                     todo.append((s.name.split('.')[-1], said))
+            todo += aids
             line, seen = [owner], set()
             while line:                 # the classes it inherits from, here or in another file
                 names, said = above.get(line.pop(), ((), []))
@@ -474,7 +593,7 @@ class Sources:
                     todo += [(s.name.split('.')[-1], text_) for s, text_ in helpers if s.name.rpartition('.')[0] == n]
             for _depth in range(3):     # what its helpers and its set-up do, the test does
                 used = [h for h in todo if h[0] in ('setUp', 'setUpClass', 'setUpTestData', 'beforeEach')
-                        or h[0] in text and re.search(r'\b%s\b' % re.escape(h[0]), text)]
+                        or h[0] in text and re.search((GIVEN if h[0] in fixtures else r'\b%s\b').replace('%s', re.escape(h[0])), text)]
                 if not used:
                     break
                 todo = [h for h in todo if h not in used]
@@ -503,21 +622,33 @@ class Sources:
             source = self.tests[path][0]
             names = set(re.findall(r'\w+', ' '.join(re.findall(r'^class \w+\(([^)]*)\)', source, re.M)))) if path.endswith('.py') else set()
             self.whole[path] = '\n'.join([source] + [said for _n, said in self._bases(path, names)] if names else [source])
+            for aid in self.aids.get(path, ()):
+                self.whole[path] += '\n' + (sl.read_at(self.top, None, aid) or '')
         return self.whole[path]
+
+    def _asked_at(self, row):
+        """[(path, verb or None)] a function answers: as its own declaration says, and as its application serves it."""
+        verb = row['info'].get('verb') if isinstance(row['info'], dict) else None
+        out = [(u, verb) for u in uris(row) or self._extended(row)]
+        for r in self.served.of(row):       # the client of the tests, or a helper, may write the /api of every path
+            verbs = (r['verb'], 'PATCH') if r.get('name', '').endswith('.update') else (r['verb'],)
+            out += [(API.sub('', r['path']), None if v in ('ANY', 'PAGE', 'MATCH') else v) for v in verbs]
+        return out
 
     def of(self, row):
         """The tests that call a function, read or write a field, or ask for a route."""
         name, sure, likely = searched(row), [], []
-        verb = row['info'].get('verb') if isinstance(row['info'], dict) else None
-        paths = [p for p in map(uri_re, uris(row) or self._extended(row)) if p]
+        paths = [(p, verb) for uri, verb in self._asked_at(row) for p in [uri_re(uri)] if p]
+        named = [n for n in {r.get('name') for r in self.served.of(row)} if n]
+        by_name = re.compile(r'''\b(?:route|reverse|to_route)\(\s*['"](?:[\w.-]*[.:])?(?:%s)['"]''' % '|'.join(map(re.escape, named))) if named else None
         for path in list(self.tests):
             source = self._wide(path)
             call = self.call(row, path, source)
-            if not call and not any(p.search(source) for p in paths) and not (row['kind'] == 'constraint' and _names_model(row, source)):
+            if not call and not any(p.search(source) for p, _verb in paths) and not (by_name and by_name.search(source)) and not (row['kind'] == 'constraint' and _names_model(row, source)):
                 continue
             for test, text in self._read(path)[1]:
                 at = {'name': test.name, 'file': path, 'line': test.start}
-                if any(_asks(text, p, verb) for p in paths):
+                if any(_asks(text, p, verb) for p, verb in paths) or by_name and by_name.search(text):
                     sure.append(at)
                 elif row['kind'] == 'constraint' and row['profile'] == 'odoo' and _names_model(row, text) and re.search(r'\.create\(|\bForm\(', text):
                     likely.append(at)           # a constraint runs when a record of its model is created
@@ -545,7 +676,8 @@ class Sources:
             name = searched(r)
             near = sorted(self.said[name], key=lambda p: (p != r['file'], os.path.dirname(p) != os.path.dirname(r['file']), p))
             found = [self._calling(r, name, path) for path in near[:MAX_CALLING_FILES]] if name not in SPECIAL else []
-            out[r['key']] = [c for sure, _likely in found for c in sure] or [c for _sure, likely in found for c in likely]
+            self.sure[r['key']] = [c for sure, _likely in found for c in sure]
+            out[r['key']] = self.sure[r['key']] or [c for _sure, likely in found for c in likely]
         return out
 
     def _calling(self, row, name, path):
@@ -577,11 +709,23 @@ class Sources:
                 body = body.split('\n', 1)[-1]
             if not call or not call[0].search(body):
                 continue
-            if not call[1] or alike == 1 or re.search(r'\b%s\b' % re.escape(call[1]), body) or its == owner and own.search(body):
+            of = self._types(path, source, name, body) if call[1] else set()
+            if of and call[1] not in of and not re.search(r'\b%s\b' % re.escape(call[1]), body):
+                likely.append(c)            # called on something known to be of another class, an interface maybe
+            elif call[1] in of or not call[1] or alike == 1 or re.search(r'\b%s\b' % re.escape(call[1]), body) or its == owner and own.search(body):
                 sure.append(c)
             elif not own.search(body):      # a method of that name, of an object not named here
                 likely.append(c)
         return sure, likely
+
+    def _types(self, path, source, name, body):
+        """The classes declared in a file for what a method is called on: `private Orders $orders`, `orders: Orders`."""
+        if path not in self.typed:
+            php = path.endswith('.php')
+            self.typed[path] = {(b if php else a): (a if php else b) for a, b in re.findall(
+                r'\b([A-Z]\w*)\s+\$(\w+)' if php else r'\b(\w+)\??\s*:\s*([A-Z]\w*)', source)}
+        on = re.findall(r'(\w+)\??(?:\.|->)%s\b' % re.escape(name), body)
+        return {self.typed[path][v] for v in on if v in self.typed[path]}
 
     def _nearest(self, row, tests, most=MAX_THROUGH):
         """Among many tests that may go through a function, those that speak of it: the words of its
@@ -637,6 +781,18 @@ class Sources:
                     out[r['key']] = self._nearest(r, tests), how
         return out
 
+    def route_of(self, row):
+        """('answers' or 'used by', a route): the one a function answers, else the nearest that goes through it."""
+        near, seen = [row], {row['key']}
+        for depth in range(MAX_DEPTH + 1):
+            found = [r for f in near for r in self.served.of(f)]
+            if found:
+                best = min(found, key=lambda r: (r['verb'] in READS, r['path'], r['verb']))
+                return 'used by' if depth else 'answers', '%s %s' % ('the page' if best['verb'] == 'PAGE' else best['verb'], best['path'])
+            near = list({c['key']: c for f in near for c in self.sure.get(f['key'], ()) if c['key'] not in seen}.values())[:MAX_WAVE]
+            seen |= {c['key'] for c in near}
+        return None
+
     def _about(self, row):
         """(tests, what they share with it): what Odoo calls by itself has no caller to follow. The tests
         of the addon named after its file or its class, else those that make records of its model."""
@@ -674,6 +830,38 @@ class Sources:
         for path in _split(behaviour.git(self.top, 'ls-files', '-z', '-c', '-o', '--exclude-standard', '--', (addon or '.') + '/tests')):
             if path not in self.tests and self.reader.is_test(path) and len(self.tests) < MAX_TEST_FILES:
                 self.tests[path] = (sl.read_at(self.top, None, path) or '', None)
+
+
+class Served:
+    """The routes of the applications, by the function that answers them."""
+
+    def __init__(self, routes):
+        self.at, self.by_action = collections.defaultdict(list), collections.defaultdict(list)
+        for r in routes:
+            action = r.get('action')
+            if action:                      # Laravel: the routes are written apart from the controllers
+                said = re.search(r'''(\w+)::class\s*,\s*['"](\w+)|(\w+)@(\w+)''', action)
+                name = re.search(r'(\w+)::class|(\w+Controller)\b', action)
+                if 'RESOURCE' in r['verb']:
+                    for method, (verb, end) in RESOURCES.items() if name else ():
+                        self.by_action[(name.group(1) or name.group(2), method)].append(
+                            dict(r, verb=verb, path=r['path'] + end, name='%s.%s' % (r['path'].strip('/').replace('/', '.'), method)))
+                    continue
+                if said:
+                    self.by_action[(said.group(1) or said.group(3), said.group(2) or said.group(4))].append(r)
+                elif name:
+                    self.by_action[(name.group(1) or name.group(2), '__invoke')].append(r)
+            elif r.get('handler'):
+                self.at[(r['file'], r['handler'].split('.')[-1])].append(r)
+            else:
+                self.at[(r['file'], r['line'])].append(r)
+
+    def of(self, row):
+        owner, _, name = row['name'].rpartition('.')
+        if row['file'].endswith('.php'):
+            return self.by_action.get((owner, name), [])
+        said = [r for r in self.at.get((row['file'], name), []) if '.' not in r['handler'] or r['handler'].rpartition('.')[0] == owner]
+        return said or self.at.get((row['file'], row['line']), [])
 
 
 class Recorded:
@@ -865,8 +1053,8 @@ def _s(n, word):
     return '%d %s%s' % (n, word, '' if n == 1 else 's')
 
 
-def read(folder, base, apps=None, spec_root=None, coverage=None):
-    """{sections, run, headline} of the work in progress since a commit."""
+def read(folder, base, apps=None, spec_root=None, coverage=None, served=()):
+    """{sections, run, headline} of the work in progress since a commit; `served`: its routes."""
     top = behaviour.git(folder, 'rev-parse', '--show-toplevel').decode().strip()
     held = sl.PROJECT
     try:
@@ -875,7 +1063,7 @@ def read(folder, base, apps=None, spec_root=None, coverage=None):
         reqs = requirements(folder, top, spec_root, code)
         shown = code[:MAX_FUNCTIONS]
         alive = [r for r in shown if r['status'] != 'removed']
-        sources = Sources(top, reader)
+        sources = Sources(top, reader, Served(served))
         recorded = Recorded(top, base, sources, coverage)
         ran = {r['key']: recorded.of(r) for r in alive}
         found = sources.exercised([r for r in alive if not (ran[r['key']] and ran[r['key']][0])])
@@ -902,10 +1090,54 @@ def read(folder, base, apps=None, spec_root=None, coverage=None):
                 if key not in {(x['file'], x['name']) for x in r['tests']}:
                     r['tests'].append(t)
                     run.setdefault(key, t)
+            if not r['tests'] and r['kind'] in CALLABLE:
+                r['apart'] = no_test_asked(r, sl.read_at(top, None, r['file']) or '')
+                r['route'] = None if r['apart'] or r['kind'] == 'page' else sources.route_of(r)
         return dict(_shown(top, shown, reqs, list(run.values()), recorded.recording, reader.unread), run=command(top, reader, list(run.values())),
                     left_out=len(code) - len(shown))
     finally:
         sl.PROJECT = held
+
+
+@functools.lru_cache(maxsize=32)
+def _functions(source):
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        try:
+            return [n for n in ast.walk(ast.parse(source)) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        except (SyntaxError, ValueError, RecursionError):
+            return []
+
+
+def no_test_asked(row, source):
+    """Why nobody would write a test for a function, or ''."""
+    if MIGRATION.search(row['file']):
+        return 'migration'
+    if TEST_DATA.search(row['file']):
+        return 'test data'
+    if row['file'].endswith('.py'):
+        name = row['name'].split('.')[-1]
+        func = next((n for n in _functions(source) if n.name == name and row['line'] in (n.lineno, *[d.lineno for d in n.decorator_list])), None)
+        if func is None:
+            return ''
+        body = [s for s in func.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))]
+        if all(isinstance(s, ast.Pass) or isinstance(s, ast.Raise) and 'NotImplementedError' in ast.dump(s) for s in body):
+            return 'only declared'
+        if name == '__init__' and all(isinstance(s, ast.Assign) and isinstance(s.value, ast.Name) for s in body):
+            return 'keeps its arguments'
+    elif row['name'].endswith('.__construct'):
+        text = '\n'.join(source.split('\n')[row['line'] - 1:])
+        if re.match(r'[^{;]*\{\s*\}', text):
+            return 'keeps its arguments'
+    return ''
+
+
+def _first(row):
+    """Where a function without a test comes: what a route answers, what it goes through, the rest, the screens, the scripts."""
+    if row['route']:
+        how, label = row['route']
+        return (0 if how == 'answers' else 1, label.split()[0] in READS)
+    return (4 if APART.search(row['file']) else 3 if row['kind'] in ('component', 'hook', 'page') or row['file'].endswith(('x', '.vue')) else 2, False)
 
 
 def _tested(row):
@@ -920,7 +1152,7 @@ def _tested(row):
 def _way(row):
     """What the tests of a function reach it through."""
     way = row.get('through') or ''
-    return way if way.startswith('likely: ') else way and 'through ' + way.split('.')[-1]
+    return way if way.startswith('likely: ') else way and 'through ' + (way.split(' (')[0] if ' ' in way else way.split('.')[-1])      # GET /orders (orders.index)
 
 
 def _shown(top, code, reqs, tests, recording=None, unread=None):
@@ -938,7 +1170,9 @@ def _shown(top, code, reqs, tests, recording=None, unread=None):
     apart = {r['key'] for r in alive if r['kind'] == 'route' and r['profile'] == 'odoo' and not uris(r) and not r['tests']}
     calls = [r for r in alive if r['kind'] in CALLABLE and r['key'] not in apart]
     seen = lambda r: r['tests'] or r['ran'] and r['ran'][2]                         # noqa: E731
-    untested = [r for r in calls if not seen(r)]
+    aside = {r['key']: r['apart'] for r in calls if not seen(r) and r['apart']}
+    calls = [r for r in calls if r['key'] not in aside]
+    untested = sorted((r for r in calls if not seen(r)), key=_first)
     new = lambda r: 'new' if r['status'] == 'added' else ''                         # noqa: E731
     entries = []
     for node, rows, _tests in reqs:
@@ -951,7 +1185,7 @@ def _shown(top, code, reqs, tests, recording=None, unread=None):
     add('work-requirements', 'Requirements to keep true', 'warn', entries,
         'Written on the code you changed: still true, or to be reworded with it.')
     add('work-untested', 'No test found', 'warn', [
-        line(r['name'], r, ', '.join(x for x in (new(r), r['ran'] and 'not run on ' + recording.date) if x)) for r in untested],
+        line(r['name'], r, ', '.join(x for x in (r['route'] and ' '.join(r['route']), new(r), r['ran'] and 'not run on ' + recording.date) if x)) for r in untested],
         'No test was found that calls them or asks for their route. A test may reach them another way: a question, not a verdict.')
     add('work-tested', 'Functions with tests', '', [
         line(r['name'], r, ', '.join(x for x in (new(r), _tested(r), _way(r)) if x),
@@ -959,8 +1193,8 @@ def _shown(top, code, reqs, tests, recording=None, unread=None):
         for r in calls if seen(r)],
         'What the tests ran on %s (%s) counts.' % (recording.date, os.path.basename(recording.path)) if recording else '')
     add('work-other', 'Other code changed', '', [
-        line(r['name'], r, ', '.join(x for x in ('route of another module' if r['key'] in apart else r['kind'], new(r)) if x))
-        for r in alive if r['kind'] not in CALLABLE or r['key'] in apart])
+        line(r['name'], r, ', '.join(x for x in (aside.get(r['key']) or ('route of another module' if r['key'] in apart else r['kind']), new(r)) if x))
+        for r in alive if r['kind'] not in CALLABLE or r['key'] in apart or r['key'] in aside])
     add('work-removed', 'Code removed', '', [line(r['name'], r, gone=True) for r in code if r['status'] == 'removed'])
     add('work-unread', 'Files not read', '', [
         line('%s: %s' % (languages.LANGUAGES[name][0], _s(len(files), 'file')), {'file': files[0], 'line': 1}, languages.fix(name))
@@ -970,7 +1204,8 @@ def _shown(top, code, reqs, tests, recording=None, unread=None):
     said = ''
     if calls or reqs:
         said = '%s changed' % _s(len(calls), 'function')
-        said += ', %d with no test found' % len(untested) if untested else ', each with a test' if calls else ''
+        routed = sum(1 for r in untested if r['route'])
+        said += ', %d with no test found' % len(untested) + (', %d of them behind a route' % routed if routed else '') if untested else ', each with a test' if calls else ''
         said += ('; %s to keep true' % _s(len(reqs), 'requirement') if reqs else '') + '.'
     return {'sections': out, 'headline': said}
 

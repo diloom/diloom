@@ -1,10 +1,18 @@
 # Release notes
 
-## Unreleased
+## 0.1.5
 
 - On a computer where uv finds only a Python older than 3.10, as on many Macs, "Install the diloom command" no longer
   ends with "No solution found": uv is asked for a later Python, and downloads it if there is none. A pipx that runs on such
   a Python is given a later one of the computer; without one, the page of uv is offered.
+- **First steps**: what was done before the guide was opened is ticked, the installation of the command first. It
+  stayed unticked.
+- **Changes**: after starting a repository from the view, it reads it at once, and says when there is no commit yet. It
+  went on saying that the folder is not in a git repository.
+- **Changes**: an alert is answered from its line. Accept it with the reason, kept in the repository for your team, or ask
+  your coding assistant to look at it. This needs the diloom command 0.1.4 (`uv tool upgrade diloom`); with an
+  older one, the two buttons are not there.
+- **Changes**: "No test found" begins with the functions a route needs, and names the route.
 
 ## 0.1.4
 

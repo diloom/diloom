@@ -49,7 +49,9 @@ The **Model** column says when a model is called. Everything else runs offline.
 | `diloom hooks install` | checks at each commit and push | no, unless asked |
 | `diloom proofs stamp --results <junit>` | records a test run as proof | no |
 | `diloom diff [BASE[..HEAD]]` | what a change does to routes, guards and rules (experimental) | no |
-| `diloom diff --work` | also the functions changed and the tests to run | no |
+| `diloom diff --accept ROUTE --reason WHY` | this alert is meant: kept with the reason in `.diloom-accepted.yml` | no |
+| `diloom diff --withdraw ROUTE` | an alert accepted is one again | no |
+| `diloom diff --work` | also the functions changed, those with no test found, and the tests to run | no |
 | `diloom story` | a product told release by release, on one HTML page | no |
 
 ## Organise a product

@@ -70,7 +70,7 @@ Access needed: a clone of the repository, diloom installed.
 1. My folder has no git: Changes says so, and starts a repository in one click.
    - When your changes cannot be compared, the view says why, and one click takes you to what to do about it. <!-- vscode.changes.005 -->
 2. My setting names a file that is gone: I am told which one, and what to do.
-   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
+   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, even before you opened the guide, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
    - Every message starts with the name of diloom, says what happened and then what to do, and gives the reason of a failure in one line. <!-- vscode.extension.018 -->
 3. My graph cannot be read: the view says so, and the command that rebuilds it brings my file back.
    - When the specs of a project cannot be shown, you are told whether nothing is written yet or whether their index is missing or damaged, and what to run to build it again. <!-- vscode.projects.006 -->
@@ -109,7 +109,7 @@ Access needed: a clone of the repository, diloom installed.
 1. I change a function and add another: Changes lists the requirements written on the first, and the second as having no test found.
    - After the effects on routes and rules, the view lists the requirements to keep true, the functions with no test found, and the functions with tests; opening a requirement shows its sheet with the changed functions beneath it, opening a function shows its code with its tests beneath it, and if the project keeps its specs apart from its code, you can tell diloom which folder holds them. <!-- vscode.changes.007 -->
    - When a developer asks for the work in progress, the system lists the functions that were added, changed or removed since the starting point, including new files not yet tracked, and leaves out functions where only comments, formatting or position changed. <!-- review.work.001 -->
-   - The system lists separately the new or changed functions that no test was found for, noting that a test may still reach them another way. <!-- review.work.003 -->
+   - The system lists separately the new or changed functions that no test was found for, noting that a test may still reach them another way, and sets aside, with the reason, those nobody writes a test for, such as test data or code that is only declared. <!-- review.work.003 -->
    - When the project has written requirements, the system lists those attached to changed or removed functions, each with its identifier, the line where it is written, and the functions concerned, and says nothing about them otherwise. <!-- review.work.004 -->
 2. I click a requirement and read its sheet.
    - After the effects on routes and rules, the view lists the requirements to keep true, the functions with no test found, and the functions with tests; opening a requirement shows its sheet with the changed functions beneath it, opening a function shows its code with its tests beneath it, and if the project keeps its specs apart from its code, you can tell diloom which folder holds them. <!-- vscode.changes.007 -->
@@ -129,7 +129,7 @@ Access needed: a clone of the repository, diloom installed.
    - When your changes cannot be compared, the view says why, and one click takes you to what to do about it. <!-- vscode.changes.005 -->
    - The diloom command is found by itself in the usual places, or where your settings say it is. <!-- vscode.extension.001 -->
 2. I open the first steps, which start with this installation.
-   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
+   - A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, even before you opened the guide, and a command installed meanwhile is found without a restart. <!-- vscode.extension.016 -->
 3. I read what will run, and agree.
    - The editor installs the command diloom needs once you have seen what will run and agreed, then reads your code without a restart, and tells you why if the installation fails. <!-- vscode.extension.020 -->
 4. The command is installed, its step is ticked, and the route that lost its guard is shown.
@@ -146,13 +146,18 @@ Access needed: a clone of the repository, diloom installed.
    - The view works in every folder of the workspace without any setup, compares against the start of the branch or the version you chose, and its title says which one. <!-- vscode.changes.001 -->
 2. My assistant edits the routes: the one that lost its guard comes first, in red.
    - The changes are listed in a fixed order, with the sections that matter opened and highlighted and the others folded away, the routes that one change touches grouped on a single line that expands, a headline above them with one entry per folder when the workspace has several, and the diloom icon counts the routes that lost all their guards and the access rights that were widened. <!-- vscode.changes.002 -->
-   - The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own. <!-- vscode.changes.004 -->
+   - The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes or a repository is started, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own. <!-- vscode.changes.004 -->
 3. I click it and land on its code.
    - Clicking a line opens its file at that line, or shows the file as it was when the route or rule no longer exists, and you can open the file as it was before and after the change. <!-- vscode.changes.003 -->
 4. The same is written above the route, in its code.
    - Above each entry point your change touches, a line in the code says what the change does to it, and a click shows the file before and after; a setting turns these lines off. <!-- vscode.changes.009 -->
 5. I open its file before and after the change.
    - Clicking a line opens its file at that line, or shows the file as it was when the route or rule no longer exists, and you can open the file as it was before and after the change. <!-- vscode.changes.003 -->
+6. I hand the alert to my assistant, to know what still checks the callers.
+   - You can hand an alert to your coding assistant, which receives what changed and where, and is asked to explain before it edits anything and to leave the decision to you. <!-- vscode.changes.012 -->
+7. The other one is meant: I say why, and it leaves the alerts.
+   - From the line of an alert, or of a group of them, you can say that it is intended by giving a reason, and you can make it an alert again later; nothing is kept without a reason, and you are told when your answer is refused. <!-- vscode.changes.011 -->
+   - When you say that an alert is intended and why, it is listed apart with your reason, your name and the date, and no longer counts as an alert, until you take it back or the protection changes in another way. <!-- review.behaviour.020 -->
 
 ## See what the file I edit implements
 <!-- journey.read-what-a-file-implements -->
@@ -171,4 +176,4 @@ Access needed: a clone of the repository, diloom installed.
 ---
 
 <!-- sources: role.developer, journey.ask-the-assistant, journey.describe-my-code, journey.find-a-requirement, journey.get-past-what-blocks-me, journey.let-the-agent-build-a-ticket, journey.look-after-what-i-change, journey.open-diloom-for-the-first-time, journey.see-what-my-change-does, journey.read-what-a-file-implements -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

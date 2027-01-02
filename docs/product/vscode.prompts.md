@@ -55,7 +55,7 @@ Roles: Developer, System.
 
 The system SHALL ask, for the suspect action, to check each suspect line against the code, propose for a real defect the smallest fix with a failing-then-passing test and show the plan before editing, explain false alarms, update the requirement block in the spec file then rebuild the graph, and remove only the settled suspect lines.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -102,7 +102,7 @@ Roles: Developer.
 
 The system SHALL ask, for the confirm action, to compare the statement and scenarios point by point with the linked code quoting lines, to set the status to confirmed when they match or correct the statement or add a suspect otherwise, to keep a contradictory status with "- Contradiction:" lines when code, tests or docs disagree, then update the spec and rebuild.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -125,7 +125,7 @@ Roles: Developer, Product owner.
 
 The system SHALL ask, for the explain action, to walk through how the linked code meets the requirement (entry point, checks, data written, uncovered cases) without editing anything and without asking to update the spec or rebuild.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -148,7 +148,7 @@ Roles: Developer, Product owner.
 
 The system SHALL ask to update the requirement block in its spec file at its line and then rebuild the graph with the given command when the spec location is known, and only to rebuild the graph otherwise.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -171,7 +171,7 @@ Roles: System.
 
 The system SHALL build a drift check request that states the number of requests and the spec root their paths are relative to, asks to read each request and write only its answer to the given answer path, then to run the collect command and report in a short table which requirements drift and why, pointing to the line to fix for a violation and the proposed amendment for an evolution, without editing code or specs.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, System.
 
@@ -225,4 +225,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.prompts, vscode.prompts.001, vscode.prompts.002, vscode.prompts.003, vscode.prompts.004, vscode.prompts.005, vscode.prompts.006, vscode.prompts.007, vscode.prompts.008 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

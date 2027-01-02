@@ -39,7 +39,7 @@ Module `profiles` · capability `cap.profiles.django` · status draft
 
 When a developer initialises a project whose code holds a Django settings module or names Django among its dependencies, the system SHALL choose the django profile.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -62,7 +62,7 @@ Roles: Developer.
 
 When it initialises a Django project, the system SHALL propose one unit per Django app and one per front-end application, each holding its own tests, and SHALL NOT include migrations, settings, static builds and third-party code.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -89,7 +89,7 @@ Roles: Developer.
 
 The system SHALL read as entry points the routes of the URL configuration and of the REST routers, including each standard and extra action of a view set, with its method and full path.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -100,14 +100,14 @@ Roles: Developer.
 
 <details><summary>Code and tests (11)</summary>
 
-- code [`_Routes.flatten`](../../diloom/django_profile.py#L982-L993)
-- code [`_Routes.viewset`](../../diloom/django_profile.py#L1011-L1077)
-- code [`_Routes.view`](../../diloom/django_profile.py#L1079-L1108)
-- code [`_UrlConf.pattern`](../../diloom/django_profile.py#L520-L530)
+- code [`_Routes.flatten`](../../diloom/django_profile.py#L983-L996)
+- code [`_Routes.viewset`](../../diloom/django_profile.py#L1014-L1080)
+- code [`_Routes.view`](../../diloom/django_profile.py#L1082-L1111)
+- code [`_UrlConf.pattern`](../../diloom/django_profile.py#L520-L531)
 - code [`_UrlConf.statement`](../../diloom/django_profile.py#L395-L419)
-- code [`_Code._settings`](../../diloom/django_profile.py#L685-L716)
-- code [`_settings_statements`](../../diloom/django_profile.py#L734-L754)
-- code [`parse_python`](../../diloom/django_profile.py#L1192-L1228)
+- code [`_Code._settings`](../../diloom/django_profile.py#L686-L717)
+- code [`_settings_statements`](../../diloom/django_profile.py#L735-L755)
+- code [`parse_python`](../../diloom/django_profile.py#L1195-L1231)
 - test [`TestDjango.test_an_extra_action_of_a_view_set`](../../tests/test_django.py#L412-L439)
 - test [`TestDjangoLaSuiteDocs.test_settings_declared_in_configuration_classes`](../../tests/test_django.py#L1498-L1509)
 - test [`TestDjangoLaSuiteDocs.test_a_root_url_configuration_extended_under_conditions`](../../tests/test_django.py#L1512-L1532)
@@ -121,7 +121,7 @@ Roles: Developer.
 
 The system SHALL read as the guards of a route the permission classes of its view, those its action overrides, and the decorators requiring a signed-in user or a permission.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -137,9 +137,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (7)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L877-L916)
-- code [`_overrides`](../../diloom/django_profile.py#L803-L826)
-- code [`_func_perms`](../../diloom/django_profile.py#L919-L936)
+- code [`_guards`](../../diloom/django_profile.py#L878-L917)
+- code [`_overrides`](../../diloom/django_profile.py#L804-L827)
+- code [`_func_perms`](../../diloom/django_profile.py#L920-L937)
 - test [`TestDjango.test_an_action_open_to_anyone`](../../tests/test_django.py#L442-L457)
 - test [`TestDjango.test_a_view_set_with_no_permission_of_its_own`](../../tests/test_django.py#L983-L990)
 - test [`TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded`](../../tests/test_django.py#L1535-L1546)
@@ -154,7 +154,7 @@ Roles: Developer.
 
 The system SHALL list, without a model, the rules a Django project declares: route access, unique and check constraints of its models, the choices a field accepts and the validators of its fields and serializers.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -165,8 +165,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`declared_facts`](../../diloom/django_profile.py#L1356-L1389)
-- code [`declared_rules`](../../diloom/django_profile.py#L1271-L1353)
+- code [`declared_facts`](../../diloom/django_profile.py#L1359-L1392)
+- code [`declared_rules`](../../diloom/django_profile.py#L1274-L1356)
 - test [`TestDjango.test_a_constraint_on_a_document`](../../tests/test_django.py#L460-L481)
 
 </details>
@@ -178,7 +178,7 @@ Roles: Developer.
 
 The system SHALL link a front-end function to the Django route its request names, the API prefix and the path parameters taken into account, making the screen action, the client call and the view one call chain.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -189,8 +189,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`request_paths`](../../diloom/django_profile.py#L1411-L1425)
-- code [`route_path`](../../diloom/django_profile.py#L1405-L1408)
+- code [`request_paths`](../../diloom/django_profile.py#L1414-L1428)
+- code [`route_path`](../../diloom/django_profile.py#L1408-L1411)
 - test [`TestDjango.test_sharing_a_document`](../../tests/test_django.py#L484-L495)
 
 </details>
@@ -202,7 +202,7 @@ Roles: Developer.
 
 The system SHALL count as tests the test modules of each Django app and the end-to-end tests of the front end, each linked to the routes and functions it exercises.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -213,9 +213,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`exercises`](../../diloom/django_profile.py#L1448-L1488)
-- code [`_test_urls`](../../diloom/django_profile.py#L1176-L1189)
-- code [`graph_exercises`](../../diloom/django_profile.py#L1491-L1499)
+- code [`exercises`](../../diloom/django_profile.py#L1451-L1491)
+- code [`_test_urls`](../../diloom/django_profile.py#L1179-L1192)
+- code [`graph_exercises`](../../diloom/django_profile.py#L1494-L1502)
 - test [`TestDjango.test_a_back_end_test_and_a_browser_test`](../../tests/test_django.py#L498-L513)
 
 </details>
@@ -227,7 +227,7 @@ Roles: Developer.
 
 When it prepares the extraction of a Django unit, the system SHALL cut it by API resource, each request holding the routes of a resource with the models and the front-end code that serve them, not one request per file.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -238,7 +238,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`resource_groups`](../../diloom/django_profile.py#L1506-L1551)
+- code [`resource_groups`](../../diloom/django_profile.py#L1509-L1554)
 - test [`TestDjango.test_the_sharing_of_a_document`](../../tests/test_django.py#L516-L563)
 
 </details>
@@ -250,7 +250,7 @@ Roles: Developer.
 
 When neither its view, nor its action, nor the project defaults require a signed-in user, a permission or an authentication of its own, the system SHALL report the route as public.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -261,7 +261,7 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L877-L916)
+- code [`_guards`](../../diloom/django_profile.py#L878-L917)
 - test [`TestDjango.test_a_preview_open_to_anyone`](../../tests/test_django.py#L958-L966)
 - test [`TestDjangoLaSuiteDocs.test_the_routes_of_the_api_are_guarded`](../../tests/test_django.py#L1535-L1546)
 
@@ -274,7 +274,7 @@ Roles: Developer.
 
 When a route's permission lets anyone read and only signed-in users write, the system SHALL report its reading routes as public and its writing routes as guarded.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — Reading open, writing guarded**
 - *GIVEN* a view set whose permission lets anyone read and signed-in users write
@@ -283,7 +283,7 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L877-L916)
+- code [`_guards`](../../diloom/django_profile.py#L878-L917)
 - test [`TestDjango.test_reading_open_writing_guarded`](../../tests/test_django.py#L993-L1007)
 
 </details>
@@ -295,7 +295,7 @@ Proof: its tests passed on 2027-01-01.
 
 When a permission class written in the project grants every request, the system SHALL report the routes it alone guards as public.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — A permission that always says yes**
 - *GIVEN* a view set guarded only by a permission of the project that grants every request
@@ -304,9 +304,9 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L877-L916)
-- code [`_grants_everyone`](../../diloom/django_profile.py#L836-L854)
-- code [`_says_yes`](../../diloom/django_profile.py#L829-L833)
+- code [`_guards`](../../diloom/django_profile.py#L878-L917)
+- code [`_grants_everyone`](../../diloom/django_profile.py#L837-L855)
+- code [`_says_yes`](../../diloom/django_profile.py#L830-L834)
 - test [`TestDjango.test_a_permission_that_always_says_yes`](../../tests/test_django.py#L1010-L1044)
 
 </details>
@@ -318,7 +318,7 @@ Proof: its tests passed on 2027-01-01.
 
 When a route requires its own authentication, such as a server-to-server token, without any permission, the system SHALL report it as guarded by that authentication, not as public.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — A route for another server**
 - *GIVEN* an action with no permission, whose authentication requires the token of a partner server
@@ -327,10 +327,10 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`_guards`](../../diloom/django_profile.py#L877-L916)
-- code [`_demanding_authentications`](../../diloom/django_profile.py#L857-L874)
-- code [`_Routes.viewset`](../../diloom/django_profile.py#L1011-L1077)
-- code [`_func_perms`](../../diloom/django_profile.py#L919-L936)
+- code [`_guards`](../../diloom/django_profile.py#L878-L917)
+- code [`_demanding_authentications`](../../diloom/django_profile.py#L858-L875)
+- code [`_Routes.viewset`](../../diloom/django_profile.py#L1014-L1080)
+- code [`_func_perms`](../../diloom/django_profile.py#L920-L937)
 - test [`TestDjango.test_a_route_for_another_server`](../../tests/test_django.py#L1047-L1082)
 
 </details>
@@ -342,7 +342,7 @@ Proof: its tests passed on 2027-01-01.
 
 When it prepares the extraction of a front-end unit, the system SHALL group its code by feature folder, each request holding the screens, hooks and client calls of one feature, not one request per file.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — The sharing of a document**
 - *GIVEN* a front end whose sharing feature holds twenty files across components, hooks and client calls
@@ -351,8 +351,8 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`feature_groups`](../../diloom/django_profile.py#L1608-L1635)
-- code [`feature_of`](../../diloom/django_profile.py#L1568-L1582)
+- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
+- code [`feature_of`](../../diloom/django_profile.py#L1571-L1585)
 - test [`TestDjango.test_the_sharing_of_a_front_end_document`](../../tests/test_django.py#L566-L602)
 
 </details>
@@ -364,7 +364,7 @@ Proof: its tests passed on 2027-01-01.
 
 When it groups a front end by feature, the system SHALL take as a feature each folder under the features folder that sorts its files by kind, and SHALL NOT merge the sub-features of a feature holding others.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — A feature holding others**
 - *GIVEN* a docs feature holding the sharing, export and tree features
@@ -373,9 +373,9 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`feature_of`](../../diloom/django_profile.py#L1568-L1582)
-- code [`feature_groups`](../../diloom/django_profile.py#L1608-L1635)
-- code [`ROLE_DIRS`](../../diloom/django_profile.py#L1562-L1565)
+- code [`feature_of`](../../diloom/django_profile.py#L1571-L1585)
+- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
+- code [`ROLE_DIRS`](../../diloom/django_profile.py#L1565-L1568)
 - test [`TestDjango.test_a_feature_holding_others`](../../tests/test_django.py#L605-L637)
 
 </details>
@@ -387,7 +387,7 @@ Proof: its tests passed on 2027-01-01.
 
 When an extraction request is named after a component written with capitals, the system SHALL write its capability and requirement keys in lower case.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — A component named with capitals**
 - *GIVEN* a front end whose drop button component is extracted alone
@@ -412,7 +412,7 @@ Proof: its tests passed on 2027-01-01.
 
 When the extraction of a unit already extracted is prepared again, the system SHALL keep the key of each capability already written and SHALL NOT rename a request whose answer or spec exists.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — Extracting the front end again**
 - *GIVEN* a front end whose alert modal capability is written
@@ -422,7 +422,7 @@ Proof: its tests passed on 2027-01-01.
 <details><summary>Code and tests (3)</summary>
 
 - code [`written_caps`](../../diloom/django_profile.py#L142-L170)
-- code [`feature_groups`](../../diloom/django_profile.py#L1608-L1635)
+- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
 - test [`TestDjango.test_extracting_the_front_end_again`](../../tests/test_django.py#L729-L766)
 
 </details>
@@ -434,7 +434,7 @@ Proof: its tests passed on 2027-01-01.
 
 When a folder inside a feature holds its files directly without sorting them by kind, the system SHALL keep its files in the request of the feature around it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — Block mappings of the export**
 - *GIVEN* an export feature holding a folder of block mappings
@@ -443,9 +443,9 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`feature_groups`](../../diloom/django_profile.py#L1608-L1635)
-- code [`_parents`](../../diloom/django_profile.py#L1600-L1605)
-- code [`_feature_names`](../../diloom/django_profile.py#L1585-L1597)
+- code [`feature_groups`](../../diloom/django_profile.py#L1611-L1638)
+- code [`_parents`](../../diloom/django_profile.py#L1603-L1608)
+- code [`_feature_names`](../../diloom/django_profile.py#L1588-L1600)
 - test [`TestDjango.test_block_mappings_of_the_export`](../../tests/test_django.py#L769-L791)
 
 </details>
@@ -457,7 +457,7 @@ Proof: its tests passed on 2027-01-01.
 
 When the developer folds a capability written for one file into its feature, the system SHALL move its requirements there, renumbered, keep the former ids as replaced, and SHALL NOT lose a validation.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — An icon folded into the interface feature**
 - *GIVEN* a front end with a capability icon written for one file of the ui feature
@@ -466,13 +466,13 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (8)</summary>
 
-- code [`fold`](../../diloom/django_profile.py#L1722-L1801)
-- code [`feature_cap`](../../diloom/django_profile.py#L1642-L1649)
-- code [`main_fold`](../../diloom/django_profile.py#L1804-L1831)
-- code [`_moved_block`](../../diloom/django_profile.py#L1666-L1680)
-- code [`_append_requirements`](../../diloom/django_profile.py#L1683-L1698)
-- code [`_renamed`](../../diloom/django_profile.py#L1701-L1714)
-- code [`_write`](../../diloom/django_profile.py#L1717-L1719)
+- code [`fold`](../../diloom/django_profile.py#L1725-L1804)
+- code [`feature_cap`](../../diloom/django_profile.py#L1645-L1652)
+- code [`main_fold`](../../diloom/django_profile.py#L1807-L1834)
+- code [`_moved_block`](../../diloom/django_profile.py#L1669-L1683)
+- code [`_append_requirements`](../../diloom/django_profile.py#L1686-L1701)
+- code [`_renamed`](../../diloom/django_profile.py#L1704-L1717)
+- code [`_write`](../../diloom/django_profile.py#L1720-L1722)
 - test [`TestDjango.test_an_icon_folded_into_the_interface_feature`](../../tests/test_django.py#L794-L847)
 
 </details>
@@ -484,7 +484,7 @@ Proof: its tests passed on 2027-01-01.
 
 When someone looks up the id of a requirement folded into another capability, the system SHALL show the requirement that replaces it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — Looking up a folded id**
 - *GIVEN* the requirement impress.icon.001 folded into impress.ui as impress.ui.014
@@ -505,7 +505,7 @@ Proof: its tests passed on 2027-01-01.
 
 After preparing the extraction of a front end grouped by feature, the system SHOULD list the capabilities still written per file inside a feature folder, each with the feature it would be folded into.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — Folds proposed after an extraction**
 - *GIVEN* a front end whose feature ui holds the capabilities icon and button written per file
@@ -514,8 +514,8 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`fold_proposals`](../../diloom/django_profile.py#L1652-L1663)
-- code [`feature_cap`](../../diloom/django_profile.py#L1642-L1649)
+- code [`fold_proposals`](../../diloom/django_profile.py#L1655-L1666)
+- code [`feature_cap`](../../diloom/django_profile.py#L1645-L1652)
 - test [`TestDjango.test_folds_proposed_after_an_extraction`](../../tests/test_django.py#L899-L916)
 
 </details>
@@ -527,7 +527,7 @@ Proof: its tests passed on 2027-01-01.
 
 When the system proposes to fold a capability into a feature, folding that capability without naming where SHALL fold it into the feature proposed.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — An analytics capability proposed for a fold**
 - *GIVEN* a front end where analytics is proposed to be folded into doc_management
@@ -536,8 +536,8 @@ Proof: its tests passed on 2027-01-01.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`fold`](../../diloom/django_profile.py#L1722-L1801)
-- code [`fold_proposals`](../../diloom/django_profile.py#L1652-L1663)
+- code [`fold`](../../diloom/django_profile.py#L1725-L1804)
+- code [`fold_proposals`](../../diloom/django_profile.py#L1655-L1666)
 - test [`TestDjango.test_an_analytics_capability_proposed_for_a_fold`](../../tests/test_django.py#L919-L955)
 
 </details>
@@ -546,4 +546,4 @@ Proof: its tests passed on 2027-01-01.
 ---
 
 <!-- sources: cap.profiles.django, profiles.django.001, profiles.django.002, profiles.django.003, profiles.django.004, profiles.django.005, profiles.django.006, profiles.django.007, profiles.django.008, profiles.django.009, profiles.django.010, profiles.django.011, profiles.django.012, profiles.django.013, profiles.django.014, profiles.django.015, profiles.django.016, profiles.django.017, profiles.django.018, profiles.django.019, profiles.django.020, profiles.django.021 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

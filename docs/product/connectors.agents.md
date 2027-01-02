@@ -20,7 +20,7 @@ Module `connectors` · capability `cap.connectors.agents` · status draft
 
 The system SHALL answer an agent through the Model Context Protocol about a requirement, its code, tests and validation, the requirements a file implements, and the objectives of a product.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -48,7 +48,7 @@ Roles: System.
 
 The system SHALL NOT change the specs through the Model Context Protocol.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -68,4 +68,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.connectors.agents, connectors.agents.001, connectors.agents.002 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

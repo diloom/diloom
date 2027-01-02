@@ -1,10 +1,10 @@
 {
  "overview:product.diloom": {
-  "input": "1c28a1128982063e",
+  "input": "81bbac1819af234c",
   "output": {
    "paragraphs": [
     {
-     "text": "diloom keeps the functional specifications of an existing code base under version control. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.",
+     "text": "diloom keeps the functional specifications of an existing code base under version control, next to the code they describe. Developers maintain them where the code lives, and product owners read and validate them. Every requirement points at the code that implements it and at the tests that verify it.",
      "sources": [
       "product.diloom",
       "role.developer",
@@ -12,9 +12,8 @@
      ]
     },
     {
-     "text": "The editor installs the command diloom needs. diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed.",
+     "text": "diloom recognises the code of a project and proposes the parts to describe. Specifications already written with OpenSpec stay as they are, and diloom links each rule to its code beside them, with links a person accepts. In the editor, a developer sees which requirements the code under the cursor implements. For work in progress, diloom shows what a change does to the product, in a list and above the code concerned, the requirements to keep true, and the tests that exercise the changed functions, before the change is committed. A person who finds an alert intended says why, and the reason is kept with the code for the team to read.",
      "sources": [
-      "journey.open-diloom-for-the-first-time",
       "cap.connectors.init",
       "cap.connectors.links",
       "cap.vscode.panel",
@@ -103,18 +102,22 @@
   }
  },
  "rules:cap.review.behaviour": {
-  "input": "0237092be21bdb40",
+  "input": "f57279d94fba4cd5",
   "output": {
    "rules": [
     {
      "id": "review.behaviour.013",
      "text": null
+    },
+    {
+     "id": "review.behaviour.020",
+     "text": "When you say that an alert is intended and why, it is listed apart with your reason, your name and the date, and no longer counts as an alert, until you take it back or the protection changes in another way."
     }
    ]
   }
  },
  "rules:cap.review.work": {
-  "input": "bb55795ff81a30a9",
+  "input": "811cd5387cb87299",
   "output": {
    "rules": [
     {
@@ -127,7 +130,7 @@
     },
     {
      "id": "review.work.003",
-     "text": "The system lists separately the new or changed functions that no test was found for, noting that a test may still reach them another way."
+     "text": "The system lists separately the new or changed functions that no test was found for, noting that a test may still reach them another way, and sets aside, with the reason, those nobody writes a test for, such as test data or code that is only declared."
     },
     {
      "id": "review.work.004",
@@ -164,7 +167,7 @@
   }
  },
  "rules:cap.vscode.changes": {
-  "input": "fdd24f4cfdf5f7cb",
+  "input": "79735e8a505d2852",
   "output": {
    "rules": [
     {
@@ -181,7 +184,7 @@
     },
     {
      "id": "vscode.changes.004",
-     "text": "The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own."
+     "text": "The view refreshes one second after any file it reads changes, whoever changed it, or after the branch or commit changes or a repository is started, with only one refresh running at a time per folder, and if a refresh takes longer than eight seconds the view says it is out of date instead of starting another refresh on its own."
     },
     {
      "id": "vscode.changes.005",
@@ -198,12 +201,20 @@
     {
      "id": "vscode.changes.009",
      "text": "Above each entry point your change touches, a line in the code says what the change does to it, and a click shows the file before and after; a setting turns these lines off."
+    },
+    {
+     "id": "vscode.changes.011",
+     "text": "From the line of an alert, or of a group of them, you can say that it is intended by giving a reason, and you can make it an alert again later; nothing is kept without a reason, and you are told when your answer is refused."
+    },
+    {
+     "id": "vscode.changes.012",
+     "text": "You can hand an alert to your coding assistant, which receives what changed and where, and is asked to explain before it edits anything and to leave the decision to you."
     }
    ]
   }
  },
  "rules:cap.vscode.extension": {
-  "input": "02e5557e2ebc1686",
+  "input": "0180a687ceb200aa",
   "output": {
    "rules": [
     {
@@ -240,7 +251,7 @@
     },
     {
      "id": "vscode.extension.016",
-     "text": "A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, and a command installed meanwhile is found without a restart."
+     "text": "A guide of five steps leads you from the installation to your first requirements, each step is ticked once done, even before you opened the guide, and a command installed meanwhile is found without a restart."
     },
     {
      "id": "vscode.extension.017",

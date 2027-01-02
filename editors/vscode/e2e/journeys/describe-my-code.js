@@ -71,5 +71,11 @@ exec '${diloom}' "$@"`);
     h.expect((await sheet.locator('body').innerText()).includes('Quantity between 1'), 'the sheet shows no requirement of shop');
     await h.until(async () => (await h.rows('Specs')).some(r => /^shop.*3 requirements/.test(r)), 'the Specs view does not count them');
     await h.shot('read');
+    await h.cmd('diloom: First steps');       // what was done before the guide was opened is ticked
+    const done = () => page.locator('[data-done-step-id][aria-checked=true]')
+      .evaluateAll(all => all.map(x => x.getAttribute('data-done-step-id').split('#').pop()));
+    const all = ['command', 'changes', 'setup', 'extract'];
+    await h.until(async () => { const d = await done(); return all.every(s => d.includes(s)); }, 'what is done is not ticked in the guide');
+    await h.shot('guide');
   },
 };

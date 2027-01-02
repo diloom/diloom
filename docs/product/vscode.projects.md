@@ -26,7 +26,7 @@ Module `vscode` · capability `cap.vscode.projects` · status draft
 
 The system SHALL when the diloom.specRoot setting is set and a workspace folder is open, use exactly one project whose spec root is that setting resolved against the first workspace folder, with its code_root from config or else the first folder.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, System.
 
@@ -49,7 +49,7 @@ Roles: Developer, System.
 
 The system SHALL read diloom.projects as a map from code folder to spec folder (with ~ expanded and paths made absolute) and, for each workspace folder linked to a spec folder containing openspec/config.yaml, config.yml or graph.json, create a project for it, listed first; linking a folder writes the pair into the user-level (global) diloom.projects setting.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -86,7 +86,7 @@ Roles: Developer.
 
 The system SHALL treat each unlinked workspace folder that contains an openspec folder as a spec root; when neither those nor a link of a workspace folder give any project, search the workspace for openspec/config.yaml, config.yml or graph.json (at most 100, skipping node_modules, vendor, .git and .venv) and use their grandparent folders; return linked projects first, then the other spec roots de-duplicated and sorted.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -115,7 +115,7 @@ Roles: System.
 
 The system SHALL read the `code_root:` line of openspec/config.yaml (or config.yml when only that exists), strip quotes and trailing comments, expand a leading ~, and resolve it against the spec root; fall back to the linked or workspace folder, or the spec root itself, when absent or unreadable.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -144,7 +144,7 @@ Roles: System.
 
 The system SHALL name a project after the base name of its code root and locate its graph at &lt;spec root>/openspec/graph.json.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -229,7 +229,7 @@ Roles: System.
 
 The system SHALL make a project of every link whose code folder is a workspace folder or below one, so that the applications of a repository keep their specs apart, each its own.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -249,4 +249,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.vscode.projects, vscode.projects.001, vscode.projects.002, vscode.projects.003, vscode.projects.004, vscode.projects.005, vscode.projects.006, vscode.projects.007, vscode.projects.008 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

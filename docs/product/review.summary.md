@@ -28,7 +28,7 @@ Module `review` · capability `cap.review.summary` · status draft
 
 The system SHALL read from a product's file an ordered list of domains, each with an id and a title, and from each capability's front matter the domain it belongs to, and SHALL report as an error a capability naming a domain its products do not declare.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner, Developer.
 
@@ -52,7 +52,7 @@ Roles: Product owner, Developer.
 
 When a capability is marked technical in its front matter, the system SHALL leave it out of the domains of the summary and SHALL count it in one line of technical capabilities, and SHALL keep its own page.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner.
 
@@ -76,7 +76,7 @@ Roles: Product owner.
 
 The system SHALL render for each product a summary page listing its domains in order, each with what it does in one sentence, its capabilities, its requirements, how many are confirmed and how many suspects remain, followed by the capabilities in no domain and the technical ones.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner.
 
@@ -100,7 +100,7 @@ Roles: Product owner.
 
 When a developer asks for it, the system SHALL ask the assistant to group the capabilities of a product into at most nine domains and to name the technical ones, SHALL write its answer for review without changing the specs, and SHALL apply it only when the developer accepts it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -128,7 +128,7 @@ Roles: Developer.
 
 The system SHALL report as a warning a capability marked technical that also names a domain, and SHALL count it as technical.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — An icon placed in a domain**
 - *GIVEN* a capability marked technical that names the domain share
@@ -150,7 +150,7 @@ Proof: its tests passed on 2027-01-01.
 
 When a capability serves several products, the system SHALL read its domain against each product, and SHALL let a product place it in its own domain.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — A shared capability**
 - *GIVEN* a capability in a module shared by two products, each placing it in its own domain
@@ -176,7 +176,7 @@ Proof: its tests passed on 2027-01-01.
 
 The list of products and the shared HTML site SHALL link each product to its summary page.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — From the list of products**
 - *GIVEN* a product with a summary page
@@ -198,7 +198,7 @@ Proof: its tests passed on 2027-01-01.
 
 The system SHALL word every count of the summary page in the singular when it is one and in the plural otherwise.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — One suspect left**
 - *GIVEN* a capability with one suspect remaining
@@ -220,7 +220,7 @@ Proof: its tests passed on 2027-01-01.
 
 The system SHALL draw the map of a product, named Map wherever it shows, from left to right: the roles, the journeys they perform, the requirements each journey meets in the order of its steps, and the capabilities that hold them; the requirements no journey meets SHALL stand apart, and a role concerned by a capability that no journey links SHALL be linked to it by a dashed line.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — a product with a gap**
 - *GIVEN* a product where one requirement is met by no journey
@@ -243,7 +243,7 @@ Proof: its tests passed on 2027-01-01.
 
 The system SHALL show, on the map of the site, the requirements between the journeys and the capabilities, as the map is defined.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 **Scenario — site without the cockpit**
 - *GIVEN* a project whose site is built and no cockpit plugged in
@@ -261,4 +261,4 @@ Proof: its tests passed on 2027-01-01.
 ---
 
 <!-- sources: cap.review.summary, review.summary.001, review.summary.002, review.summary.003, review.summary.004, review.summary.005, review.summary.006, review.summary.007, review.summary.008, review.summary.009, review.summary.010 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

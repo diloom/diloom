@@ -120,6 +120,144 @@ class WorkTest(unittest.TestCase):
         self.assertEqual(self.ran_for(work, 'load'), ['test_order'])
         self.assertEqual(self.section(work, 'tested')['load']['detail'], '1 test, through order_total')
 
+    def test_a_name_defined_once(self):
+        """review.work.002: a name of several words defined once is this one, whatever object it is called on"""
+        code = 'class Cart:\n    def load_lines(self):\n        return %d\n'
+        work = self.work({'shop/cart.py': code % 1, 'tests/test_all.py': 'def test_lines(shop):\n    assert shop.basket.load_lines()\n'},
+                         {'shop/cart.py': code % 2})
+        self.assertEqual(self.ran_for(work, 'Cart.load_lines'), ['test_lines'])
+
+    def test_what_a_javascript_test_goes_through(self):
+        """review.work.002: a function or a component of the test file, a set-up, in their block only; a table of cases"""
+        page = 'export function %s() { return <b>%s</b> }\n'
+        work = self.work({'package.json': '{"dependencies": {"next": "15"}}', 'src/Cart.tsx': page % ('Cart', 1), 'src/Total.tsx': page % ('Total', 1),
+                          'src/reset.ts': 'export function reset() { return 1 }\n', 'src/add.ts': 'export const add = (a) => a + 1\n',
+                          'src/all.test.tsx': """import { Cart } from "./Cart"; import { Total } from "./Total"; import { reset } from "./reset"; import { add } from "./add";
+function Page() { return <Cart /> }
+const show = () => render(<Page />);
+describe("cart", () => {
+  beforeEach(() => { reset(); });
+  it("shows the cart", () => { show(); });
+});
+describe("total", () => {
+  const view = { element: <Total /> };
+  it("shows the total", () => { render(view.element); });
+});
+it.each([1, 2])("adds to %s", n => { expect(add(n)).toBe(n + 1); });
+it("does nothing", () => {});
+"""},
+                         {'src/Cart.tsx': page % ('Cart', 2), 'src/Total.tsx': page % ('Total', 2),
+                          'src/reset.ts': 'export function reset() { return 2 }\n', 'src/add.ts': 'export const add = (a) => a + 2\n'})
+        self.assertEqual({n: self.ran_for(work, n) for n in ('Cart', 'Total', 'reset', 'add')},
+                         {'Cart': ['shows the cart'], 'Total': ['shows the total'], 'reset': ['shows the cart'], 'add': ['adds to %s']})
+
+    def test_javascript_tests_of_every_extension(self):
+        """review.work.002: .mts, .cts, .cjs and .mjs; a test file without `test` is one test, a helper beside it is none"""
+        code = 'export function %s() { return %d }\n'
+        names = ('one', 'two', 'three', 'four', 'five')
+        run = 'import { %s } from "../src/%s";\n'
+        work = self.work({**{'src/%s.ts' % n: code % (n, 1) for n in names},
+                          'tests/a.test.mts': run % ('one', 'one.ts') + 'test("is one", () => one());\n',
+                          'tests/b.test.cts': run % ('two', 'two') + 'test("is two", () => two());\n',
+                          'tests/c.test.cjs': 'const { three } = require("../src/three");\ntest("is three", () => three());\n',
+                          'tests/d.test.mjs': 'const { four } = await import("../src/four.js");\nassert.equal(four(), 1);\n',
+                          'tests/helpers.mjs': run % ('five', 'five') + 'five();\n'},
+                         {'src/%s.ts' % n: code % (n, 2) for n in names})
+        self.assertEqual({n: self.ran_for(work, n) for n in names},
+                         {'one': ['is one'], 'two': ['is two'], 'three': ['is three'], 'four': ['d.test.mjs'], 'five': None})
+
+    def test_through_a_helper_kept_in_another_file(self):
+        """review.work.002: a fixture of a conftest.py above the test, a function of a file of helpers; only where it is used"""
+        code = 'def open_shop(a):\n    return %d\n\n\ndef close_shop(a):\n    return %d\n'
+        work = self.work(
+            {'requirements.txt': 'pytest\n', 'shop/door.py': code % (1, 1), 'src/Cart.tsx': 'export function Cart() { return <b>1</b> }\n',
+             'tests/conftest.py': 'import pytest\nfrom shop.door import open_shop, close_shop\n\n\ndef _opened():\n    return open_shop(1)\n\n\n'
+                                  '@pytest.fixture\ndef shop():\n    yield _opened()\n\n\n@pytest.fixture\ndef closed():\n    return close_shop(1)\n',
+             'tests/unit/test_door.py': 'def test_open(shop):\n    assert shop\n\n\ndef test_word():\n    assert "a shop" and "closed"\n',
+             'other/test_far.py': 'def test_far(shop):\n    assert shop\n',
+             'tests/render.tsx': 'import { Cart } from "../src/Cart";\nexport const showCart = () => render(<Cart />);\n',
+             'tests/cart.test.ts': 'import { showCart } from "./render";\nit("shows", () => { showCart(); });\nit("does not", () => {});\n'},
+            {'shop/door.py': code % (2, 2), 'src/Cart.tsx': 'export function Cart() { return <b>2</b> }\n'})
+        self.assertEqual({n: self.ran_for(work, n) for n in ('open_shop', 'close_shop', 'Cart')},
+                         {'open_shop': ['test_open'], 'close_shop': None, 'Cart': ['shows']})
+
+    def test_what_laravel_calls_by_itself(self):
+        """review.work.002: a job, a request and a scope are named by their class or without the prefix, never by their method"""
+        php = lambda space, name, method, n, more='': ('<?php\nnamespace App\\%s;\nclass %s%s {\n    public function %s($q) { return %d; }\n}\n'       # noqa: E731
+                                                       % (space, name, more, method, n))
+        files = lambda n: {'app/Jobs/SendBill.php': php('Jobs', 'SendBill', 'handle', n, ' implements ShouldQueue'),        # noqa: E731
+                           'app/Jobs/SendNothing.php': php('Jobs', 'SendNothing', 'handle', n, ' implements ShouldQueue'),
+                           'app/Models/Bill.php': php('Models', 'Bill', 'scopeUnpaid', n, ' extends Model')}
+        work = self.work({'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '', **files(1),
+                          'tests/Feature/BillTest.php': "<?php\nclass BillTest extends TestCase {\n    public function test_sent() { SendBill::dispatch(1); }\n"
+                                                        "    public function test_unpaid() { Bill::query()->unpaid()->get(); }\n"
+                                                        "    public function test_word() { $this->handle('unpaid'); }\n}\n"}, files(2))
+        self.assertEqual({n: self.ran_for(work, n) for n in ('SendBill.handle', 'SendNothing.handle', 'Bill.scopeUnpaid')},
+                         {'SendBill.handle': ['BillTest.test_sent'], 'SendNothing.handle': None, 'Bill.scopeUnpaid': ['BillTest.test_unpaid']})
+
+    def test_a_name_defined_twice_in_javascript(self):
+        """review.work.002: the module imported tells them apart, also when the import is a call"""
+        code = 'export function listOrders() { return %d }\n'
+        work = self.work({'src/near-store.js': code % 1, 'src/far-store.js': code % 1,
+                          'tests/near.test.js': 'const { listOrders } = await import(\n  "../src/near-store.js"\n);\ntest("near", () => listOrders());\n'},
+                         {'src/near-store.js': code % 2, 'src/far-store.js': code % 2})
+        self.assertEqual([(e['file'], e['label']) for s in work['sections'] if s['kind'] == 'work-untested' for e in s['entries']],
+                         [('src/far-store.js', 'listOrders')])
+        self.assertEqual(self.ran_for(work, 'listOrders'), ['near'])
+
+    def test_a_script_built_by_a_tool(self):
+        """review.work.001: what a bundler writes is nobody's code; each file is read once"""
+        built = 'function a(){return %d}' + 'var b=1;' * 2000 + '\n'
+        reads, read = [], behaviour_work.Reader._symbols
+        behaviour_work.Reader._symbols = lambda it, path, source: reads.append((path, source)) or read(it, path, source)
+        self.addCleanup(setattr, behaviour_work.Reader, '_symbols', read)
+        work = self.work({'public/app.js': built % 1, 'shop/a.py': 'def tax_rate():\n    return 1\n\n\ndef total():\n    return tax_rate()\n',
+                          'tests/test_a.py': 'from shop.a import total\n\n\ndef test_total():\n    assert total()\n'},
+                         {'public/app.js': built % 2, 'shop/a.py': 'def tax_rate():\n    return 2\n\n\ndef total():\n    return tax_rate()\n'})
+        self.assertEqual(self.ran_for(work, 'tax_rate'), ['test_total'])
+        self.assertEqual(work['headline'], '1 function changed, each with a test.')
+        self.assertEqual(len(reads), len(set(reads)))
+        self.assertNotIn('public/app.js', [path for path, _source in reads])
+
+    def test_what_is_not_a_call(self):
+        """review.work.016: the same word in another language, in the name of a file, of a route, or the name of a type"""
+        work = self.work(
+            {'requirements.txt': 'fastapi\n', 'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '',
+             'ui/src/Player.tsx': 'export function ScorePlayer() { return <b>1</b> }\n', 'ui/src/json.ts': 'export function json() { return 1 }\n',
+             'ui/src/Status.tsx': 'export function JobStatus() { return <b>1</b> }\n', 'ui/src/jobs.ts': 'export type JobStatus = "a";\nexport function jobs(s: JobStatus) { return s }\n',
+             'app/Faces.php': '<?php\nclass Faces {\n    public function people() { return 1; }\n}\n',
+             'tests/test_page.py': 'def test_page():\n    assert "ScorePlayer" in page()\n',
+             'ui/src/all.test.ts': 'import { jobs } from "./jobs";\nit("names a file", () => { expect(name("wave")).toBe("wave.json"); jobs("a"); });\n',
+             'tests/FacesTest.php': "<?php\nclass FacesTest extends TestCase {\n    public function test_gone() { Faces::class; route('bibs.people.gone'); }\n}\n"},
+            {'ui/src/Player.tsx': 'export function ScorePlayer() { return <b>2</b> }\n', 'ui/src/json.ts': 'export function json() { return 2 }\n',
+             'ui/src/Status.tsx': 'export function JobStatus() { return <b>2</b> }\n',
+             'app/Faces.php': '<?php\nclass Faces {\n    public function people() { return 2; }\n}\n'})
+        self.assertEqual(sorted(self.section(work, 'untested')), ['Faces.people', 'JobStatus', 'ScorePlayer', 'json'])
+
+    def test_what_looks_like_a_call(self):
+        """review.work.016: a value compared, a variable, the error a script throws, `Auth::guard()` for `guard()`"""
+        work = self.work(
+            {'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '', 'ui/src/error.tsx': 'export function Error() { return <b>1</b> }\n',
+             'tools/locks.php': '<?php\nfunction guard($root) { return 1; }\n', 'py/stock.py': 'def over_stock(n):\n    return n\n\n\nclass Store:\n    def url(self, name):\n        return 1\n',
+             'ui/src/all.test.ts': 'it("throws", () => { expect(() => { throw new Error("no") }).toThrow() });\n',
+             'py/tests/test_all.py': 'def test_all(pages, log):\n    for url in pages:\n        assert get(url) and log.action == "over_stock"\n',
+             'tests/AllTest.php': "<?php\nclass AllTest extends TestCase {\n    public function test_out() { Auth::guard('web')->logout(); }\n}\n"},
+            {'ui/src/error.tsx': 'export function Error() { return <b>2</b> }\n', 'tools/locks.php': '<?php\nfunction guard($root) { return 2; }\n',
+             'py/stock.py': 'def over_stock(n):\n    return n + 1\n\n\nclass Store:\n    def url(self, name):\n        return 2\n'})
+        self.assertEqual(sorted(self.section(work, 'untested')), ['Error', 'Store.url', 'guard', 'over_stock'])
+
+    def test_a_method_of_the_same_name_elsewhere(self):
+        """review.work.016: what a method is called on is known by the class it is declared of"""
+        service = '<?php\nclass Reviews {\n    public function __construct(private Revisions $revisions) {}\n    public function approve($ad) { return %d; }\n' \
+                  '    public function other($ad) { return $this->revisions->approve($ad); }\n}\n'
+        work = self.work(
+            {'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '', 'app/Reviews.php': service % 1,
+             'app/Revisions.php': '<?php\nclass Revisions {\n    public function approve($ad) { return 1; }\n}\n',
+             'app/Desk.php': '<?php\nclass Desk {\n    public function __construct(private Reviews $reviews) {}\n    public function sign($ad) { return $this->reviews->approve($ad); }\n}\n',
+             'tests/DeskTest.php': "<?php\nclass DeskTest extends TestCase {\n    public function test_signed() { app(Desk::class)->sign(1); }\n"
+                                   "    public function test_other() { app(Reviews::class)->other(1); }\n}\n"}, {'app/Reviews.php': service % 2})
+        self.assertEqual(self.ran_for(work, 'Reviews.approve'), ['DeskTest.test_signed'])
+
     def test_a_field_computed(self):
         """review.work.002: a test reads the field, never the method that computes it"""
         code = ("from odoo import api, fields, models\n\n\nclass Offer(models.Model):\n    _name = 'shop.offer'\n\n"
@@ -286,6 +424,92 @@ class WorkTest(unittest.TestCase):
         self.assertIn('a question, not a verdict', [s['note'] for s in work['sections'] if s['kind'] == 'work-untested'][0])
         self.assertEqual(self.section(work, 'other')['LIMIT']['detail'], 'constant')
         self.assertEqual(work['run'], {'tests': '', 'command': ''})
+
+    def untested(self, before, after):
+        """What the command says untested, in its order."""
+        self.write(before)
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'before')
+        self.write(after)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(behaviour.main(['HEAD', '--work', '--json', '--repo', self.repo]), 0)
+        said = json.loads(out.getvalue())
+        return [(e['label'], e['detail']) for s in said['sections'] if s['kind'] == 'work-untested' for e in s['entries']], said
+
+    def test_behind_a_route_first(self):
+        """review.work.010: the functions that answer a route, those one goes through, the others, the scripts last"""
+        code = ('from fastapi import FastAPI\nfrom app.cart import total\napp = FastAPI()\n\n\n@app.get("/orders")\ndef orders():\n    return %d\n\n\n'
+                '@app.post("/orders")\ndef order():\n    return total(%d)\n')
+        cart = 'def unused():\n    return %d\n\n\ndef _tax():\n    return %d\n\n\ndef total(a):\n    return a + _tax()\n'
+        files = lambda n: {'requirements.txt': 'fastapi\n', 'app/cart.py': cart % (n, n), 'app/main.py': code % (n, n),       # noqa: E731
+                           'a_first/scripts/fill.py': 'def fill():\n    return %d\n' % n}
+        got, said = self.untested(files(1), files(2))
+        self.assertEqual(got, [('order', 'answers POST /orders'), ('orders', 'answers GET /orders'), ('_tax', 'used by POST /orders'),
+                               ('unused', ''), ('fill', '')])
+        self.assertIn('5 functions changed, 5 with no test found, 3 of them behind a route.', said['headline'])
+
+    def test_behind_a_laravel_route(self):
+        """review.work.010: the controller a route names, whatever the way it is written"""
+        controller = ('<?php\nnamespace App\\Http\\Controllers;\nclass %sController {\n    public function __construct(private Bank $bank) {}\n'
+                      '    public function store() { return %d; }\n    public function helper() { return %d; }\n}\n')
+        files = lambda n: {'app/Http/Controllers/%sController.php' % c: controller % (c, n, n) for c in ('Order', 'Bill', 'Line')}     # noqa: E731
+        routes = ("<?php\nuse App\\Http\\Controllers\\OrderController;\nRoute::post('/orders', [OrderController::class, 'store']);\n"
+                  "Route::post('/bills', 'BillController@store');\nRoute::apiResource('lines', LineController::class);\n")
+        got, _said = self.untested({'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '', 'routes/web.php': routes, **files(1)}, files(2))
+        self.assertEqual(got[:3], [('BillController.store', 'answers POST /bills'), ('LineController.store', 'answers POST /lines'),
+                                   ('OrderController.store', 'answers POST /orders')])
+        self.assertEqual({d for _l, d in got[3:]}, {''})
+
+    def test_a_laravel_controller_asked_by_its_route(self):
+        """review.work.002: by the path of its route, its verb, or the name of the route"""
+        controller = '<?php\nnamespace App\\Http\\Controllers;\nclass LineController {\n%s}\n'
+        body = lambda n: controller % ''.join('    public function %s() { return %d; }\n' % (m, n) for m in ('index', 'store', 'show', 'destroy'))      # noqa: E731
+        test = ("<?php\nnamespace Tests\\Feature;\nclass LineTest extends TestCase {\n"
+                "    public function test_made() { $this->postJson('/shop/lines', []); }\n    public function test_read() { $this->get('/shop/lines/3'); }\n"
+                "    public function test_gone() { $this->delete(route('shop.lines.destroy', 3)); }\n}\n")
+        work_ = {'composer.json': '{"require": {"laravel/framework": "11"}}', 'artisan': '', 'tests/Feature/LineTest.php': test,
+                 'routes/web.php': "<?php\nRoute::prefix('shop')->name('shop.')->group(function () {\n    Route::apiResource('lines', LineController::class);\n});\n"}
+        self.write({**work_, 'app/Http/Controllers/LineController.php': body(1)})
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'before')
+        self.write({'app/Http/Controllers/LineController.php': body(2)})
+        served = []
+        behaviour.compare(self.repo, 'HEAD', served=served)
+        work = behaviour_work.read(self.repo, 'HEAD', served=served)
+        self.assertEqual({n: self.ran_for(work, 'LineController.' + n) for n in ('index', 'store', 'show', 'destroy')},
+                         {'index': None, 'store': ['LineTest.test_made'], 'show': ['LineTest.test_read'], 'destroy': ['LineTest.test_gone']})
+
+    def test_a_django_view_asked_by_its_route(self):
+        """review.work.002: a view is served by another file, and asked by its path or by the name of its route"""
+        view = 'from django.http import HttpResponse\n\n\ndef lines(request):\n    return HttpResponse(%d)\n\n\ndef bills(request, pk):\n    return HttpResponse(%d)\n'
+        self.write({'manage.py': 'import django\n', 'requirements.txt': 'django\n', 'shop/__init__.py': '', 'shop/views.py': view % (1, 1),
+                    'shop/urls.py': 'from django.urls import path\nfrom . import views\nurlpatterns = [path("shop/lines/", views.lines), '
+                                    'path("shop/bills/<int:pk>/", views.bills, name="bill-detail")]\n',
+                    'shop/tests/test_pages.py': 'from django.test import TestCase\nfrom django.urls import reverse\n\n\nclass T(TestCase):\n'
+                                                '    def test_lines(self):\n        self.client.get("/shop/lines/")\n\n'
+                                                '    def test_bill(self):\n        self.client.get(reverse("shop:bill-detail", args=[1]))\n'})
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'before')
+        self.write({'shop/views.py': view % (2, 2)})
+        served = []
+        behaviour.compare(self.repo, 'HEAD', served=served)
+        work = behaviour_work.read(self.repo, 'HEAD', served=served)
+        self.assertEqual({n: self.ran_for(work, n) for n in ('lines', 'bills')}, {'lines': ['T.test_lines'], 'bills': ['T.test_bill']})
+
+    def test_no_test_asked(self):
+        """review.work.003: a migration, a factory, a method only declared, a constructor that keeps its arguments"""
+        work = self.work(
+            {'shop/a.py': ''},
+            {'shop/a.py': 'class Port:\n    def __init__(self, a, b=1):\n        """Kept."""\n        self.a = a\n        self.b = b\n\n'
+                          '    def load(self):\n        """Loads."""\n        ...\n\n    def drop(self):\n        raise NotImplementedError\n\n'
+                          'class Real:\n    def __init__(self, a):\n        self.a = a * 2\n',
+             'migrations/versions/1_first.py': 'def upgrade():\n    op.add()\n',
+             'database/factories/OrderFactory.php': '<?php\nclass OrderFactory {\n    public function definition() { return [1]; }\n}\n'})
+        self.assertEqual(list(self.section(work, 'untested')), ['Real.__init__'])
+        self.assertEqual({k: v['detail'] for k, v in self.section(work, 'other').items()},
+                         {'Port.__init__': 'keeps its arguments, new', 'Port.load': 'only declared, new', 'Port.drop': 'only declared, new',
+                          'upgrade': 'migration, new', 'OrderFactory.definition': 'test data, new'})
 
     def test_odoo(self):
         """review.work.002, 003, 005: an override shared by every model counts with the name of the model;

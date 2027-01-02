@@ -34,6 +34,23 @@ names the file. `diloom check <unit>` gives the same for one unit. Warnings do n
 `No solution found when resolving dependencies`: uv took the first Python it found, older than 3.10. On a Mac it is often
 the one of Apple. Ask for a later one, which uv downloads if there is none: `uv tool install --python ">=3.10" "diloom[lsp]"`.
 
+The extension of VS Code asks for a later one by itself. pipx downloads none by default: give it one of your computer,
+`pipx install --python python3.12 "diloom[lsp]"`.
+
+### `diloom diff` says `Needed a single revision`
+
+The repository has no commit yet, so there is nothing to compare with. Make a first one: `git add -A && git commit`.
+
+### `diloom diff` has no `--accept`
+
+The command is older than this page: `uv tool upgrade diloom`, or `uvx diloom@latest diff`.
+
+### "No test found" on a function that has one
+
+The tests are found by reading the code, and one may reach the function in a way that is not read. In Python, run them
+once with `pytest --cov --cov-context=test`: diloom then takes what really ran. Elsewhere,
+[tell us](https://github.com/diloom/diloom/issues) how the test reaches it.
+
 ### The language server does not start
 
 `diloom lsp --check` says why. Most often the extra is missing: `uv tool install --force "diloom[lsp]"`.

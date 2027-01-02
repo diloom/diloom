@@ -442,12 +442,12 @@ export async function activate(context: vscode.ExtensionContext) {
         context.subscriptions.push(repo.state.onDidChange(() => {
           refreshBadge();
           const now = `${repo.state.HEAD?.name}@${repo.state.HEAD?.commit}`;   // a commit, another branch
-          if (head && now !== head) { changes.touched(); }
+          if (now !== head) { head ? changes.touched() : changes.retry(); }
           head = now;
         }));
       };
       api.repositories.forEach(watch);
-      context.subscriptions.push(api.onDidOpenRepository(watch));
+      context.subscriptions.push(api.onDidOpenRepository((repo: any) => { watch(repo); changes.retry(); }));
       refreshBadge();
     }, () => undefined);
   }
@@ -519,7 +519,7 @@ export async function activate(context: vscode.ExtensionContext) {
   let waiting: NodeJS.Timeout | undefined;
   const awaitCommand = () => {
     clearInterval(waiting);
-    vscode.commands.executeCommand('setContext', 'diloom.hasCommand', cli().found);
+    tellGuide();
     if (cli().found) { return; }
     waiting = setInterval(() => {
       if (installing || !cli().found) { return; }
@@ -530,6 +530,24 @@ export async function activate(context: vscode.ExtensionContext) {
     waiting.unref?.();
   };
   context.subscriptions.push({ dispose: () => clearInterval(waiting) });
+
+  // What the guide ticks. VS Code loads a guide when it is first opened, and never ticks a step whose context was
+  // already true then: each one is taken back before, and told again after.
+  const tellGuide = async (opening = false) => {
+    const done = {
+      'diloom.done.command': cli().found,
+      'diloom.done.changes': !!changesView?.visible,
+      'diloom.done.project': model.projects.length > 0,
+      'diloom.done.requirements': model.loaded.some(p => p.graph!.requirements.length > 0),
+    };
+    for (const [step, yes] of Object.entries(done)) { await vscode.commands.executeCommand('setContext', step, yes && !opening); }
+  };
+  model.onDidChange(() => tellGuide());
+  const firstSteps = async () => {
+    await tellGuide(true);
+    await vscode.commands.executeCommand('workbench.action.openWalkthrough', `${context.extension.id}#first-steps`, false);
+    await tellGuide();
+  };
 
   let installing = false;
   const installCommand = async () => {
@@ -902,6 +920,9 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('diloom.changes.runTests', () => runTests()),
     vscode.commands.registerCommand('diloom.changes.base', () => compareWith()),
     vscode.commands.registerCommand('diloom.changes.diff', (item?: ChangeItem) => changes.diff(item)),
+    vscode.commands.registerCommand('diloom.changes.accept', (item?: ChangeItem) => changes.accept(item)),
+    vscode.commands.registerCommand('diloom.changes.withdraw', (item?: ChangeItem) => changes.withdraw(item)),
+    vscode.commands.registerCommand('diloom.changes.ask', (item?: ChangeItem) => changes.ask(item)),
     { dispose: () => watchers.forEach(w => w.dispose()) },
     vscode.window.registerTreeDataProvider('diloom.suspects', new SuspectTree(model)),
     unitsView,
@@ -927,8 +948,7 @@ export async function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('diloom.refreshViews', () => setup()),
     vscode.commands.registerCommand('diloom.setup', () => setUpProject()),
-    vscode.commands.registerCommand('diloom.firstSteps', () =>
-      vscode.commands.executeCommand('workbench.action.openWalkthrough', `${context.extension.id}#first-steps`, false)),
+    vscode.commands.registerCommand('diloom.firstSteps', () => firstSteps()),
     vscode.commands.registerCommand('diloom.install', () => installCommand()),
     vscode.commands.registerCommand('diloom.openDocs', () => openDocs()),
     vscode.commands.registerCommand('diloom.reportProblem', () => reportProblem(context.extension.packageJSON.version, cli())),

@@ -21,7 +21,7 @@ Module `connectors` · capability `cap.connectors.imports` · status draft
 
 When a developer imports OpenSpec specs into a unit, the system SHALL write each spec.md found under the folder given (or the one file given) to openspec/specs/&lt;unit>/&lt;capability>/spec.md, the capability named after the spec's folder, with a front matter giving its id, title and description, its Purpose and its text kept, each requirement given the id line `<unit>.<capability>.NNN` · **proposed**, its statement and scenarios kept, the steps written GIVEN, WHEN, THEN or AND (BUT read as AND), and an id already written in the source for that capability kept, without calling a model.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -47,7 +47,7 @@ Roles: Developer.
 
 The system SHALL only show what it would write until the developer asks to write, SHALL keep a capability that already exists in the unit unless asked to overwrite it, and SHALL leave out, saying why, a spec already in diloom's layout and a file that holds no requirement.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -80,7 +80,7 @@ Roles: Developer.
 
 When the developer asks to move the specs, the system SHALL remove each original it wrote again, and its folder when left empty, so the old file no longer breaks the graph, and SHALL never remove one it did not write; it SHALL name the OpenSpec changes still open next to the specs, which it does not import, so they are archived first.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -109,4 +109,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.imports, connectors.imports.001, connectors.imports.002, connectors.imports.003 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

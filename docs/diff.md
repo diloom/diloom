@@ -31,9 +31,40 @@ response that goes, changes type or may be null, a new error.
 - **FastAPI, Flask, Django (REST framework), Laravel, Next.js, Odoo**, several in one repository.
 - **Spring (Java), on trial**: a guard gone is always a question. Needs the [Java parser](frameworks.md#other-languages), downloaded once.
 
+It follows a guard to where it is written: on the route, its router or its group, in a dependency, in what Flask runs
+before every route, in a function of the same file that a Next.js handler calls. Routers included in a loop and Laravel
+routes written in a list are read too.
+
 It reads what the framework declares. A FastAPI route that answers a plain `dict` says nothing of its fields, and nothing is
-said of them. What a handler checks in its own code is not compared, so a guard that
+said of them. Apart from that, what a handler checks in its own code is not compared, so a guard that
 changed is a question for the reviewer, not a verdict. A quiet answer is no security audit.
+
+## What no test checks
+
+Most changes touch no route and no rule: a computation corrected, a case added. `diloom diff --work` looks for the tests of
+each function you changed. Here, a tax rate was corrected, two calls below a route:
+
+```text
+$ uvx diloom diff --work
+3 functions changed, 2 with no test found, 1 of them behind a route.
+
+No test found (2)
+  _rate  (used by POST /orders)  app/prices.py:4
+  label  app/prices.py:12
+
+Functions with tests (1)
+  orders  (1 test)  app/main.py:8
+
+Run them:
+  python -m pytest tests/test_orders.py::test_orders
+```
+
+- **What a route needs comes first**, with the route. Scripts come last; migrations, test data and methods only declared
+  are not counted.
+- **A test counts when it reaches the function**: by its name, by its route, through other functions, a fixture or a helper.
+- **It is a question, not a verdict.** The tests are found by reading, not by running them: one may reach the function in
+  a way that is not read. In Python, `pytest --cov --cov-context=test` leaves a `.coverage` that says what really ran, and
+  it is used when it is there.
 
 ## Does it cry wolf?
 
@@ -79,6 +110,33 @@ once, it says so. A way of declaring routes it does not know can still go unseen
 `action.yml` posts it as one comment, kept up to date; `fail-on-opened: true` fails the check when a route loses
 its last guard. On GitLab and Gitea: `diloom diff --comment` in a job.
 
+## When it is meant
+
+A route can be opened on purpose. Say so once, with the reason:
+
+```sh
+uvx diloom diff --accept "GET /health" --reason "probes of the load balancer"
+```
+
+In VS Code, **It is meant**, on the line of the alert, [does the same](editors.md#answer-an-alert).
+
+It is written in `.diloom-accepted.yml`, to commit with the change. Nothing is hidden: the alert moves to a list of its
+own, with the reason and who gave it, in the terminal, the editor and the comment of the change request, and
+`fail-on-opened` lets it pass. It holds for that route and that change of guards: if the route loses another guard, it is
+an alert again. `--withdraw "GET /health"` takes it back.
+
+```text
+$ uvx diloom diff
+2 files changed: 1 accepted with a reason (2 routes read).
+
+Accepted, with a reason
+  GET /health   current_user → no guard: a route one calls before signing in?
+          probes of the load balancer (Ada, 2027-01-02)
+```
+
+Whoever opens a change request can write in that file. If the check protects you from your own contributors, have it
+reviewed: one line in `CODEOWNERS`, `/.diloom-accepted.yml @security`, with the review of code owners required.
+
 ## For your coding agent
 
 One line in `AGENTS.md` or `CLAUDE.md`:
@@ -96,5 +154,6 @@ page shows channels arrive in v0.5.0 and calendars in v0.9.0, in 13 seconds (`--
 
 ## Where to go next
 
+- [In your editor](editors.md): the same comparison while you write, and an alert answered from its line.
 - [Getting started](getting-started.md): from what changed to what should be true.
 - [Frameworks and languages](frameworks.md): what is read, and what is not.

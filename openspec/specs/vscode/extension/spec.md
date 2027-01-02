@@ -347,10 +347,10 @@ The system SHALL, before asking where the specs are kept, look at the code folde
 ### Requirement: First steps, from the command to a requirement read
 `vscode.extension.016` · **confirmed** · Project setup
 
-The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.
+The system SHALL offer a guide in five steps (the command, the changes, the specs set up, a first unit extracted, its requirements read), each ticked by itself once done, even before the guide was opened; when the diloom command is missing, offer to install it (vscode.extension.020), or open the guide when the setting names a file that is gone, and let the user choose the file of the command, and find by itself a command installed while the editor is open.
 
 - Code: `editors/vscode/src/extension.ts::commandMissing`, `editors/vscode/src/extension.ts::activate`
-- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete`
+- Tests: `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_command_is_missing`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_the_first_steps_are_complete`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_what_was_done_before_the_guide_is_ticked`
 - Roles: `role.developer`
 
 #### Scenario: installed meanwhile

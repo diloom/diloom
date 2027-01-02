@@ -1,8 +1,25 @@
 # Release notes
 
-## Unreleased
+## 0.1.4 - 2027-01-02
+
+- `diloom diff`: a webhook that lost its guard, with nothing that checks in its place, is said to have lost it. It was only listed to check
+- `diloom diff` reads the guard that Flask runs before every route when it is written inside `create_app()`, or by a blueprint for the whole application, and the guard of a Next.js route when it is in a function of the same file
+- `diloom diff` follows the routers that FastAPI or Flask includes in a loop (`for module in (orders, cards): app.register_blueprint(module.bp)`): their routes have their full path and the guards given there
+- `diloom diff --accept "GET /health" --reason "..."`: an alert that is meant is kept with its reason in `.diloom-accepted.yml`, and listed apart from then on, in the terminal, the editor and the change request. It no longer fails `fail-on-opened`. If the route loses another guard, it is an alert again
+- On macOS, `diloom diff --work` and the Changes view find the tests of a function by its name when the repository defines that name once. They did not, and functions were said without a test when they had one
+- `diloom diff --work` finds the tests of JavaScript and TypeScript that go through a function, a component or a set-up of their file, `it.each`, the test files in `.mts`, `.cts` and `.cjs`, and those that only hold asserts; those that use a fixture of `conftest.py` or a function of another file of helpers; the tests that ask for a Laravel controller or a Django view by the path of its route or its name
+- `diloom diff --work` no longer takes for a test of a function one that only holds the same word: in another language, in the name of a file or of a route, for a type, or for the method of another class
+- After an update, files are read again by the new version: what the version before had kept of them was still shown
+- `diloom diff` reads the Laravel routes written in the list of a group (`->group(fn () => [Route::get(...), ...])`)
+- "No test found" begins with the functions that answer a route, then those a route goes through, and names the route. Migrations, test data, methods only declared and constructors that only keep their arguments are no longer in it
+- `diloom diff --work` reads each file once and leaves out the scripts a bundler wrote: a project with a large file of tests or a built script in git took minutes, and the Changes view gave up
+
+## VS Code extension 0.1.5 - 2027-01-02
 
 - VS Code extension: on a computer where uv finds only a Python older than 3.10, as on many Macs, "Install the diloom command" no longer ends with "No solution found": uv is asked for a later Python, and downloads it if there is none; a pipx that runs on such a Python is given a later one of the computer
+- VS Code extension: the First steps guide ticks what was done before it was opened, the installation of the command first
+- VS Code extension: after a repository was started from the Changes view, the view reads it at once, and says when there is no commit yet, instead of going on saying that the folder is not in a git repository
+- The Changes view of the VS Code extension answers an alert from its line: accept it with the reason, or ask your coding assistant to look at it. Needs the diloom command 0.1.4
 
 ## VS Code extension 0.1.4 - 2027-01-01
 

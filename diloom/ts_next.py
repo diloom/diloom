@@ -27,6 +27,10 @@ VERBS = {'GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'}
 HANDLER_RE = re.compile(r'^(?:handle|on)[A-Z]\w*$|^(?:submit|save|create|update|delete|remove|'
                         r'send|upload|login|logout)\w*$')
 FUNC_TYPES = ('function_declaration', 'generator_function_declaration')
+TEST_CALL = re.compile(r'(?:it|test)(?:\.(?:only|concurrent|sequential|serial|fails|failing))*(?:\.(?:each|for)\b.*)?', re.S)
+BLOCK_CALL = re.compile(r'(?:(?:test|it)\.)?(?:describe|suite|context)\b.*', re.S)
+SET_UP_CALL = re.compile(r'(?:(?:test|it)\.)?(?:before|after)(?:Each|All)?')
+TEST_FILE = re.compile(r'\.(?:test|spec)\.[cm]?[jt]sx?$')
 VALUE_FUNCS = ('arrow_function', 'function_expression', 'function')
 
 
@@ -134,7 +138,7 @@ def route_of(path):
 def _file_role(path):
     base = os.path.basename(path)
     p = path.replace(os.sep, '/')
-    if re.search(r'\.(test|spec)\.(t|j)sx?$', base):
+    if TEST_FILE.search(base):
         return 'test'
     if re.match(r'(?:src/)?middleware\.(t|j)s$', p):
         return 'middleware'
@@ -147,6 +151,38 @@ def _file_role(path):
     if re.match(r'(?:src/)?pages/', p) and not re.match(r'(?:src/)?pages/_', p):
         return 'page_file'
     return ''
+
+
+def beside_tests(path, source):
+    """[(name, text, first line, last line)] of what a test file declares beside its tests, and where it can be
+    used: its functions, its components, its values; what is run before or after each test is named ''."""
+    src = source.encode('utf-8')
+    root = parser(path.endswith(('.tsx', '.jsx'))).parse(src).root_node
+    out, todo = [], [root]
+    while todo:
+        block = todo.pop()
+        at = (block.start_point[0] + 1, block.end_point[0] + 1)
+        for n in block.named_children:
+            if n.type == 'export_statement':
+                n = n.child_by_field_name('declaration') or n
+            if n.type in FUNC_TYPES + ('class_declaration',):
+                name = n.child_by_field_name('name')
+                if name is not None:
+                    out.append((_text(name, src), _text(n, src), *at))
+            elif n.type in ('lexical_declaration', 'variable_declaration'):
+                for d in n.named_children:
+                    name = d.child_by_field_name('name') if d.type == 'variable_declarator' else None
+                    if name is not None and name.type == 'identifier':
+                        out.append((_text(name, src), _text(d, src), *at))
+            elif n.type == 'expression_statement' and n.named_children and n.named_children[0].type == 'call_expression':
+                call = n.named_children[0]
+                said, args = _text(call.child_by_field_name('function'), src), call.child_by_field_name('arguments')
+                if SET_UP_CALL.fullmatch(said):
+                    out.append(('', _text(args, src), *at))
+                elif BLOCK_CALL.fullmatch(said) and args is not None:
+                    todo += [b for a in args.named_children if a.type in VALUE_FUNCS
+                             for b in [a.child_by_field_name('body')] if b is not None and b.type == 'statement_block']
+    return out
 
 
 def parse_ts(path, source, is_test=False):
@@ -290,7 +326,7 @@ def parse_ts(path, source, is_test=False):
         for n in _walk(root):
             if n.type == 'call_expression':
                 fn = n.child_by_field_name('function')
-                if fn is not None and _text(fn, src) in ('it', 'test'):
+                if fn is not None and TEST_CALL.fullmatch(_text(fn, src)):
                     args = n.child_by_field_name('arguments')
                     first = args.named_children[0] if args is not None and args.named_children else None
                     if first is not None and first.type in ('string', 'template_string'):

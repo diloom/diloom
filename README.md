@@ -78,10 +78,11 @@ them](https://github.com/diloom/diloom/blob/main/docs/overview.md).
 
 ```sh
 uvx diloom diff main
+uvx diloom diff --work     # also the functions changed that no test was found for
 ```
 
-Says what a change does to the routes of an application, who may call them and the rules it declares, with nothing to
-set up and no model. It still cries wolf too often: in the last blind measure, 26 alerts out of 41 were right (63 %).
+Says what a change does to the routes of an application, who may call them and the rules it declares, and what no test
+checks, with nothing to set up and no model. An alert that is meant is accepted once, with its reason. It still cries wolf too often: in the last blind measure, 26 alerts out of 41 were right (63 %).
 Take it as questions for the reviewer. [How it works, and how it was measured](https://github.com/diloom/diloom/blob/main/docs/diff.md).
 
 ## What state is it in?

@@ -6,7 +6,7 @@ title: "Changes view"
 description: "The first view of the side bar: what the work in progress does to routes, guards, declared rules and responses, from `diloom diff --json`, in any git repository."
 status: draft
 scope:
-  in: ["running `diloom diff --json` per workspace folder", "sections, lines and the code they open", "comparing again when files change", "the requirements, functions and tests of the work in progress, and running those tests", "choosing the version to compare with", "saying it above the routes, in their code", "saying why nothing can be compared"]
+  in: ["running `diloom diff --json` per workspace folder", "sections, lines and the code they open", "comparing again when files change", "the requirements, functions and tests of the work in progress, and running those tests", "choosing the version to compare with", "saying it above the routes, in their code", "saying why nothing can be compared", "answering an alert: accepted with a reason, or handed to the assistant"]
   out: ["comparing (done by the diloom CLI, cap.review.behaviour)", "the wording of the sections (diloom's)", "finding the requirements and tests of a change (cap.review.work)"]
 ---
 # Changes view
@@ -73,10 +73,10 @@ When the developer clicks a line, the system SHALL open its file at its line by 
 ### Requirement: Compared again when files change
 `vscode.changes.004` · **confirmed** · comparison
 
-When a file diloom reads changes, whoever wrote it, or the branch or commit changes, the system SHALL compare again one second after the last change, one comparison at a time per folder, and SHALL, after a comparison longer than eight seconds, say that the view is out of date instead of starting another by itself.
+When a file diloom reads changes, whoever wrote it, or the branch or commit changes, or a repository is started where there was none, the system SHALL compare again one second after the last change, one comparison at a time per folder, and SHALL, after a comparison longer than eight seconds, say that the view is out of date instead of starting another by itself.
 
-- Code: `editors/vscode/src/changes.ts::ChangesTree.touched`, `editors/vscode/src/changes.ts::ChangesTree.refresh`, `editors/vscode/src/changes.ts::ChangesTree.load`
-- Tests: `tests/test_vscode_changes.py::TheChangesView.test_compared_again_when_files_change`
+- Code: `editors/vscode/src/changes.ts::ChangesTree.touched`, `editors/vscode/src/changes.ts::ChangesTree.retry`, `editors/vscode/src/changes.ts::ChangesTree.refresh`, `editors/vscode/src/changes.ts::ChangesTree.load`
+- Tests: `tests/test_vscode_changes.py::TheChangesView.test_compared_again_when_files_change`, `tests/test_vscode_changes.py::TheChangesView.test_compared_again_once_there_is_a_repository`, `tests/test_vscode_extension.py::TheActivationOfTheExtension.test_git_says_what_it_opens_and_commits`
 - Roles: `role.developer`
 
 #### Scenario: An assistant writes the files
@@ -88,11 +88,16 @@ When a file diloom reads changes, whoever wrote it, or the branch or commit chan
 - **WHEN** a file under node_modules changes
 - **THEN** nothing is compared
 
+#### Scenario: A repository started from the view
+- **GIVEN** a view that says the folder is not in a git repository
+- **WHEN** a repository is started, then its first commit made
+- **THEN** the view says that there is no commit yet, then compares, without a click
+
 
 ### Requirement: What cannot be compared is said
 `vscode.changes.005` · **confirmed** · comparison
 
-The system SHALL say in the view, with what to do a click away, that the diloom command is missing or too old, that the folder is not a git repository, that the version to compare with does not exist, or why the comparison failed.
+The system SHALL say in the view, with what to do a click away, that the diloom command is missing or too old, that the folder is not a git repository or has no commit yet, that the version to compare with does not exist, or why the comparison failed.
 
 - Code: `editors/vscode/src/changes.ts::problem`, `editors/vscode/src/changes.ts::ChangesTree.compare`
 - Tests: `tests/test_vscode_changes.py::TheChangesView.test_what_cannot_be_compared_is_said`
@@ -186,3 +191,33 @@ While a file is edited after the comparison, the system SHALL keep what it says 
 #### Scenario: The guard put back
 - **WHEN** the developer edits the route itself
 - **THEN** the line goes, until the file is saved and compared again
+
+
+### Requirement: An alert is accepted from its line
+`vscode.changes.011` · **confirmed** · alerts
+
+When the developer says from a line of the Changes view that its alert is meant, the system SHALL ask why, have diloom keep the answer, and compare again; a line that groups several routes SHALL answer for all of them, and each of its routes for itself. An alert accepted SHALL be made an alert again from its line. Nothing SHALL be kept without a reason, and a refusal of diloom SHALL be said.
+
+- Code: `editors/vscode/src/changes.ts::ChangesTree.accept`, `editors/vscode/src/changes.ts::ChangesTree.withdraw`, `editors/vscode/src/changes.ts::ChangesTree.answer`, `editors/vscode/src/changes.ts::alertsOf`
+- Tests: `tests/test_vscode_changes.py::AnAlertAnswered.test_accepted_with_a_reason`, `tests/test_vscode_changes.py::AnAlertAnswered.test_no_reason_or_refused`, `tests/test_vscode_changes.py::AnAlertAnswered.test_what_each_line_offers`
+- Roles: `role.developer`
+
+#### Scenario: A page made public
+- **GIVEN** a route in red, opened on purpose
+- **WHEN** the developer accepts it and writes why
+- **THEN** it leaves the red section and the count on the icon, and is listed as accepted with the reason
+
+
+### Requirement: An alert is handed to the coding assistant
+`vscode.changes.012` · **confirmed** · alerts
+
+When the developer asks their assistant about an alert, the system SHALL send it, where `diloom.assistant` says, the routes concerned with their file and line, what changed, and how to read the code before, and SHALL ask it to look and explain before it edits anything, and to leave the accepting to the developer.
+
+- Code: `editors/vscode/src/changes.ts::ChangesTree.ask`, `editors/vscode/src/changes.ts::alertPrompt`
+- Tests: `tests/test_vscode_changes.py::AnAlertAnswered.test_handed_to_the_assistant`
+- Roles: `role.developer`
+
+#### Scenario: A guard lost by mistake
+- **GIVEN** a route that lost its guard
+- **WHEN** the developer clicks the button of the assistant on its line
+- **THEN** the assistant gets the route, its file, the guard it had and the version to compare with

@@ -26,7 +26,7 @@ Module `vscode` · capability `cap.vscode.journeys` · status draft
 
 The system SHALL load a project's journey inventory by running `diloom journeys list --json` in the project's code root (32 MiB buffer, 120 s timeout) the first time it is needed, cache the parsed result per spec root, and expose it to other commands via ensure/inventory (inventory returns nothing while the cache holds an error).
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -56,7 +56,7 @@ Roles: System.
 
 The system SHALL cache and show a single info message instead of the tree: that the diloom command is to be installed, which a click does, or that the journeys could not be read, with the reason.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -86,7 +86,7 @@ Roles: Developer.
 
 The system SHALL clear the whole inventory cache and redraw the tree whenever the project model changes or refresh is called, so the next expansion re-runs the CLI.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -110,7 +110,7 @@ Roles: System.
 
 The system SHALL show the products of the single project directly at the root when exactly one project is open, otherwise one expanded project node (folder-library icon, project name) per project; products expand to journeys and journeys to their steps numbered from 1.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -227,7 +227,7 @@ Roles: Developer, Product owner.
 
 The system SHALL label each step "&lt;n>. &lt;text>" with "&lt;r> requirement(s)" or "cites none" as description, list the cited requirement ids in the tooltip (or "This step cites no requirement."), and open the journey file at the step's line when clicked.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer, Product owner.
 
@@ -253,4 +253,4 @@ Roles: Developer, Product owner.
 ---
 
 <!-- sources: cap.vscode.journeys, vscode.journeys.001, vscode.journeys.002, vscode.journeys.003, vscode.journeys.004, vscode.journeys.005, vscode.journeys.006, vscode.journeys.007, vscode.journeys.008 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

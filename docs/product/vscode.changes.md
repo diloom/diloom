@@ -4,7 +4,7 @@ The first view of the side bar: what the work in progress does to routes, guards
 
 Module `vscode` · capability `cap.vscode.changes` · status draft
 
-**In scope:** running `diloom diff --json` per workspace folder; sections, lines and the code they open; comparing again when files change; the requirements, functions and tests of the work in progress, and running those tests; choosing the version to compare with; saying it above the routes, in their code; saying why nothing can be compared.
+**In scope:** running `diloom diff --json` per workspace folder; sections, lines and the code they open; comparing again when files change; the requirements, functions and tests of the work in progress, and running those tests; choosing the version to compare with; saying it above the routes, in their code; saying why nothing can be compared; answering an alert: accepted with a reason, or handed to the assistant.
 
 **Out of scope:** comparing (done by the diloom CLI, cap.review.behaviour); the wording of the sections (diloom's); finding the requirements and tests of a change (cap.review.work).
 
@@ -13,13 +13,15 @@ Module `vscode` · capability `cap.vscode.changes` · status draft
 | [Shown without specs nor configuration](#vscodechanges001) `vscode.changes.001` | confirmed | up to date | 1 | played |
 | [What lets more people in comes first](#vscodechanges002) `vscode.changes.002` | confirmed | up to date | 2 | played |
 | [A line opens its code](#vscodechanges003) `vscode.changes.003` | confirmed | up to date | 2 | played |
-| [Compared again when files change](#vscodechanges004) `vscode.changes.004` | confirmed | up to date | 1 | played |
+| [Compared again when files change](#vscodechanges004) `vscode.changes.004` | confirmed | up to date | 3 | played |
 | [What cannot be compared is said](#vscodechanges005) `vscode.changes.005` | confirmed | up to date | 1 | played |
 | [The version to compare with is chosen](#vscodechanges006) `vscode.changes.006` | confirmed | up to date | 1 | passed |
 | [What the work asks to look after](#vscodechanges007) `vscode.changes.007` | confirmed | up to date | 2 | played |
 | [The tests of my changes in one click](#vscodechanges008) `vscode.changes.008` | confirmed | up to date | 2 | played |
 | [Said above the route, in its code](#vscodechanges009) `vscode.changes.009` | confirmed | up to date | 3 | played |
 | [Never above the wrong route](#vscodechanges010) `vscode.changes.010` | confirmed | up to date | 1 | passed |
+| [An alert is accepted from its line](#vscodechanges011) `vscode.changes.011` | confirmed | up to date | 3 | played |
+| [An alert is handed to the coding assistant](#vscodechanges012) `vscode.changes.012` | confirmed | up to date | 1 | played |
 
 ## Shown without specs nor configuration
 <a id="vscodechanges001"></a>
@@ -41,9 +43,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`ChangesTree.load`](../../editors/vscode/src/changes.ts#L120-L134)
-- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L136-L157)
-- code [`ChangesTree.say`](../../editors/vscode/src/changes.ts#L159-L169)
+- code [`ChangesTree.load`](../../editors/vscode/src/changes.ts#L132-L146)
+- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L148-L169)
+- code [`ChangesTree.say`](../../editors/vscode/src/changes.ts#L171-L181)
 - test [`TheChangesView.test_no_configuration_nor_specs`](../../tests/test_vscode_changes.py#L74-L80)
 
 </details>
@@ -73,11 +75,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`ChangesTree.getChildren`](../../editors/vscode/src/changes.ts#L171-L184)
-- code [`ChangesTree.getTreeItem`](../../editors/vscode/src/changes.ts#L198-L245)
-- code [`ChangesTree.say`](../../editors/vscode/src/changes.ts#L159-L169)
+- code [`ChangesTree.getChildren`](../../editors/vscode/src/changes.ts#L183-L196)
+- code [`ChangesTree.getTreeItem`](../../editors/vscode/src/changes.ts#L210-L259)
+- code [`ChangesTree.say`](../../editors/vscode/src/changes.ts#L171-L181)
 - test [`TheChangesView.test_what_matters_is_open_and_first`](../../tests/test_vscode_changes.py#L82-L96)
-- test [`TheChangesView.test_several_folders`](../../tests/test_vscode_changes.py#L207-L213)
+- test [`TheChangesView.test_several_folders`](../../tests/test_vscode_changes.py#L217-L223)
 
 </details>
 
@@ -101,10 +103,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`ChangesTree.opens`](../../editors/vscode/src/changes.ts#L247-L254)
-- code [`ChangesTree.diff`](../../editors/vscode/src/changes.ts#L268-L277)
-- code [`ChangesTree.before`](../../editors/vscode/src/changes.ts#L256-L259)
-- code [`onDisk`](../../editors/vscode/src/changes.ts#L293-L299)
+- code [`ChangesTree.opens`](../../editors/vscode/src/changes.ts#L261-L268)
+- code [`ChangesTree.diff`](../../editors/vscode/src/changes.ts#L321-L330)
+- code [`ChangesTree.before`](../../editors/vscode/src/changes.ts#L270-L273)
+- code [`onDisk`](../../editors/vscode/src/changes.ts#L374-L380)
 - test [`TheChangesView.test_a_line_opens_its_code`](../../tests/test_vscode_changes.py#L98-L116)
 - test [`TheChangesView.test_a_folder_opened_through_a_link`](../../tests/test_vscode_changes.py#L165-L173)
 
@@ -115,7 +117,7 @@ Roles: Developer.
 
 `vscode.changes.004` · confirmed · up to date · comparison
 
-When a file diloom reads changes, whoever wrote it, or the branch or commit changes, the system SHALL compare again one second after the last change, one comparison at a time per folder, and SHALL, after a comparison longer than eight seconds, say that the view is out of date instead of starting another by itself.
+When a file diloom reads changes, whoever wrote it, or the branch or commit changes, or a repository is started where there was none, the system SHALL compare again one second after the last change, one comparison at a time per folder, and SHALL, after a comparison longer than eight seconds, say that the view is out of date instead of starting another by itself.
 
 Proof: played in a journey on the current code.
 
@@ -132,12 +134,20 @@ Roles: Developer.
 - *WHEN* a file under node_modules changes
 - *THEN* nothing is compared
 
-<details><summary>Code and tests (4)</summary>
+**Scenario — A repository started from the view**
+- *GIVEN* a view that says the folder is not in a git repository
+- *WHEN* a repository is started, then its first commit made
+- *THEN* the view says that there is no commit yet, then compares, without a click
 
-- code [`ChangesTree.touched`](../../editors/vscode/src/changes.ts#L109-L115)
-- code [`ChangesTree.refresh`](../../editors/vscode/src/changes.ts#L93-L100)
-- code [`ChangesTree.load`](../../editors/vscode/src/changes.ts#L120-L134)
+<details><summary>Code and tests (7)</summary>
+
+- code [`ChangesTree.touched`](../../editors/vscode/src/changes.ts#L116-L122)
+- code [`ChangesTree.retry`](../../editors/vscode/src/changes.ts#L125-L127)
+- code [`ChangesTree.refresh`](../../editors/vscode/src/changes.ts#L100-L107)
+- code [`ChangesTree.load`](../../editors/vscode/src/changes.ts#L132-L146)
 - test [`TheChangesView.test_compared_again_when_files_change`](../../tests/test_vscode_changes.py#L175-L188)
+- test [`TheChangesView.test_compared_again_once_there_is_a_repository`](../../tests/test_vscode_changes.py#L210-L215)
+- test [`TheActivationOfTheExtension.test_git_says_what_it_opens_and_commits`](../../tests/test_vscode_extension.py#L503-L521)
 
 </details>
 
@@ -146,7 +156,7 @@ Roles: Developer.
 
 `vscode.changes.005` · confirmed · up to date · comparison
 
-The system SHALL say in the view, with what to do a click away, that the diloom command is missing or too old, that the folder is not a git repository, that the version to compare with does not exist, or why the comparison failed.
+The system SHALL say in the view, with what to do a click away, that the diloom command is missing or too old, that the folder is not a git repository or has no commit yet, that the version to compare with does not exist, or why the comparison failed.
 
 Proof: played in a journey on the current code.
 
@@ -161,9 +171,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`problem`](../../editors/vscode/src/changes.ts#L54-L69)
-- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L136-L157)
-- test [`TheChangesView.test_what_cannot_be_compared_is_said`](../../tests/test_vscode_changes.py#L190-L205)
+- code [`problem`](../../editors/vscode/src/changes.ts#L56-L76)
+- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L148-L169)
+- test [`TheChangesView.test_what_cannot_be_compared_is_said`](../../tests/test_vscode_changes.py#L190-L208)
 
 </details>
 
@@ -174,7 +184,7 @@ Roles: Developer.
 
 The system SHALL let the developer compare with the start of the branch, the last commit, a branch or tag, or a revision typed in, and SHALL keep the choice for the workspace.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -185,8 +195,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`pickBase`](../../editors/vscode/src/changes.ts#L315-L332)
-- test [`TheChangesView.test_the_version_to_compare_with`](../../tests/test_vscode_changes.py#L215-L226)
+- code [`pickBase`](../../editors/vscode/src/changes.ts#L396-L413)
+- test [`TheChangesView.test_the_version_to_compare_with`](../../tests/test_vscode_changes.py#L225-L236)
 
 </details>
 
@@ -210,8 +220,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L136-L157)
-- code [`ChangesTree.getTreeItem`](../../editors/vscode/src/changes.ts#L198-L245)
+- code [`ChangesTree.compare`](../../editors/vscode/src/changes.ts#L148-L169)
+- code [`ChangesTree.getTreeItem`](../../editors/vscode/src/changes.ts#L210-L259)
 - test [`TheChangesView.test_the_work_in_progress`](../../tests/test_vscode_changes.py#L128-L143)
 - test [`TheChangesView.test_specs_kept_apart`](../../tests/test_vscode_changes.py#L145-L150)
 
@@ -237,11 +247,11 @@ Roles: Developer.
 
 <details><summary>Code and tests (5)</summary>
 
-- code [`ChangesTree.toRun`](../../editors/vscode/src/changes.ts#L262-L265)
-- code [`testCommand`](../../editors/vscode/src/changes.ts#L284-L289)
-- code [`activate`](../../editors/vscode/src/extension.ts#L350-L1033)
+- code [`ChangesTree.toRun`](../../editors/vscode/src/changes.ts#L276-L279)
+- code [`testCommand`](../../editors/vscode/src/changes.ts#L365-L370)
+- code [`activate`](../../editors/vscode/src/extension.ts#L350-L1053)
 - test [`TheChangesView.test_the_tests_to_run`](../../tests/test_vscode_changes.py#L152-L163)
-- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L764-L776)
+- test [`TheTestsOfMyChanges.test_run_or_copied`](../../tests/test_vscode_extension.py#L801-L813)
 
 </details>
 
@@ -273,10 +283,10 @@ Roles: Developer.
 - code [`ChangeLenses.provideCodeLenses`](../../editors/vscode/src/lenses.ts#L70-L91)
 - code [`saidOf`](../../editors/vscode/src/lenses.ts#L19-L34)
 - code [`aboveDecorators`](../../editors/vscode/src/lenses.ts#L48-L58)
-- code [`ChangesTree.latest`](../../editors/vscode/src/changes.ts#L103-L106)
-- test [`TheChangesView.test_said_above_the_route`](../../tests/test_vscode_changes.py#L273-L299)
-- test [`TheChangesView.test_nothing_said_in_the_code`](../../tests/test_vscode_changes.py#L313-L319)
-- test [`TheChangesView.test_a_failed_comparison_says_nothing`](../../tests/test_vscode_changes.py#L321-L323)
+- code [`ChangesTree.latest`](../../editors/vscode/src/changes.ts#L110-L113)
+- test [`TheChangesView.test_said_above_the_route`](../../tests/test_vscode_changes.py#L284-L310)
+- test [`TheChangesView.test_nothing_said_in_the_code`](../../tests/test_vscode_changes.py#L324-L330)
+- test [`TheChangesView.test_a_failed_comparison_says_nothing`](../../tests/test_vscode_changes.py#L332-L334)
 
 </details>
 
@@ -287,7 +297,7 @@ Roles: Developer.
 
 While a file is edited after the comparison, the system SHALL keep what it says above the same route, and SHALL say nothing of a route that stands among the lines being edited until the file is compared again.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -304,12 +314,68 @@ Roles: Developer.
 
 - code [`follow`](../../editors/vscode/src/lenses.ts#L37-L45)
 - code [`ChangeLenses.provideCodeLenses`](../../editors/vscode/src/lenses.ts#L70-L91)
-- test [`TheChangesView.test_the_line_follows_the_code_being_edited`](../../tests/test_vscode_changes.py#L301-L311)
+- test [`TheChangesView.test_the_line_follows_the_code_being_edited`](../../tests/test_vscode_changes.py#L312-L322)
+
+</details>
+
+## An alert is accepted from its line
+<a id="vscodechanges011"></a>
+
+`vscode.changes.011` · confirmed · up to date · alerts
+
+When the developer says from a line of the Changes view that its alert is meant, the system SHALL ask why, have diloom keep the answer, and compare again; a line that groups several routes SHALL answer for all of them, and each of its routes for itself. An alert accepted SHALL be made an alert again from its line. Nothing SHALL be kept without a reason, and a refusal of diloom SHALL be said.
+
+Proof: played in a journey on the current code.
+
+Journeys: See what my change does before I commit it.
+
+Roles: Developer.
+
+**Scenario — A page made public**
+- *GIVEN* a route in red, opened on purpose
+- *WHEN* the developer accepts it and writes why
+- *THEN* it leaves the red section and the count on the icon, and is listed as accepted with the reason
+
+<details><summary>Code and tests (7)</summary>
+
+- code [`ChangesTree.accept`](../../editors/vscode/src/changes.ts#L282-L292)
+- code [`ChangesTree.withdraw`](../../editors/vscode/src/changes.ts#L295-L298)
+- code [`ChangesTree.answer`](../../editors/vscode/src/changes.ts#L300-L310)
+- code [`alertsOf`](../../editors/vscode/src/changes.ts#L334-L337)
+- test [`AnAlertAnswered.test_accepted_with_a_reason`](../../tests/test_vscode_changes.py#L366-L377)
+- test [`AnAlertAnswered.test_no_reason_or_refused`](../../tests/test_vscode_changes.py#L379-L385)
+- test [`AnAlertAnswered.test_what_each_line_offers`](../../tests/test_vscode_changes.py#L359-L364)
+
+</details>
+
+## An alert is handed to the coding assistant
+<a id="vscodechanges012"></a>
+
+`vscode.changes.012` · confirmed · up to date · alerts
+
+When the developer asks their assistant about an alert, the system SHALL send it, where `diloom.assistant` says, the routes concerned with their file and line, what changed, and how to read the code before, and SHALL ask it to look and explain before it edits anything, and to leave the accepting to the developer.
+
+Proof: played in a journey on the current code.
+
+Journeys: See what my change does before I commit it.
+
+Roles: Developer.
+
+**Scenario — A guard lost by mistake**
+- *GIVEN* a route that lost its guard
+- *WHEN* the developer clicks the button of the assistant on its line
+- *THEN* the assistant gets the route, its file, the guard it had and the version to compare with
+
+<details><summary>Code and tests (3)</summary>
+
+- code [`ChangesTree.ask`](../../editors/vscode/src/changes.ts#L313-L318)
+- code [`alertPrompt`](../../editors/vscode/src/changes.ts#L342-L359)
+- test [`AnAlertAnswered.test_handed_to_the_assistant`](../../tests/test_vscode_changes.py#L387-L393)
 
 </details>
 
 
 ---
 
-<!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008, vscode.changes.009, vscode.changes.010 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: cap.vscode.changes, vscode.changes.001, vscode.changes.002, vscode.changes.003, vscode.changes.004, vscode.changes.005, vscode.changes.006, vscode.changes.007, vscode.changes.008, vscode.changes.009, vscode.changes.010, vscode.changes.011, vscode.changes.012 -->
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

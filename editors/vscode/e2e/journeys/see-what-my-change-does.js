@@ -92,5 +92,22 @@ module.exports = {
     await line.locator('.action-label[aria-label*="before and after"]').first().click();
     await h.until(async () => (await h.activeTab()).includes('before ↔ now'), 'the diff did not open');
     await h.shot('diff');
+
+    h.step(6, 'handed to the assistant');
+    const click = async (row, label) => { await row.hover(); await row.locator(`.action-label[aria-label*="${label}"]`).first().click(); };
+    await click(line, 'Ask my assistant');
+    const asked = await h.until(async () => { const c = await h.clipboard(); return c.includes('/api/orders/{id}/refund') && c; },
+      'no request in the clipboard');
+    h.expect(/`git show [0-9a-f]+:app\/routers\/orders\.py`/.test(asked), `the version before is not given: ${asked}`);
+
+    h.step(7, 'meant, with the reason');
+    await click(line, 'It is meant');
+    await h.pick('Refunds are checked by the gateway');
+    await h.until(async () => {
+      const r = await h.rows('Changes'); return r.some(x => x.includes('Accepted, with a reason')) && !r.some(x => x.includes('Lost every guard'));
+    }, 'the alert did not leave its section', 30000);
+    const kept = fs.readFileSync(path.join(h.project, '.diloom-accepted.yml'), 'utf8');
+    h.expect(kept.includes('POST /api/orders/{id}/refund') && kept.includes('checked by the gateway'), `not kept: ${kept}`);
+    await h.shot('accepted');
   },
 };

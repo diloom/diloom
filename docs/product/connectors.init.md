@@ -82,7 +82,7 @@ Roles: Developer.
 
 When the system recognises no code in the folder nor below it, or when the folder does not exist, it SHALL say so, with the code it describes, write nothing and exit with 2.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -106,7 +106,7 @@ Roles: Developer.
 
 For a Python web application without any package, the system SHALL propose one unit per module and per folder of Python code at its top, leaving out tests, documentation, data and the files that set up the project.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -129,7 +129,7 @@ Roles: Developer.
 
 
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -155,7 +155,7 @@ Roles: Developer.
 
 Once `openspec/` is written, `diloom init` SHALL list the files written or kept, then the three commands that follow, ready to paste with the folders it was given: the size of the units, the extraction of one, the check of what was written.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -178,7 +178,7 @@ Roles: Developer.
 
 The system SHALL answer a word that is no command in one line on the error output, with the closest command when there is one and how to list them, and exit with 2; `diloom --version` SHALL say the version installed.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -204,7 +204,7 @@ Roles: Developer.
 
 When `openspec/config.yaml` exists without the keys of diloom, `diloom init` SHALL add them at its end, keep everything the file holds, and name the OpenSpec specs already there with the command that takes them in.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -236,7 +236,7 @@ Roles: Developer.
 
 The system SHALL never hide from git the changes people write with OpenSpec, and SHALL say when an earlier version did, taking that line out on the next `diloom init`.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -262,4 +262,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.init, connectors.init.001, connectors.init.002, connectors.init.003, connectors.init.004, connectors.init.005, connectors.init.006, connectors.init.007, connectors.init.008, connectors.init.009 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

@@ -197,12 +197,22 @@ out([ignored, fired]);''')
                          ('Install the diloom command', ['diloom.install']))
         self.assertEqual(first(runner=fail('diloom diff: fatal: not a git repository'))['label'],
                          'This folder is not in a git repository')
-        self.assertEqual(first(runner=fail('diloom diff: fatal: Needed a single revision'))['command'], ['diloom.changes.base'])
+        single = fail('diloom diff: fatal: Needed a single revision')
+        self.assertEqual(first(runner=single)['label'], 'This repository has no commit yet')
+        gone = self.play("base = 'v9'; out(await show((await tree.getChildren())[0]));", runner=single)
+        self.assertEqual(gone['command'], ['diloom.changes.base'])
         other = first(runner=fail('boom'))
         self.assertEqual((other['label'], other['tooltip']), ('The comparison failed', 'boom'))
         self.write(None)
         self.assertEqual(first()['label'], 'The diloom command is too old for this view')
         self.assertEqual(self.play('out(await tree.getChildren());', folders=[]), [])
+
+    def test_compared_again_once_there_is_a_repository(self):
+        """vscode.changes.004: what could not be compared is tried again; a comparison that worked is not"""
+        told = '''let fired = 0; tree.onDidChangeTreeData(() => { fired += 1; });
+await tree.getChildren(); tree.retry(); await tick(1200); out(fired);'''
+        self.assertEqual(self.play(told, runner=self.shell('echo "fatal: not a git repository" >&2; exit 2')), 1)
+        self.assertEqual(self.play(told), 0)
 
     def test_several_folders(self):
         """vscode.changes.002: one node per folder, saying its headline."""
@@ -264,7 +274,8 @@ const provider = new lenses.ChangeLenses(tree, () => on);
 provider.onDidChangeCodeLenses(() => { fired += 1; });
 const all = (t = saved, f = file) => provider.provideCodeLenses({ uri: vscode.Uri.file(f), getText: () => t });
 const lens = (t, f) => all(t, f).map(l => [l.range.start.line + 1, l.command.title]);
-const compared = async () => { lens(); await tick(400); };
+// until the comparison has ended, however slow the computer: the view is told last
+const compared = async () => { lens(); for (let i = 0; i < 1200 && !said.length; i++) { await tick(25); } };
 ''' % (vscode_ts.module('lenses'), json.dumps(text or self.ROUTER), json.dumps(file)) + body, folders=folders)
 
     OPENED = [{'kind': 'opened', 'title': 'Lost every guard', 'tone': 'alert', 'count': 1, 'entries': [
@@ -281,7 +292,7 @@ const compared = async () => { lens(); await tick(400); };
             {'kind': 'rules-added', 'title': 'New rules', 'tone': '', 'count': 1, 'entries': [entry('name: required', line=1)]},
             {'kind': 'work-untested', 'title': 'No test found', 'tone': 'warn', 'count': 1, 'entries': [entry('refund_order')]},
         ], '''
-const before = lens(); await tick(400);
+const before = lens(); await compared();
 const found = all();
 await tree.diff(found[0].command.arguments[0]);
 const diff = vscodeLog.commands.find(c => c[0] === 'vscode.diff');
@@ -322,6 +333,68 @@ await tick(200); out([off, outside, vendor, calls.length]);''')
         """vscode.changes.009: nor is it started again by itself"""
         self.assertEqual(self.lenses(None, 'await compared(); const got = lens(); await tick(300); out([got, calls.length]);'), [[], 1])
 
+
+@unittest.skipUnless(vscode_ts.READY, 'node or the TypeScript of the extension is missing')
+class AnAlertAnswered(TheChangesView):
+    """vscode.changes.011, vscode.changes.012"""
+
+    ALERTS = [
+        {'kind': 'opened', 'title': 'Lost every guard', 'tone': 'alert', 'count': 7, 'entries': [
+            entry('DELETE /orders/{id}', detail='get_admin_user → no guard', alert='aaa'),
+            dict(entry('6 routes', detail='get_user → no guard'), routes=[dict(r, alert='r%d' % i) for i, r in enumerate(ROUTES)])]},
+        {'kind': 'accepted', 'title': 'Accepted, with a reason', 'tone': '', 'count': 1, 'entries': [
+            entry('GET /health', detail='probes (Robin, 2027-01-01)', was='login → no guard', accepted='ccc')]}]
+
+    FIND = '''
+const top = await tree.getChildren();
+const [one, many] = await tree.getChildren(top[0]);
+const [kept] = await tree.getChildren(top[1]);
+const routes = await tree.getChildren(many);
+'''
+
+    def setUp(self):
+        super().setUp()
+        self.write(self.ALERTS)
+
+    def test_what_each_line_offers(self):
+        got = self.play(self.FIND + 'out(await Promise.all([one, many, routes[2], kept].map(show)));')
+        self.assertEqual([g['context'] for g in got], ['change-alert', 'change-alerts', 'change-alert', 'change-accepted'])
+        self.write(SECTIONS)            # a command that does not know how to accept yet
+        got = self.play('const [one, many] = await tree.getChildren((await tree.getChildren())[0]); out(await Promise.all([one, many].map(show)));')
+        self.assertEqual([g['context'] for g in got], ['change', None])
+
+    def test_accepted_with_a_reason(self):
+        calls, said = self.play(self.FIND + '''
+base = 'main';
+await tree.accept(one); await tree.accept(many); await tree.accept(routes[1]); await tree.withdraw(kept); await tree.getChildren();
+out([calls.slice(1), vscodeLog.messages]);''', answers=[' a public page ', 'moved behind the gateway', 'x'])
+        answer = ['diff', 'main', '--repo', self.shop]
+        self.assertEqual([c for c in calls if '--json' not in c], [
+            answer + ['--accept=aaa', '--reason=a public page'],
+            answer + ['--accept=r%d' % i for i in range(6)] + ['--reason=moved behind the gateway'],
+            answer + ['--accept=r1', '--reason=x'], answer + ['--withdraw=ccc']])
+        self.assertIn('--json', calls[-1], 'compared again')
+        self.assertIn('DELETE /orders/{id} is accepted. Commit .diloom-accepted.yml', json.dumps(said))
+
+    def test_no_reason_or_refused(self):
+        calls = self.play(self.FIND + 'await tree.accept(one); await tree.accept(top[0]); await tree.withdraw(one); out(calls);')
+        self.assertEqual(len(calls), 1, 'no reason, or no alert: nothing is asked of diloom')
+        refused = self.shell('if [ "$4" ]; then cat %s; else echo "diloom diff: .diloom-accepted.yml is a link" >&2; exit 2; fi' % self.data)
+        said = self.play(self.FIND + 'globalThis.refuse = true; await tree.accept(one); out(vscodeLog.messages);', answers=['x'],
+                         runner='(globalThis.refuse ? %s : %s)' % (refused, self.shell('cat %s' % self.data)))
+        self.assertIn('your answer was not kept: .diloom-accepted.yml is a link.', json.dumps(said))
+
+    def test_handed_to_the_assistant(self):
+        one, many = self.play(self.FIND + '''
+await tree.ask(one); await tree.ask(many); out(vscodeLog.clipboard);''')
+        for want in ('- DELETE /orders/{id} (app/orders.py:10)', 'get_admin_user → no guard', '`git show abc123:app/orders.py`',
+                     'show me the plan before editing', 'do not edit `.diloom-accepted.yml`'):
+            self.assertIn(want, one)
+        self.assertEqual(many.count('- GET /a'), 6)
+
+
+for _name in [n for n in dir(TheChangesView) if n.startswith('test_')]:
+    setattr(AnAlertAnswered, _name, None)           # they run where they are written
 
 if __name__ == '__main__':
     unittest.main()

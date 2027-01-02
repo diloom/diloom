@@ -14,6 +14,7 @@ check maps a diff's hunks back to symbols to find the requirements touched.
 """
 import ast
 import csv
+import functools
 import glob
 import io
 import json
@@ -561,7 +562,18 @@ def parse_csv(path, source):
     return symbols
 
 
-SYMBOL_CACHE_VERSION = '7'      # 7: Laravel groups as arrays; 2: Laravel schedule symbols; 5: Python web routes, pytest, schemas, Vue; 6: Python constants
+@functools.lru_cache(maxsize=1)
+def _readers_digest():
+    """What reads a file decides its symbols: those kept by another version of this code are read again."""
+    import hashlib
+    here, digest = os.path.dirname(os.path.abspath(__file__)), hashlib.sha1()
+    for name in sorted(os.listdir(here)):
+        if name.endswith('.py'):
+            with open(os.path.join(here, name), 'rb') as fh:
+                digest.update(fh.read())
+    return digest.hexdigest()
+
+
 _SYMBOL_MEMO = {}
 
 
@@ -584,7 +596,7 @@ def parse_source(path, source):
     """Symbols of one file, cached by content (memory, then ~/.cache/diloom)."""
     import hashlib
     context = _cache_context(path)
-    digest = hashlib.sha1(('%s\0%s\0%s\0%s' % (SYMBOL_CACHE_VERSION, path, context, source))
+    digest = hashlib.sha1(('%s\0%s\0%s\0%s' % (_readers_digest(), path, context, source))
                           .encode('utf-8', errors='replace')).hexdigest()
     if digest in _SYMBOL_MEMO:
         return list(_SYMBOL_MEMO[digest])
@@ -633,7 +645,7 @@ def _parse_source(path, source):
     if path.endswith('.vue'):
         import vue
         return vue.parse_vue(path, source, is_test=is_test)
-    if path.endswith(('.ts', '.tsx', '.js', '.jsx', '.mjs')) and not path.endswith('.d.ts'):
+    if re.search(r'(?<!\.d)\.([cm]?[jt]s|[jt]sx)$', path):
         import ts_next
         return ts_next.parse_ts(path, source, is_test=is_test)
     if path.endswith('.php'):
@@ -886,7 +898,7 @@ class Project:
         if self.profile == 'odoo':
             return '/tests/' in '/' + path
         # Colocated JS/TS tests are tests wherever they live.
-        if re.search(r'\.(test|spec)\.(t|j)sx?$', path) or '/__tests__/' in '/' + path:
+        if re.search(r'\.(test|spec)\.[cm]?[jt]sx?$', path) or '/__tests__/' in '/' + path:
             return True
         if self.profile == 'django':
             import django_profile           # test modules of the apps, end-to-end tests of the front end

@@ -41,7 +41,7 @@ When a developer asks for the work in progress, the system SHALL list the functi
 The system SHALL list the tests that exercise a changed function: those that call it, ask for its route by its path and verb, or are linked to one of its requirements, what their helpers and set-up do, those of the classes they inherit from included, counted as theirs; when none does, those of the nearest functions of the code that call it, from file to file, saying through which; the ones that speak most of it when they are many (thirty that call it, twelve that go through others), those of its own addon first in Odoo; and the tests changed themselves. A name defined in several places SHALL count only where its module is imported, its class is named or, in Odoo, in its addon or beside its model; a method that computes an Odoo field is reached through the field, a constraint by a test that creates a record of its model, a route extended without its path by the path of the one it extends; a method Odoo runs by itself that no test reaches otherwise is given the tests of its addon named after it, else those that create records of its model, said to be likely.
 
 - Code: `diloom/behaviour_work.py::Sources.of`, `diloom/behaviour_work.py::Sources._call`, `diloom/behaviour_work.py::Sources._concerns`, `diloom/behaviour_work.py::Sources._read`, `diloom/behaviour_work.py::Sources.exercised`, `diloom/behaviour_work.py::Sources.callers`, `diloom/behaviour_work.py::Sources._nearest`, `diloom/behaviour_work.py::Sources._bases`, `diloom/behaviour_work.py::Sources._extended`, `diloom/behaviour_work.py::Sources._about`, `diloom/behaviour_work.py::uri_re`
-- Tests: `tests/test_behaviour_work.py::WorkTest.test_tests_that_call_it`, `tests/test_behaviour_work.py::WorkTest.test_through_another_function`, `tests/test_behaviour_work.py::WorkTest.test_a_route_asked_by_its_path`, `tests/test_behaviour_work.py::WorkTest.test_a_name_defined_twice`, `tests/test_behaviour_work.py::WorkTest.test_through_other_files`, `tests/test_behaviour_work.py::WorkTest.test_many_tests_through_it`, `tests/test_behaviour_work.py::WorkTest.test_many_tests_that_call_it`, `tests/test_behaviour_work.py::WorkTest.test_a_field_computed`, `tests/test_behaviour_work.py::WorkTest.test_odoo_from_another_addon`, `tests/test_behaviour_work.py::WorkTest.test_odoo_inherited_by_the_tests`, `tests/test_behaviour_work.py::WorkTest.test_odoo_the_same_addon_first`, `tests/test_behaviour_work.py::WorkTest.test_odoo_called_by_odoo`, `tests/test_behaviour_work.py::WorkTest.test_odoo_route_extended`, `tests/test_behaviour_work.py::WorkTest.test_odoo`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_tests_that_call_it`, `tests/test_behaviour_work.py::WorkTest.test_through_another_function`, `tests/test_behaviour_work.py::WorkTest.test_a_route_asked_by_its_path`, `tests/test_behaviour_work.py::WorkTest.test_a_name_defined_twice`, `tests/test_behaviour_work.py::WorkTest.test_a_name_defined_once`, `tests/test_behaviour_work.py::WorkTest.test_through_other_files`, `tests/test_behaviour_work.py::WorkTest.test_many_tests_through_it`, `tests/test_behaviour_work.py::WorkTest.test_many_tests_that_call_it`, `tests/test_behaviour_work.py::WorkTest.test_a_field_computed`, `tests/test_behaviour_work.py::WorkTest.test_odoo_from_another_addon`, `tests/test_behaviour_work.py::WorkTest.test_odoo_inherited_by_the_tests`, `tests/test_behaviour_work.py::WorkTest.test_odoo_the_same_addon_first`, `tests/test_behaviour_work.py::WorkTest.test_odoo_called_by_odoo`, `tests/test_behaviour_work.py::WorkTest.test_odoo_route_extended`, `tests/test_behaviour_work.py::WorkTest.test_odoo`
 - Roles: `role.developer`
 
 #### Scenario: A route tested by its address
@@ -62,10 +62,10 @@ The system SHALL list the tests that exercise a changed function: those that cal
 ### Requirement: No test found is said, not judged
 `review.work.003` · **confirmed** · tests
 
-The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests.
+The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests. What nobody writes a test for SHALL be with the other code changed, saying why: a migration, the data made for tests or to fill a database, a method only declared, a constructor that only keeps its arguments.
 
-- Code: `diloom/behaviour_work.py::_shown`, `diloom/behaviour_work.py::_helps_tests`
-- Tests: `tests/test_behaviour_work.py::WorkTest.test_no_test_found`, `tests/test_behaviour_work.py::WorkTest.test_helpers_of_the_tests`, `tests/test_behaviour_work.py::WorkTest.test_odoo`
+- Code: `diloom/behaviour_work.py::_shown`, `diloom/behaviour_work.py::_helps_tests`, `diloom/behaviour_work.py::no_test_asked`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_no_test_found`, `tests/test_behaviour_work.py::WorkTest.test_helpers_of_the_tests`, `tests/test_behaviour_work.py::WorkTest.test_no_test_asked`, `tests/test_behaviour_work.py::WorkTest.test_odoo`
 - Roles: `role.developer`
 
 #### Scenario: A function nobody tests
@@ -160,3 +160,101 @@ The system SHALL download the parser of a language only when asked by `diloom la
 - **GIVEN** a change to a Go file and to a Python file
 - **WHEN** the work in progress is asked and the Go parser is not on the machine
 - **THEN** the Python functions are listed, and the Go file is under "Files not read" with the command
+
+### Requirement: What a route needs comes first
+`review.work.010` · **confirmed** · tests
+
+Among the functions no test was found for, the system SHALL give first those that answer a route, those that change something before those that only read, then those a route goes through without a doubt, naming the route for both, then the others, the components of the screens, and last the scripts and tools beside the application; and SHALL say how many are behind a route.
+
+- Code: `diloom/behaviour_work.py::Sources.route_of`, `diloom/behaviour_work.py::Served`, `diloom/behaviour_work.py::_first`, `diloom/behaviour_work.py::_shown`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_behind_a_route_first`, `tests/test_behaviour_work.py::WorkTest.test_behind_a_laravel_route`
+- Roles: `role.developer`
+
+#### Scenario: A computation two calls below a route
+- **GIVEN** a function no test names, called by another that POST /orders calls
+- **WHEN** it changes
+- **THEN** it is listed as "used by POST /orders", before a function no route reaches
+
+### Requirement: What a JavaScript test goes through
+`review.work.011` · **confirmed** · tests
+
+In JavaScript and TypeScript, the system SHALL count for a test the functions, components and values it uses of its file, in the blocks around it, with what runs before and after it, and a test file that declares no test as one test.
+
+- Code: `diloom/behaviour_work.py::Sources._read`, `diloom/behaviour_work.py::Sources._call`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_what_a_javascript_test_goes_through`, `tests/test_behaviour_work.py::WorkTest.test_javascript_tests_of_every_extension`, `tests/test_behaviour_work.py::WorkTest.test_a_name_defined_twice_in_javascript`
+- Roles: `role.developer`
+
+#### Scenario: A component shown by a helper
+- **GIVEN** a test that calls `show()`, a function of its file that renders a component
+- **WHEN** the component changes
+- **THEN** that test is listed
+
+### Requirement: Fixtures and helpers kept in another file
+`review.work.012` · **confirmed** · tests
+
+In Python, JavaScript and TypeScript, the system SHALL count for a test the fixtures it is given by a `conftest.py` above it and the functions it uses of a file of helpers.
+
+- Code: `diloom/behaviour_work.py::Sources._helping`, `diloom/behaviour_work.py::Sources._helpers`, `diloom/behaviour_work.py::Sources._is_helper`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_through_a_helper_kept_in_another_file`
+- Roles: `role.developer`
+
+#### Scenario: A fixture that calls the function
+- **GIVEN** a fixture `shop` that calls `open_shop`, and two tests, one of which is given `shop`
+- **WHEN** `open_shop` changes
+- **THEN** only that test is listed
+
+### Requirement: A route declared in another file
+`review.work.013` · **confirmed** · tests
+
+Where a route is declared apart from the function that answers it, as in Laravel and Django, the system SHALL find the tests that ask for it by the path the application serves or by the name of the route.
+
+- Code: `diloom/behaviour_work.py::Sources._asked_at`, `diloom/behaviour_work.py::Served.of`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_a_laravel_controller_asked_by_its_route`, `tests/test_behaviour_work.py::WorkTest.test_a_django_view_asked_by_its_route`
+- Roles: `role.developer`
+
+#### Scenario: A route asked by its name
+- **GIVEN** a test that calls `reverse("shop:bill-detail")`
+- **WHEN** the view of that route changes
+- **THEN** that test is listed
+
+### Requirement: What Laravel calls by itself
+`review.work.014` · **confirmed** · tests
+
+The system SHALL know a job, a middleware and the authorization of a request by their class, and a scope by its name without the prefix.
+
+- Code: `diloom/behaviour_work.py::searched`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_what_laravel_calls_by_itself`
+- Roles: `role.developer`
+
+#### Scenario: A job dispatched
+- **GIVEN** a test that calls `SendBill::dispatch(1)`
+- **WHEN** `SendBill.handle` changes
+- **THEN** that test is listed
+
+### Requirement: Large projects
+`review.work.015` · **confirmed** · tests
+
+The system SHALL read each file once, and SHALL leave out the scripts a bundler wrote.
+
+- Code: `diloom/behaviour_work.py::Reader.symbols`, `diloom/behaviour_work.py::_built`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_a_script_built_by_a_tool`
+- Roles: `role.developer`
+
+#### Scenario: A built script in git
+- **GIVEN** a script of a few lines of thousands of characters
+- **WHEN** it is built again
+- **THEN** none of its functions is listed
+
+### Requirement: The same word is not the same function
+`review.work.016` · **confirmed** · tests
+
+The system SHALL not link a function to a test, nor to another function, by a word of another language, of the name of a file or of a route, by the name of a type, by a method called on an object declared of another class, by a value compared, by a variable, or by what the language itself names so.
+
+- Code: `diloom/behaviour_work.py::Sources._call`, `diloom/behaviour_work.py::Sources._types`, `diloom/behaviour_work.py::_family`
+- Tests: `tests/test_behaviour_work.py::WorkTest.test_what_is_not_a_call`, `tests/test_behaviour_work.py::WorkTest.test_what_looks_like_a_call`, `tests/test_behaviour_work.py::WorkTest.test_a_method_of_the_same_name_elsewhere`
+- Roles: `role.developer`
+
+#### Scenario: A file name that ends like a function
+- **GIVEN** a function `json`, and a test that expects the name "wave.json"
+- **WHEN** the function changes
+- **THEN** that test is not listed

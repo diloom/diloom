@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diloom"
-version = "0.1.3"
+version = "0.1.4"
 description = "Versioned functional specifications reverse-engineered from code, kept in step with it in CI"
 readme = "README.md"
 license = "MIT"

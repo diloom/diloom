@@ -372,8 +372,8 @@ class _Router:
 
 
 class _Pattern:
-    def __init__(self, route, target):
-        self.route, self.target = route, target         # target: dict(kind=view|patterns|router)
+    def __init__(self, route, target, name=''):
+        self.route, self.target, self.name = route, target, name        # target: dict(kind=view|patterns|router)
 
 
 class _UrlConf:
@@ -527,7 +527,8 @@ class _UrlConf:
         target = self.target(view)
         if target is None:
             return None
-        return _Pattern(_regex_route(route) if regex else _path_route(route), target)
+        named = next((k.value for k in node.keywords if k.arg == 'name'), None)
+        return _Pattern(_regex_route(route) if regex else _path_route(route), target, self.string(named) if named is not None else '')
 
     def include(self, node):
         arg = node.args[0] if node.args else None
@@ -968,7 +969,7 @@ class _Routes:
 
     def __init__(self, root):
         self.code = code = _Code(root)
-        self.routes = []
+        self.routes, self.named = [], ''
         roots = [code.module(code.settings['root'])] if code.settings['root'] else []
         if not [r for r in roots if r]:
             included = {m for rel in code.trees for m in re.findall(r'''include\(\s*["']([\w.]+)["']''',
@@ -990,7 +991,9 @@ class _Routes:
                 for reg, file, view in router.items:
                     self.viewset(file, view, route + router.base() + reg.strip('/'), router.trailing, reg)
             elif t['kind'] == 'view':
+                self.named = p.name or ''
                 self.view(t, route)
+                self.named = ''
 
     def add(self, file, view, action, verbs, uri, line, resource, guards, public, chain=(), perms=None):
         uri = '/' + re.sub(r'/{2,}', '/', uri).lstrip('/')
@@ -1003,7 +1006,7 @@ class _Routes:
         serializer = _attr(list(chain), 'serializer_class') if chain else None
         self.routes.append({
             'file': file, 'name': name, 'view': view, 'action': action, 'verbs': verbs, 'uri': uri,
-            'uris': [uri], 'line': line, 'resource': resource, 'guards': guards, 'public': public,
+            'uris': [uri], 'url_name': self.named, 'line': line, 'resource': resource, 'guards': guards, 'public': public,
             'model': _model_of(self.code, file, list(chain)) if chain else '',
             'serializer': _last(ast.unparse(serializer)) if serializer is not None else '',
             'permissions': [p for p in (perms or []) if p != 'AllowAny']})

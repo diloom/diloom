@@ -14,6 +14,7 @@ import warnings
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'diloom'))
+import accepted  # noqa: E402
 import behaviour  # noqa: E402
 import cli  # noqa: E402
 
@@ -465,6 +466,58 @@ class BehaviourUnsureTest(Repo):
                                                                  '@login_required\ndef first(): ...\n'})
         self.assertEqual(self.diff()['routes']['opened'] + self.diff()['routes']['changed'], [])
 
+    FACTORY = ('from flask import Flask\nfrom . import cards\ndef create_app():\n    app = Flask(__name__)\n%s'
+               '    app.register_blueprint(cards.bp)\n    return app\n')
+
+    def test_what_flask_asks_for_inside_the_factory(self):
+        """review.behaviour.003: the hook of `create_app()` sends to the login page whoever is not signed in."""
+        cards = 'from flask import Blueprint\nbp = Blueprint("cards", __name__)\n@bp.route("/cards")\n%sdef cards(): ...\n'
+        hook = ('    @app.before_request\n    def first():\n        if request.endpoint in OPEN:\n            return None\n'
+                '        if g.user is None:\n            return redirect(url_for("auth.login"))\n')
+        self.commit({'app/main.py': self.FACTORY % '', 'app/cards.py': cards % '@login_required\n'})
+        self.commit({'app/main.py': self.FACTORY % hook, 'app/cards.py': cards % ''})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], [r['unknown'] for r in routes['changed']]), ([], [['first (before_request)']]))
+        # one that refuses nobody, as the one that only reads who calls, guards nothing
+        self.commit({'app/main.py': self.FACTORY % '    @app.before_request\n    def first():\n        g.user = find()\n'})
+        self.assertEqual([r['path'] for r in self.diff('HEAD~2')['routes']['opened']], ['/cards'])
+
+    def test_what_a_blueprint_asks_for_before_the_whole_application(self):
+        """review.behaviour.003: `before_app_request` stands before the routes of the other blueprints too."""
+        cards = 'from flask import Blueprint\nbp = Blueprint("cards", __name__)\n@bp.route("/cards")\n%sdef cards(): ...\n'
+        auth = ('from flask import Blueprint\nbp = Blueprint("auth", __name__)\n@bp.before_app_request\n'
+                'def signed_in():\n    if not g.user:\n        abort(401)\n')
+        main = (self.FACTORY % '').replace('import cards', 'import auth, cards').replace(
+            '    return app', '    app.register_blueprint(auth.bp)\n    return app')
+        self.commit({'app/main.py': main, 'app/cards.py': cards % '@login_required\n'})
+        self.commit({'app/auth.py': auth, 'app/cards.py': cards % ''})
+        routes = self.diff()['routes']
+        self.assertEqual((routes['opened'], [r['after'] for r in routes['changed']]), ([], [['signed_in']]))
+
+    def test_routers_included_in_a_loop(self):
+        """review.behaviour.003: the routers of a tuple, or of a list with a name, have the prefix and the guard given in the loop."""
+        api = 'from fastapi import APIRouter\nrouter = APIRouter()\n@router.get("/%s")\ndef read(): ...\n'
+        main = ('from fastapi import FastAPI, Depends\nfrom . import a, b\nfrom .deps import get_admin_user\napp = FastAPI()\n%s'
+                'for one in %s:\n    app.include_router(one.router, prefix="/api"%s)\n')
+        self.commit({'app/a.py': api % 'a', 'app/b.py': api % 'b',
+                     'app/main.py': main % ('', '(a, b)', ', dependencies=[Depends(get_admin_user)]')})
+        self.commit({'app/main.py': main % ('EVERY = [a, b]\n', 'EVERY', '')})
+        routes = self.diff()['routes']
+        self.assertEqual([(r['path'], r['before']) for r in routes['opened']], [('/api/a', ['get_admin_user']), ('/api/b', ['get_admin_user'])])
+
+    def test_a_next_guard_in_a_function_of_the_same_file(self):
+        """review.behaviour.003: GET calls read(), which asks for the session, then returns its answer."""
+        before = 'export async function GET(req: Request) {\n  await requireAccess(req);\n  return ok(req);\n}\n'
+        after = ('async function read(req: Request): Promise<Response> {\n%s  return ok(req);\n}\n'
+                 'export async function GET(req: Request) {\n  return noStore(await read(req));\n}\n')
+        self.commit({'web/package.json': '{"dependencies": {"next": "15"}}', 'web/app/api/pay/route.ts': before})
+        self.commit({'web/app/api/pay/route.ts': after % '  await requireAccess(req);\n'})
+        routes = self.diff()['routes']
+        self.assertEqual(routes['opened'] + routes['unsure'] + routes['changed'], [])
+        self.commit({'web/app/api/pay/route.ts': after % ''})
+        routes = self.diff()['routes']
+        self.assertEqual([(r['before'], r['after']) for r in routes['opened']], [(['requireAccess'], [])])
+
     def test_a_next_function_named_after_who_calls(self):
         route = 'export async function GET(req: Request) {\n  const t = await %s(req);\n  return ok(t);\n}\n'
         self.commit({'web/package.json': '{"dependencies": {"next": "15"}}', 'web/app/api/pay/route.ts': route % 'getToken'})
@@ -488,6 +541,14 @@ class BehaviourUnsureTest(Repo):
         self.commit({'shop/routes/web.php': '<?php\n', 'bank/routes/panel.php': "<?php\nRoute::post('/pay', [P::class, 'pay']);\n"})
         self.assertEqual([r['why'] for r in self.diff()['routes']['unsure']],
                          ['it moved to bank/routes/panel.php, which may be loaded behind one'])
+
+    def test_laravel_routes_in_the_list_of_a_group(self):
+        """review.behaviour.003: `->group(fn () => [Route::get(...), ...])` holds its routes, and guards them"""
+        text = "<?php\nRoute::%sgroup(fn () => [\n    Route::get('/admin', [A::class, 'index'])->name('admin'),\n    Route::patch('/admin/tax', [A::class, 'tax']),\n]);\n"
+        self.commit({'composer.json': '{"require": {"laravel/framework": "^12"}}', 'artisan': '', 'routes/web.php': text % "middleware(['auth'])->"})
+        self.commit({'routes/web.php': text % "prefix('')->"})
+        self.assertEqual([(r['verb'], r['path'], r['before']) for r in self.diff()['routes']['opened']],
+                         [('GET', '/admin', ['auth']), ('PATCH', '/admin/tax', ['auth'])])
 
     def test_dependencies_of_the_project_own_class(self):
         """review.behaviour.003: `dependencies=[PreAuthDependency()]` on a router of the project's own class."""
@@ -607,6 +668,15 @@ class BehaviourUnsureTest(Repo):
         self.commit({'app/routers/orders.py': ORDERS + login % ''})
         self.assertEqual([r['why'] for r in self.diff()['routes']['unsure']],
                          ['a route one calls before signing in?'])
+
+    def test_a_webhook_that_checks_nothing_any_more(self):
+        """review.behaviour.015: a machine calls it, and its guard is gone with nothing in its place: anyone can send."""
+        hook = '\n@router.post("/webhook/notify")\ndef notify(%s):\n    %s\n'
+        self.commit({'app/routers/orders.py': ORDERS + hook % ('user=Depends(get_admin_user)', 'send()')})
+        self.commit({'app/routers/orders.py': ORDERS + hook % ('', 'send()')})
+        self.assertEqual([r['path'] for r in self.diff()['routes']['opened']], ['/api/orders/webhook/notify'])
+        self.commit({'app/routers/orders.py': ORDERS + hook % ('', 'verify_signature(body)')})
+        self.assertEqual([r['why'] for r in self.diff('HEAD~2')['routes']['unsure']], ['its own code checks'])
 
     def test_the_same_guard_gone_from_many_routes(self):
         """Five at once are one question, shown on one line, and do not fail a check."""
@@ -1055,6 +1125,19 @@ class BehaviourOdooTest(Repo):
         self.assertIn('3 access rights widened', text)
         self.assertIn('**⚠️ Access widened**', behaviour.markdown(result))
         self.assertEqual(self.diff('HEAD', 'HEAD~1')['rules']['widened'], [])
+
+    def test_a_right_widened_on_purpose(self):
+        """review.behaviour.020"""
+        self.rights()
+        self.rights('base.group_user', None)
+        result = accepted.apply(self.diff(), [])
+        kept, other = result['rules']['widened']
+        self.assertEqual(accepted.accept(self.repo, result, [accepted.name('widened', kept)], 'read by everyone', 'Robin'),
+                         ['let members of base.group_user read sale.x records'])
+        result = accepted.apply(self.diff(), accepted.read(self.repo))
+        self.assertEqual(result['rules']['widened'], [other])
+        self.assertIn('1 access right widened', behaviour.headline(result))
+        self.assertIn('read by everyone (Robin, ', behaviour.text(result))
 
     def test_a_condition_replaced_is_not_said_wider(self):
         """review.behaviour.009: another condition is shown, not judged; a new model has no wider right."""

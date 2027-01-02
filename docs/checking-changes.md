@@ -21,6 +21,9 @@ diloom proposes the new wording, and you accept it into the spec.
 A terminal shows the verdicts as text. The full report is Markdown, in `spec-drift-report.md`; it is also what the
 command prints when its output goes to a file or another command.
 
+No requirements yet? [`diloom diff`](diff.md) needs none: it says what a change does to the routes and the declared rules,
+and, with `--work`, which functions no test seems to reach (experimental).
+
 ## While coding: git hooks
 
 `diloom hooks install [--strict] [--judge] [--no-push]` writes a pre-commit and a

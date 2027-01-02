@@ -19,6 +19,10 @@ steps:
     requirements: [vscode.changes.009]
   - text: "I open its file before and after the change."
     requirements: [vscode.changes.003]
+  - text: "I hand the alert to my assistant, to know what still checks the callers."
+    requirements: [vscode.changes.012]
+  - text: "The other one is meant: I say why, and it leaves the alerts."
+    requirements: [vscode.changes.011, review.behaviour.020]
 ---
 # See what my change does before I commit it
 

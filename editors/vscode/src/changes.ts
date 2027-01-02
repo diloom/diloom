@@ -10,11 +10,13 @@ import * as cp from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { INSTALL_IT, INSTALL, MISSING } from './say';
+import { sendToAssistant } from './prompts';
+import { fail, INSTALL_IT, INSTALL, info, MISSING, reason, sentence } from './say';
 
-export interface ChangedRoute { label: string; file: string; line: number; gone?: boolean }
+/** `alert`: the name diloom accepts it by; an older command gives none, and nothing is offered. */
+export interface ChangedRoute { label: string; file: string; line: number; gone?: boolean; alert?: string }
 export interface Change extends ChangedRoute { detail: string; was: string; gone: boolean; routes: ChangedRoute[];
-  requirement?: string; spec?: string }
+  requirement?: string; spec?: string; accepted?: string }
 export interface Section { kind: string; title: string; tone: 'alert' | 'warn' | 'good' | ''; count: number; entries: Change[]; note?: string }
 export interface Comparison { base: string; top: string; headline: string; note: string; sections: Section[];
   run?: { tests: string; command: string } }
@@ -33,8 +35,8 @@ type Problem = Extract<ChangeItem, { kind: 'message' }>;
 type Runner = (args: string[]) => { command: string; args: string[] } | undefined;
 
 /** The files whose change can change what diloom says. */
-/** The code, and what coverage.py recorded of the tests. No braces within braces: VS Code watches nothing then. */
-export const READ = '**/{*.py,*.php,*.ts,*.tsx,*.js,*.jsx,*.mjs,*.xml,*.csv,.coverage}';
+/** The code, what coverage.py recorded of the tests, and the alerts accepted. No braces within braces: VS Code watches nothing then. */
+export const READ = '**/{*.py,*.php,*.ts,*.tsx,*.js,*.jsx,*.mjs,*.cjs,*.mts,*.cts,*.xml,*.csv,.coverage,.diloom-accepted.yml}';
 export const IGNORED = /[\\/](node_modules|\.venv|venv|vendor|dist|\.git|__pycache__|site-packages|\.next|\.diloom)[\\/]/;
 /** A comparison longer than this is not started again by itself. */
 export const SLOW_MS = 8000;
@@ -43,7 +45,7 @@ export const ICONS: Record<string, string> = {
   opened: 'unlock', unsure: 'question', 'rules-widened': 'warning', changed: 'shield', closed: 'lock',
   'responses-changed': 'reply', added: 'add', removed: 'remove', moved: 'arrow-right', 'responses-added': 'reply',
   'work-requirements': 'checklist', 'work-untested': 'question', 'work-tested': 'pass', 'work-other': 'symbol-field',
-  'work-removed': 'remove', 'work-tests': 'beaker',
+  'work-removed': 'remove', 'work-tests': 'beaker', accepted: 'pass',
 };
 const COLORS: Record<string, string> = { alert: 'charts.red', warn: 'charts.yellow', good: 'charts.green' };
 
@@ -51,7 +53,7 @@ const TOO_OLD: Problem = { kind: 'message', text: 'The diloom command is too old
   tooltip: 'Update the diloom command, for instance with `uv tool upgrade diloom`.', command: { command: 'diloom.install', title: 'Update' } };
 
 /** What went wrong, in words that say what to do. */
-export function problem(stderr: string): Problem {
+export function problem(stderr: string, base?: string): Problem {
   const last = stderr.trim().split('\n').pop()?.replace(/^diloom diff: /, '') || 'no answer';
   if (/not a git repository/i.test(last)) {
     return { kind: 'message', text: 'This folder is not in a git repository', icon: 'info',
@@ -59,6 +61,11 @@ export function problem(stderr: string): Problem {
       command: { command: 'git.init', title: 'Initialize Repository' } };
   }
   if (/unrecognized arguments: .*--work/.test(last)) { return TOO_OLD; }
+  if (!base && /Needed a single revision/i.test(last)) {
+    return { kind: 'message', text: 'This repository has no commit yet', icon: 'info',
+      tooltip: 'Changes are found by comparing your files with an earlier version: make a first commit. Click to open Source Control.',
+      command: { command: 'workbench.view.scm', title: 'Open Source Control' } };
+  }
   if (/unknown revision|Needed a single revision|bad revision|not a revision/i.test(last)) {
     return { kind: 'message', text: 'Nothing to compare with', icon: 'info',
       tooltip: `The version to compare with does not exist here (${last}). Click to choose another.`,
@@ -114,6 +121,11 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
     }, 1000);
   }
 
+  /** A repository was started, or its first commit made: what could not be compared may be now. */
+  retry() {
+    if (this.folders().some(f => { const got = this.cache.get(f); return got && !('sections' in got); })) { this.touched(); }
+  }
+
   dispose() { clearTimeout(this.timer); }
 
   /** One comparison at a time per folder: files changed meanwhile, it is made again. */
@@ -147,7 +159,7 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
     return new Promise(resolve => {
       cp.execFile(run.command, run.args, { cwd: folder, maxBuffer: 64 << 20, timeout: 300_000 }, (err, out, errOut) => {
         this.took = Date.now() - started;
-        if (err) { return resolve(problem(errOut || err.message)); }
+        if (err) { return resolve(problem(errOut || err.message, base)); }
         try {
           const got = JSON.parse(out) as Comparison;
           resolve(Array.isArray(got.sections) ? got : TOO_OLD);
@@ -232,6 +244,7 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
           t.command = { command: 'diloom.showRequirement', title: 'Show requirement', arguments: [c.spec, c.requirement] };
           t.contextValue = 'change-requirement';
         } else if (c.routes.length < 2 || item.section.kind === 'work-tested') { this.opens(t, item.folder, c, c.gone); }
+        if (c.accepted) { t.contextValue = 'change-accepted'; } else if (alertsOf(item).length) { t.contextValue = c.alert ? 'change-alert' : 'change-alerts'; }
         return t;
       }
       case 'route': {
@@ -239,6 +252,7 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
         t.description = path.basename(item.route.file);
         t.tooltip = `${item.route.label}\n${where(item.route)}`;
         this.opens(t, item.folder, item.route, item.route.gone ?? item.change.gone);
+        if (item.route.alert) { t.contextValue = 'change-alert'; }
         return t;
       }
     }
@@ -264,6 +278,45 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
       .map(c => ({ top: c.top, ...c.run! }));
   }
 
+  /** vscode.changes.011: these alerts are meant. The reason is asked, diloom keeps it in the repository. */
+  async accept(item?: ChangeItem) {
+    const alerts = alertsOf(item);
+    if (!alerts.length || !item || !('folder' in item)) { return; }
+    const what = alerts.length === 1 ? alerts[0].label : `these ${alerts.length} routes`;
+    const why = (await vscode.window.showInputBox({ title: `Why is it meant? ${what}`, ignoreFocusOut: true,
+      prompt: 'Kept with your name in .diloom-accepted.yml, for your team and the change request.', placeHolder: 'The page is public since…',
+      validateInput: v => v.trim() ? v.trim().length > 300 ? 'At most 300 characters' : undefined : 'A reason is needed' }))?.trim();
+    if (!why) { return; }
+    await this.answer(item.folder, [...alerts.map(a => `--accept=${a.alert}`), `--reason=${why}`],
+      `${what} ${alerts.length === 1 ? 'is' : 'are'} accepted. Commit .diloom-accepted.yml with your change.`);
+  }
+
+  /** An alert accepted is one again. */
+  async withdraw(item?: ChangeItem) {
+    if (item?.kind !== 'change' || !item.change.accepted) { return; }
+    await this.answer(item.folder, [`--withdraw=${item.change.accepted}`], `${item.change.label} is an alert again.`);
+  }
+
+  private async answer(folder: string, args: string[], done: string) {
+    const base = this.base();
+    const run = this.runner(['diff', ...(base ? [base] : []), '--repo', folder, ...args]);
+    if (!run) { return; }
+    const error = await vscode.window.withProgress({ location: { viewId: 'diloom.changes' } }, () => new Promise<string>(resolve => {
+      cp.execFile(run.command, run.args, { cwd: folder, timeout: 300_000 }, (err, out, errOut) => resolve(err ? reason(err, out, errOut) : ''));
+    }));
+    if (error) { fail(`your answer was not kept: ${sentence(error)}`); return; }
+    this.refresh();
+    info(done);
+  }
+
+  /** vscode.changes.012: the alert handed to the coding assistant, with where to look. */
+  async ask(item?: ChangeItem) {
+    const alerts = alertsOf(item);
+    if (!alerts.length || (item?.kind !== 'change' && item?.kind !== 'route')) { return; }
+    const c = this.comparison(item.folder) ?? this.last.get(item.folder)?.comparison;
+    if (c) { await sendToAssistant(alertPrompt(c, item.change, alerts)); }
+  }
+
   /** The file of a line, before and after. */
   async diff(item?: ChangeItem) {
     if (item?.kind !== 'change' && item?.kind !== 'route') { return; }
@@ -275,6 +328,34 @@ export class ChangesTree implements vscode.TreeDataProvider<ChangeItem> {
     await vscode.commands.executeCommand('vscode.diff', this.before(c, file), vscode.Uri.file(onDisk(item.folder, c.top, file)),
       `${path.basename(file)} (before ↔ now)`, line > 1 ? { selection: new vscode.Range(at, at) } : undefined);
   }
+}
+
+/** What a line lets one answer: its own alert, or those of the routes it groups. */
+function alertsOf(item?: ChangeItem): ChangedRoute[] {
+  const all = item?.kind === 'route' ? [item.route] : item?.kind === 'change' ? [item.change, ...item.change.routes] : [];
+  return all.filter(a => a.alert);
+}
+
+const MOST = 20;
+
+/** The request for an alert: what was seen, where, and to look before touching anything. */
+export function alertPrompt(c: Comparison, change: Change, alerts: ChangedRoute[]): string {
+  const files = [...new Set(alerts.map(a => a.file).filter(Boolean))];
+  return [
+    'diloom compared my work in progress with an earlier version, and says that this may let more people in:',
+    '',
+    ...alerts.slice(0, MOST).map(a => `- ${a.label}${a.file ? ` (${where(a)})` : ''}`),
+    ...(alerts.length > MOST ? [`- and ${alerts.length - MOST} more`] : []),
+    '',
+    ...(change.detail ? [`What changed: ${change.detail}`] : []),
+    ...(change.was ? [`Before: ${change.was}`] : []),
+    ...(files.length ? [`The code before: \`git show ${c.base}:${files[0]}\`${files.length > 1 ? ', and the other files the same way' : ''}`] : []),
+    '',
+    'diloom reads what the framework declares, not what a handler checks in its own code, and it can be wrong. First read the code and ' +
+    'tell me who can reach this now, and what still checks them, quoting the lines. If nothing does, propose the smallest change that ' +
+    'puts the check back, and a test that fails without it; show me the plan before editing. If it looks meant, tell me why: ' +
+    'accepting the alert is my decision, do not edit `.diloom-accepted.yml`.',
+  ].join('\n');
 }
 
 /**

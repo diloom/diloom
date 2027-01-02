@@ -308,6 +308,8 @@ def _route_symbols(path, src, root):
     def visit(node, inherited):
         for child in node.named_children:
             expr = child.named_children[0] if child.type == 'expression_statement' and child.named_children else None
+            if child.type in ('member_call_expression', 'scoped_call_expression') and node.type in ('array_element_initializer', 'arrow_function'):
+                expr = child            # ->group(fn () => [Route::get(...), Route::post(...)])
             if expr is not None and _text(expr, src).lstrip().startswith('Schedule::'):
                 out.append(_schedule_symbol(path, src, child, chain_calls(expr)))
                 continue

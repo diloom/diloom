@@ -15,7 +15,7 @@ Module `vscode` · capability `cap.vscode.graph` · status draft
 | [Stable ordering](#vscodegraph003) `vscode.graph.003` | confirmed | up to date | 1 | passed |
 | [Module ordering](#vscodegraph004) `vscode.graph.004` | confirmed | up to date | 1 | passed |
 | [Resolve node locations against the code root](#vscodegraph005) `vscode.graph.005` | confirmed | up to date | 1 | passed |
-| [Requirement declared at a spec line](#vscodegraph006) `vscode.graph.006` | assumed | up to date | 0 | anchored |
+| [Requirement declared at a spec line](#vscodegraph006) `vscode.graph.006` | assumed | up to date | 0 | played |
 | [Requirements linked to a source file](#vscodegraph007) `vscode.graph.007` | assumed | up to date | 0 | played |
 | [Suspect detection](#vscodegraph008) `vscode.graph.008` | confirmed | up to date | 1 | passed |
 
@@ -26,7 +26,7 @@ Module `vscode` · capability `cap.vscode.graph` · status draft
 
 The system SHALL read graph.json and index every node by id, collecting products, capabilities by module ("(none)" when absent), artifacts with a path by path, requirements, and suspect requirements.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -55,7 +55,7 @@ Roles: System.
 
 The system SHALL ignore edges whose ends are unknown and index contains (capability to requirements), implements (requirement to code), verifies (requirement to tests), both implements and verifies (artifact to requirements), has_scenario, concerns (requirement to roles), performed_by (journey to role) and encounters (requirement to journeys with step), without duplicate entries in the lists.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -89,7 +89,7 @@ Roles: System.
 
 The system SHALL sort capabilities per module, requirements per capability, all requirements and suspects by id in natural numeric order, and artifacts of a file by their first line.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -117,7 +117,7 @@ Roles: System.
 
 The system SHALL list modules in the order declared by the products, then the other modules alphabetically, without duplicates and keeping only modules that have capabilities.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Product owner, System.
 
@@ -145,7 +145,7 @@ Roles: Product owner, System.
 
 The system SHALL locate an artifact at its path resolved against the code root and its first line (1 by default), locate other nodes from their source "path[:line]" resolved against the code root (line 1 by default), and give no location to nodes without source.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System, Developer.
 
@@ -178,7 +178,7 @@ Roles: System, Developer.
 
 The system SHALL return the requirement whose source location is exactly the given file and line, if any.
 
-Proof: code anchored, no test.
+Proof: played in a journey on the current code.
 
 Journeys: Find a requirement and go to its code.
 
@@ -238,7 +238,7 @@ Roles: Developer.
 
 The system SHALL treat a node as suspect when its suspect field is a non-empty list or, if not a list, a truthy value.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: System.
 
@@ -268,4 +268,4 @@ Roles: System.
 ---
 
 <!-- sources: cap.vscode.graph, vscode.graph.001, vscode.graph.002, vscode.graph.003, vscode.graph.004, vscode.graph.005, vscode.graph.006, vscode.graph.007, vscode.graph.008 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

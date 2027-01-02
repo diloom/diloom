@@ -207,7 +207,8 @@ done(L.messages.filter(m => m.includes('is not at nope-xyz')));
         out = self.activate('''
 const seen = {};
 await servers(1);
-seen.context = L.commands.filter(c => c[0] === 'setContext');
+seen.context = L.commands.filter(c => c[0] === 'setContext' && !c[1].startsWith('diloom.done.'));
+seen.done = Object.fromEntries(L.commands.filter(c => c[0] === 'setContext' && c[1].startsWith('diloom.done.')).map(c => c.slice(1)));
 seen.watched = L.watchers.map(w => [w.base, w.pattern]);
 await vscode.commands.executeCommand('diloom.findRequirement');
 fs.writeFileSync(%(g)s, JSON.stringify(%(graph)s));
@@ -236,13 +237,15 @@ done(seen);
 ''' % {'g': json.dumps(g), 'graph': json.dumps(graph(('shop.a.001', []))),
        'calls': json.dumps(os.path.join(self.root, 'calls'))})
         self.assertEqual(out['context'], [['setContext', 'diloom.hasRequirements', False], ['setContext', 'diloom.hasSuspects', False],
-                                          ['setContext', 'diloom.hasProject', True], ['setContext', 'diloom.hasCommand', True]])
+                                          ['setContext', 'diloom.hasProject', True]])
+        self.assertEqual(out['done'], {'diloom.done.command': True, 'diloom.done.changes': False, 'diloom.done.project': True,
+                                       'diloom.done.requirements': False})
         openspec = os.path.join(self.shop, 'openspec')
         self.assertEqual(out['watched'], [[openspec, 'graph.json'],
                                           [openspec, '{config.yaml,config.yml,products/*.md}'],
                                           [os.path.join(openspec, 'journeys'), '*.md'],
                                           [os.path.join(self.shop, '.diloom'), 'drift-staged-report.md'],
-                                          ['', '**/{*.py,*.php,*.ts,*.tsx,*.js,*.jsx,*.mjs,*.xml,*.csv,.coverage}']])   # the Changes view
+                                          ['', '**/{*.py,*.php,*.ts,*.tsx,*.js,*.jsx,*.mjs,*.cjs,*.mts,*.cts,*.xml,*.csv,.coverage,.diloom-accepted.yml}']])   # the Changes view
         self.assertEqual(out['found'], [[], ['$(pass) shop.a.001']])   # the model reloaded
         self.assertEqual(out['restarted'], [True, False])                # and its server restarted
         self.assertEqual(out['deleted'], 2)                              # a deleted graph: no restart
@@ -251,9 +254,9 @@ done(seen);
         self.assertEqual(out['settings'], [9, True])
         self.assertEqual(out['folders'], 13)
 
-        none = self.activate("done(L.commands);", {'folders': [self.dir('empty')]})
+        none = self.activate("done(L.commands.filter(c => !c[1].startsWith('diloom.done.')));", {'folders': [self.dir('empty')]})
         self.assertEqual(none, [['setContext', 'diloom.hasRequirements', False], ['setContext', 'diloom.hasSuspects', False],
-                                ['setContext', 'diloom.hasProject', False], ['setContext', 'diloom.hasCommand', True]])
+                                ['setContext', 'diloom.hasProject', False]])
 
     def look(self, units=(), below=(), profile='fastapi'):
         """What `diloom init --dry-run --json` answers."""
@@ -363,7 +366,7 @@ done(seen);
         guide = self.activate(self.SET_UP, dict(away, answers=['How to Install']))
         self.assertIn('Install it with `uv tool install --python ">=3.10" "diloom[lsp]"`: it is then found by itself.', guide['messages'][0])
         self.assertIn(['workbench.action.openWalkthrough', 'diloom.diloom#first-steps', False], guide['commands'])
-        self.assertIn(['setContext', 'diloom.hasCommand', False], guide['commands'])
+        self.assertIn(['setContext', 'diloom.done.command', False], guide['commands'])
         chosen = self.activate(self.SET_UP, dict(away, answers=['Choose the File…', self.diloom, 'With the code']))
         self.assertEqual(chosen['updates'][0], ['diloom.path', self.diloom, 1])
         self.assertTrue(os.path.isfile(os.path.join(code, 'openspec', 'config.yaml')), 'the setup goes on')
@@ -411,7 +414,7 @@ done(seen);
         done = self.activate(go, dict(away, answers=['Install']), env)
         self.assertEqual(asked()[-1], 'tool install --python >=3.10 diloom[lsp]')
         self.assertEqual(done['messages'][1:], ['diloom: its command is installed: the views now read your code.'])
-        self.assertIn(['setContext', 'diloom.hasCommand', True], done['commands'])
+        self.assertIn(['setContext', 'diloom.done.command', True], done['commands'])
         with open(os.path.join(self.root, 'where'), encoding='utf-8') as fh:
             self.assertEqual(set(fh.read().split()), {self.home}, 'never from the open folder')
         again = self.activate(go, away, env)
@@ -482,6 +485,40 @@ out({ file: file ?? null, messages: vscodeLog.messages, dialogs: vscodeLog.dialo
                 kind, name = event.split(':')
                 if kind == 'onContext':
                     self.assertIn("'%s'" % name, source)
+
+    def test_what_was_done_before_the_guide_is_ticked(self):
+        """vscode.extension.016: VS Code ticks a step when its context becomes true after the guide is loaded"""
+        [before, after] = self.activate('''
+await servers(1); await tick();
+const from = L.commands.length;
+await vscode.commands.executeCommand('diloom.firstSteps');
+const all = L.commands.slice(from);
+const at = all.findIndex(c => c[0] === 'workbench.action.openWalkthrough');
+const said = some => Object.fromEntries(some.filter(c => c[0] === 'setContext').map(c => c.slice(1)));
+done([said(all.slice(0, at)), said(all.slice(at))]);''')
+        self.assertEqual(set(before.values()), {False})
+        self.assertEqual(after, {'diloom.done.command': True, 'diloom.done.changes': False, 'diloom.done.project': True,
+                                 'diloom.done.requirements': False})
+
+    def test_git_says_what_it_opens_and_commits(self):
+        """vscode.changes.004: a repository started, then its first commit, are read without a click"""
+        with open(self.diloom, 'w', encoding='utf-8') as fh:
+            fh.write('#!/bin/sh\n[ "$1" = diff ] && { echo x >> %s/diffs; echo "fatal: $(cat %s/state)" >&2; exit 2; }\n' % (self.root, self.root))
+        state = os.path.join(self.root, 'state')
+        with open(state, 'w', encoding='utf-8') as fh:
+            fh.write('not a git repository')
+        out = self.activate('''
+const view = L.views['diloom.changes'].provider;
+const first = async () => (await view.getChildren())[0].text;
+const said = [await first()];
+fs.writeFileSync(%(s)s, 'Needed a single revision');
+const moved = vscodeFire.repository({ name: 'main' });
+await tick(1300); said.push(await first());
+fs.writeFileSync(%(s)s, 'boom');
+moved({ name: 'main', commit: 'abc' });
+await tick(1300); said.push(await first());
+done(said);''' % {'s': json.dumps(state)}, {'extensions': ['vscode.git']})
+        self.assertEqual(out, ['This folder is not in a git repository', 'This repository has no commit yet', 'The comparison failed'])
 
     def test_the_help(self):
         """vscode.extension.019"""

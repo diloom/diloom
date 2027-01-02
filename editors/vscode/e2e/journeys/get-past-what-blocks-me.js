@@ -20,6 +20,8 @@ module.exports = {
     await h.until(async () => (await h.quickItems()).some(t => t.startsWith('project')), 'the editor does not offer to start a repository');
     await h.page.keyboard.press('Enter');
     await h.until(async () => fs.existsSync(at('.git')), 'no repository was started');
+    await h.until(async () => (await said('Changes')).includes('This repository has no commit yet'),
+      'the repository is there, and the view does not know it', 20000);
     git('add', '-A'); git('commit', '-qm', 'Start');
     fs.appendFileSync(at('shop', 'orders.py'), '\n\ndef refund(order):\n    return order\n');
     await h.until(async () => (await said('Changes')).includes('refund'), 'the repository is there, and the view does not read the change', 20000);

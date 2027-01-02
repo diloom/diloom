@@ -11,14 +11,21 @@ Module `review` · capability `cap.review.work` · status draft
 | Requirement | Status | Conformance | Tests | Proof |
 |---|---|---|---:|---|
 | [The functions changed](#reviewwork001) `review.work.001` | confirmed | up to date | 1 | played |
-| [The tests to run](#reviewwork002) `review.work.002` | confirmed | up to date | 14 | played |
-| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 3 | played |
+| [The tests to run](#reviewwork002) `review.work.002` | confirmed | up to date | 15 | played |
+| [No test found is said, not judged](#reviewwork003) `review.work.003` | confirmed | up to date | 4 | played |
 | [The requirements to keep true](#reviewwork004) `review.work.004` | confirmed | up to date | 1 | played |
 | [The command that runs them](#reviewwork005) `review.work.005` | confirmed | up to date | 3 | played |
 | [Only asked for the work in progress](#reviewwork006) `review.work.006` | confirmed | up to date | 1 | passed |
 | [What the tests really ran](#reviewwork007) `review.work.007` | confirmed | up to date | 2 | passed |
 | [Other languages, with parsers diloom did not write](#reviewwork008) `review.work.008` | confirmed | up to date | 7 | passed |
 | [Nothing downloaded without being asked](#reviewwork009) `review.work.009` | confirmed | up to date | 3 | passed |
+| [What a route needs comes first](#reviewwork010) `review.work.010` | confirmed | up to date | 2 | passed |
+| [What a JavaScript test goes through](#reviewwork011) `review.work.011` | confirmed | up to date | 3 | passed |
+| [Fixtures and helpers kept in another file](#reviewwork012) `review.work.012` | confirmed | up to date | 1 | passed |
+| [A route declared in another file](#reviewwork013) `review.work.013` | confirmed | up to date | 2 | passed |
+| [What Laravel calls by itself](#reviewwork014) `review.work.014` | confirmed | up to date | 1 | passed |
+| [Large projects](#reviewwork015) `review.work.015` | confirmed | up to date | 1 | passed |
+| [The same word is not the same function](#reviewwork016) `review.work.016` | confirmed | up to date | 3 | passed |
 
 ## The functions changed
 <a id="reviewwork001"></a>
@@ -40,9 +47,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`changed_files`](../../diloom/behaviour_work.py#L56-L64)
-- code [`changed_code`](../../diloom/behaviour_work.py#L133-L163)
-- code [`Reader.symbols`](../../diloom/behaviour_work.py#L117-L126)
+- code [`changed_files`](../../diloom/behaviour_work.py#L73-L81)
+- code [`changed_code`](../../diloom/behaviour_work.py#L168-L198)
+- code [`Reader.symbols`](../../diloom/behaviour_work.py#L145-L150)
 - test [`WorkTest.test_functions_changed`](../../tests/test_behaviour_work.py#L52-L62)
 
 </details>
@@ -75,33 +82,34 @@ Roles: Developer.
 - *WHEN* the first function changes
 - *THEN* that test is listed, with the function it goes through
 
-<details><summary>Code and tests (25)</summary>
+<details><summary>Code and tests (26)</summary>
 
-- code [`Sources.of`](../../diloom/behaviour_work.py#L508-L526)
-- code [`Sources._call`](../../diloom/behaviour_work.py#L350-L388)
-- code [`Sources._concerns`](../../diloom/behaviour_work.py#L436-L446)
-- code [`Sources._read`](../../diloom/behaviour_work.py#L450-L484)
-- code [`Sources.exercised`](../../diloom/behaviour_work.py#L602-L638)
-- code [`Sources.callers`](../../diloom/behaviour_work.py#L530-L549)
-- code [`Sources._nearest`](../../diloom/behaviour_work.py#L586-L600)
-- code [`Sources._bases`](../../diloom/behaviour_work.py#L289-L310)
-- code [`Sources._extended`](../../diloom/behaviour_work.py#L486-L498)
-- code [`Sources._about`](../../diloom/behaviour_work.py#L640-L658)
-- code [`uri_re`](../../diloom/behaviour_work.py#L184-L190)
+- code [`Sources.of`](../../diloom/behaviour_work.py#L638-L657)
+- code [`Sources._call`](../../diloom/behaviour_work.py#L450-L496)
+- code [`Sources._concerns`](../../diloom/behaviour_work.py#L544-L554)
+- code [`Sources._read`](../../diloom/behaviour_work.py#L558-L603)
+- code [`Sources.exercised`](../../diloom/behaviour_work.py#L746-L782)
+- code [`Sources.callers`](../../diloom/behaviour_work.py#L661-L681)
+- code [`Sources._nearest`](../../diloom/behaviour_work.py#L730-L744)
+- code [`Sources._bases`](../../diloom/behaviour_work.py#L386-L410)
+- code [`Sources._extended`](../../diloom/behaviour_work.py#L605-L617)
+- code [`Sources._about`](../../diloom/behaviour_work.py#L796-L814)
+- code [`uri_re`](../../diloom/behaviour_work.py#L219-L225)
 - test [`WorkTest.test_tests_that_call_it`](../../tests/test_behaviour_work.py#L64-L75)
 - test [`WorkTest.test_through_another_function`](../../tests/test_behaviour_work.py#L77-L83)
 - test [`WorkTest.test_a_route_asked_by_its_path`](../../tests/test_behaviour_work.py#L85-L96)
 - test [`WorkTest.test_a_name_defined_twice`](../../tests/test_behaviour_work.py#L98-L106)
+- test [`WorkTest.test_a_name_defined_once`](../../tests/test_behaviour_work.py#L123-L128)
 - test [`WorkTest.test_through_other_files`](../../tests/test_behaviour_work.py#L108-L121)
-- test [`WorkTest.test_many_tests_through_it`](../../tests/test_behaviour_work.py#L200-L209)
-- test [`WorkTest.test_many_tests_that_call_it`](../../tests/test_behaviour_work.py#L211-L216)
-- test [`WorkTest.test_a_field_computed`](../../tests/test_behaviour_work.py#L123-L131)
-- test [`WorkTest.test_odoo_from_another_addon`](../../tests/test_behaviour_work.py#L133-L148)
-- test [`WorkTest.test_odoo_inherited_by_the_tests`](../../tests/test_behaviour_work.py#L150-L164)
-- test [`WorkTest.test_odoo_the_same_addon_first`](../../tests/test_behaviour_work.py#L166-L175)
-- test [`WorkTest.test_odoo_called_by_odoo`](../../tests/test_behaviour_work.py#L177-L188)
-- test [`WorkTest.test_odoo_route_extended`](../../tests/test_behaviour_work.py#L190-L198)
-- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L290-L308)
+- test [`WorkTest.test_many_tests_through_it`](../../tests/test_behaviour_work.py#L338-L347)
+- test [`WorkTest.test_many_tests_that_call_it`](../../tests/test_behaviour_work.py#L349-L354)
+- test [`WorkTest.test_a_field_computed`](../../tests/test_behaviour_work.py#L261-L269)
+- test [`WorkTest.test_odoo_from_another_addon`](../../tests/test_behaviour_work.py#L271-L286)
+- test [`WorkTest.test_odoo_inherited_by_the_tests`](../../tests/test_behaviour_work.py#L288-L302)
+- test [`WorkTest.test_odoo_the_same_addon_first`](../../tests/test_behaviour_work.py#L304-L313)
+- test [`WorkTest.test_odoo_called_by_odoo`](../../tests/test_behaviour_work.py#L315-L326)
+- test [`WorkTest.test_odoo_route_extended`](../../tests/test_behaviour_work.py#L328-L336)
+- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L514-L532)
 
 </details>
 
@@ -110,7 +118,7 @@ Roles: Developer.
 
 `review.work.003` · confirmed · up to date · tests
 
-The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests.
+The system SHALL list apart the functions added or changed that no test was found for, saying that a test may reach them another way, and SHALL not count there what it cannot know (fields, constants, records, an Odoo route that extends one of another module without its path) nor the fixtures and helpers of the tests. What nobody writes a test for SHALL be with the other code changed, saying why: a migration, the data made for tests or to fill a database, a method only declared, a constructor that only keeps its arguments.
 
 Proof: played in a journey on the current code.
 
@@ -123,13 +131,15 @@ Roles: Developer.
 - *WHEN* the work in progress is asked
 - *THEN* it is under "No test found"
 
-<details><summary>Code and tests (5)</summary>
+<details><summary>Code and tests (7)</summary>
 
-- code [`_shown`](../../diloom/behaviour_work.py#L926-L975)
-- code [`_helps_tests`](../../diloom/behaviour_work.py#L72-L74)
-- test [`WorkTest.test_no_test_found`](../../tests/test_behaviour_work.py#L282-L288)
-- test [`WorkTest.test_helpers_of_the_tests`](../../tests/test_behaviour_work.py#L218-L222)
-- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L290-L308)
+- code [`_shown`](../../diloom/behaviour_work.py#L1158-L1210)
+- code [`_helps_tests`](../../diloom/behaviour_work.py#L89-L91)
+- code [`no_test_asked`](../../diloom/behaviour_work.py#L1112-L1132)
+- test [`WorkTest.test_no_test_found`](../../tests/test_behaviour_work.py#L420-L426)
+- test [`WorkTest.test_helpers_of_the_tests`](../../tests/test_behaviour_work.py#L356-L360)
+- test [`WorkTest.test_no_test_asked`](../../tests/test_behaviour_work.py#L500-L512)
+- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L514-L532)
 
 </details>
 
@@ -153,8 +163,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`requirements`](../../diloom/behaviour_work.py#L748-L784)
-- test [`WorkTest.test_requirements_to_keep_true`](../../tests/test_behaviour_work.py#L310-L330)
+- code [`requirements`](../../diloom/behaviour_work.py#L936-L972)
+- test [`WorkTest.test_requirements_to_keep_true`](../../tests/test_behaviour_work.py#L534-L554)
 
 </details>
 
@@ -178,10 +188,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`command`](../../diloom/behaviour_work.py#L806-L857)
-- test [`WorkTest.test_the_command`](../../tests/test_behaviour_work.py#L332-L343)
-- test [`WorkTest.test_the_command_works`](../../tests/test_behaviour_work.py#L345-L355)
-- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L290-L308)
+- code [`command`](../../diloom/behaviour_work.py#L994-L1045)
+- test [`WorkTest.test_the_command`](../../tests/test_behaviour_work.py#L556-L567)
+- test [`WorkTest.test_the_command_works`](../../tests/test_behaviour_work.py#L569-L579)
+- test [`WorkTest.test_odoo`](../../tests/test_behaviour_work.py#L514-L532)
 
 </details>
 
@@ -192,7 +202,7 @@ Roles: Developer.
 
 The system SHALL add these sections to `diloom diff` only when asked with `--work`, the comparison without it unchanged, and SHALL refuse `--work` with two revisions or for a change request.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -202,9 +212,9 @@ Roles: Developer.
 
 <details><summary>Code and tests (3)</summary>
 
-- code [`main`](../../diloom/behaviour.py#L1790-L1857)
-- code [`text`](../../diloom/behaviour_work.py#L978-L993)
-- test [`WorkTest.test_only_when_asked`](../../tests/test_behaviour_work.py#L357-L373)
+- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- code [`text`](../../diloom/behaviour_work.py#L1213-L1228)
+- test [`WorkTest.test_only_when_asked`](../../tests/test_behaviour_work.py#L581-L597)
 
 </details>
 
@@ -215,7 +225,7 @@ Roles: Developer.
 
 Where coverage.py left a recording, `.coverage` at the root of the repository or of the application or the file given with `--coverage`, the system SHALL count for a changed function the tests the recording says ran it, before those found by names, even when the function has moved since; a function run without the tests being recorded SHALL not be under "No test found"; one not run SHALL say on which day. A recording made on another version of the file SHALL say nothing, and the file SHALL only be read, without coverage.py installed.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -234,9 +244,9 @@ Roles: Developer.
 - code [`Recording`](../../diloom/coverage_data.py#L18-L61)
 - code [`ran`](../../diloom/coverage_data.py#L107-L123)
 - code [`tests_of`](../../diloom/coverage_data.py#L126-L138)
-- code [`Recorded`](../../diloom/behaviour_work.py#L679-L730)
-- test [`WorkTest.test_what_the_tests_ran`](../../tests/test_behaviour_work.py#L251-L268)
-- test [`WorkTest.test_a_recording_of_another_version`](../../tests/test_behaviour_work.py#L270-L280)
+- code [`Recorded`](../../diloom/behaviour_work.py#L867-L918)
+- test [`WorkTest.test_what_the_tests_ran`](../../tests/test_behaviour_work.py#L389-L406)
+- test [`WorkTest.test_a_recording_of_another_version`](../../tests/test_behaviour_work.py#L408-L418)
 
 </details>
 
@@ -247,7 +257,7 @@ Roles: Developer.
 
 Where the optional parsers of a language are on the machine, the system SHALL read its functions for the work in progress as it does in the languages it reads itself, with the class that holds them, the tests known by their name, by what is written on them or, in a file of tests without such a function, as the whole file: Go, Java, Ruby, C#, Rust, Kotlin, Scala, Swift, Elixir, Lua, R and Solidity, those for which the pack gives whole functions. A function SHALL be linked to a test of the same language only when its name is of several words and defined once, or its class is named, or it is in the same folder, or its module is written before it or imported. Their routes and guards SHALL not be read here (for Spring, see `review.behaviour.016`), nor a command given for their tests.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -261,8 +271,8 @@ Roles: Developer.
 - code [`parse`](../../diloom/languages.py#L183-L204)
 - code [`by_name`](../../diloom/languages.py#L213-L223)
 - code [`is_test`](../../diloom/languages.py#L46-L47)
-- code [`Sources._call_there`](../../diloom/behaviour_work.py#L390-L412)
-- code [`Sources._definitions_there`](../../diloom/behaviour_work.py#L414-L428)
+- code [`Sources._call_there`](../../diloom/behaviour_work.py#L498-L520)
+- code [`Sources._definitions_there`](../../diloom/behaviour_work.py#L522-L536)
 - test [`LanguagesTest.test_every_language`](../../tests/test_languages.py#L36-L46)
 - test [`LanguagesTest.test_the_text_of_a_string`](../../tests/test_languages.py#L48-L55)
 - test [`LanguagesTest.test_what_is_a_test`](../../tests/test_languages.py#L57-L69)
@@ -280,7 +290,7 @@ Roles: Developer.
 
 The system SHALL download the parser of a language only when asked by `diloom languages --get`, never while it reads code; without it, it SHALL name the language of the files changed that it did not read and give the command, and read the rest.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -294,15 +304,192 @@ Roles: Developer.
 - code [`_engine`](../../diloom/languages.py#L63-L71)
 - code [`fix`](../../diloom/languages.py#L83-L85)
 - code [`main`](../../diloom/languages.py#L226-L246)
-- code [`changed_code`](../../diloom/behaviour_work.py#L133-L163)
+- code [`changed_code`](../../diloom/behaviour_work.py#L168-L198)
 - test [`NotReadyTest.test_said_with_what_to_do`](../../tests/test_languages.py#L134-L142)
 - test [`NotReadyTest.test_the_command`](../../tests/test_languages.py#L144-L154)
 - test [`LanguagesTest.test_nothing_downloaded_while_reading`](../../tests/test_languages.py#L71-L80)
 
 </details>
 
+## What a route needs comes first
+<a id="reviewwork010"></a>
+
+`review.work.010` · confirmed · up to date · tests
+
+Among the functions no test was found for, the system SHALL give first those that answer a route, those that change something before those that only read, then those a route goes through without a doubt, naming the route for both, then the others, the components of the screens, and last the scripts and tools beside the application; and SHALL say how many are behind a route.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A computation two calls below a route**
+- *GIVEN* a function no test names, called by another that POST /orders calls
+- *WHEN* it changes
+- *THEN* it is listed as "used by POST /orders", before a function no route reaches
+
+<details><summary>Code and tests (6)</summary>
+
+- code [`Sources.route_of`](../../diloom/behaviour_work.py#L784-L794)
+- code [`Served`](../../diloom/behaviour_work.py#L835-L864)
+- code [`_first`](../../diloom/behaviour_work.py#L1135-L1140)
+- code [`_shown`](../../diloom/behaviour_work.py#L1158-L1210)
+- test [`WorkTest.test_behind_a_route_first`](../../tests/test_behaviour_work.py#L440-L450)
+- test [`WorkTest.test_behind_a_laravel_route`](../../tests/test_behaviour_work.py#L452-L462)
+
+</details>
+
+## What a JavaScript test goes through
+<a id="reviewwork011"></a>
+
+`review.work.011` · confirmed · up to date · tests
+
+In JavaScript and TypeScript, the system SHALL count for a test the functions, components and values it uses of its file, in the blocks around it, with what runs before and after it, and a test file that declares no test as one test.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A component shown by a helper**
+- *GIVEN* a test that calls `show()`, a function of its file that renders a component
+- *WHEN* the component changes
+- *THEN* that test is listed
+
+<details><summary>Code and tests (5)</summary>
+
+- code [`Sources._read`](../../diloom/behaviour_work.py#L558-L603)
+- code [`Sources._call`](../../diloom/behaviour_work.py#L450-L496)
+- test [`WorkTest.test_what_a_javascript_test_goes_through`](../../tests/test_behaviour_work.py#L130-L152)
+- test [`WorkTest.test_javascript_tests_of_every_extension`](../../tests/test_behaviour_work.py#L154-L167)
+- test [`WorkTest.test_a_name_defined_twice_in_javascript`](../../tests/test_behaviour_work.py#L198-L206)
+
+</details>
+
+## Fixtures and helpers kept in another file
+<a id="reviewwork012"></a>
+
+`review.work.012` · confirmed · up to date · tests
+
+In Python, JavaScript and TypeScript, the system SHALL count for a test the fixtures it is given by a `conftest.py` above it and the functions it uses of a file of helpers.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A fixture that calls the function**
+- *GIVEN* a fixture `shop` that calls `open_shop`, and two tests, one of which is given `shop`
+- *WHEN* `open_shop` changes
+- *THEN* only that test is listed
+
+<details><summary>Code and tests (4)</summary>
+
+- code [`Sources._helping`](../../diloom/behaviour_work.py#L344-L369)
+- code [`Sources._helpers`](../../diloom/behaviour_work.py#L327-L342)
+- code [`Sources._is_helper`](../../diloom/behaviour_work.py#L321-L325)
+- test [`WorkTest.test_through_a_helper_kept_in_another_file`](../../tests/test_behaviour_work.py#L169-L182)
+
+</details>
+
+## A route declared in another file
+<a id="reviewwork013"></a>
+
+`review.work.013` · confirmed · up to date · tests
+
+Where a route is declared apart from the function that answers it, as in Laravel and Django, the system SHALL find the tests that ask for it by the path the application serves or by the name of the route.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A route asked by its name**
+- *GIVEN* a test that calls `reverse("shop:bill-detail")`
+- *WHEN* the view of that route changes
+- *THEN* that test is listed
+
+<details><summary>Code and tests (4)</summary>
+
+- code [`Sources._asked_at`](../../diloom/behaviour_work.py#L629-L636)
+- code [`Served.of`](../../diloom/behaviour_work.py#L859-L864)
+- test [`WorkTest.test_a_laravel_controller_asked_by_its_route`](../../tests/test_behaviour_work.py#L464-L481)
+- test [`WorkTest.test_a_django_view_asked_by_its_route`](../../tests/test_behaviour_work.py#L483-L498)
+
+</details>
+
+## What Laravel calls by itself
+<a id="reviewwork014"></a>
+
+`review.work.014` · confirmed · up to date · tests
+
+The system SHALL know a job, a middleware and the authorization of a request by their class, and a scope by its name without the prefix.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A job dispatched**
+- *GIVEN* a test that calls `SendBill::dispatch(1)`
+- *WHEN* `SendBill.handle` changes
+- *THEN* that test is listed
+
+<details><summary>Code and tests (2)</summary>
+
+- code [`searched`](../../diloom/behaviour_work.py#L237-L246)
+- test [`WorkTest.test_what_laravel_calls_by_itself`](../../tests/test_behaviour_work.py#L184-L196)
+
+</details>
+
+## Large projects
+<a id="reviewwork015"></a>
+
+`review.work.015` · confirmed · up to date · tests
+
+The system SHALL read each file once, and SHALL leave out the scripts a bundler wrote.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A built script in git**
+- *GIVEN* a script of a few lines of thousands of characters
+- *WHEN* it is built again
+- *THEN* none of its functions is listed
+
+<details><summary>Code and tests (3)</summary>
+
+- code [`Reader.symbols`](../../diloom/behaviour_work.py#L145-L150)
+- code [`_built`](../../diloom/behaviour_work.py#L94-L96)
+- test [`WorkTest.test_a_script_built_by_a_tool`](../../tests/test_behaviour_work.py#L208-L220)
+
+</details>
+
+## The same word is not the same function
+<a id="reviewwork016"></a>
+
+`review.work.016` · confirmed · up to date · tests
+
+The system SHALL not link a function to a test, nor to another function, by a word of another language, of the name of a file or of a route, by the name of a type, by a method called on an object declared of another class, by a value compared, by a variable, or by what the language itself names so.
+
+Proof: its tests passed on 2027-01-02.
+
+Roles: Developer.
+
+**Scenario — A file name that ends like a function**
+- *GIVEN* a function `json`, and a test that expects the name "wave.json"
+- *WHEN* the function changes
+- *THEN* that test is not listed
+
+<details><summary>Code and tests (6)</summary>
+
+- code [`Sources._call`](../../diloom/behaviour_work.py#L450-L496)
+- code [`Sources._types`](../../diloom/behaviour_work.py#L721-L728)
+- code [`_family`](../../diloom/behaviour_work.py#L99-L101)
+- test [`WorkTest.test_what_is_not_a_call`](../../tests/test_behaviour_work.py#L222-L235)
+- test [`WorkTest.test_what_looks_like_a_call`](../../tests/test_behaviour_work.py#L237-L247)
+- test [`WorkTest.test_a_method_of_the_same_name_elsewhere`](../../tests/test_behaviour_work.py#L249-L259)
+
+</details>
+
 
 ---
 
-<!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: cap.review.work, review.work.001, review.work.002, review.work.003, review.work.004, review.work.005, review.work.006, review.work.007, review.work.008, review.work.009, review.work.010, review.work.011, review.work.012, review.work.013, review.work.014, review.work.015, review.work.016 -->
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

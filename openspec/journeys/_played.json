@@ -5,15 +5,15 @@
   "result": "passed",
   "step": 3,
   "error": "",
-  "date": "2027-01-01T15:01:46Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:02:21Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/ask-the-assistant/01-copied.png",
    "editors/vscode/e2e/out/ask-the-assistant/02-end.png"
   ],
   "code": {
-   "vscode.extension.012": "9c3c337fdff8",
+   "vscode.extension.012": "5f9470aab75b",
    "vscode.panel.004": "78626063c0d2",
    "vscode.panel.009": "1358d52185c7",
    "vscode.prompts.001": "a5056181feff",
@@ -27,8 +27,8 @@
   "result": "passed",
   "step": 4,
   "error": "",
-  "date": "2027-01-01T15:02:18Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:02:33Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/describe-my-code/01-applications.png",
@@ -38,18 +38,19 @@
    "editors/vscode/e2e/out/describe-my-code/05-running.png",
    "editors/vscode/e2e/out/describe-my-code/06-written.png",
    "editors/vscode/e2e/out/describe-my-code/07-read.png",
-   "editors/vscode/e2e/out/describe-my-code/08-end.png"
+   "editors/vscode/e2e/out/describe-my-code/08-guide.png",
+   "editors/vscode/e2e/out/describe-my-code/09-end.png"
   ],
   "code": {
    "vscode.extension.015": "bbaf29265a16",
    "connectors.init.001": "8737c5276ff5",
    "connectors.init.002": "08ea358eb135",
-   "vscode.extension.004": "1935cf4f4a97",
+   "vscode.extension.004": "6403a9e9e042",
    "vscode.units.011": "f732b77bfd1c",
    "vscode.views.010": "a28f839fcc81",
-   "vscode.extension.008": "30de9ae547b9",
-   "vscode.extension.007": "fe42f71eb07c",
-   "vscode.extension.017": "51129d42520c",
+   "vscode.extension.008": "7ba7d092d8e2",
+   "vscode.extension.007": "6c3139fd642f",
+   "vscode.extension.017": "d4ec2764784c",
    "vscode.panel.004": "78626063c0d2"
   }
  },
@@ -59,8 +60,8 @@
   "result": "passed",
   "step": 6,
   "error": "",
-  "date": "2027-01-01T15:02:38Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:02:47Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/find-a-requirement/01-side-bar.png",
@@ -74,13 +75,13 @@
    "vscode.units.006": "cd2ab91cbeb3",
    "vscode.units.008": "0cd7e1e7bd54",
    "vscode.journeys.005": "9dcad0f3b76f",
-   "vscode.extension.012": "9c3c337fdff8",
+   "vscode.extension.012": "5f9470aab75b",
    "vscode.panel.001": "eda358a43b30",
    "vscode.panel.004": "78626063c0d2",
    "vscode.panel.005": "42fa72aa8e97",
    "vscode.panel.007": "8ada1eb35655",
    "vscode.graph.006": "113fbedd81eb",
-   "vscode.panel.012": "21f3543510d2",
+   "vscode.panel.012": "bee2bbc1eef7",
    "vscode.panel.008": "48ae563605f2"
   }
  },
@@ -90,8 +91,8 @@
   "result": "passed",
   "step": 4,
   "error": "",
-  "date": "2027-01-01T18:14:10Z",
-  "extension": "0.1.4",
+  "date": "2027-01-02T08:03:02Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/get-past-what-blocks-me/01-no-git.png",
@@ -101,8 +102,8 @@
    "editors/vscode/e2e/out/get-past-what-blocks-me/05-end.png"
   ],
   "code": {
-   "vscode.changes.005": "58e12c843216",
-   "vscode.extension.016": "13b5421dee59",
+   "vscode.changes.005": "040eaa44d030",
+   "vscode.extension.016": "0240710d92d6",
    "vscode.extension.018": "1e05f7619541",
    "vscode.projects.006": "19632f55e77e",
    "vscode.views.007": "3a4b1a9c11cc"
@@ -114,8 +115,8 @@
   "result": "passed",
   "step": 5,
   "error": "",
-  "date": "2027-01-01T15:00:35Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:03:25Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/let-the-agent-build-a-ticket/01-waiting.png",
@@ -126,7 +127,7 @@
    "editors/vscode/e2e/out/let-the-agent-build-a-ticket/06-end.png"
   ],
   "code": {
-   "vscode.builds.001": "6b0230fdf65d",
+   "vscode.builds.001": "569e0efe7001",
    "agent.local.001": "9003c3312ca1",
    "vscode.builds.002": "b4183a394577",
    "agent.local.002": "b086a849960e",
@@ -147,8 +148,8 @@
   "result": "passed",
   "step": 4,
   "error": "",
-  "date": "2027-01-01T15:00:35Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:02:21Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/look-after-what-i-change/01-work.png",
@@ -158,12 +159,12 @@
    "editors/vscode/e2e/out/look-after-what-i-change/05-end.png"
   ],
   "code": {
-   "vscode.changes.007": "ea572e95fe1d",
-   "review.work.001": "13ec081c205d",
-   "review.work.003": "daed6815517c",
+   "vscode.changes.007": "c8c2740adcfe",
+   "review.work.001": "da1201027de4",
+   "review.work.003": "95bbddab6387",
    "review.work.004": "58eaaa40a7e2",
-   "review.work.002": "0d118c318471",
-   "vscode.changes.008": "831e0cea5d9c",
+   "review.work.002": "02f093855871",
+   "vscode.changes.008": "40114e1edb08",
    "review.work.005": "3a1ea98b1b2d"
   }
  },
@@ -173,8 +174,8 @@
   "result": "passed",
   "step": 4,
   "error": "",
-  "date": "2027-01-01T21:39:49Z",
-  "extension": "0.1.4",
+  "date": "2027-01-02T08:02:36Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/open-diloom-for-the-first-time/01-missing.png",
@@ -184,12 +185,12 @@
    "editors/vscode/e2e/out/open-diloom-for-the-first-time/05-end.png"
   ],
   "code": {
-   "vscode.changes.005": "58e12c843216",
+   "vscode.changes.005": "040eaa44d030",
    "vscode.extension.001": "08a72988ff56",
-   "vscode.extension.016": "13b5421dee59",
-   "vscode.extension.020": "2d793f897afb",
+   "vscode.extension.016": "0240710d92d6",
+   "vscode.extension.020": "ee6b9f36dc92",
    "vscode.extension.018": "1e05f7619541",
-   "vscode.changes.002": "fe7e7457f755"
+   "vscode.changes.002": "f8f7a2890d7c"
   }
  },
  "journey.organise-products": {
@@ -198,8 +199,8 @@
   "result": "passed",
   "step": 3,
   "error": "",
-  "date": "2027-01-01T15:00:35Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:02:46Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/organise-products/01-product.png",
@@ -207,7 +208,7 @@
    "editors/vscode/e2e/out/organise-products/03-end.png"
   ],
   "code": {
-   "vscode.extension.009": "51129d42520c",
+   "vscode.extension.009": "d4ec2764784c",
    "vscode.units.006": "cd2ab91cbeb3",
    "vscode.units.007": "1547434309a0"
   }
@@ -218,8 +219,8 @@
   "result": "passed",
   "step": 3,
   "error": "",
-  "date": "2027-01-01T15:01:09Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:03:02Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/read-what-a-file-implements/01-this-file.png",
@@ -239,10 +240,10 @@
   "journey": "journey.see-what-my-change-does",
   "script": "editors/vscode/e2e/journeys/see-what-my-change-does.js",
   "result": "passed",
-  "step": 5,
+  "step": 7,
   "error": "",
-  "date": "2027-01-01T15:01:11Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:03:15Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/see-what-my-change-does/01-nothing.png",
@@ -250,15 +251,19 @@
    "editors/vscode/e2e/out/see-what-my-change-does/03-code.png",
    "editors/vscode/e2e/out/see-what-my-change-does/04-in-code.png",
    "editors/vscode/e2e/out/see-what-my-change-does/05-diff.png",
-   "editors/vscode/e2e/out/see-what-my-change-does/06-end.png"
+   "editors/vscode/e2e/out/see-what-my-change-does/06-accepted.png",
+   "editors/vscode/e2e/out/see-what-my-change-does/07-end.png"
   ],
   "code": {
-   "vscode.changes.001": "9799baaccb11",
-   "vscode.changes.002": "fe7e7457f755",
-   "vscode.changes.004": "5fa30549f48a",
-   "review.behaviour.013": "2c3c02f289fe",
+   "vscode.changes.001": "6580c8efc9cf",
+   "vscode.changes.002": "f8f7a2890d7c",
+   "vscode.changes.004": "3136af247ce7",
+   "review.behaviour.013": "7cc3f9510b31",
    "vscode.changes.003": "690d085e2e8e",
-   "vscode.changes.009": "eba65253ec58"
+   "vscode.changes.009": "eba65253ec58",
+   "vscode.changes.012": "5d9e9496591f",
+   "vscode.changes.011": "2c61c6f857c5",
+   "review.behaviour.020": "4a08481a5131"
   }
  },
  "journey.start-a-journey": {
@@ -267,15 +272,15 @@
   "result": "passed",
   "step": 3,
   "error": "",
-  "date": "2027-01-01T15:01:18Z",
-  "extension": "0.1.1",
+  "date": "2027-01-02T08:03:29Z",
+  "extension": "0.1.5",
   "vscode": "1.151.1",
   "shots": [
    "editors/vscode/e2e/out/start-a-journey/01-journey.png",
    "editors/vscode/e2e/out/start-a-journey/02-end.png"
   ],
   "code": {
-   "vscode.extension.011": "51129d42520c",
+   "vscode.extension.011": "d4ec2764784c",
    "vscode.journeys.005": "9dcad0f3b76f",
    "vscode.journeys.006": "a71b229d90c2",
    "vscode.journeys.007": "a71b229d90c2"

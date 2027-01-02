@@ -4,6 +4,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'diloom'))
 import spec_lib as sl  # noqa: E402
@@ -72,6 +73,18 @@ XML = textwrap.dedent('''\
         </record>
     </odoo>
     ''')
+
+
+class TestKept(unittest.TestCase):
+    def test_symbols_kept_by_another_version(self):
+        """A file is read again once the code that reads it changed"""
+        with tempfile.TemporaryDirectory() as kept, mock.patch.dict(os.environ, DILOOM_CACHE=kept), \
+                mock.patch.object(sl, '_parse_source', side_effect=lambda *_a: []) as read:
+            for version in 'aab':
+                with mock.patch.object(sl, '_SYMBOL_MEMO', {}), mock.patch.object(sl, '_readers_digest', return_value=version):
+                    sl.parse_source('o.py', PY)
+            self.assertEqual(read.call_count, 2)
+        self.assertRegex(sl._readers_digest(), '^[0-9a-f]{40}$')
 
 
 class TestXmlCsv(unittest.TestCase):

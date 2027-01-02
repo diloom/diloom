@@ -1,7 +1,7 @@
-# diloom: see what a change does, not only which lines moved
+# diloom: see what your change does, and what no test checks
 
-You, or your coding assistant, just changed forty files. Which routes can anyone
-call now? The **Changes** view says it before you commit:
+You, or your coding assistant, just changed forty files. What does the product do
+differently, and which of it would no test catch? The **Changes** view says it before you commit:
 
 ![The Changes view: a route that refunds an order lost its guard, with the code before and after](https://raw.githubusercontent.com/diloom/diloom/main/editors/vscode/images/changes.png)
 
@@ -10,12 +10,13 @@ call now? The **Changes** view says it before you commit:
 - the rules your code declares (validation, constraints, access rights) that were
   added, dropped or reworded, the access rights that let more people in first;
 - on FastAPI, the fields and statuses the routes answer differently;
-- the functions changed that **no test was found for**, the tests of the others, and,
-  in a project with specs, the requirements to keep true.
+- the functions changed that **no test was found for**, those a route needs first, with the route;
+- the tests of the others, ready to run, and, in a project with specs, the requirements to keep true.
 
 The beaker button above the list runs those tests in a terminal.
 Tests are found by the names and routes they use, through the functions that call the one
-you changed. In Python, when your tests ran under coverage.py, the view takes what they
+you changed, the fixtures and the helpers of the tests. "No test found" is a question: a test may reach
+the function in a way that is not read. In Python, when your tests ran under coverage.py, the view takes what they
 really ran instead: `pytest --cov --cov-context=test` leaves a `.coverage` it reads.
 
 It reads **FastAPI, Flask, Django, Laravel, Next.js and Odoo**. There is nothing to
@@ -41,6 +42,10 @@ after. The view compares your files, saved or written by an assistant, with the
 start of your branch; **Compare with…** takes the last commit, another branch or a
 tag. The number on the icon counts the routes and access rights now open to more
 people.
+
+On an alert, two more buttons: **Ask my assistant to look at it** hands it the route, its
+code and the version before, and asks it to explain before it edits; **It is meant** asks you why, and keeps your answer in
+`.diloom-accepted.yml`, to commit. The alert then moves to *Accepted, with a reason*, for you, your team and the change request.
 
 **This comparison is experimental.** In the last blind measure, on public projects it had never read, 26 of its
 41 alerts of a route that lost every guard were right (63 %), 9 debatable and 6 wrong: take them as questions for the

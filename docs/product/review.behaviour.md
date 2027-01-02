@@ -12,7 +12,7 @@ Module `review` · capability `cap.review.behaviour` · status draft
 |---|---|---|---:|---|
 | [A change is said in routes and guards](#reviewbehaviour001) `review.behaviour.001` | confirmed | up to date | 8 | passed |
 | [What is not known is not claimed](#reviewbehaviour002) `review.behaviour.002` | confirmed | up to date | 7 | passed |
-| [Guards are followed to where they are written](#reviewbehaviour003) `review.behaviour.003` | confirmed | up to date | 34 | passed |
+| [Guards are followed to where they are written](#reviewbehaviour003) `review.behaviour.003` | confirmed | up to date | 39 | passed |
 | [The declared rules that change](#reviewbehaviour004) `review.behaviour.004` | confirmed | up to date | 3 | passed |
 | [What the agent just changed](#reviewbehaviour005) `review.behaviour.005` | confirmed | up to date | 2 | passed |
 | [The change request says it](#reviewbehaviour006) `review.behaviour.006` | confirmed | up to date | 3 | passed |
@@ -24,11 +24,12 @@ Module `review` · capability `cap.review.behaviour` · status draft
 | [The statuses a route answers](#reviewbehaviour012) `review.behaviour.012` | confirmed | up to date | 2 | passed |
 | [The same words for a view](#reviewbehaviour013) `review.behaviour.013` | confirmed | up to date | 2 | played |
 | [What could not be read is said](#reviewbehaviour014) `review.behaviour.014` | confirmed | up to date | 5 | passed |
-| [A guard gone is a question when another reading holds](#reviewbehaviour015) `review.behaviour.015` | confirmed | up to date | 21 | passed |
+| [A guard gone is a question when another reading holds](#reviewbehaviour015) `review.behaviour.015` | confirmed | up to date | 22 | passed |
 | [The routes of a Spring application](#reviewbehaviour016) `review.behaviour.016` | confirmed | up to date | 3 | passed |
 | [The security rules of a Spring application](#reviewbehaviour017) `review.behaviour.017` | confirmed | up to date | 6 | passed |
 | [Spring is read on trial](#reviewbehaviour018) `review.behaviour.018` | confirmed | up to date | 4 | passed |
 | [Nothing changed is said in three words](#reviewbehaviour019) `review.behaviour.019` | confirmed | up to date | 1 | passed |
+| [An alert that is meant](#reviewbehaviour020) `review.behaviour.020` | confirmed | up to date | 7 | played |
 
 ## A change is said in routes and guards
 <a id="reviewbehaviour001"></a>
@@ -37,7 +38,7 @@ Module `review` · capability `cap.review.behaviour` · status draft
 
 When a developer compares two revisions of a repository, the system SHALL list the routes that lost every guard, whose guards changed, that gained a first guard, that are new, that are gone and that answer another path or verb, each with its verb, full path and file, the routes one same change touches told together, without a configuration, a spec or a model.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -52,19 +53,19 @@ Roles: Developer.
 
 <details><summary>Code and tests (13)</summary>
 
-- code [`compare_routes`](../../diloom/behaviour.py#L1268-L1363)
-- code [`routes`](../../diloom/behaviour.py#L1110-L1126)
-- code [`_shown`](../../diloom/behaviour.py#L1211-L1214)
-- code [`grouped`](../../diloom/behaviour.py#L1485-L1496)
-- code [`aligned`](../../diloom/behaviour.py#L1129-L1138)
-- test [`BehaviourDiffTest.test_a_guard_replaced`](../../tests/test_behaviour.py#L115-L123)
-- test [`BehaviourDiffTest.test_opened_closed_added_gone_moved`](../../tests/test_behaviour.py#L125-L138)
-- test [`BehaviourDiffTest.test_lines_change_behaviours_do_not`](../../tests/test_behaviour.py#L140-L148)
-- test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L187-L195)
-- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L778-L785)
-- test [`BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line`](../../tests/test_behaviour.py#L205-L213)
-- test [`BehaviourDiffTest.test_two_services_with_the_same_path`](../../tests/test_behaviour.py#L313-L318)
-- test [`BehaviourOdooTest.test_verbs_that_change`](../../tests/test_behaviour.py#L1021-L1029)
+- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
+- code [`routes`](../../diloom/behaviour.py#L1167-L1183)
+- code [`_shown`](../../diloom/behaviour.py#L1268-L1271)
+- code [`grouped`](../../diloom/behaviour.py#L1545-L1556)
+- code [`aligned`](../../diloom/behaviour.py#L1186-L1195)
+- test [`BehaviourDiffTest.test_a_guard_replaced`](../../tests/test_behaviour.py#L116-L124)
+- test [`BehaviourDiffTest.test_opened_closed_added_gone_moved`](../../tests/test_behaviour.py#L126-L139)
+- test [`BehaviourDiffTest.test_lines_change_behaviours_do_not`](../../tests/test_behaviour.py#L141-L149)
+- test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L188-L196)
+- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L848-L855)
+- test [`BehaviourDiffTest.test_a_guard_renamed_everywhere_is_one_line`](../../tests/test_behaviour.py#L206-L214)
+- test [`BehaviourDiffTest.test_two_services_with_the_same_path`](../../tests/test_behaviour.py#L314-L319)
+- test [`BehaviourOdooTest.test_verbs_that_change`](../../tests/test_behaviour.py#L1091-L1099)
 
 </details>
 
@@ -75,7 +76,7 @@ Roles: Developer.
 
 The system SHALL leave out of the guards what only opens a database session, limits a rate or prepares a request, SHALL say of a new route without guard that none was found, only when other routes of its file show theirs, SHALL ask whether what replaces a known guard is one when it does not know it, SHALL say when no route could be read or when most went at once, and SHALL say that checks written inside handlers are not read.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -99,19 +100,19 @@ Roles: Developer.
 
 <details><summary>Code and tests (13)</summary>
 
-- code [`guards_of`](../../diloom/behaviour.py#L206-L217)
-- code [`wraps_of`](../../diloom/behaviour.py#L220-L229)
-- code [`checks_inside`](../../diloom/behaviour.py#L300-L313)
-- code [`compare_routes`](../../diloom/behaviour.py#L1268-L1363)
-- code [`mostly_gone`](../../diloom/behaviour.py#L1480-L1482)
-- code [`headline`](../../diloom/behaviour.py#L1535-L1545)
-- test [`BehaviourDiffTest.test_a_database_session_replaced`](../../tests/test_behaviour.py#L150-L153)
-- test [`BehaviourDiffTest.test_no_guard_found_is_said_only_beside_guards`](../../tests/test_behaviour.py#L155-L166)
-- test [`BehaviourDiffTest.test_a_guard_replaced_by_something_unknown`](../../tests/test_behaviour.py#L302-L311)
-- test [`BehaviourDiffTest.test_routes_that_cannot_be_read_are_said`](../../tests/test_behaviour.py#L332-L336)
-- test [`BehaviourDiffTest.test_a_server_written_again_elsewhere`](../../tests/test_behaviour.py#L327-L330)
-- test [`BehaviourDjangoTest.test_permissions_added_to_the_defaults`](../../tests/test_behaviour.py#L889-L904)
-- test [`BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project`](../../tests/test_behaviour.py#L918-L925)
+- code [`guards_of`](../../diloom/behaviour.py#L209-L220)
+- code [`wraps_of`](../../diloom/behaviour.py#L223-L232)
+- code [`checks_inside`](../../diloom/behaviour.py#L303-L313)
+- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
+- code [`mostly_gone`](../../diloom/behaviour.py#L1540-L1542)
+- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
+- test [`BehaviourDiffTest.test_a_database_session_replaced`](../../tests/test_behaviour.py#L151-L154)
+- test [`BehaviourDiffTest.test_no_guard_found_is_said_only_beside_guards`](../../tests/test_behaviour.py#L156-L167)
+- test [`BehaviourDiffTest.test_a_guard_replaced_by_something_unknown`](../../tests/test_behaviour.py#L303-L312)
+- test [`BehaviourDiffTest.test_routes_that_cannot_be_read_are_said`](../../tests/test_behaviour.py#L333-L337)
+- test [`BehaviourDiffTest.test_a_server_written_again_elsewhere`](../../tests/test_behaviour.py#L328-L331)
+- test [`BehaviourDjangoTest.test_permissions_added_to_the_defaults`](../../tests/test_behaviour.py#L959-L974)
+- test [`BehaviourDjangoTest.test_rights_moved_to_a_middleware_of_the_project`](../../tests/test_behaviour.py#L988-L995)
 
 </details>
 
@@ -120,9 +121,9 @@ Roles: Developer.
 
 `review.behaviour.003` · confirmed · up to date · readers
 
-The system SHALL read for a FastAPI or Flask route the guards of its parameters, of its decorators, of its class, of its router and of the call that includes the router, an annotated alias imported from another file, by its name or through its module, a list of dependencies kept in a constant, and a guard asked for by another dependency or by the function a dependency returns included, and its path with the prefixes of both; SHALL read the class views of Flask extensions and the rules added by `add_url_rule`, the handlers a Next.js file exports from a call or from elsewhere, and the prefixes and guards of Laravel groups and Django patterns wherever the framework lets them be written, a module of patterns included by name among them; a permission written with a type annotation, or left to the defaults of a settings module of any name, SHALL be read as the same guard, and so SHALL a decorator written on the `dispatch` of a Django view or of its parent. A Laravel resource written in several parts SHALL be compared action by action, a comment SHALL NOT be read as a guard, and a Next.js handler exported from a relative path SHALL be read in the file that path names, and one given by a constant (`export const GET = handler`) in the function of that name.
+The system SHALL read for a FastAPI or Flask route the guards of its parameters, of its decorators, of its class, of its router and of the call that includes the router, an annotated alias imported from another file, by its name or through its module, a list of dependencies kept in a constant, routers included one after the other in a loop over a list written in the file, and a guard asked for by another dependency or by the function a dependency returns included, what Flask runs before every route of a blueprint or of the application, written inside the function that makes the application too, and its path with the prefixes of both; SHALL read the class views of Flask extensions and the rules added by `add_url_rule`, the handlers a Next.js file exports from a call or from elsewhere, and the prefixes and guards of Laravel groups and Django patterns wherever the framework lets them be written, a module of patterns included by name among them; a permission written with a type annotation, or left to the defaults of a settings module of any name, SHALL be read as the same guard, and so SHALL a decorator written on the `dispatch` of a Django view or of its parent. A Laravel resource written in several parts SHALL be compared action by action, a comment SHALL NOT be read as a guard, and a Next.js handler exported from a relative path SHALL be read in the file that path names, one given by a constant (`export const GET = handler`) in the function of that name, and a guard in a function of the same file that the handler calls SHALL be read as its own.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -131,49 +132,56 @@ Roles: Developer.
 - *WHEN* its routes are read
 - *THEN* each has the full path and that guard
 
-<details><summary>Code and tests (41)</summary>
+<details><summary>Code and tests (48)</summary>
 
-- code [`PythonWeb`](../../diloom/behaviour.py#L382-L767)
-- code [`PythonWeb.rules`](../../diloom/behaviour.py#L591-L625)
-- code [`next_routes`](../../diloom/behaviour.py#L1034-L1084)
-- code [`laravel_routes`](../../diloom/behaviour.py#L977-L1018)
-- code [`route_files`](../../diloom/behaviour.py#L904-L925)
-- code [`middleware_groups`](../../diloom/behaviour.py#L928-L942)
-- code [`django_routes`](../../diloom/behaviour.py#L774-L875)
-- test [`BehaviourDiffTest.test_a_guard_on_the_router`](../../tests/test_behaviour.py#L168-L185)
-- test [`BehaviourDiffTest.test_a_guard_behind_a_dependency`](../../tests/test_behaviour.py#L197-L203)
-- test [`BehaviourDiffTest.test_flask_resources`](../../tests/test_behaviour.py#L215-L234)
-- test [`BehaviourDiffTest.test_flask_appbuilder`](../../tests/test_behaviour.py#L285-L300)
-- test [`BehaviourDiffTest.test_a_router_written_other_ways`](../../tests/test_behaviour.py#L320-L325)
-- test [`BehaviourLaravelNextTest.test_next_handlers_made_by_a_call`](../../tests/test_behaviour.py#L1165-L1176)
-- test [`BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api`](../../tests/test_behaviour.py#L1178-L1183)
-- test [`BehaviourLaravelNextTest.test_a_group_written_as_an_array`](../../tests/test_behaviour.py#L1218-L1233)
-- test [`BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb`](../../tests/test_behaviour.py#L927-L940)
-- test [`BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded`](../../tests/test_behaviour.py#L1185-L1198)
-- test [`BehaviourLaravelNextTest.test_the_groups_of_laravel_11`](../../tests/test_behaviour.py#L1200-L1210)
-- test [`BehaviourLaravelNextTest.test_routes_kept_by_a_package`](../../tests/test_behaviour.py#L1212-L1216)
-- test [`BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent`](../../tests/test_behaviour.py#L942-L948)
-- test [`BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin`](../../tests/test_behaviour.py#L906-L916)
-- test [`BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project`](../../tests/test_behaviour.py#L950-L959)
-- test [`BehaviourDiffTest.test_flask_decorators`](../../tests/test_behaviour.py#L338-L344)
-- test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L187-L195)
-- test [`BehaviourDiffTest.test_flask_url_rules`](../../tests/test_behaviour.py#L257-L283)
-- test [`BehaviourUnsureTest.test_a_shared_dependency_is_followed`](../../tests/test_behaviour.py#L447-L452)
-- test [`BehaviourUnsureTest.test_what_flask_asks_for_before_every_route`](../../tests/test_behaviour.py#L460-L466)
-- test [`BehaviourUnsureTest.test_dependencies_of_the_project_own_class`](../../tests/test_behaviour.py#L492-L499)
-- test [`BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group`](../../tests/test_behaviour.py#L1116-L1120)
-- test [`BehaviourDiffTest.test_a_service_is_not_a_guard`](../../tests/test_behaviour.py#L244-L248)
-- test [`BehaviourDjangoTest.test_modules_of_patterns_included_by_name`](../../tests/test_behaviour.py#L787-L797)
-- test [`BehaviourDiffTest.test_an_application_beside_its_requirements`](../../tests/test_behaviour.py#L236-L242)
-- test [`BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults`](../../tests/test_behaviour.py#L842-L851)
-- test [`BehaviourDjangoTest.test_the_permissions_of_the_other_actions`](../../tests/test_behaviour.py#L853-L865)
-- test [`BehaviourUnsureTest.test_a_shared_dependency_named_through_its_module`](../../tests/test_behaviour.py#L454-L458)
-- test [`BehaviourUnsureTest.test_a_comment_is_no_guard`](../../tests/test_behaviour.py#L587-L592)
-- test [`BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class`](../../tests/test_behaviour.py#L802-L808)
-- test [`BehaviourLaravelNextTest.test_a_resource_written_in_several_parts`](../../tests/test_behaviour.py#L1154-L1163)
-- test [`BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside`](../../tests/test_behaviour.py#L1122-L1128)
-- test [`BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant`](../../tests/test_behaviour.py#L517-L528)
-- test [`BehaviourUnsureTest.test_a_next_handler_named_by_a_constant`](../../tests/test_behaviour.py#L543-L555)
+- code [`PythonWeb`](../../diloom/behaviour.py#L390-L797)
+- code [`PythonWeb.rules`](../../diloom/behaviour.py#L621-L655)
+- code [`next_routes`](../../diloom/behaviour.py#L1090-L1141)
+- code [`own_functions`](../../diloom/behaviour.py#L1068-L1075)
+- code [`reached`](../../diloom/behaviour.py#L1078-L1087)
+- code [`laravel_routes`](../../diloom/behaviour.py#L1007-L1049)
+- code [`route_files`](../../diloom/behaviour.py#L934-L955)
+- code [`middleware_groups`](../../diloom/behaviour.py#L958-L972)
+- code [`django_routes`](../../diloom/behaviour.py#L804-L905)
+- test [`BehaviourDiffTest.test_a_guard_on_the_router`](../../tests/test_behaviour.py#L169-L186)
+- test [`BehaviourDiffTest.test_a_guard_behind_a_dependency`](../../tests/test_behaviour.py#L198-L204)
+- test [`BehaviourDiffTest.test_flask_resources`](../../tests/test_behaviour.py#L216-L235)
+- test [`BehaviourDiffTest.test_flask_appbuilder`](../../tests/test_behaviour.py#L286-L301)
+- test [`BehaviourDiffTest.test_a_router_written_other_ways`](../../tests/test_behaviour.py#L321-L326)
+- test [`BehaviourLaravelNextTest.test_next_handlers_made_by_a_call`](../../tests/test_behaviour.py#L1248-L1259)
+- test [`BehaviourLaravelNextTest.test_the_prefix_the_application_gives_its_api`](../../tests/test_behaviour.py#L1261-L1266)
+- test [`BehaviourLaravelNextTest.test_a_group_written_as_an_array`](../../tests/test_behaviour.py#L1301-L1316)
+- test [`BehaviourDjangoTest.test_patterns_of_other_modules_and_a_guard_named_for_a_verb`](../../tests/test_behaviour.py#L997-L1010)
+- test [`BehaviourLaravelNextTest.test_a_guard_given_where_the_file_is_loaded`](../../tests/test_behaviour.py#L1268-L1281)
+- test [`BehaviourLaravelNextTest.test_the_groups_of_laravel_11`](../../tests/test_behaviour.py#L1283-L1293)
+- test [`BehaviourLaravelNextTest.test_routes_kept_by_a_package`](../../tests/test_behaviour.py#L1295-L1299)
+- test [`BehaviourDjangoTest.test_a_dispatch_guarded_by_the_parent`](../../tests/test_behaviour.py#L1012-L1018)
+- test [`BehaviourDjangoTest.test_a_login_moved_from_a_middleware_to_a_mixin`](../../tests/test_behaviour.py#L976-L986)
+- test [`BehaviourDjangoTest.test_a_path_built_by_format_and_a_decorator_of_the_project`](../../tests/test_behaviour.py#L1020-L1029)
+- test [`BehaviourDiffTest.test_flask_decorators`](../../tests/test_behaviour.py#L339-L345)
+- test [`BehaviourDiffTest.test_a_file_moved_and_an_application_mounted`](../../tests/test_behaviour.py#L188-L196)
+- test [`BehaviourDiffTest.test_flask_url_rules`](../../tests/test_behaviour.py#L258-L284)
+- test [`BehaviourUnsureTest.test_a_shared_dependency_is_followed`](../../tests/test_behaviour.py#L448-L453)
+- test [`BehaviourUnsureTest.test_what_flask_asks_for_before_every_route`](../../tests/test_behaviour.py#L461-L467)
+- test [`BehaviourUnsureTest.test_dependencies_of_the_project_own_class`](../../tests/test_behaviour.py#L553-L560)
+- test [`BehaviourLaravelNextTest.test_routes_of_the_router_given_to_a_group`](../../tests/test_behaviour.py#L1199-L1203)
+- test [`BehaviourDiffTest.test_a_service_is_not_a_guard`](../../tests/test_behaviour.py#L245-L249)
+- test [`BehaviourDjangoTest.test_modules_of_patterns_included_by_name`](../../tests/test_behaviour.py#L857-L867)
+- test [`BehaviourDiffTest.test_an_application_beside_its_requirements`](../../tests/test_behaviour.py#L237-L243)
+- test [`BehaviourDjangoTest.test_a_permission_annotated_or_left_to_the_defaults`](../../tests/test_behaviour.py#L912-L921)
+- test [`BehaviourDjangoTest.test_the_permissions_of_the_other_actions`](../../tests/test_behaviour.py#L923-L935)
+- test [`BehaviourUnsureTest.test_a_shared_dependency_named_through_its_module`](../../tests/test_behaviour.py#L455-L459)
+- test [`BehaviourUnsureTest.test_a_comment_is_no_guard`](../../tests/test_behaviour.py#L648-L653)
+- test [`BehaviourDjangoTest.test_a_dispatch_guarded_in_the_class`](../../tests/test_behaviour.py#L872-L878)
+- test [`BehaviourLaravelNextTest.test_a_resource_written_in_several_parts`](../../tests/test_behaviour.py#L1237-L1246)
+- test [`BehaviourLaravelNextTest.test_a_handler_exported_from_the_folder_beside`](../../tests/test_behaviour.py#L1205-L1211)
+- test [`BehaviourUnsureTest.test_a_guard_given_by_a_function_or_a_constant`](../../tests/test_behaviour.py#L578-L589)
+- test [`BehaviourUnsureTest.test_a_next_handler_named_by_a_constant`](../../tests/test_behaviour.py#L604-L616)
+- test [`BehaviourUnsureTest.test_what_flask_asks_for_inside_the_factory`](../../tests/test_behaviour.py#L472-L483)
+- test [`BehaviourUnsureTest.test_what_a_blueprint_asks_for_before_the_whole_application`](../../tests/test_behaviour.py#L485-L495)
+- test [`BehaviourUnsureTest.test_a_next_guard_in_a_function_of_the_same_file`](../../tests/test_behaviour.py#L508-L519)
+- test [`BehaviourUnsureTest.test_routers_included_in_a_loop`](../../tests/test_behaviour.py#L497-L506)
+- test [`BehaviourUnsureTest.test_laravel_routes_in_the_list_of_a_group`](../../tests/test_behaviour.py#L545-L551)
 
 </details>
 
@@ -184,7 +192,7 @@ Roles: Developer.
 
 The system SHALL list the rules declared by the framework that a change adds, drops or rewords: validation rules and schedules in Laravel, constraints in Django, access rights, constraints and schedules in Odoo.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -194,12 +202,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`rules`](../../diloom/behaviour.py#L1154-L1204)
-- code [`rule_text`](../../diloom/behaviour.py#L1145-L1151)
-- code [`compare_rules`](../../diloom/behaviour.py#L1366-L1403)
-- test [`BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications`](../../tests/test_behaviour.py#L1102-L1114)
-- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L778-L785)
-- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L970-L983)
+- code [`rules`](../../diloom/behaviour.py#L1211-L1261)
+- code [`rule_text`](../../diloom/behaviour.py#L1202-L1208)
+- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
+- test [`BehaviourLaravelNextTest.test_a_validation_loosened_and_two_applications`](../../tests/test_behaviour.py#L1185-L1197)
+- test [`BehaviourDjangoTest.test_a_django_view_opened_and_a_rule_dropped`](../../tests/test_behaviour.py#L848-L855)
+- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1040-L1053)
 
 </details>
 
@@ -210,7 +218,7 @@ Roles: Developer.
 
 When no revision is given, the system SHALL compare the working copy, new files included, with the point where the branch left the default branch, and SHALL change nothing in the repository nor run any of its code.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -221,12 +229,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`compare`](../../diloom/behaviour.py#L1417-L1462)
-- code [`default_base`](../../diloom/behaviour.py#L140-L149)
-- code [`copy_tree`](../../diloom/behaviour.py#L122-L137)
-- code [`write_tree`](../../diloom/behaviour.py#L107-L119)
-- test [`BehaviourDiffTest.test_before_a_commit`](../../tests/test_behaviour.py#L346-L357)
-- test [`BehaviourDiffTest.test_what_cannot_be_compared_is_said`](../../tests/test_behaviour.py#L425-L432)
+- code [`compare`](../../diloom/behaviour.py#L1475-L1522)
+- code [`default_base`](../../diloom/behaviour.py#L143-L152)
+- code [`copy_tree`](../../diloom/behaviour.py#L125-L140)
+- code [`write_tree`](../../diloom/behaviour.py#L110-L122)
+- test [`BehaviourDiffTest.test_before_a_commit`](../../tests/test_behaviour.py#L347-L358)
+- test [`BehaviourDiffTest.test_what_cannot_be_compared_is_said`](../../tests/test_behaviour.py#L426-L433)
 
 </details>
 
@@ -237,7 +245,7 @@ Roles: Developer.
 
 The system SHALL write the comparison as Markdown for a change request, text from the code never interpreted as markup, SHALL write JSON for a script, and SHALL fail only when asked to and a route lost its guards.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -248,12 +256,12 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`markdown`](../../diloom/behaviour.py#L1707-L1740)
-- code [`code`](../../diloom/behaviour.py#L1683-L1688)
-- code [`main`](../../diloom/behaviour.py#L1790-L1857)
-- test [`BehaviourDiffTest.test_a_check_that_fails`](../../tests/test_behaviour.py#L359-L365)
-- test [`BehaviourDiffTest.test_text_of_the_code_is_never_markup`](../../tests/test_behaviour.py#L419-L423)
-- test [`BehaviourDiffTest.test_the_comment_on_the_change_request`](../../tests/test_behaviour.py#L403-L417)
+- code [`markdown`](../../diloom/behaviour.py#L1803-L1837)
+- code [`code`](../../diloom/behaviour.py#L1779-L1784)
+- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- test [`BehaviourDiffTest.test_a_check_that_fails`](../../tests/test_behaviour.py#L360-L366)
+- test [`BehaviourDiffTest.test_text_of_the_code_is_never_markup`](../../tests/test_behaviour.py#L420-L424)
+- test [`BehaviourDiffTest.test_the_comment_on_the_change_request`](../../tests/test_behaviour.py#L404-L418)
 
 </details>
 
@@ -264,7 +272,7 @@ Roles: Developer.
 
 The system SHALL compare each release tag with the one before, one per minor version when they are many, and SHALL write one HTML page that loads nothing from elsewhere: the routes served at each release, what they newly serve or no longer serve, the guards and the declared rules that changed. It SHALL leave out, and name, the first and last releases whose routes cannot be read.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -293,7 +301,7 @@ Roles: Developer.
 
 The system SHALL read an Odoo route as the addons that extend its controller serve it, every addon of the repository taken as installed: what an extension does not state is kept, the extension that lets anybody in counts and is the file shown, and a route written outside the repository is named by its handler when an extension opens it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -306,9 +314,9 @@ Roles: Developer.
 
 - code [`routes`](../../diloom/behaviour_odoo.py#L139-L184)
 - code [`controllers`](../../diloom/behaviour_odoo.py#L94-L126)
-- test [`BehaviourOdooTest.test_a_route_opened_by_an_extension`](../../tests/test_behaviour.py#L985-L999)
-- test [`BehaviourOdooTest.test_an_extension_that_repeats_the_path`](../../tests/test_behaviour.py#L1001-L1011)
-- test [`BehaviourOdooTest.test_a_route_of_odoo_itself_opened`](../../tests/test_behaviour.py#L1013-L1019)
+- test [`BehaviourOdooTest.test_a_route_opened_by_an_extension`](../../tests/test_behaviour.py#L1055-L1069)
+- test [`BehaviourOdooTest.test_an_extension_that_repeats_the_path`](../../tests/test_behaviour.py#L1071-L1081)
+- test [`BehaviourOdooTest.test_a_route_of_odoo_itself_opened`](../../tests/test_behaviour.py#L1083-L1089)
 
 </details>
 
@@ -319,7 +327,7 @@ Roles: Developer.
 
 The system SHALL tell apart, before the other rules, the Odoo access rights a change gives to everyone, employees, portal users or visitors who had none, the operations a group gains and the record rules that no longer limit a group, compared over all the addons; it SHALL leave out the models the change creates and SHALL show a condition replaced by another without saying it is wider.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -336,11 +344,11 @@ Roles: Developer.
 
 - code [`widened`](../../diloom/behaviour_odoo.py#L257-L305)
 - code [`rights`](../../diloom/behaviour_odoo.py#L201-L225)
-- code [`compare_rules`](../../diloom/behaviour.py#L1366-L1403)
-- code [`odoo_access`](../../diloom/behaviour.py#L1406-L1414)
-- test [`BehaviourOdooTest.test_more_people_let_in`](../../tests/test_behaviour.py#L1043-L1057)
-- test [`BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider`](../../tests/test_behaviour.py#L1059-L1071)
-- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L970-L983)
+- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
+- code [`odoo_access`](../../diloom/behaviour.py#L1464-L1472)
+- test [`BehaviourOdooTest.test_more_people_let_in`](../../tests/test_behaviour.py#L1113-L1127)
+- test [`BehaviourOdooTest.test_a_condition_replaced_is_not_said_wider`](../../tests/test_behaviour.py#L1142-L1154)
+- test [`BehaviourOdooTest.test_odoo_rights_and_controllers`](../../tests/test_behaviour.py#L1040-L1053)
 
 </details>
 
@@ -351,7 +359,7 @@ Roles: Developer.
 
 When a change renames an Odoo model, the system SHALL say it in one line, SHALL leave out the rules that say the same thing under the new name, and SHALL still list the rules that changed otherwise.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -363,8 +371,8 @@ Roles: Developer.
 
 - code [`renames`](../../diloom/behaviour_odoo.py#L308-L321)
 - code [`rename`](../../diloom/behaviour_odoo.py#L324-L325)
-- code [`compare_rules`](../../diloom/behaviour.py#L1366-L1403)
-- test [`BehaviourOdooTest.test_a_model_renamed`](../../tests/test_behaviour.py#L1073-L1085)
+- code [`compare_rules`](../../diloom/behaviour.py#L1424-L1461)
+- test [`BehaviourOdooTest.test_a_model_renamed`](../../tests/test_behaviour.py#L1156-L1168)
 
 </details>
 
@@ -375,7 +383,7 @@ Roles: Developer.
 
 The system SHALL list, for the routes of a FastAPI application that declare a response model, the fields that go, change type, may now be null or are added, each once with the routes that answer it, through lists, generic models, parent classes and imports; a model renamed or moved with the same fields SHALL change nothing.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -390,9 +398,9 @@ Roles: Developer.
 - code [`Answers.members`](../../diloom/behaviour_answers.py#L145-L181)
 - code [`compare`](../../diloom/behaviour_answers.py#L425-L444)
 - code [`together`](../../diloom/behaviour_answers.py#L406-L422)
-- test [`BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered`](../../tests/test_behaviour.py#L711-L722)
-- test [`BehaviourAnswersTest.test_models_written_another_way`](../../tests/test_behaviour.py#L724-L734)
-- test [`BehaviourAnswersTest.test_many_fields_are_one_line`](../../tests/test_behaviour.py#L755-L763)
+- test [`BehaviourAnswersTest.test_a_field_gone_wherever_the_model_is_answered`](../../tests/test_behaviour.py#L781-L792)
+- test [`BehaviourAnswersTest.test_models_written_another_way`](../../tests/test_behaviour.py#L794-L804)
+- test [`BehaviourAnswersTest.test_many_fields_are_one_line`](../../tests/test_behaviour.py#L825-L833)
 
 </details>
 
@@ -403,7 +411,7 @@ Roles: Developer.
 
 The system SHALL say when the status of a success of a FastAPI route changes and which errors its handler, or a function it calls directly, newly writes; it SHALL say that an error went only when all the calls of the handler can be followed as before, and SHALL say nothing of the fields of a response that declares none.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -417,8 +425,8 @@ Roles: Developer.
 - code [`Answers.of`](../../diloom/behaviour_answers.py#L270-L288)
 - code [`Answers.errors`](../../diloom/behaviour_answers.py#L330-L344)
 - code [`differences`](../../diloom/behaviour_answers.py#L351-L364)
-- test [`BehaviourAnswersTest.test_statuses`](../../tests/test_behaviour.py#L736-L744)
-- test [`BehaviourAnswersTest.test_what_is_not_declared_is_not_said`](../../tests/test_behaviour.py#L746-L753)
+- test [`BehaviourAnswersTest.test_statuses`](../../tests/test_behaviour.py#L806-L814)
+- test [`BehaviourAnswersTest.test_what_is_not_declared_is_not_said`](../../tests/test_behaviour.py#L816-L823)
 
 </details>
 
@@ -442,10 +450,10 @@ Roles: Developer.
 
 <details><summary>Code and tests (4)</summary>
 
-- code [`sections`](../../diloom/behaviour.py#L1746-L1787)
-- code [`main`](../../diloom/behaviour.py#L1790-L1857)
-- test [`BehaviourDiffTest.test_the_same_words_for_a_view`](../../tests/test_behaviour.py#L377-L392)
-- test [`BehaviourDiffTest.test_routes_grouped_for_a_view`](../../tests/test_behaviour.py#L394-L401)
+- code [`sections`](../../diloom/behaviour.py#L1843-L1894)
+- code [`main`](../../diloom/behaviour.py#L1918-L1997)
+- test [`BehaviourDiffTest.test_the_same_words_for_a_view`](../../tests/test_behaviour.py#L378-L393)
+- test [`BehaviourDiffTest.test_routes_grouped_for_a_view`](../../tests/test_behaviour.py#L395-L402)
 
 </details>
 
@@ -456,7 +464,7 @@ Roles: Developer.
 
 When files of a project declare routes the system cannot read (Django patterns nothing it reads includes, a list of patterns made by code, a FastAPI or Flask router filled by a function of the project, a Laravel file of routes that gives none), tests left out, the system SHALL say in the headline how many and name the first three, and give them all in the JSON (`unread`), so that its silence on their routes does not pass for an answer; it SHALL NOT show the warnings Python raises on the code it reads. When a file is missing from a partial clone, it SHALL stop and name it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -467,17 +475,17 @@ Roles: Developer.
 
 <details><summary>Code and tests (11)</summary>
 
-- code [`headline`](../../diloom/behaviour.py#L1535-L1545)
-- code [`routes`](../../diloom/behaviour.py#L1110-L1126)
-- code [`files_at`](../../diloom/behaviour.py#L90-L104)
-- code [`_Code.unreached`](../../diloom/django_profile.py#L617-L627)
-- code [`PythonWeb.declares`](../../diloom/behaviour.py#L580-L589)
-- code [`laravel_routes`](../../diloom/behaviour.py#L977-L1018)
-- test [`BehaviourDjangoTest.test_patterns_nothing_includes`](../../tests/test_behaviour.py#L867-L874)
-- test [`BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown`](../../tests/test_behaviour.py#L881-L887)
-- test [`BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone`](../../tests/test_behaviour.py#L647-L652)
-- test [`BehaviourDjangoTest.test_patterns_made_by_a_function`](../../tests/test_behaviour.py#L876-L879)
-- test [`BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project`](../../tests/test_behaviour.py#L250-L255)
+- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
+- code [`routes`](../../diloom/behaviour.py#L1167-L1183)
+- code [`files_at`](../../diloom/behaviour.py#L93-L107)
+- code [`_Code.unreached`](../../diloom/django_profile.py#L618-L628)
+- code [`PythonWeb.declares`](../../diloom/behaviour.py#L610-L619)
+- code [`laravel_routes`](../../diloom/behaviour.py#L1007-L1049)
+- test [`BehaviourDjangoTest.test_patterns_nothing_includes`](../../tests/test_behaviour.py#L937-L944)
+- test [`BehaviourDjangoTest.test_the_warnings_of_the_code_read_are_not_shown`](../../tests/test_behaviour.py#L951-L957)
+- test [`BehaviourPartialCloneTest.test_a_file_missing_from_a_partial_clone`](../../tests/test_behaviour.py#L717-L722)
+- test [`BehaviourDjangoTest.test_patterns_made_by_a_function`](../../tests/test_behaviour.py#L946-L949)
+- test [`BehaviourDiffTest.test_routes_registered_by_a_function_of_the_project`](../../tests/test_behaviour.py#L251-L256)
 
 </details>
 
@@ -486,9 +494,9 @@ Roles: Developer.
 
 `review.behaviour.015` · confirmed · up to date · diff
 
-When a route shows no guard any more, the system SHALL say that it lost every guard only when nothing suggests another reading; otherwise it SHALL list it apart, to check, with the reason: a dependency it cannot follow, a check in the code of the handler or in a function of the project the handler calls, a guard that did not say who may call (a trap for robots, an address to confirm, a table that must exist), a Next.js handler that now calls another function, a Laravel route moved to another file, a guard that came with the whole file of routes, a route one calls before signing in, a route that now only refuses or sends elsewhere (by itself, by a function of the project, by a Django redirect view or by its Laravel controller), a Laravel controller that checks who calls or asks for a guard in its constructor, a view that only hands its request to something diloom cannot follow, another function that answers at the address while the guarded one is still guarded at another, a permission of the project that only looked at an object where there is none, or the same guard gone from five routes of an application or more. Such a route SHALL NOT fail the check asked to fail on opened routes.
+When a route shows no guard any more, the system SHALL say that it lost every guard only when nothing suggests another reading; otherwise it SHALL list it apart, to check, with the reason: a dependency it cannot follow, a check in the code of the handler or in a function of the project the handler calls, a guard that did not say who may call (a trap for robots, an address to confirm, a table that must exist), a Next.js handler that now calls another function, a Laravel route moved to another file, a guard that came with the whole file of routes, a route one calls before signing in (not a webhook, which a machine calls), a route that now only refuses or sends elsewhere (by itself, by a function of the project, by a Django redirect view or by its Laravel controller), a Laravel controller that checks who calls or asks for a guard in its constructor, a view that only hands its request to something diloom cannot follow, another function that answers at the address while the guarded one is still guarded at another, a permission of the project that only looked at an object where there is none, or the same guard gone from five routes of an application or more. Such a route SHALL NOT fail the check asked to fail on opened routes.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -497,37 +505,38 @@ Roles: Developer.
 - *WHEN* a commit removes the decorator and the view checks the permission itself
 - *THEN* the route is listed under what to check, with "its own code checks", and not among the routes that lost every guard
 
-<details><summary>Code and tests (29)</summary>
+<details><summary>Code and tests (30)</summary>
 
-- code [`why_unsure`](../../diloom/behaviour.py#L1228-L1265)
-- code [`compare_routes`](../../diloom/behaviour.py#L1268-L1363)
-- code [`hands_over`](../../diloom/behaviour.py#L370-L379)
-- code [`refuses`](../../diloom/behaviour.py#L360-L367)
-- code [`turns_away`](../../diloom/behaviour.py#L316-L341)
-- code [`passes_on`](../../diloom/behaviour.py#L344-L352)
-- code [`laravel_actions`](../../diloom/behaviour.py#L945-L974)
-- code [`PythonWeb.unread`](../../diloom/behaviour.py#L437-L449)
-- test [`BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed`](../../tests/test_behaviour.py#L507-L509)
-- test [`BehaviourUnsureTest.test_a_next_function_named_after_who_calls`](../../tests/test_behaviour.py#L468-L473)
-- test [`BehaviourUnsureTest.test_a_next_handler_that_calls_something_new`](../../tests/test_behaviour.py#L475-L482)
-- test [`BehaviourUnsureTest.test_a_laravel_route_moved_to_another_file`](../../tests/test_behaviour.py#L484-L490)
-- test [`BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over`](../../tests/test_behaviour.py#L511-L515)
-- test [`BehaviourUnsureTest.test_a_guard_called_by_hand`](../../tests/test_behaviour.py#L594-L596)
-- test [`BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls`](../../tests/test_behaviour.py#L598-L602)
-- test [`BehaviourUnsureTest.test_a_route_one_calls_before_signing_in`](../../tests/test_behaviour.py#L604-L609)
-- test [`BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes`](../../tests/test_behaviour.py#L611-L623)
-- test [`BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently`](../../tests/test_behaviour.py#L625-L632)
-- test [`BehaviourUnsureTest.test_a_next_route_made_by_the_project`](../../tests/test_behaviour.py#L501-L505)
-- test [`BehaviourUnsureTest.test_a_handler_that_authenticates_itself`](../../tests/test_behaviour.py#L567-L569)
-- test [`BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere`](../../tests/test_behaviour.py#L571-L578)
-- test [`BehaviourUnsureTest.test_a_next_route_that_is_gone`](../../tests/test_behaviour.py#L580-L585)
-- test [`BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object`](../../tests/test_behaviour.py#L810-L817)
-- test [`BehaviourDjangoTest.test_another_view_at_the_same_address`](../../tests/test_behaviour.py#L833-L840)
-- test [`BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in`](../../tests/test_behaviour.py#L530-L534)
-- test [`BehaviourUnsureTest.test_a_route_that_says_it_is_gone`](../../tests/test_behaviour.py#L536-L541)
-- test [`BehaviourUnsureTest.test_a_next_route_that_only_redirects`](../../tests/test_behaviour.py#L557-L565)
-- test [`BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over`](../../tests/test_behaviour.py#L819-L831)
-- test [`BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing`](../../tests/test_behaviour.py#L1130-L1145)
+- code [`why_unsure`](../../diloom/behaviour.py#L1286-L1323)
+- code [`compare_routes`](../../diloom/behaviour.py#L1326-L1421)
+- code [`hands_over`](../../diloom/behaviour.py#L378-L387)
+- code [`refuses`](../../diloom/behaviour.py#L368-L375)
+- code [`turns_away`](../../diloom/behaviour.py#L324-L349)
+- code [`passes_on`](../../diloom/behaviour.py#L352-L360)
+- code [`laravel_actions`](../../diloom/behaviour.py#L975-L1004)
+- code [`PythonWeb.unread`](../../diloom/behaviour.py#L448-L460)
+- test [`BehaviourUnsureTest.test_a_dependency_that_cannot_be_followed`](../../tests/test_behaviour.py#L568-L570)
+- test [`BehaviourUnsureTest.test_a_next_function_named_after_who_calls`](../../tests/test_behaviour.py#L521-L526)
+- test [`BehaviourUnsureTest.test_a_next_handler_that_calls_something_new`](../../tests/test_behaviour.py#L528-L535)
+- test [`BehaviourUnsureTest.test_a_laravel_route_moved_to_another_file`](../../tests/test_behaviour.py#L537-L543)
+- test [`BehaviourUnsureTest.test_a_handler_that_checks_or_hands_over`](../../tests/test_behaviour.py#L572-L576)
+- test [`BehaviourUnsureTest.test_a_guard_called_by_hand`](../../tests/test_behaviour.py#L655-L657)
+- test [`BehaviourUnsureTest.test_a_guard_that_does_not_say_who_calls`](../../tests/test_behaviour.py#L659-L663)
+- test [`BehaviourUnsureTest.test_a_route_one_calls_before_signing_in`](../../tests/test_behaviour.py#L665-L670)
+- test [`BehaviourUnsureTest.test_a_webhook_that_checks_nothing_any_more`](../../tests/test_behaviour.py#L672-L679)
+- test [`BehaviourUnsureTest.test_the_same_guard_gone_from_many_routes`](../../tests/test_behaviour.py#L681-L693)
+- test [`BehaviourUnsureTest.test_one_guard_shared_by_routes_guarded_differently`](../../tests/test_behaviour.py#L695-L702)
+- test [`BehaviourUnsureTest.test_a_next_route_made_by_the_project`](../../tests/test_behaviour.py#L562-L566)
+- test [`BehaviourUnsureTest.test_a_handler_that_authenticates_itself`](../../tests/test_behaviour.py#L628-L630)
+- test [`BehaviourUnsureTest.test_a_route_that_only_sends_elsewhere`](../../tests/test_behaviour.py#L632-L639)
+- test [`BehaviourUnsureTest.test_a_next_route_that_is_gone`](../../tests/test_behaviour.py#L641-L646)
+- test [`BehaviourDjangoTest.test_a_permission_that_only_looks_at_the_object`](../../tests/test_behaviour.py#L880-L887)
+- test [`BehaviourDjangoTest.test_another_view_at_the_same_address`](../../tests/test_behaviour.py#L903-L910)
+- test [`BehaviourUnsureTest.test_a_handler_that_asks_to_sign_in`](../../tests/test_behaviour.py#L591-L595)
+- test [`BehaviourUnsureTest.test_a_route_that_says_it_is_gone`](../../tests/test_behaviour.py#L597-L602)
+- test [`BehaviourUnsureTest.test_a_next_route_that_only_redirects`](../../tests/test_behaviour.py#L618-L626)
+- test [`BehaviourDjangoTest.test_a_view_that_redirects_or_hands_over`](../../tests/test_behaviour.py#L889-L901)
+- test [`BehaviourLaravelNextTest.test_what_the_controller_does_when_the_route_asks_nothing`](../../tests/test_behaviour.py#L1213-L1228)
 
 </details>
 
@@ -538,7 +547,7 @@ Roles: Developer.
 
 In an application whose Maven or Gradle build speaks of Spring, the system SHALL read the routes of the controllers written in Java, the path of the class before that of the method, constants, several paths and several verbs followed, a mapping written on an interface or a parent class of the repository included, clients of other services left out; and as their guards the annotations that ask for a right, on the method before those of its class, a project's own annotation that carries one included. The names of these annotations SHALL be data, in `packs/spring.routes.yml`. Routes made by code (`RouterFunction`) SHALL be said not to be read.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -553,7 +562,7 @@ Roles: Developer.
 - code [`Spring.strings`](../../diloom/behaviour_spring.py#L138-L162)
 - code [`routes`](../../diloom/behaviour_spring.py#L469-L475)
 - code [`detect`](../../diloom/behaviour_spring.py#L30-L37)
-- code [`spring_routes`](../../diloom/behaviour.py#L1092-L1097)
+- code [`spring_routes`](../../diloom/behaviour.py#L1149-L1154)
 - test [`SpringTest.test_paths_and_verbs`](../../tests/test_behaviour_spring.py#L53-L56)
 - test [`SpringTest.test_annotations`](../../tests/test_behaviour_spring.py#L58-L76)
 - test [`SpringTest.test_written_on_an_interface_or_a_parent`](../../tests/test_behaviour_spring.py#L78-L85)
@@ -567,7 +576,7 @@ Roles: Developer.
 
 The system SHALL give a Spring route the rule of the `SecurityFilterChain` that answers for it: the first whose verb and paths take it, in the chains of its module or, when it has none, of the modules it uses, the scope and the order of each chain respected. A rule written under a condition, or for paths it cannot work out, SHALL be taken neither for a guard nor for an opening; nor SHALL rules given to a function the repository does not hold, named as not read. Filters and interceptors of the project SHALL not be read as guards; an interceptor whose name speaks of who calls, or a filter of Sa-Token that checks, SHALL be kept as what stands before the routes its paths take, paths it cannot work out taken for all.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -599,7 +608,7 @@ Roles: Developer.
 
 Until enough real changes have been judged, the system SHALL list a Spring route that shows no guard any more under what to check, never among the routes that lost every guard; one whose address is in an interface the repository does not hold SHALL be compared under the name of that interface and method, while the methods of a parent class it does not hold SHALL not be taken for routes. The question SHALL name the interceptor that still stands before the route, or the manager of the project that decided who could call it. Without the parser of Java, it SHALL name the files whose routes it did not read and give the command that downloads it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -610,8 +619,8 @@ Roles: Developer.
 
 <details><summary>Code and tests (6)</summary>
 
-- code [`why_unsure`](../../diloom/behaviour.py#L1228-L1265)
-- code [`headline`](../../diloom/behaviour.py#L1535-L1545)
+- code [`why_unsure`](../../diloom/behaviour.py#L1286-L1323)
+- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
 - test [`SpringDiffTest.test_a_guard_gone_is_to_check`](../../tests/test_behaviour_spring.py#L174-L185)
 - test [`SpringDiffTest.test_an_interface_made_by_a_tool`](../../tests/test_behaviour_spring.py#L200-L209)
 - test [`SpringDiffTest.test_without_the_parser`](../../tests/test_behaviour_spring.py#L211-L216)
@@ -626,7 +635,7 @@ Roles: Developer.
 
 When no file differs from the version compared with, the system SHALL say only that nothing has changed yet, and nothing of what it could not read.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -637,13 +646,58 @@ Roles: Developer.
 
 <details><summary>Code and tests (2)</summary>
 
-- code [`headline`](../../diloom/behaviour.py#L1535-L1545)
-- test [`NothingChanged.test_nothing_else_is_said`](../../tests/test_behaviour.py#L637-L642)
+- code [`headline`](../../diloom/behaviour.py#L1595-L1605)
+- test [`NothingChanged.test_nothing_else_is_said`](../../tests/test_behaviour.py#L707-L712)
+
+</details>
+
+## An alert that is meant
+<a id="reviewbehaviour020"></a>
+
+`review.behaviour.020` · confirmed · up to date · diff
+
+When a person accepts an alert of the working copy (a route that lost every guard, one to check, one guarded differently, an access right widened) and says why, the system SHALL keep it in `.diloom-accepted.yml` with the reason, their name and the date; from then on it SHALL list that alert apart, with its reason, and count it no more, in the terminal, the JSON, the change request and the check that fails on opened routes. An entry SHALL hold for that route and that change of guards only, until it is withdrawn. A file that cannot be read, that gives no reason or that is a link SHALL stop the comparison.
+
+Proof: played in a journey on the current code.
+
+Journeys: See what my change does before I commit it.
+
+Roles: Developer.
+
+**Scenario — A route opened on purpose**
+- *GIVEN* a route that lost its guard, accepted as a public page
+- *WHEN* the change is compared in the pipeline, asked to fail on opened routes
+- *THEN* the check passes and the route is listed as accepted, with the reason and who gave it
+
+**Scenario — Another guard goes**
+- *GIVEN* a route accepted when its guard was replaced by another
+- *WHEN* that other guard goes too
+- *THEN* the route is an alert again
+
+<details><summary>Code and tests (17)</summary>
+
+- code [`apply`](../../diloom/accepted.py#L104-L115)
+- code [`accept`](../../diloom/accepted.py#L147-L160)
+- code [`withdraw`](../../diloom/accepted.py#L163-L172)
+- code [`parse`](../../diloom/accepted.py#L53-L70)
+- code [`path_of`](../../diloom/accepted.py#L73-L78)
+- code [`accepted_at`](../../diloom/behaviour.py#L1897-L1904)
+- code [`answer`](../../diloom/behaviour.py#L1907-L1915)
+- code [`_accepted_text`](../../diloom/behaviour.py#L1723-L1731)
+- code [`_accepted_markdown`](../../diloom/behaviour.py#L1734-L1742)
+- code [`sections`](../../diloom/behaviour.py#L1843-L1894)
+- test [`AcceptedTest.test_a_route_opened_on_purpose`](../../tests/test_accepted.py#L29-L48)
+- test [`AcceptedTest.test_another_change_is_an_alert_again`](../../tests/test_accepted.py#L50-L56)
+- test [`AcceptedTest.test_what_is_refused`](../../tests/test_accepted.py#L58-L66)
+- test [`AcceptedTest.test_a_file_written_by_hand`](../../tests/test_accepted.py#L68-L77)
+- test [`AcceptedTest.test_a_file_that_leads_out_of_the_repository`](../../tests/test_accepted.py#L79-L85)
+- test [`AcceptedTest.test_a_reason_is_text_in_the_change_request`](../../tests/test_accepted.py#L87-L90)
+- test [`BehaviourOdooTest.test_a_right_widened_on_purpose`](../../tests/test_behaviour.py#L1129-L1140)
 
 </details>
 
 
 ---
 
-<!-- sources: cap.review.behaviour, review.behaviour.001, review.behaviour.002, review.behaviour.003, review.behaviour.004, review.behaviour.005, review.behaviour.006, review.behaviour.007, review.behaviour.008, review.behaviour.009, review.behaviour.010, review.behaviour.011, review.behaviour.012, review.behaviour.013, review.behaviour.014, review.behaviour.015, review.behaviour.016, review.behaviour.017, review.behaviour.018, review.behaviour.019 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+<!-- sources: cap.review.behaviour, review.behaviour.001, review.behaviour.002, review.behaviour.003, review.behaviour.004, review.behaviour.005, review.behaviour.006, review.behaviour.007, review.behaviour.008, review.behaviour.009, review.behaviour.010, review.behaviour.011, review.behaviour.012, review.behaviour.013, review.behaviour.014, review.behaviour.015, review.behaviour.016, review.behaviour.017, review.behaviour.018, review.behaviour.019, review.behaviour.020 -->
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

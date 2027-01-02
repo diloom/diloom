@@ -23,7 +23,7 @@ Module `connectors` · capability `cap.connectors.setup` · status draft
 
 When a developer checks a project, the system SHALL check, without changing anything, the version of Python and the packages diloom reads with, the openspec/ folder and its config.yaml, the packages the profile needs, the skills installed for the coding assistants, the MCP server declared for an agent, the model diloom would call and the graph built in memory, and SHALL say for each one ok, info, warn or fail, in text or in JSON.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -51,7 +51,7 @@ Roles: Developer.
 
 The system SHALL give, for each check that is not ok, the command or the change that fixes it, SHALL NOT check the skills and the graph of a project without an openspec/ folder, and SHALL exit with 1 when one check fails.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -79,7 +79,7 @@ Roles: Developer.
 
 The system SHALL warn when the skills installed for an assistant are not those this version of diloom writes, or are not linked where that assistant reads them, and SHALL say to run diloom update.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -103,7 +103,7 @@ Roles: Developer.
 
 The system SHALL find a declaration starting diloom mcp in the .mcp.json of the project, in the settings of Claude Code for the user or the project, or in the settings of Codex, and SHALL otherwise give the command that declares it, as information.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -128,7 +128,7 @@ Roles: Developer.
 
 When the graph builds without error, the system SHALL check the proofs it records and SHALL warn, naming the first requirements or journeys concerned, of the proofs gone stale because their code or wording changed, of the requirements whose tests failed on the current code and of the journeys played on other code, saying to run the tests again and stamp them or to play the journeys again; it SHALL say ok with the requirements proved by a run on the current code and the journeys played on it, and give as information how to record a first test run when none was recorded. A proof to run again fails nothing.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -154,4 +154,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.connectors.setup, connectors.setup.001, connectors.setup.002, connectors.setup.003, connectors.setup.004, connectors.setup.005 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._

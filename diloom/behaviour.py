@@ -3,6 +3,7 @@
 
     diloom diff [BASE[..HEAD]] [--repo CODE] [--markdown | --json] [--output FILE]
                 [--comment] [--fail-on-opened]
+    diloom diff --accept ROUTE --reason WHY     this alert is meant (--withdraw: it is not, after all)
 
 Without a revision, the working copy (new files included) is compared with the
 point where the branch left the default branch: what the agent just changed.
@@ -21,6 +22,7 @@ read: a guard changed is a question for the reviewer, never a verdict.
 import argparse
 import ast
 import collections
+import gc
 import json
 import os
 import re
@@ -31,13 +33,14 @@ import tempfile
 import warnings
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accepted  # noqa: E402
 import behaviour_spring  # noqa: E402
 import languages  # noqa: E402
 import spec_lib as sl  # noqa: E402
 
 MARKER = '<!-- diloom-diff -->'
 HOME = 'https://pypi.org/project/diloom/'
-READ = ('.py', '.php', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.xml', '.csv')
+READ = ('.py', '.php', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.mts', '.cts', '.xml', '.csv')
 MANIFESTS = ('pyproject.toml', 'requirements.txt', 'requirements.in', 'setup.cfg', 'Pipfile', 'composer.json',
              'package.json')
 SKIP = {'node_modules', '.venv', 'venv', 'vendor', 'dist', '.git', '__pycache__', 'site-packages', '.next',
@@ -305,12 +308,17 @@ def checks_inside(func):
         name = n.attr if isinstance(n, ast.Attribute) else n.id if isinstance(n, ast.Name) else ''
         if name and INSIDE_RE.search(name):
             return True
-        if isinstance(n, ast.If) and any(                   # if ...: return redirect("/login")
-                isinstance(c, ast.Call) and re.search(r'(?i)redirect', _dotted(c.func)) and any(
-                    re.search(r'(?i)(?:^|\W|_)(?:log|sign)[-_]?in\b', _constant(x) or '') for x in ast.walk(c))
-                for s in n.body for c in ast.walk(s)):
+        if asks_to_sign_in(n):
             return True
     return False
+
+
+def asks_to_sign_in(node):
+    """`if ...: return redirect("/login")`"""
+    return isinstance(node, ast.If) and any(
+        isinstance(c, ast.Call) and re.search(r'(?i)redirect', _dotted(c.func)) and any(
+            re.search(r'(?i)(?:^|\W|_)(?:log|sign)[-_]?in\b', _constant(x) or '') for x in ast.walk(c))
+        for s in node.body for c in ast.walk(s))
 
 
 def turns_away(func, find=None):
@@ -421,10 +429,7 @@ class PythonWeb:
                     for t in n.targets if isinstance(n, ast.Assign) else [n.target]:
                         if isinstance(t, ast.Name):
                             self.router(rel, t.id, n.value)
-        for rel, tree in self.trees.items():
-            for n in tree.body:
-                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    self.before(rel, n)
+        hooks = []
         for rel, tree in self.trees.items():
             for n in ast.walk(tree):
                 if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.args \
@@ -433,6 +438,12 @@ class PythonWeb:
                 elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'include_router' \
                         and len(n.args) > 1:         # the project's own include_router(app, router, ...)
                     self.include(rel, n, n.args[0], n.args[1:])
+                elif isinstance(n, ast.For):
+                    self.include_each(rel, tree, n)
+                elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.decorator_list:
+                    hooks.append((rel, n))           # at the top of a file, or inside create_app()
+        for rel, func in hooks:
+            self.before(rel, func)
 
     def unread(self, func, aliases):
         """The parameters of a handler given by a name diloom cannot follow and that may well be a guard."""
@@ -492,14 +503,21 @@ class PythonWeb:
         self.routers[(rel, name)] = {'prefix': prefix, 'deps': _listed(kw.get('dependencies'), self.aliases)}
 
     def before(self, rel, func):
-        """Flask's `@bp.before_request`: what the function asks for, it asks for before every route of `bp`."""
-        hooks = [d.value for d in func.decorator_list if isinstance(d, ast.Attribute) and d.attr == 'before_request']
-        others = [ast.unparse(d) for d in func.decorator_list if not (isinstance(d, ast.Attribute) and d.attr == 'before_request')]
-        asks = guards_of(others) or (guards_of([func.name]) or ['%s (before_request)' % func.name] if refuses(func) else [])
-        for hook in hooks if asks else ():
-            key = self.resolve(rel, hook)
-            if key:
-                self.routers[key]['deps'] = self.routers[key]['deps'] + asks
+        """Flask's `@bp.before_request`: what the function asks for, it asks for before every route of `bp`, and
+        `@bp.before_app_request` before every route of the application `bp` is registered on."""
+        hooks = {id(d): d for d in func.decorator_list
+                 if isinstance(d, ast.Attribute) and d.attr in ('before_request', 'before_app_request')}
+        if not hooks:
+            return
+        others = [ast.unparse(d) for d in func.decorator_list if id(d) not in hooks]
+        refused = refuses(func) or any(map(asks_to_sign_in, ast.walk(func)))
+        asks = guards_of(others) or (guards_of([func.name]) or ['%s (before_request)' % func.name] if refused else [])
+        for hook in hooks.values() if asks else ():
+            key = self.resolve(rel, hook.value)
+            keys = [key] if hook.attr == 'before_request' else [parent for parent, _prefix, _deps in self.included.get(key, ())]
+            for k in keys:
+                if k in self.routers:
+                    self.routers[k]['deps'] = self.routers[k]['deps'] + asks
 
     def module(self, dotted, near):
         """The file of a dotted module: the one whose path ends with it, nearest first."""
@@ -541,6 +559,18 @@ class PythonWeb:
         entry = (parent, prefix, _listed(kw.get('dependencies'), self.aliases))
         if parent != child and entry not in self.included[child]:
             self.included[child].append(entry)
+
+    def include_each(self, rel, tree, loop):
+        """`for module in (orders, cards): app.register_blueprint(module.bp)`, the list written there or named in the file."""
+        target, listed = getattr(loop.target, 'id', ''), loop.iter
+        calls = [n for stmt in loop.body for n in ast.walk(stmt) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                 and n.args and n.func.attr in ('include_router', 'register_blueprint') and _dotted(n.args[0]).split('.')[0] == target]
+        if calls and isinstance(listed, ast.Name):
+            listed = next((n.value for n in ast.walk(tree) if isinstance(n, ast.Assign) and len(n.targets) == 1
+                           and getattr(n.targets[0], 'id', '') == listed.id), None)
+        for call in calls if isinstance(listed, (ast.Tuple, ast.List, ast.Set)) else ():
+            for one in filter(None, map(_dotted, listed.elts)):
+                self.include(rel, call, call.func.value, [one + _dotted(call.args[0])[len(target):]])
 
     def mounts(self, key, seen=()):
         """[(prefix, deps)] a router is reachable under: its own, then those of its includes."""
@@ -868,7 +898,7 @@ def django_routes(root):
             for verb in r['verbs']:
                 guards = sorted(set() if r['public'] else {' '.join(g.split()) for g in r['guards']} - {'tuple', 'list', 'None'} | set(guards_of(own))) \
                     or guards_of(own)
-                yield {'verb': verb.upper(), 'path': uri, 'file': r['file'], 'line': r['line'], 'handler': r['name'],
+                yield {'verb': verb.upper(), 'path': uri, 'file': r['file'], 'line': r['line'], 'handler': r['name'], 'name': r['url_name'],
                        'guards': guards, 'wraps': wraps_of(own + through, guards), 'public': not guards and bool(r['public']),
                        'inside': inside, 'over': over, 'away': all(turns_away(f, lambda name: found(r['file'], name)) for f in views) if views else redirects,
                        'passes': next(filter(None, map(passes_on, views)), ''),
@@ -1010,9 +1040,10 @@ def laravel_routes(root):
             names = [n for n in members(given + names) if n not in removed]
             row = {'verb': RESOURCE.get(verb.lower(), verb.upper()), 'path': _join(api, *(prefix + [s.info['uri']])),
                    'file': rel, 'line': s.start, 'handler': '', 'guards': guards_of(names),
-                   'wraps': wraps_of(names, guards_of(names)), 'shared': shared}
+                   'wraps': wraps_of(names, guards_of(names)), 'shared': shared, 'action': str(s.info.get('action') or ''),
+                   'name': str(s.info.get('name') or '')}
             if not row['guards']:
-                row.update(read(text, str(s.info.get('action') or '')))
+                row.update(read(text, row['action']))
             if verb.lower() in RESOURCE:
                 row['parts'] = [(_actions('\n'.join(lines[s.start - 1:s.end])), row['guards'])]
             yield row
@@ -1029,6 +1060,31 @@ def _uncommented(text):
     """TypeScript without its comments, each replaced by its line ends: `// cookie-auth (browser)` calls nothing."""
     return re.sub(r'''("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|/\*.*?\*/|//[^\n]*''',
                   lambda m: m.group(1) or '\n' * m.group(0).count('\n'), text, flags=re.S)
+
+
+OWN_FUNCTION = re.compile(r'(?m)^(?:async\s+)?(?:function\s+(\w+)|(?:const|let)\s+(\w+)\s*=\s*(?:async\b\s*)?(?:\(|\w+\s*=>|function\b))')
+
+
+def own_functions(text):
+    """{name: code} of the functions a TypeScript file writes at its top and does not export."""
+    text, out = _uncommented(text), {}
+    for m in OWN_FUNCTION.finditer(text):
+        end = text.find('\n}', m.start())
+        if end >= 0:
+            out.setdefault(m.group(1) or m.group(2), re.sub(r'\bfunction\s+\w+', 'function', text[m.start():end + 2], count=1))
+    return out
+
+
+def reached(body, own):
+    """What the functions of the same file that a handler calls say, as if written in it: a guard may be in
+    `read(req)`, which `GET` calls. Not those named like a guard: their name says it."""
+    out, todo = {}, [body]
+    while todo:
+        for name in re.findall(r'(?<![\w.])([A-Za-z_]\w*)\s*\(', todo.pop()):
+            if name in own and name not in out and not NEXT_GUARDS.match(name + '('):
+                out[name] = own[name]
+                todo.append(own[name])
+    return '\n'.join(out.values())
 
 
 def next_routes(root):
@@ -1068,9 +1124,10 @@ def next_routes(root):
                                             % (name.group(1), name.group(1)), text)
                             body = re.sub(r'\bfunction\s+\w+', 'function', own.group(0), count=1) if own else '%s()' % name.group(1)
                         found[verb] = (text.count('\n', 0, m.start()) + 1, body)
+        own = own_functions(text) if found else {}
         for verb, (line, body) in sorted(found.items()):
             body = _uncommented(body)
-            names = [m.group(1) for m in NEXT_GUARDS.finditer(body)]
+            names = [m.group(1) for m in NEXT_GUARDS.finditer(body + '\n' + reached(body, own))]
             # a function named after who calls and that is not a known guard: a question, never an answer
             unsure = [n for n in re.findall(r'\bawait\s+(\w*(?:Token|Session|User|Auth|Permission|Access)\w*)\s*\(', body)
                       if n not in names]
@@ -1219,9 +1276,10 @@ def _shown(r, **more):
 STRONG_RE = re.compile(r'(?i)auth|user|admin|perm|role|\bcan\b|can:|login|logged|sign|token|owner|access|scope|secret|api_?key|sanctum'
                        r'|policy|member|staff|clerk|jwt|session|acl|abilit|current_|protect|restrict|forbid|deny|customer|manager')
 WEAK_RE = re.compile(r'(?i)honeypot|captcha|turnstile|^verified$|verif\w*email|email\w*verif|proxy|subscri|licen|feature')
-# What one calls before being signed in, or without ever being.
+# What one calls before being signed in, or without ever being. Not a webhook: a machine calls it, and what nothing
+# checks any more, no signature either, anyone can send.
 PUBLIC_RE = re.compile(r'(?i)(?:^|[/_.-])(?:log-?in|log-?out|sign-?in|sign-?up|sign-?out|register|registration|forgot\w*|oauth2?|sso|saml'
-                       r'|oidc|callback|web-?hooks?|health\w*|mfa|2fa|password)(?=$|[/_.-])|/(?:auth|refresh)/?$')
+                       r'|oidc|callback|health\w*|mfa|2fa|password)(?=$|[/_.-])|/(?:auth|refresh)/?$')
 MANY = 5            # the same guard gone from that many routes at once
 
 
@@ -1414,9 +1472,9 @@ def odoo_access(a, apps_a, b, apps_b):
     return out
 
 
-def compare(repo, base=None, head=None, paths=False):
+def compare(repo, base=None, head=None, paths=False, served=None):
     """The comparison of `base` (default: where the branch started) with `head` (default: the
-    working copy); `paths`: with the paths served at `head`."""
+    working copy); `paths`: with the paths served at `head`; `served` receives its routes."""
     base = base or default_base(repo)
     base_sha = git(repo, 'rev-parse', '--verify', base + '^{commit}').decode().strip()
     import behaviour_answers
@@ -1454,6 +1512,8 @@ def compare(repo, base=None, head=None, paths=False):
             result['responses'] = behaviour_answers.compare([])
         result['routes_before'], result['routes_read'] = len(old), len(new)
         result['unread'] = unread
+        if served is not None:
+            served += new.values()
         if paths:
             result['paths'] = sorted({r['path'] for r in new.values()})
         return result
@@ -1474,7 +1534,7 @@ NOTE = 'What a handler checks in its own code is not compared: a guard that chan
 
 
 def total(result):
-    return sum(len(v) for part in ('routes', 'rules', 'responses') for v in result[part].values())
+    return sum(len(v) for part in ('routes', 'rules', 'responses') for v in result[part].values()) + len(result.get('accepted') or ())
 
 
 def mostly_gone(result):
@@ -1579,6 +1639,8 @@ def _headline(result):
     n = sum(len(rules[k]) for k in ('changed', 'removed', 'added'))
     if n:
         parts.append(_s(n, 'rule') + ' changed')
+    if result.get('accepted'):
+        parts.append('%d accepted with a reason' % len(result['accepted']))
     said = '%s changed: %s (%s read).' % (_s(result['files_changed'], 'file'), ', '.join(parts),
                                           _s(result['routes_read'], 'route'))
     if result['routes_before'] and not result['routes_read']:
@@ -1647,6 +1709,39 @@ def _responses_markdown(result, kind, title, icon, limit):
     return lines + (['', '</details>'] if fold else [])
 
 
+ACCEPTED = ('accepted', 'Accepted, with a reason', '☑️')
+
+
+def _accepted(row, quote):
+    """(what changed, why it is meant) of an alert accepted."""
+    what = ('was: %s' % quote(row['was'].replace('`', '')) if row.get('was') else '') if row['kind'] == 'widened' \
+        else _detail(row['kind'], row, quote)
+    who = ', '.join(x for x in (row['by'], row['date']) if x)
+    return what, '%s%s' % (row['reason'], ' (%s)' % who if who else '')
+
+
+def _accepted_text(result, limit, paint):
+    rows = result.get('accepted') or []
+    lines = ['', paint('1', ACCEPTED[1])] if rows else []
+    for r in rows[:limit]:
+        what, why = _accepted(r, str)
+        lines += ['  %s%s' % (accepted.label(r['kind'], r), '   ' + what if what else ''), paint('2', '          %s' % why)]
+    if len(rows) > limit:
+        lines.append('  and %d more (--all)' % (len(rows) - limit))
+    return lines
+
+
+def _accepted_markdown(result, limit):
+    rows = result.get('accepted') or []
+    if not rows:
+        return []
+    lines = ['', '**%s %s** (`%s`)' % (ACCEPTED[2], ACCEPTED[1], accepted.FILE), '', '| Alert | Change | Reason |', '|---|---|---|']
+    for r in rows[:limit]:
+        what, why = _accepted(r, code)
+        lines.append('| %s | %s | %s |' % (code(accepted.label(r['kind'], r)), what, code(why)))
+    return lines + (['| and %d more | | |' % (len(rows) - limit)] if len(rows) > limit else [])
+
+
 def text(result, limit=12, color=False):
     paint = (lambda c, t: '\033[%sm%s\033[0m' % (c, t)) if color else (lambda c, t: t)
     lines = ['', paint('1', headline(result))]
@@ -1675,6 +1770,7 @@ def text(result, limit=12, color=False):
     lines += _responses_text(result, *ANSWERS[1][:2], limit, paint)
     for kind, title, _icon in RULES[1:]:
         lines += _rules_text(result, kind, title, limit, paint)
+    lines += _accepted_text(result, limit, paint)
     if total(result):
         lines += ['', paint('2', NOTE)]
     return '\n'.join(lines) + '\n'
@@ -1735,6 +1831,7 @@ def markdown(result, limit=25):
     lines += _responses_markdown(result, *ANSWERS[1], limit)
     for kind, title, icon in RULES[1:]:
         lines += _rules_markdown(result, kind, title, icon, limit)
+    lines += _accepted_markdown(result, limit)
     lines += ['', '<sub>%s Read from the code by <a href="%s">diloom</a>, no model. '
               'On your own changes: <code>uvx diloom diff</code></sub>' % (NOTE, HOME)]
     return '\n'.join(lines) + '\n'
@@ -1746,8 +1843,11 @@ TONES = {'opened': 'alert', 'widened': 'alert', 'unsure': 'warn', 'changed': 'wa
 def sections(result):
     """What the text says, in its order, for a view that words nothing itself (review.behaviour.013):
     [{kind, title, tone, count, entries: [{label, detail, was, file, line, gone, routes}]}], empty ones
-    left out; `gone`: the file is the one of the base."""
-    route = lambda r: {'label': '%s %s' % (r['verb'], r['path']), 'file': r['file'], 'line': r['line']}   # noqa: E731
+    left out; `gone`: the file is the one of the base; `alert`: the name to accept it by (--accept)."""
+    def route(r, kind=None):
+        out = {'label': '%s %s' % (r['verb'], r['path']), 'file': r['file'], 'line': r['line']}
+        return dict(out, alert=accepted.name(kind, r)) if kind in accepted.ROUTES else out
+
     out = []
 
     def add(kind, title, tone, count, entries):
@@ -1759,7 +1859,8 @@ def sections(result):
         add('rules-' + kind, title, 'alert' if kind == 'widened' else '', len(rows), [
             {'label': '%s → %s' % (r['was'], r['text']) if kind == 'renamed' else r['text'].replace('`', ''), 'detail': '',
              'was': '' if kind == 'renamed' else (r.get('was') or '').replace('`', ''),
-             'file': r.get('file') or '', 'line': 1, 'gone': kind == 'removed', 'routes': []} for r in rows])
+             'file': r.get('file') or '', 'line': 1, 'gone': kind == 'removed', 'routes': [],
+             **({'alert': accepted.name(kind, r)} if kind == 'widened' else {})} for r in rows])
 
     def add_answers(kind, title, _icon):
         rows = result['responses'][kind]
@@ -1776,15 +1877,42 @@ def sections(result):
         entries = []
         for those, detail in grouped(kind, rows):
             many = len(those) > 1
-            entries.append(dict(route(those[0]), detail=detail, was='', gone=kind == 'removed',
-                                routes=[route(r) for r in those] if many else []))
+            entries.append(dict(route(those[0], kind), detail=detail, was='', gone=kind == 'removed',
+                                routes=[route(r, kind) for r in those] if many else []))
             if many:
                 entries[-1]['label'] = '%d routes' % len(those)
+                entries[-1].pop('alert', None)          # each route has its own
         add(kind, title, TONES.get(kind, ''), len(rows), entries)
     add_answers(*ANSWERS[1])
     for rule in RULES[1:]:
         add_rules(*rule)
+    rows = result.get('accepted') or []
+    add(ACCEPTED[0], ACCEPTED[1], '', len(rows), [
+        {'label': accepted.label(r['kind'], r), 'detail': _accepted(r, str)[1], 'was': _accepted(r, str)[0].replace('was: ', '', 1),
+         'file': r.get('file') or '', 'line': r.get('line') or 1, 'gone': False, 'routes': [],
+         'accepted': accepted.name(r['kind'], r)} for r in rows])
     return out
+
+
+def accepted_at(repo, top, head):
+    """What was accepted in the version compared: the file of the working copy, or of the revision."""
+    if not head:
+        return accepted.read(top)
+    sha = git(repo, 'rev-parse', '--verify', head + '^{commit}').decode().strip()
+    if not git(top, 'ls-tree', '--name-only', sha, '--', accepted.FILE).strip():
+        return []
+    return accepted.parse(git(top, 'show', '%s:%s' % (sha, accepted.FILE)).decode('utf-8', 'replace'))
+
+
+def answer(args, top, result):
+    """--accept and --withdraw: the answer of a person to an alert."""
+    who = subprocess.run(['git', '-C', top, 'config', 'user.name'], capture_output=True, text=True).stdout.strip()
+    done = [('accepted', accepted.accept(top, result, args.accept, args.reason, who))] if args.accept else []
+    if args.withdraw:
+        done.append(('an alert again', accepted.withdraw(top, result, args.withdraw)))
+    for word, labels in done:
+        print('%s: %s. %s is to commit.' % (', '.join(labels), word, accepted.FILE))
+    return 0
 
 
 def main(argv=None):
@@ -1804,7 +1932,13 @@ def main(argv=None):
     parser.add_argument('--spec-root', help='with --work: the folder holding openspec/, when it is not the repository')
     parser.add_argument('--coverage', metavar='FILE',
                         help='with --work: what the tests ran, recorded by coverage.py (default: .coverage of the project)')
+    parser.add_argument('--accept', metavar='ALERT', action='append',
+                        help='this alert is meant: a route as it is written ("GET /health"), or the name the JSON gives it; '
+                             'kept in %s, to commit' % accepted.FILE)
+    parser.add_argument('--reason', help='with --accept: why')
+    parser.add_argument('--withdraw', metavar='ALERT', action='append', help='an alert accepted is one again')
     args = parser.parse_args(argv)
+    gc.set_threshold(200_000, 50, 50)       # syntax trees by the million, all kept: looking through them took a quarter of the time
     warnings.simplefilter('ignore', SyntaxWarning)      # those of the code read are not ours
     base, dots, head = (args.revisions or '').partition('..')
     try:
@@ -1816,18 +1950,24 @@ def main(argv=None):
             base = git(args.repo, 'merge-base', base, head or 'HEAD').decode().strip()
         if args.work and (dots or args.markdown):
             raise Unreadable('--work reads the working copy: give the version to compare with only, without --markdown')
-        result = compare(args.repo, base or None, (head or 'HEAD') if dots else None)
+        if (args.accept or args.withdraw) and dots:
+            raise Unreadable('--accept and --withdraw speak of the working copy: give the version to compare with only')
+        served = []
+        result = compare(args.repo, base or None, (head or 'HEAD') if dots else None, served=served)
+        top = git(args.repo, 'rev-parse', '--show-toplevel').decode().strip()   # the files are relative to it
+        result = accepted.apply(result, accepted_at(args.repo, top, (head or 'HEAD') if dots else None))
+        if args.accept or args.withdraw:
+            return answer(args, top, result)
         work = None
         if args.work:
             import behaviour_work
             sha = git(args.repo, 'rev-parse', '--verify', result['base'] + '^{commit}').decode().strip()
-            work = behaviour_work.read(args.repo, sha, spec_root=args.spec_root, coverage=args.coverage)
-    except (Unreadable, FileNotFoundError) as exc:
+            work = behaviour_work.read(args.repo, sha, spec_root=args.spec_root, coverage=args.coverage, served=served)
+    except (Unreadable, accepted.Refused, FileNotFoundError) as exc:
         print('diloom diff: %s' % exc, file=sys.stderr)
         return 2
     limit = 10 ** 6 if args.all else None
     if args.json:
-        top = git(args.repo, 'rev-parse', '--show-toplevel').decode().strip()   # the files are relative to it
         said = dict(result, top=top, headline=headline(result), sections=sections(result), note=NOTE)
         if work:
             routed = result['routes_before'] or result['routes_read'] or said['sections']      # else a library, a tool

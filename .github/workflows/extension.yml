@@ -60,12 +60,11 @@ jobs:
           if-no-files-found: error
   journeys:
     # the package itself, installed in the real VS Code and used as a person does (editors/vscode/e2e). In a rehearsal.
-    # Shown, not required yet: first see that they pass every time. On Linux: a machine is there at once, those of macOS are rare
+    # Required: a rehearsal is not green without them. On Linux: a machine is there at once, those of macOS are rare
     needs: package
     if: ${{ !cancelled() && needs.package.result == 'success' && github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    continue-on-error: true
     env:
       VSCODE_VERSION: 1.151.1      # the address and the sum: update.code.visualstudio.com/api/versions/<version>/linux-x64/stable
       VSCODE_SHA256: c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255

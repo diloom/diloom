@@ -18,7 +18,7 @@ Module `profiles` · capability `cap.profiles.python` · status draft
 
 When a code base holds Python modules and no framework another profile recognises, the system SHALL choose the python profile at init, rather than stop for want of a profile.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -41,7 +41,7 @@ Roles: Developer.
 
 When it initialises a Python project, the system SHALL propose as units its packages and the modules of its source folder, and SHALL leave out its tests, documentation, data and deployment folders.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -65,7 +65,7 @@ Roles: Developer.
 
 The system SHALL take as code anchors of a Python project its functions, classes and methods, and SHALL mark as entry points its main blocks and declared console scripts, where an operator starts it.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -92,7 +92,7 @@ Roles: Developer.
 
 The system SHALL count as tests of a Python project its pytest and unittest test modules, each linked to the functions it exercises.
 
-Proof: its tests passed on 2027-01-01.
+Proof: its tests passed on 2027-01-02.
 
 Roles: Developer.
 
@@ -117,4 +117,4 @@ Roles: Developer.
 ---
 
 <!-- sources: cap.profiles.python, profiles.python.001, profiles.python.002, profiles.python.003, profiles.python.004 -->
-_Generated from the specification graph (version 86275eafd240, sources of 2027-01-01). Do not edit: the next render (`tools/render_views.py`) overwrites it._
+_Generated from the specification graph (version 3f8cf3d651ee, sources of 2027-01-02). Do not edit: the next render (`tools/render_views.py`) overwrites it._
